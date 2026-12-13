@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { createPortal } from 'react-dom';
+import { Button as GlisseButton, Modal } from 'glisse';
 import { ScrollableSegmentedStrip } from './ui/ScrollableSegmentedStrip';
 import {
   Area,
@@ -23,7 +23,6 @@ import {
   Receipt,
   TrendingDown,
   TrendingUp,
-  X,
 } from 'lucide-react';
 import { useAccounting } from '../context/AccountingContext';
 import { useWorkspaceExtensions } from '../context/WorkspaceExtensionsContext';
@@ -483,51 +482,45 @@ export const DashboardWidget: React.FC<DashboardWidgetProps> = ({ onNavigate }) 
           />
 
           {/* COGS Inclusion Toggle */}
-          <button
-            type="button"
+          <GlisseButton
+            size="sm"
+            variant={includeCogs ? 'filled' : 'glass'}
             onClick={() => setIncludeCogs((prev) => !prev)}
-            className={`h-8 px-3 rounded-xl text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap ${
-              includeCogs
-                ? 'bg-[#00668A] dark:bg-sky-400 text-white dark:text-[#00354A]'
-                : 'stitch-glass-btn text-slate-700 dark:text-slate-200'
-            }`}
           >
             {includeCogs ? 'با بهای تمام‌شده' : 'فقط هزینه‌ها'}
-          </button>
+          </GlisseButton>
 
           {/* CSV Export */}
-          <button
-            type="button"
+          <GlisseButton
+            size="sm"
+            variant="glass"
             onClick={handleExportCsv}
             disabled={visibleData.length === 0}
-            className="stitch-glass-btn h-8 px-3 rounded-xl text-xs font-semibold text-slate-700 dark:text-slate-200 inline-flex items-center gap-1.5 disabled:opacity-45 cursor-pointer whitespace-nowrap"
+            icon={<Download />}
           >
-            <Download className="w-3.5 h-3.5 shrink-0" />
-            <span>خروجی CSV</span>
-          </button>
+            خروجی CSV
+          </GlisseButton>
 
           {/* Expand / Collapse Full View */}
           {!expandedView && (
-            <button
-              type="button"
+            <GlisseButton
+              size="sm"
+              variant="glass"
               onClick={() => setIsExpanded(true)}
               title="نمایش در ابعاد کامل"
               aria-label="نمایش در ابعاد کامل روند درآمد و هزینه"
-              className="stitch-glass-btn h-8 w-8 rounded-xl inline-flex items-center justify-center text-slate-600 dark:text-slate-200 cursor-pointer shrink-0"
-            >
-              <Maximize2 className="w-3.5 h-3.5 shrink-0" />
-            </button>
+              icon={<Maximize2 />}
+            />
           )}
           {expandedView && (
-            <button
-              type="button"
+            <GlisseButton
+              size="sm"
+              variant="glass"
               onClick={() => setIsExpanded(false)}
               title="بستن نمایش کامل (Esc)"
               aria-label="بستن نمایش کامل"
-              className="stitch-glass-btn h-8 w-8 rounded-xl inline-flex items-center justify-center text-slate-600 dark:text-slate-200 cursor-pointer shrink-0"
-            >
-              <Minimize2 className="w-3.5 h-3.5 shrink-0" />
-            </button>
+              icon={<Minimize2 />}
+            />
           )}
         </div>
       </div>
@@ -634,22 +627,22 @@ export const DashboardWidget: React.FC<DashboardWidgetProps> = ({ onNavigate }) 
             با صدور اولین فاکتور فروش یا ثبت سند هزینه/تنخواه‌گردان، نمودار روند روزانه و فهرست هزینه‌های اخیر به‌صورت خودکار به‌روزرسانی می‌شود.
           </p>
           <div className="flex items-center justify-center gap-2 pt-1">
-            <button
-              type="button"
+            <GlisseButton
+              size="md"
+              variant="filled"
               onClick={() => onNavigate('invoices', 'new-sale', 'inv-sale')}
-              className="h-9 px-4 rounded-xl bg-[#00668A] dark:bg-sky-400 text-white dark:text-[#00354A] text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer"
+              icon={<FileText />}
             >
-              <FileText className="w-3.5 h-3.5 shrink-0" />
-              <span>صدور فاکتور فروش</span>
-            </button>
-            <button
-              type="button"
+              صدور فاکتور فروش
+            </GlisseButton>
+            <GlisseButton
+              size="md"
+              variant="glass"
               onClick={() => onNavigate('finance-ops', 'petty-cash', 'fin-petty')}
-              className="stitch-glass-btn h-9 px-4 rounded-xl text-xs font-semibold text-slate-700 dark:text-slate-200 inline-flex items-center gap-1.5 cursor-pointer"
+              icon={<Receipt />}
             >
-              <Receipt className="w-3.5 h-3.5 shrink-0" />
-              <span>ثبت هزینه تنخواه</span>
-            </button>
+              ثبت هزینه تنخواه
+            </GlisseButton>
           </div>
         </div>
       ) : (
@@ -870,43 +863,22 @@ export const DashboardWidget: React.FC<DashboardWidgetProps> = ({ onNavigate }) 
     <>
       <section
         aria-label="گزارش روند درآمد روزانه و هزینه‌های اخیر"
-        className="glass-panel border border-slate-200/80 dark:border-white/[0.11] rounded-[24px] overflow-hidden"
+        className="bg-white/84 dark:bg-slate-900/78 border border-white/75 dark:border-white/[0.11] shadow-[0_18px_42px_-20px_rgba(15,23,42,0.16)] dark:shadow-[0_24px_56px_-20px_rgba(0,0,0,0.68)] rounded-3xl overflow-hidden"
       >
         {widgetContent(false)}
       </section>
 
-      {isExpanded &&
-        typeof document !== 'undefined' &&
-        createPortal(
-          <div
-            className="fixed inset-0 z-[95] flex items-center justify-center bg-slate-950/75 p-4"
-            role="dialog"
-            aria-modal="true"
-            aria-label="روند درآمد روزانه و هزینه‌های اخیر"
-            onClick={() => setIsExpanded(false)}
-          >
-            <div
-              onClick={(e) => e.stopPropagation()}
-              className="w-full max-w-[1180px] max-h-[90dvh] rounded-[26px] apex-glass-popover border border-white/15 overflow-hidden flex flex-col"
-            >
-              <div className="px-5 py-3.5 border-b border-slate-200/70 dark:border-white/[0.08] flex items-center justify-between gap-2">
-                <h3 className="text-sm font-bold text-slate-900 dark:text-white">
-                  روند درآمد روزانه و هزینه‌های اخیر
-                </h3>
-                <button
-                  type="button"
-                  onClick={() => setIsExpanded(false)}
-                  aria-label="بستن"
-                  className="stitch-glass-btn w-8 h-8 rounded-xl inline-flex items-center justify-center cursor-pointer"
-                >
-                  <X className="w-4 h-4" />
-                </button>
-              </div>
-              <div className="overflow-y-auto max-h-[82dvh]">{widgetContent(true)}</div>
-            </div>
-          </div>,
-          document.body
-        )}
+      <Modal
+        open={isExpanded}
+        onOpenChange={setIsExpanded}
+        title="روند درآمد روزانه و هزینه‌های اخیر"
+        closeButton
+        style={{ '--lg-modal-width': 'min(1180px, 94vw)' } as React.CSSProperties}
+      >
+        <Modal.Body className="p-0 overflow-y-auto max-h-[82dvh]">
+          {widgetContent(true)}
+        </Modal.Body>
+      </Modal>
     </>
   );
 };

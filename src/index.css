@@ -1,96 +1,56 @@
 @import "tailwindcss";
 @custom-variant dark (&:where(.dark, .dark *));
 
-@theme {
-  --color-obsidian: #0B131E;
-  --color-slate-backdrop: #132030;
-  --color-glass-surface: #121C2A;
-  --color-ice-cyan: #67E8F9;
-  --color-sky-accent: #38BDF8;
-  --color-crisp-white: #F8FAFC;
-  --color-cool-gray: #94A3B8;
-  --color-amber-warn: #F59E0B;
-  --color-coral-alert: #FB7185;
-  --color-dark-on-primary: #00354A;
-  --color-dark-surface-container-highest: #26374E;
-  --color-light-primary: #00668A;
-  --color-light-on-surface: #141C27;
-  --color-light-on-surface-variant: #3E484F;
-  --color-light-surface-container-low: #EFF3FF;
-  --color-light-outline-variant: #BDC8D1;
-  --color-light-success: #047857;
-  --color-light-warning: #92400E;
-  --color-light-error: #BA1A1A;
-  --font-sans: "Vazirmatn", system-ui, -apple-system, sans-serif;
-  --font-mono: "Source Code Pro", "IBM Plex Mono", ui-monospace, monospace;
-}
-
 @layer base {
   :root {
     --font-sans: 'Vazirmatn', system-ui, -apple-system, sans-serif;
-    --font-mono: 'Source Code Pro', 'IBM Plex Mono', 'Vazirmatn', ui-monospace, monospace;
+    --font-mono: 'IBM Plex Mono', 'Vazirmatn', ui-monospace, monospace;
     --ease-smooth: cubic-bezier(0.16, 1, 0.3, 1);
-    --apex-backdrop-blur: 24px;
-    --apex-backdrop-blur-strip: 20px;
-    --apex-backdrop-blur-popover: 24px;
-    --apex-backdrop-blur-card: 24px;
+    --apex-backdrop-blur: 14px;
+    --apex-backdrop-blur-strip: 14px;
+    --apex-backdrop-blur-popover: 16px;
+    --apex-backdrop-blur-card: 10px;
 
-    /* Stitch Spatial Glassmorphism Financial Palette (Daylight Frosted Light Mode) */
-    --apex-canvas: #f8f9ff;
-    --apex-surface: rgba(255, 255, 255, 0.78);
-    --apex-surface-subtle: #eff3ff;
-    --apex-border: rgba(189, 200, 209, 0.72);
-    --apex-ink: #141c27;
-    --apex-ink-muted: #3e484f;
-
-    /* Stitch Semantic Spatial Accents */
-    --color-obsidian: #0b131e;
-    --color-slate-backdrop: #132030;
-    --color-glass-surface: #121c2a;
-    --color-ice-cyan: #67e8f9;
-    --color-sky-accent: #38bdf8;
-    --color-emerald-spatial: #34d399;
-    --color-amber-spatial: #f59e0b;
-    --color-coral-spatial: #fb7185;
-    --color-crisp-white: #f8fafc;
-    --color-cool-gray: #94a3b8;
-    --color-cerulean-primary: #00668a;
+    /* Dual-Theme Architectural Financial Palette (Cool Porcelain Light Mode) */
+    --apex-canvas: #f4f7fc;
+    --apex-surface: #ffffff;
+    --apex-surface-subtle: #f1f5fb;
+    --apex-border: rgba(148, 163, 184, 0.28);
+    --apex-ink: #0f172a;
+    --apex-ink-muted: #64748b;
 
     /* Semantic Financial Module Accents */
-    --apex-primary: #00668a;      /* Deep Cerulean — Light Primary Navigation & Active States */
-    --apex-treasury: #0284c7;     /* Sky Accent — Secondary & Treasury */
-    --apex-income: #047857;       /* Restrained Emerald — Positive Trends, In-Stock & Revenue */
-    --apex-income-soft: rgba(4, 120, 87, 0.09);
-    --apex-income-border: rgba(4, 120, 87, 0.26);
-    --apex-alert: #ba1a1a;        /* Restrained Coral Rose — Critical & Out of Stock */
-    --apex-alert-soft: rgba(186, 26, 26, 0.09);
-    --apex-alert-border: rgba(186, 26, 26, 0.24);
-    --apex-warning: #92400e;      /* Warm Amber — Low Stock & Due Alerts */
-    --apex-warning-soft: rgba(245, 158, 11, 0.12);
-    --apex-warning-border: rgba(245, 158, 11, 0.28);
-    --apex-analytics: #00668a;    /* Cerulean — Reports & Intelligence */
+    --apex-primary: #3b66f5;      /* Electric Cobalt — Primary Navigation, Active States & Charts */
+    --apex-treasury: #6087ff;     /* Cobalt Soft — Secondary & Expenses */
+    --apex-income: #059669;       /* Restrained Emerald — Positive Trends, In-Stock & Revenue */
+    --apex-income-soft: rgba(16, 185, 129, 0.09);
+    --apex-income-border: rgba(16, 185, 129, 0.24);
+    --apex-alert: #e11d48;        /* Restrained Coral Rose — Critical & Out of Stock */
+    --apex-alert-soft: rgba(244, 63, 94, 0.09);
+    --apex-alert-border: rgba(244, 63, 94, 0.24);
+    --apex-warning: #d97706;      /* Warm Amber — Low Stock & Due Alerts */
+    --apex-warning-soft: rgba(245, 158, 11, 0.1);
+    --apex-warning-border: rgba(245, 158, 11, 0.26);
+    --apex-analytics: #3b66f5;    /* Electric Cobalt — Reports & Intelligence */
   }
 
   .dark {
-    /* Stitch Spatial Dark Glassmorphism (Midnight Obsidian Default) */
-    --apex-canvas: #0b131e;
-    --apex-surface: #121c2a;
-    --apex-surface-subtle: #162233;
-    --apex-border: rgba(255, 255, 255, 0.14);
+    --apex-canvas: #070b18;
+    --apex-surface: #10182e;
+    --apex-surface-subtle: #151f3a;
+    --apex-border: rgba(148, 163, 184, 0.15);
     --apex-ink: #f8fafc;
     --apex-ink-muted: #94a3b8;
-    --apex-primary: #38bdf8;
-    --apex-treasury: #67e8f9;
+    --apex-primary: #4f75ff;
     --apex-income: #34d399;
-    --apex-income-soft: rgba(52, 211, 153, 0.14);
-    --apex-income-border: rgba(52, 211, 153, 0.28);
+    --apex-income-soft: rgba(16, 185, 129, 0.14);
+    --apex-income-border: rgba(52, 211, 153, 0.24);
     --apex-alert: #fb7185;
-    --apex-alert-soft: rgba(251, 113, 133, 0.14);
-    --apex-alert-border: rgba(251, 113, 133, 0.28);
-    --apex-warning: #f59e0b;
-    --apex-warning-soft: rgba(245, 158, 11, 0.15);
-    --apex-warning-border: rgba(245, 158, 11, 0.30);
-    --apex-analytics: #67e8f9;
+    --apex-alert-soft: rgba(244, 63, 94, 0.14);
+    --apex-alert-border: rgba(251, 113, 133, 0.24);
+    --apex-warning: #fbbf24;
+    --apex-warning-soft: rgba(245, 158, 11, 0.14);
+    --apex-warning-border: rgba(251, 191, 36, 0.26);
   }
 
   /* Warm Accounting Paper Theme (کاغذ حسابداری کم‌فشار برای کار طولانی) */
@@ -695,40 +655,44 @@ html[data-reduce-motion="on"] .apex-shimmer::after {
   .apex-bento-glass {
     position: relative;
     z-index: 1;
-    transform: translate3d(0, 0, 0);
+    transform: translate3d(0, 0, 0) scale(1);
+    transform-origin: center center;
     background: linear-gradient(
       145deg,
-      rgba(255, 255, 255, 0.94) 0%,
-      rgba(244, 247, 255, 0.90) 100%
+      rgba(255, 255, 255, 0.86) 0%,
+      rgba(248, 250, 252, 0.72) 100%
     );
-    border: 1px solid rgba(203, 213, 225, 0.78);
+    backdrop-filter: blur(18px) saturate(145%);
+    -webkit-backdrop-filter: blur(18px) saturate(145%);
+    border: 1px solid rgba(226, 232, 240, 0.82);
     box-shadow:
-      inset 0 1px 0 0 rgba(255, 255, 255, 0.9),
-      0 8px 22px -12px rgba(15, 23, 42, 0.08);
+      0 1px 0 0 rgba(255, 255, 255, 0.85) inset,
+      0 8px 28px -12px rgba(15, 23, 42, 0.08);
     transition:
-      transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
-      border-color 180ms ease,
-      box-shadow 180ms ease,
-      background-color 180ms ease;
+      transform 190ms cubic-bezier(0.16, 1, 0.3, 1),
+      border-color 200ms ease,
+      box-shadow 220ms cubic-bezier(0.16, 1, 0.3, 1),
+      background 220ms ease,
+      backdrop-filter 220ms ease;
   }
 
   .dark .apex-bento-glass {
     background: linear-gradient(
       145deg,
-      rgba(18, 28, 42, 0.88) 0%,
-      rgba(12, 20, 32, 0.85) 100%
+      rgba(22, 28, 42, 0.78) 0%,
+      rgba(15, 20, 32, 0.68) 100%
     );
-    border-color: rgba(255, 255, 255, 0.11);
+    border-color: rgba(148, 163, 184, 0.14);
     box-shadow:
-      inset 0 1px 0 0 rgba(255, 255, 255, 0.08),
-      0 12px 28px -14px rgba(0, 0, 0, 0.52);
+      0 1px 0 0 rgba(255, 255, 255, 0.06) inset,
+      0 14px 36px -16px rgba(0, 0, 0, 0.65);
   }
 
   .theme-paper .apex-bento-glass {
     background: linear-gradient(
       145deg,
-      rgba(254, 252, 246, 0.95) 0%,
-      rgba(246, 240, 227, 0.90) 100%
+      rgba(254, 252, 246, 0.9) 0%,
+      rgba(246, 240, 227, 0.78) 100%
     );
     border-color: rgba(214, 199, 174, 0.75);
   }
@@ -739,42 +703,114 @@ html[data-reduce-motion="on"] .apex-shimmer::after {
     inset: 0;
     border-radius: inherit;
     pointer-events: none;
-    opacity: calc(0.85 * var(--apex-glow-intensity, 0.75));
-    transition: opacity 180ms ease;
+    opacity: calc(1.15 * var(--apex-glow-intensity, 0.75));
+    transition: background 300ms ease, opacity 200ms ease;
   }
 
+  /* Crystalline Refractive Glass Rim (brightens & clarifies edges on hover) */
   .apex-bento-glass::after {
-    display: none;
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    pointer-events: none;
+    z-index: 2;
+    opacity: 0.22;
+    background: radial-gradient(
+      340px circle at var(--apex-mx, 50%) var(--apex-my, 0%),
+      rgba(255, 255, 255, 0.96) 0%,
+      rgba(255, 255, 255, 0.42) 48%,
+      rgba(255, 255, 255, 0.12) 100%
+    );
+    -webkit-mask:
+      linear-gradient(#fff 0 0) content-box,
+      linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask:
+      linear-gradient(#fff 0 0) content-box,
+      linear-gradient(#fff 0 0);
+    mask-composite: exclude;
+    transition: opacity 200ms cubic-bezier(0.16, 1, 0.3, 1);
   }
 
+  .dark .apex-bento-glass::after {
+    opacity: 0.26;
+    background: radial-gradient(
+      360px circle at var(--apex-mx, 50%) var(--apex-my, 0%),
+      rgba(255, 255, 255, 0.56) 0%,
+      rgba(226, 232, 240, 0.22) 48%,
+      rgba(255, 255, 255, 0.06) 100%
+    );
+  }
+
+  /* Smart Hover-Elevate: +5% Scale, Deepened Box Shadow & Clearer Translucent Glass Edges */
   @media (hover: hover) and (pointer: fine) {
     .apex-bento-glass:not([data-hover-elevate="off"]):hover,
     .apex-bento-glass:not([data-hover-elevate="off"]):focus-visible {
-      z-index: 15;
-      transform: translate3d(0, -2px, 0);
-      border-color: rgba(0, 102, 138, 0.36);
+      z-index: 25;
+      transform: translate3d(0, -4px, 0) scale(1.05);
+      background: linear-gradient(
+        145deg,
+        rgba(255, 255, 255, 0.78) 0%,
+        rgba(248, 250, 252, 0.62) 100%
+      );
+      backdrop-filter: blur(22px) saturate(175%);
+      -webkit-backdrop-filter: blur(22px) saturate(175%);
+      border-color: rgba(255, 255, 255, 0.92);
       box-shadow:
-        inset 0 1px 0 0 rgba(255, 255, 255, 0.96),
-        0 14px 28px -14px rgba(15, 23, 42, 0.14);
+        0 1px 0 0 rgba(255, 255, 255, 0.98) inset,
+        0 0 0 1px rgba(255, 255, 255, 0.45) inset,
+        0 24px 52px -14px rgba(15, 23, 42, 0.19),
+        0 10px 24px -10px rgba(15, 23, 42, 0.11);
     }
 
     .dark .apex-bento-glass:not([data-hover-elevate="off"]):hover,
     .dark .apex-bento-glass:not([data-hover-elevate="off"]):focus-visible {
-      border-color: rgba(56, 189, 248, 0.34);
+      background: linear-gradient(
+        145deg,
+        rgba(28, 36, 54, 0.7) 0%,
+        rgba(17, 23, 38, 0.56) 100%
+      );
+      backdrop-filter: blur(22px) saturate(180%);
+      -webkit-backdrop-filter: blur(22px) saturate(180%);
+      border-color: rgba(255, 255, 255, 0.34);
       box-shadow:
-        inset 0 1px 0 0 rgba(255, 255, 255, 0.12),
-        0 16px 32px -14px rgba(0, 0, 0, 0.65);
+        0 1px 0 0 rgba(255, 255, 255, 0.24) inset,
+        0 0 0 1px rgba(255, 255, 255, 0.12) inset,
+        0 28px 60px -14px rgba(0, 0, 0, 0.85),
+        0 12px 28px -12px rgba(0, 0, 0, 0.6);
     }
 
     .theme-paper .apex-bento-glass:not([data-hover-elevate="off"]):hover,
     .theme-paper .apex-bento-glass:not([data-hover-elevate="off"]):focus-visible {
-      border-color: rgba(180, 145, 90, 0.45);
+      background: linear-gradient(
+        145deg,
+        rgba(254, 252, 246, 0.82) 0%,
+        rgba(246, 240, 227, 0.66) 100%
+      );
+      border-color: rgba(255, 253, 247, 0.92);
     }
 
+    .apex-bento-glass:not([data-hover-elevate="off"]):hover::after,
+    .apex-bento-glass:not([data-hover-elevate="off"]):focus-visible::after {
+      opacity: 1;
+    }
+
+    /* Prevent Hover-Elevate conflict when parent slot is dragging or customizing */
     [data-hover-elevate="off"] .apex-bento-glass:hover,
     [data-hover-elevate="off"] .apex-bento-glass:focus-visible {
-      transform: translate3d(0, 0, 0);
+      transform: translate3d(0, 0, 0) scale(1);
       z-index: 1;
+    }
+
+    /* Elevate parent grid wrappers so the +5% scaled card floats cleanly above siblings */
+    .apex-bento-motion-item:has(.apex-bento-glass:not([data-hover-elevate="off"]):hover),
+    .apex-bento-motion-item:has(.apex-bento-glass:not([data-hover-elevate="off"]):focus-visible),
+    [data-bento-slot="true"]:has(.apex-bento-glass:not([data-hover-elevate="off"]):hover),
+    [data-bento-slot="true"]:has(.apex-bento-glass:not([data-hover-elevate="off"]):focus-visible) {
+      position: relative;
+      z-index: 25 !important;
     }
   }
 
@@ -1372,26 +1408,27 @@ html[data-reduce-motion="on"] .apex-shimmer::after {
   }
 
   html[data-glass-depth="soft"] .apex-bento-glass {
-    background: linear-gradient(145deg, rgba(255, 255, 255, 0.92) 0%, rgba(244, 247, 255, 0.88) 100%);
-  }
-
-  html.dark[data-glass-depth="soft"] .apex-bento-glass {
-    background: linear-gradient(145deg, rgba(18, 28, 42, 0.88) 0%, rgba(12, 20, 32, 0.84) 100%);
+    backdrop-filter: blur(var(--apex-backdrop-blur-card, 16px)) saturate(130%);
+    -webkit-backdrop-filter: blur(var(--apex-backdrop-blur-card, 16px)) saturate(130%);
   }
 
   html[data-glass-depth="deep"] .apex-bento-glass {
     background: linear-gradient(
       145deg,
-      rgba(255, 255, 255, 0.88) 0%,
-      rgba(241, 245, 255, 0.84) 100%
+      rgba(255, 255, 255, 0.72) 0%,
+      rgba(248, 250, 252, 0.54) 100%
     );
+    backdrop-filter: blur(var(--apex-backdrop-blur, 24px)) saturate(185%);
+    -webkit-backdrop-filter: blur(var(--apex-backdrop-blur, 24px)) saturate(185%);
   }
   html.dark[data-glass-depth="deep"] .apex-bento-glass {
     background: linear-gradient(
       145deg,
-      rgba(18, 28, 42, 0.84) 0%,
-      rgba(11, 19, 30, 0.80) 100%
+      rgba(20, 26, 40, 0.64) 0%,
+      rgba(12, 16, 28, 0.5) 100%
     );
+    backdrop-filter: blur(var(--apex-backdrop-blur, 24px)) saturate(185%);
+    -webkit-backdrop-filter: blur(var(--apex-backdrop-blur, 24px)) saturate(185%);
   }
 
   /* Quiet financial currency suffix next to aligned tabular numerals */
@@ -1690,28 +1727,20 @@ html[data-reduce-motion="on"] .apex-shimmer::after {
 }
 
 .apex-floating-mobile-dock {
-  background: rgba(255, 255, 255, 0.80);
-  backdrop-filter: blur(28px) saturate(165%);
-  -webkit-backdrop-filter: blur(28px) saturate(165%);
-  border: 1px solid rgba(189, 200, 209, 0.72);
   box-shadow:
-    0 18px 40px -12px rgba(20, 28, 39, 0.22),
-    0 6px 16px -6px rgba(0, 102, 138, 0.14),
-    inset 0 1.5px 0 rgba(255, 255, 255, 0.96);
+    0 16px 36px -10px rgba(15, 23, 42, 0.28),
+    0 6px 16px -6px rgba(15, 23, 42, 0.14),
+    0 1px 0 rgba(255, 255, 255, 0.85) inset;
 }
 
 .dark .apex-floating-mobile-dock {
-  background: linear-gradient(155deg, rgba(22, 34, 51, 0.78) 0%, rgba(11, 19, 30, 0.74) 100%);
-  border-color: rgba(255, 255, 255, 0.16);
   box-shadow:
-    0 22px 48px -10px rgba(0, 0, 0, 0.82),
-    0 0 28px -8px rgba(103, 232, 249, 0.22),
-    inset 0 1px 0 rgba(255, 255, 255, 0.20);
+    0 20px 44px -10px rgba(0, 0, 0, 0.78),
+    0 6px 18px -6px rgba(59, 102, 245, 0.20),
+    0 1px 0 rgba(255, 255, 255, 0.14) inset;
 }
 
 .theme-paper .apex-floating-mobile-dock {
-  background: rgba(253, 250, 242, 0.92);
-  border-color: rgba(180, 145, 90, 0.36);
   box-shadow:
     0 16px 34px -10px rgba(120, 88, 38, 0.24),
     0 6px 14px -6px rgba(120, 88, 38, 0.12),
@@ -1744,8 +1773,8 @@ html[data-reduce-motion="on"] .apex-shimmer::after {
   z-index: 0;
 }
 .apex-mobile-dock-item:hover {
-  border-color: rgba(0, 102, 138, 0.45);
-  box-shadow: 0 1px 0 rgba(255,255,255,0.95) inset, 0 5px 13px rgba(0, 102, 138, 0.14);
+  border-color: rgba(129,140,248,0.48);
+  box-shadow: 0 1px 0 rgba(255,255,255,0.95) inset, 0 5px 13px rgba(79,70,229,0.12);
 }
 .apex-mobile-dock-item--active {
   position: relative;
@@ -1756,19 +1785,19 @@ html[data-reduce-motion="on"] .apex-shimmer::after {
 }
 .apex-mobile-dock-item__active-glass {
   z-index: 0;
-  border: 1px solid rgba(2, 132, 199, 0.58);
-  background: linear-gradient(145deg, rgba(224, 242, 254, 0.92), rgba(186, 230, 253, 0.62) 55%, rgba(255, 255, 255, 0.85));
+  border: 1px solid rgba(129,140,248,0.72);
+  background: linear-gradient(145deg, rgba(224,231,255,0.92), rgba(199,210,254,0.68) 55%, rgba(255,255,255,0.82));
   box-shadow:
     0 1.5px 0 rgba(255,255,255,0.98) inset,
-    0 -1px 0 rgba(0, 102, 138, 0.14) inset,
-    0 5px 16px rgba(2, 132, 199, 0.22),
-    0 0 0 1px rgba(255,255,255,0.42);
+    0 -1px 0 rgba(99,102,241,0.14) inset,
+    0 5px 14px rgba(79,70,229,0.2),
+    0 0 0 1px rgba(255,255,255,0.38);
   pointer-events: none;
 }
 .dark .apex-mobile-dock-item {
-  border-color: rgba(255,255,255,0.16);
-  background: linear-gradient(155deg, rgba(255,255,255,0.14), rgba(148,163,184,0.06) 55%, rgba(11,19,30,0.34));
-  box-shadow: 0 1px 0 rgba(255,255,255,0.2) inset, 0 -1px 0 rgba(0,0,0,0.18) inset, 0 3px 10px rgba(0,0,0,0.24);
+  border-color: rgba(255,255,255,0.17);
+  background: linear-gradient(155deg, rgba(255,255,255,0.16), rgba(148,163,184,0.08) 55%, rgba(15,23,42,0.30));
+  box-shadow: 0 1px 0 rgba(255,255,255,0.2) inset, 0 -1px 0 rgba(0,0,0,0.18) inset, 0 3px 10px rgba(0,0,0,0.2);
 }
 .dark .apex-mobile-dock-item::before {
   background: linear-gradient(180deg, rgba(255,255,255,0.2), transparent);
@@ -1778,11 +1807,9 @@ html[data-reduce-motion="on"] .apex-shimmer::after {
   background: transparent;
 }
 .dark .apex-mobile-dock-item__active-glass {
-  border-color: rgba(103, 232, 249, 0.55);
-  background: linear-gradient(145deg, rgba(56, 189, 248, 0.28), rgba(103, 232, 249, 0.16) 58%, rgba(22, 34, 51, 0.48));
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.26),
-    0 0 22px -4px rgba(103, 232, 249, 0.38);
+  border-color: rgba(165,180,252,0.58);
+  background: linear-gradient(145deg, rgba(129,140,248,0.44), rgba(99,102,241,0.28) 58%, rgba(255,255,255,0.14));
+  box-shadow: 0 1px 0 rgba(255,255,255,0.26) inset, 0 5px 16px rgba(79,70,229,0.26);
 }
 .theme-paper .apex-mobile-dock-item {
   border-color: rgba(180,145,90,0.28);
@@ -2892,9 +2919,10 @@ html[data-spatial-concept]:not([data-spatial-concept="classic_2d"]) #main-accoun
 html[data-spatial-concept]:not([data-spatial-concept="classic_2d"]) [data-bento-slot="true"] > .apex-bento-motion-item,
 html[data-spatial-concept]:not([data-spatial-concept="classic_2d"]) .glisse-card-elevate {
   transition:
-    transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1),
-    border-color 180ms ease;
+    transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 220ms ease;
+  will-change: transform;
 }
 
 /* ----------------------------------------------------------------------------
@@ -3036,335 +3064,142 @@ html[data-spatial-concept="daylight_ceramic_tactile"]:not(.dark) .apex-hero-char
 }
 
 /* ============================================================================
-   20 DESIGN LAWS & STITCH SPATIAL DARK GLASSMORPHISM DESIGN SYSTEM
-   Refined RTL Persian Financial Architecture:
-   - Dark Default Canvas: Midnight Obsidian #0B131E + Slate Backdrop #132030
-   - Frosted Glass Panels: rgba(22,34,51,0.72) -> rgba(14,23,36,0.64), blur(28px)
-   - Luminous Accents: Ice Cyan #67E8F9, Sky Accent #38BDF8, Emerald #34D399, Amber #F59E0B, Coral #FB7185
-   - Light Counterpart: Daylight Frosted #F8F9FF -> #E7EEFE, Cerulean #00668A, Ink #141C27
-   - Preserves fallback tokens (#2563eb, #f8fafc, #0b1120) & 44px mobile touch ergonomics
+   20 DESIGN LAWS "AFTER" PRECISION MINIMALISM SYSTEM
+   Inspired pixel-by-pixel by the "After" UI cards:
+   - Light Canvas: #F8FAFC, Pure White Cards (#FFFFFF), 1px #E2E8F0 hairline borders
+   - Primary Cobalt Blue Accent (Von Restorff): #2563EB (hover #1D4ED8)
+   - Emerald Completion Accent (Peak-End & Tesler): #16A34A
+   - Quiet Dark Counterpart: #0B1120 canvas, #111827 cards, rgba(255,255,255,0.09) borders
+   - Responsive Ergonomics: Desktop (1440px), Tablet (768px-1279px), Mobile (375px-767px)
    ============================================================================ */
 
-/* Atmospheric Spatial Canvas Background (Light + Midnight Obsidian Dark + Warm Paper — zero scroll repaint) */
-.spatial-canvas-bg {
-  background-color: #f8f9ff;
-  background-image:
-    linear-gradient(to right, rgba(0, 102, 138, 0.026) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(0, 102, 138, 0.026) 1px, transparent 1px),
-    radial-gradient(circle at 80% 15%, rgba(56, 189, 248, 0.12) 0%, transparent 45%),
-    radial-gradient(circle at 20% 80%, rgba(52, 211, 153, 0.07) 0%, transparent 45%),
-    linear-gradient(135deg, #f8f9ff 0%, #e7eefe 100%);
-  background-size: 48px 48px, 48px 48px, 100% 100%, 100% 100%, 100% 100%;
-}
-
-html.dark .spatial-canvas-bg {
-  background-color: #0b131e;
-  background-image:
-    linear-gradient(to right, rgba(103, 232, 249, 0.024) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(103, 232, 249, 0.024) 1px, transparent 1px),
-    radial-gradient(circle at 78% 18%, rgba(56, 189, 248, 0.12) 0%, transparent 44%),
-    radial-gradient(circle at 18% 74%, rgba(52, 211, 153, 0.07) 0%, transparent 42%),
-    radial-gradient(circle at 50% 50%, rgba(19, 32, 48, 0.94) 0%, #0b131e 100%);
-  background-size: 48px 48px, 48px 48px, 100% 100%, 100% 100%, 100% 100%;
-}
-
-html.theme-paper .spatial-canvas-bg {
-  background-color: #f4efe2;
-  background-image:
-    radial-gradient(circle at 80% 15%, rgba(180, 145, 90, 0.08) 0%, transparent 45%),
-    linear-gradient(135deg, #f6f1e4 0%, #efe8d8 100%);
-  background-size: 100% 100%, 100% 100%;
-}
-
-html.dark[data-palette="oled"] .spatial-canvas-bg {
-  background-color: #000000;
-  background-image:
-    radial-gradient(circle at 80% 16%, rgba(56, 189, 248, 0.07) 0%, transparent 42%),
-    radial-gradient(circle at 20% 78%, rgba(52, 211, 153, 0.04) 0%, transparent 42%);
-}
-
-/* Top-Level Floating Chrome ONLY (header capsule, right rail, floating orb, dialogs/drawers) */
-.stitch-floating-chrome {
-  backdrop-filter: blur(var(--apex-backdrop-blur, 18px)) saturate(145%);
-  -webkit-backdrop-filter: blur(var(--apex-backdrop-blur, 18px)) saturate(145%);
-}
-
-/* Primary Spatial Frosted Card Panel (high-contrast gradient without stacked GPU blur passes) */
-.glass-panel {
-  background: rgba(255, 255, 255, 0.91);
-  border: 1px solid rgba(189, 200, 209, 0.78);
-  box-shadow:
-    0 12px 28px -12px rgba(20, 28, 39, 0.08),
-    inset 0 1px 0 rgba(255, 255, 255, 0.96);
-  transition:
-    background-color 180ms cubic-bezier(0.2, 0, 0, 1),
-    border-color 180ms cubic-bezier(0.2, 0, 0, 1),
-    box-shadow 180ms cubic-bezier(0.2, 0, 0, 1);
-}
-
-html.dark .glass-panel {
-  background: linear-gradient(155deg, rgba(18, 28, 42, 0.90) 0%, rgba(13, 21, 34, 0.87) 100%);
-  border: 1px solid rgba(255, 255, 255, 0.11);
-  box-shadow:
-    0 14px 32px -14px rgba(0, 0, 0, 0.54),
-    inset 0 1px 0 rgba(255, 255, 255, 0.10);
-}
-
-html.theme-paper .glass-panel {
-  background: rgba(253, 250, 242, 0.95);
-  border-color: rgba(180, 145, 90, 0.28);
-  box-shadow:
-    0 10px 24px -12px rgba(92, 74, 46, 0.12),
-    inset 0 1px 0 rgba(255, 255, 255, 0.85);
-}
-
-/* Nested Sub-Card (zero backdrop-filter stacking) */
-.glass-subcard {
-  background: rgba(239, 243, 255, 0.88);
-  border: 1px solid rgba(189, 200, 209, 0.68);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85);
-}
-
-html.dark .glass-subcard {
-  background: linear-gradient(160deg, rgba(21, 33, 49, 0.86) 0%, rgba(14, 23, 36, 0.84) 100%);
-  border: 1px solid rgba(255, 255, 255, 0.10);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
-}
-
-html.theme-paper .glass-subcard {
-  background: rgba(244, 237, 222, 0.90);
-  border-color: rgba(180, 145, 90, 0.26);
-}
-
-/* Spatial Action / Chip Pill (zero backdrop-filter) */
-.glass-pill {
-  background: rgba(255, 255, 255, 0.90);
-  border: 1px solid rgba(189, 200, 209, 0.75);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.92);
-}
-
-html.dark .glass-pill {
-  background: rgba(16, 26, 40, 0.88);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
-}
-
-html.theme-paper .glass-pill {
-  background: rgba(253, 250, 242, 0.94);
-  border-color: rgba(180, 145, 90, 0.30);
-}
-
-/* Respect User Solid Glass Depth & Performance Mode */
-html[data-glass-depth="solid"] .stitch-floating-chrome,
-html[data-perf-tier="eco"] .stitch-floating-chrome,
-html[data-render-quality="max_performance"] .stitch-floating-chrome {
-  backdrop-filter: none !important;
-  -webkit-backdrop-filter: none !important;
-}
-
-html[data-glass-depth="solid"] .glass-panel,
-html[data-glass-depth="solid"] .glass-subcard,
-html[data-glass-depth="solid"] .glass-pill {
-  backdrop-filter: none !important;
-  -webkit-backdrop-filter: none !important;
-  background: #ffffff !important;
-}
-
-html.dark[data-glass-depth="solid"] .glass-panel,
-html.dark[data-glass-depth="solid"] .glass-subcard,
-html.dark[data-glass-depth="solid"] .glass-pill {
-  background: #121c2a !important;
-}
-
-html.theme-paper[data-glass-depth="solid"] .glass-panel,
-html.theme-paper[data-glass-depth="solid"] .glass-subcard,
-html.theme-paper[data-glass-depth="solid"] .glass-pill {
-  background: #fdfaf2 !important;
-}
-
-/* Below-the-fold layout/paint deferral for silky 60fps scrolling & zero input lag */
-.apex-deferred-section {
-  content-visibility: auto;
-  contain-intrinsic-size: auto 420px;
-}
-
-/* Fine Spatial Grid Texture Overlay */
-.spatial-grid-pattern {
-  background-image:
-    linear-gradient(to right, rgba(0, 102, 138, 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(0, 102, 138, 0.045) 1px, transparent 1px);
-  background-size: 36px 36px;
-}
-
-html.dark .spatial-grid-pattern {
-  background-image:
-    linear-gradient(to right, rgba(103, 232, 249, 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(103, 232, 249, 0.045) 1px, transparent 1px);
-  background-size: 36px 36px;
-}
-
-/* Restrained Luminous Cyan Rim (tasteful, non-bloated shadow) */
-.cyan-glow {
-  box-shadow:
-    0 4px 14px -4px rgba(0, 102, 138, 0.24),
-    0 0 0 1px rgba(0, 102, 138, 0.24);
-}
-
-html.dark .cyan-glow {
-  box-shadow:
-    0 4px 16px -4px rgba(56, 189, 248, 0.22),
-    0 0 0 1px rgba(103, 232, 249, 0.30);
-}
-
-/* Active Hero / Focal Card Refined Cyan Rim */
-.active-card-glow {
-  border-color: rgba(2, 132, 199, 0.55) !important;
-  box-shadow:
-    0 0 0 1px rgba(2, 132, 199, 0.16),
-    0 12px 28px -12px rgba(0, 102, 138, 0.16),
-    inset 0 1px 0 rgba(255, 255, 255, 0.96) !important;
-}
-
-html.dark .active-card-glow {
-  border-color: rgba(103, 232, 249, 0.42) !important;
-  box-shadow:
-    0 0 0 1px rgba(103, 232, 249, 0.16),
-    0 14px 32px -12px rgba(0, 0, 0, 0.62),
-    inset 0 1px 0 rgba(103, 232, 249, 0.20) !important;
-}
-
-/* Law 1: Aesthetic-Usability Effect — Spatial Card Surface */
+/* Law 1: Aesthetic-Usability Effect — Crisp single-elevation card surface */
 .apex-law-card {
-  background: rgba(255, 255, 255, 0.92);
-  border: 1px solid rgba(189, 200, 209, 0.76);
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.95),
-    0 10px 24px -12px rgba(20, 28, 39, 0.08);
-  transition: border-color 160ms ease, box-shadow 160ms ease, background-color 160ms ease;
+    0 1px 2px rgba(15, 23, 42, 0.04),
+    0 6px 18px -10px rgba(15, 23, 42, 0.06);
+  transition: border-color 180ms ease, box-shadow 180ms ease, background-color 180ms ease;
 }
 
 .apex-law-card:hover {
-  border-color: rgba(0, 102, 138, 0.38);
+  border-color: #cbd5e1;
 }
 
 html.dark .apex-law-card {
-  background: linear-gradient(155deg, rgba(18, 28, 42, 0.90) 0%, rgba(13, 21, 34, 0.86) 100%);
-  border: 1px solid rgba(255, 255, 255, 0.11);
+  background-color: #111827;
+  border: 1px solid rgba(255, 255, 255, 0.09);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.10),
-    0 14px 30px -14px rgba(0, 0, 0, 0.56);
+    0 1px 2px rgba(2, 6, 23, 0.45),
+    0 10px 26px -14px rgba(2, 6, 23, 0.65);
 }
 
 html.dark .apex-law-card:hover {
-  border-color: rgba(103, 232, 249, 0.32);
+  border-color: rgba(148, 163, 184, 0.22);
 }
 
-/* Law 3: Von Restorff Effect — Luminous Primary Spatial Action CTA (retains #2563eb fallback token) */
+/* Law 3: Von Restorff Effect — Single standout Cobalt Blue hero CTA / card */
 .apex-law-von-restorff {
-  background: linear-gradient(135deg, #00668a 0%, #0284c7 100%);
   background-color: #2563eb;
   color: #ffffff;
-  border: 1px solid rgba(103, 232, 249, 0.45);
+  border: 1px solid #1d4ed8;
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.30),
-    0 8px 20px -8px rgba(0, 102, 138, 0.42);
-  transition: background-color 150ms ease, box-shadow 150ms ease, transform 140ms ease;
+    0 1px 2px rgba(37, 99, 235, 0.25),
+    0 10px 24px -10px rgba(37, 99, 235, 0.48);
+  transition: background-color 160ms ease, box-shadow 160ms ease, transform 140ms ease;
 }
 
 .apex-law-von-restorff:hover {
-  filter: brightness(1.05);
+  background-color: #1d4ed8;
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.38),
-    0 10px 24px -8px rgba(2, 132, 199, 0.48);
+    0 2px 4px rgba(29, 78, 216, 0.3),
+    0 14px 28px -10px rgba(29, 78, 216, 0.54);
 }
 
 html.dark .apex-law-von-restorff {
-  background: linear-gradient(135deg, #38bdf8 0%, #67e8f9 100%);
-  color: #00354a !important;
-  border-color: rgba(103, 232, 249, 0.80);
+  background-color: #2563eb;
+  border-color: #3b82f6;
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.50),
-    0 8px 22px -8px rgba(56, 189, 248, 0.36);
+    0 1px 2px rgba(37, 99, 235, 0.35),
+    0 12px 28px -10px rgba(37, 99, 235, 0.55);
 }
 
 html.dark .apex-law-von-restorff:hover {
-  filter: brightness(1.06);
+  background-color: #3b82f6;
 }
 
-/* Law 11: Law of Similarity — Peer Action Tiles */
+/* Law 11: Law of Similarity — Uniform calm peer action tiles & secondary buttons */
 .apex-law-peer-tile {
-  background: rgba(255, 255, 255, 0.90);
-  border: 1px solid rgba(189, 200, 209, 0.72);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.92), 0 4px 10px -6px rgba(20, 28, 39, 0.06);
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
   transition: background-color 150ms ease, border-color 150ms ease, box-shadow 150ms ease, transform 140ms ease;
 }
 
 .apex-law-peer-tile:hover {
-  background: rgba(255, 255, 255, 0.98);
-  border-color: rgba(0, 102, 138, 0.42);
-  box-shadow: 0 6px 14px -8px rgba(0, 102, 138, 0.16);
+  background-color: #f8fafc;
+  border-color: #93c5fd;
+  box-shadow: 0 4px 12px -6px rgba(37, 99, 235, 0.16);
 }
 
 html.dark .apex-law-peer-tile {
-  background: linear-gradient(160deg, rgba(18, 28, 42, 0.86) 0%, rgba(12, 20, 32, 0.82) 100%);
-  border: 1px solid rgba(255, 255, 255, 0.11);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 6px 14px -8px rgba(0, 0, 0, 0.45);
+  background-color: #0f172a;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  box-shadow: 0 1px 2px rgba(2, 6, 23, 0.4);
 }
 
 html.dark .apex-law-peer-tile:hover {
-  background: rgba(27, 41, 61, 0.90);
-  border-color: rgba(103, 232, 249, 0.38);
-  box-shadow: 0 8px 18px -8px rgba(56, 189, 248, 0.20);
+  background-color: #1e293b;
+  border-color: rgba(96, 165, 250, 0.45);
 }
 
-/* Law 9: Law of Common Region — Nested Subcard Container */
+/* Law 9: Law of Common Region — Distinct bordered container for grouped controls */
 .apex-law-common-region {
-  background: rgba(239, 243, 255, 0.86);
-  border: 1px solid rgba(189, 200, 209, 0.72);
-  border-radius: 1rem;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  background-color: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 0.875rem;
 }
 
 html.dark .apex-law-common-region {
-  background: linear-gradient(160deg, rgba(16, 26, 40, 0.82) 0%, rgba(11, 19, 30, 0.78) 100%);
-  border: 1px solid rgba(255, 255, 255, 0.10);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  background-color: #0f172a;
+  border: 1px solid rgba(255, 255, 255, 0.08);
 }
 
-/* Harmonized Spatial Canvas & Elevation Surfaces (Light + Midnight Obsidian Dark)
-   Reference fallback anchors preserved: #f8fafc / #0b1120 */
+/* Harmonized Clean Canvas & Existing Card Elevation Surfaces (Light + Dark) */
 html:not(.dark) body {
-  background-color: #f8f9ff;
+  background-color: #f8fafc;
 }
 
 html:not(.dark) .glisse-card-elevate,
 html:not(.dark) .glisse-panel,
 html:not(.dark) .apex-hero-chart-surface {
-  background: rgba(255, 255, 255, 0.92);
-  border-color: rgba(189, 200, 209, 0.76);
+  background: #ffffff;
+  border-color: #e2e8f0;
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.96),
-    0 10px 24px -12px rgba(20, 28, 39, 0.08);
+    0 1px 2px rgba(15, 23, 42, 0.04),
+    0 6px 18px -10px rgba(15, 23, 42, 0.06);
 }
 
 html.dark body {
-  background-color: #0b131e;
+  background-color: #0b1120;
+  background-image: none;
 }
 
 html.dark .glisse-card-elevate,
 html.dark .glisse-panel,
 html.dark .apex-hero-chart-surface {
-  background: linear-gradient(155deg, rgba(18, 28, 42, 0.90) 0%, rgba(13, 21, 34, 0.86) 100%);
-  border-color: rgba(255, 255, 255, 0.11);
+  background: #111827;
+  border-color: rgba(255, 255, 255, 0.09);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.10),
-    0 14px 32px -14px rgba(0, 0, 0, 0.56);
+    0 1px 2px rgba(2, 6, 23, 0.45),
+    0 10px 26px -14px rgba(2, 6, 23, 0.65);
 }
 
 html.dark .apex-strip-shell {
-  background: rgba(15, 24, 38, 0.88);
-  border-color: rgba(255, 255, 255, 0.12);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 6px 16px -10px rgba(0, 0, 0, 0.48);
+  background: #111827;
+  border-color: rgba(255, 255, 255, 0.09);
+  box-shadow: 0 1px 2px rgba(2, 6, 23, 0.4);
 }
 
 /* Mobile & Tablet Touch Ergonomics (Fitts's Law: min 44px touch targets) */
@@ -3374,129 +3209,3 @@ html.dark .apex-strip-shell {
     min-height: 44px;
   }
 }
-
-/* ============================================================================
-   LITERAL STITCH GLASS BUTTONS, FLOATING AI ORB, & MODULE HARMONIZATION
-   Matches stitch-reference/billion.co_1.html & billion.co_pwa.html cleanly
-   ============================================================================ */
-
-/* Frosted-Dark Action Pill / Button (zero per-button backdrop-filter blur) */
-.stitch-glass-btn {
-  background: rgba(255, 255, 255, 0.92);
-  border: 1px solid rgba(0, 102, 138, 0.30);
-  color: #141c27;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.92),
-    0 4px 12px -6px rgba(0, 102, 138, 0.14);
-  transition: transform 140ms cubic-bezier(0.2, 0, 0, 1), border-color 150ms ease, box-shadow 150ms ease, background-color 150ms ease;
-}
-
-.stitch-glass-btn:hover {
-  border-color: rgba(0, 102, 138, 0.58);
-  background: rgba(239, 243, 255, 0.98);
-  transform: translateY(-1px);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.98),
-    0 6px 14px -6px rgba(0, 102, 138, 0.20);
-}
-
-.stitch-glass-btn:active {
-  transform: translateY(0) scale(0.98);
-}
-
-html.dark .stitch-glass-btn {
-  background: rgba(18, 28, 42, 0.88);
-  border: 1px solid rgba(56, 189, 248, 0.34);
-  color: #f8fafc;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.08),
-    0 6px 16px -8px rgba(0, 0, 0, 0.52);
-}
-
-html.dark .stitch-glass-btn:hover {
-  background: rgba(24, 38, 58, 0.94);
-  border-color: rgba(103, 232, 249, 0.62);
-  box-shadow:
-    inset 0 1px 0 rgba(103, 232, 249, 0.18),
-    0 8px 18px -8px rgba(56, 189, 248, 0.24);
-}
-
-.glass-pill,
-.glass-subcard {
-  transition: transform 150ms cubic-bezier(0.2, 0, 0, 1), background-color 150ms ease, border-color 150ms ease, box-shadow 150ms ease;
-}
-
-button.glass-pill:hover:not(:disabled),
-button.glass-subcard:hover:not(:disabled) {
-  transform: translateY(-1px);
-}
-
-button.glass-pill:active:not(:disabled),
-button.glass-subcard:active:not(:disabled) {
-  transform: translateY(0) scale(0.98);
-}
-
-@keyframes stitchFadeSlideIn {
-  from {
-    opacity: 0;
-    transform: translateY(6px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.stitch-animate-in {
-  animation: stitchFadeSlideIn 180ms cubic-bezier(0.2, 0, 0, 1) forwards;
-}
-
-/* Trigger blink only on hover so idle FPS remains 100% still */
-@keyframes stitchAiBlink {
-  0%, 40%, 100% { transform: scaleY(1); }
-  55% { transform: scaleY(0.14); }
-}
-
-.stitch-ai-eye {
-  transform-origin: center;
-}
-
-.group:hover .stitch-ai-eye {
-  animation: stitchAiBlink 0.55s ease-in-out 1;
-}
-
-/* Spatial Dark Glass Harmonization across ERP modules (zero backdrop-filter storms) */
-html.dark:not([data-palette="oled"]) .dark\:bg-slate-900 {
-  background-color: rgba(18, 28, 42, 0.90);
-}
-
-html.dark:not([data-palette="oled"]) .dark\:bg-slate-900\/90,
-html.dark:not([data-palette="oled"]) .dark\:bg-slate-900\/85,
-html.dark:not([data-palette="oled"]) .dark\:bg-slate-900\/80 {
-  background-color: rgba(18, 28, 42, 0.92);
-}
-
-html.dark:not([data-palette="oled"]) .dark\:bg-slate-950 {
-  background-color: rgba(11, 19, 30, 0.94);
-}
-
-html.dark:not([data-palette="oled"]) .dark\:border-slate-800,
-html.dark:not([data-palette="oled"]) .dark\:border-slate-800\/80 {
-  border-color: rgba(255, 255, 255, 0.11);
-}
-
-html.dark:not([data-palette="oled"]) .dark\:border-slate-700 {
-  border-color: rgba(255, 255, 255, 0.15);
-}
-
-html.dark select {
-  background-color: rgba(11, 19, 30, 0.92);
-  border-color: rgba(255, 255, 255, 0.14);
-  color: #f8fafc;
-}
-
-html.dark select:focus {
-  border-color: rgba(103, 232, 249, 0.55);
-}
-
-

@@ -1,4 +1,6 @@
 import React from 'react';
+import { motion } from 'framer-motion';
+import { Glass } from 'glisse';
 import {
   AlertTriangle,
   ArrowLeftRight,
@@ -10,6 +12,13 @@ import {
 import type { ActiveModule, Product } from '../../types/accounting';
 import { toPersianDigits } from '../../shared/format';
 
+const snappySpring = {
+  type: 'spring' as const,
+  stiffness: 420,
+  damping: 32,
+  mass: 0.8,
+};
+
 interface QuickActionsAndAlertsBentoCardProps {
   lowStockProducts: Product[];
   totalProductsCount: number;
@@ -20,7 +29,7 @@ interface QuickActionsAndAlertsBentoCardProps {
   customTitle?: string;
 }
 
-export const QuickActionsAndAlertsBentoCard: React.FC<QuickActionsAndAlertsBentoCardProps> = React.memo(({
+export const QuickActionsAndAlertsBentoCard: React.FC<QuickActionsAndAlertsBentoCardProps> = ({
   lowStockProducts,
   totalProductsCount,
   urgentChequesCount,
@@ -30,7 +39,11 @@ export const QuickActionsAndAlertsBentoCard: React.FC<QuickActionsAndAlertsBento
   customTitle,
 }) => {
   return (
-    <div className="h-full glass-panel rounded-[26px] p-5 flex flex-col justify-between gap-4 overflow-hidden">
+    <Glass
+      variant="regular"
+      style={{ borderRadius: 26 }}
+      className="h-full glisse-card-elevate p-5 flex flex-col justify-between gap-4 overflow-hidden"
+    >
       <div>
         <div className="flex items-start gap-2 mb-4">
           {dragControls}
@@ -76,13 +89,16 @@ export const QuickActionsAndAlertsBentoCard: React.FC<QuickActionsAndAlertsBento
           ].map((action) => {
             const Icon = action.icon;
             return (
-              <button
+              <motion.button
                 key={action.title}
                 type="button"
+                whileHover={{ y: -1.5 }}
+                whileTap={{ scale: 0.97 }}
+                transition={snappySpring}
                 onClick={action.onClick}
-                className="p-3.5 min-h-[78px] rounded-2xl glass-subcard hover:border-sky-400/50 dark:hover:border-cyan-300/45 hover:-translate-y-0.5 active:scale-[0.98] text-right transition-all cursor-pointer flex flex-col justify-between"
+                className="p-3.5 min-h-[78px] rounded-2xl bg-white/55 dark:bg-white/[0.07] hover:bg-white/80 dark:hover:bg-white/[0.13] border border-white/60 dark:border-white/[0.12] hover:border-sky-400/50 dark:hover:border-sky-400/40 text-right transition-colors cursor-pointer flex flex-col justify-between shadow-[inset_0_1px_0_rgba(255,255,255,0.45)] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]"
               >
-                <Icon className="w-4 h-4 text-[#00668A] dark:text-[#67E8F9] mb-2 shrink-0" />
+                <Icon className="w-4 h-4 text-sky-600 dark:text-sky-400 mb-2 shrink-0" />
                 <div>
                   <div className="text-xs font-bold text-slate-900 dark:text-slate-100 leading-snug">
                     {action.title}
@@ -91,7 +107,7 @@ export const QuickActionsAndAlertsBentoCard: React.FC<QuickActionsAndAlertsBento
                     {action.sub}
                   </div>
                 </div>
-              </button>
+              </motion.button>
             );
           })}
         </div>
@@ -143,6 +159,6 @@ export const QuickActionsAndAlertsBentoCard: React.FC<QuickActionsAndAlertsBento
           </p>
         </button>
       )}
-    </div>
+    </Glass>
   );
-});
+};

@@ -1,4 +1,5 @@
 import React, { useMemo } from 'react';
+import { Glass } from 'glisse';
 import {
   AlertTriangle,
   ChevronLeft,
@@ -42,7 +43,7 @@ interface MorningSmartBriefingBarProps {
   onNavigate: (mod: ActiveModule, intent?: string, subKey?: string) => void;
 }
 
-export const MorningSmartBriefingBar: React.FC<MorningSmartBriefingBarProps> = React.memo(({
+export const MorningSmartBriefingBar: React.FC<MorningSmartBriefingBarProps> = ({
   balanceGlowLevel,
   isBalanced,
   balanceDiffIrr,
@@ -69,7 +70,11 @@ export const MorningSmartBriefingBar: React.FC<MorningSmartBriefingBarProps> = R
 
   return (
     <section aria-label="نوار خلاصه هوشمند صبحگاهی" className={glowClass}>
-      <div className="glass-panel rounded-[20px] px-4 py-3.5 overflow-hidden">
+      <Glass
+        variant="regular"
+        style={{ borderRadius: 20 }}
+        className="glisse-card-elevate px-4 py-3.5 overflow-hidden"
+      >
       <div className="relative z-10 flex flex-col xl:flex-row xl:items-center justify-between gap-3">
         {/* Left: Greeting + Balance-Aware Glow Status */}
         <div className="flex flex-wrap items-center gap-2.5 min-w-0">
@@ -126,7 +131,7 @@ export const MorningSmartBriefingBar: React.FC<MorningSmartBriefingBarProps> = R
           <button
             type="button"
             onClick={() => onNavigate('treasury', 'cheques', 'tr-cheques')}
-            className="px-3 py-2 rounded-xl glass-subcard border border-slate-200/80 dark:border-white/[0.11] hover:border-sky-400/50 dark:hover:border-cyan-300/40 text-right transition-colors flex items-center justify-between gap-2.5 cursor-pointer"
+            className="px-3 py-2 rounded-xl bg-white/70 dark:bg-slate-950/45 border border-slate-200/75 dark:border-slate-800/80 hover:border-indigo-300 dark:hover:border-indigo-700 text-right transition-colors flex items-center justify-between gap-2.5 cursor-pointer"
           >
             <div className="flex items-center gap-2 min-w-0">
               <Landmark
@@ -154,7 +159,7 @@ export const MorningSmartBriefingBar: React.FC<MorningSmartBriefingBarProps> = R
           <button
             type="button"
             onClick={() => onNavigate('inventory', 'reorder-alerts', 'inv-products')}
-            className="px-3 py-2 rounded-xl glass-subcard border border-slate-200/80 dark:border-white/[0.11] hover:border-sky-400/50 dark:hover:border-cyan-300/40 text-right transition-colors flex items-center justify-between gap-2.5 cursor-pointer"
+            className="px-3 py-2 rounded-xl bg-white/70 dark:bg-slate-950/45 border border-slate-200/75 dark:border-slate-800/80 hover:border-indigo-300 dark:hover:border-indigo-700 text-right transition-colors flex items-center justify-between gap-2.5 cursor-pointer"
           >
             <div className="flex items-center gap-2 min-w-0">
               <Package
@@ -181,7 +186,7 @@ export const MorningSmartBriefingBar: React.FC<MorningSmartBriefingBarProps> = R
           <button
             type="button"
             onClick={() => onNavigate('invoices')}
-            className="px-3 py-2 rounded-xl glass-subcard border border-slate-200/80 dark:border-white/[0.11] hover:border-sky-400/50 dark:hover:border-cyan-300/40 text-right transition-colors flex items-center justify-between gap-2.5 cursor-pointer"
+            className="px-3 py-2 rounded-xl bg-white/70 dark:bg-slate-950/45 border border-slate-200/75 dark:border-slate-800/80 hover:border-indigo-300 dark:hover:border-indigo-700 text-right transition-colors flex items-center justify-between gap-2.5 cursor-pointer"
           >
             <div className="flex items-center gap-2 min-w-0">
               <Clock className="w-4 h-4 shrink-0 text-indigo-600 dark:text-indigo-400" />
@@ -199,7 +204,7 @@ export const MorningSmartBriefingBar: React.FC<MorningSmartBriefingBarProps> = R
           </button>
         </div>
       </div>
-      </div>
+      </Glass>
     </section>
   );
-});
+};
