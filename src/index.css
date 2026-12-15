@@ -262,3 +262,9 @@ html[data-theme="aura"] .apex-strip-shell {
 html[data-theme="light"] .apex-strip-shell {
   background: rgba(255, 255, 255, 0.78);
 }
+
+
+/* Keep the animated active-nav capsule visible beyond the active dock item box. */
+.apex-mobile-dock-item--active {
+  overflow: visible;
+}
