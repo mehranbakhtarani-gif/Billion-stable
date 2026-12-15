@@ -80,7 +80,7 @@ export interface LiveFxTickerCardProps {
   onCustomizeCard?: () => void;
 }
 
-const DEFAULT_CURRENCY_CODES = ['USD', 'CNY', 'AED', 'EUR'] as const;
+const DEFAULT_CURRENCY_CODES = ['USD', 'EUR', 'AED', 'USDT'] as const;
 
 const CACHED_FX_STORAGE_KEY = 'holoo_apex_cached_live_fx_v2';
 const FX_SOURCE_STORAGE_KEY = 'holoo_apex_live_fx_source_v1';
