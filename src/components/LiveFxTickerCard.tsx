@@ -800,7 +800,7 @@ export const LiveFxTickerCard: React.FC<LiveFxTickerCardProps> = ({
           </button>
           <button
             type="button"
-            onClick={() => onNavigate('currencies', 'rates', 'tr-fx-reval')}
+            onClick={() => _onNavigate('currencies', 'rates', 'tr-fx-reval')}
             title="مدیریت نرخ ارز"
             aria-label="مدیریت نرخ ارز"
             className="min-h-8 px-2 rounded-lg text-[10px] font-bold text-slate-700 dark:text-slate-200 bg-white/70 dark:bg-white/[0.04] border border-slate-200/80 dark:border-white/[0.09] apex-hover-accent inline-flex items-center justify-center transition-colors cursor-pointer"
