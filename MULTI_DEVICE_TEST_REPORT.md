@@ -1,6 +1,8 @@
 # گزارش تست همگام‌سازی چنددستگاهی و کارکرد آفلاین (`MULTI_DEVICE_TEST_REPORT.md`)
 
-**مخزن پروژه:** `mehranbakhtarani-gif/Billion-app` (`https://github.com/mehranbakhtarani-gif/Billion-app`) — جزئیات اصالت در `PROVENANCE_AND_CONTRACT_NOTES.md`
+**مخزن مرجع پروژه:** `mehranbakhtarani-gif/Billion-stable` (`https://github.com/mehranbakhtarani-gif/Billion-stable`) — تأییدشده توسط مالک پروژه در 2026-12-15. این گزارش از نسخه‌های تاریخی باقی‌مانده است؛ `Billion-app` ارجاع قدیمی است.
+> **دامنه اعتبار نتایج:** برچسب‌های `PASS` در جدول سناریوها به تست‌های خودکار/شبیه‌سازی و قراردادهای کد اشاره دارند؛ به‌تنهایی اثبات اجرای موفق روی سه دستگاه فیزیکی یا محیط زنده Supabase/Worker نیستند. تست E2E سه دستگاه فیزیکی همچنان باید جداگانه اجرا و ثبت شود.
+
 **دستگاه‌های مجاز تعریف‌شده:** `مهران` (`admin`)، `احسان` (`accountant`) و `مغازه` (`store_clerk`) — با صدور کد یک‌بارمصرف ثبت دستگاه توسط مدیر در مهاجرت `0015`
 
 ---
