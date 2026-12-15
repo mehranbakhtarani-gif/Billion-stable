@@ -216,18 +216,17 @@ function testCase(name: string, fn: () => void) {
 }
 
 testCase('1. All CSS theme modes, palettes, depth, corners, blur, privacy, and reduce-motion rules exist', () => {
-  const css = readRel('src/index.css');
+  const css = readRel('src/styles/spatialGlass.css');
 
   for (const token of [
     'html[data-theme="aura"]',
-    '--apex-canvas: #141517;',
-    '--apex-surface: rgba(28, 30, 34, 0.72);',
-    '--apex-border:',
+    '--spatial-canvas: #141517;',
+    '--spatial-card-bg: rgba(28, 30, 34, 0.72);',
+    '--spatial-card-border:',
     '--accent-primary: #f97316;',
     '--accent-secondary: #e2e8f0;',
     'html[data-theme="aura"] body',
-    'html[data-theme="aura"] .apex-mobile-dock-item--active',
-    'html[data-theme="aura"] .apex-law-von-restorff',
+    'html[data-theme="aura"] .apex-chip-active',
   ]) {
     assert.ok(css.includes(token), `Missing aura theme token/rule: ${token}`);
   }
