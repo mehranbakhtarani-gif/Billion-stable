@@ -637,7 +637,7 @@ testCase('8. Auto-hiding scrollbars & unified rounded-2xl ScrollableSegmentedStr
   const appSrc = readRel('src/App.tsx');
   const shellSrc = `${appSrc}\n${readRel('src/components/layout/SpatialShell.tsx')}`;
   assert.ok(shellSrc.includes('no-scrollbar relative z-10'), 'Sidebar nav must apply no-scrollbar');
-  assert.ok(appSrc.includes('apex-autohide-scroll flex-1 min-w-0 min-h-0'), 'Main viewport must use apex-autohide-scroll');
+  assert.ok(appSrc.includes('apex-autohide-scroll flex-1 min-w-0 min-h-screen'), 'Main viewport must use apex-autohide-scroll');
   assert.ok(appSrc.includes("target.setAttribute('data-scrolling', 'true')"), 'App must track scroll activity for auto-hide scrollbars');
 
   const stripSrc = readRel('src/components/ui/ScrollableSegmentedStrip.tsx');
