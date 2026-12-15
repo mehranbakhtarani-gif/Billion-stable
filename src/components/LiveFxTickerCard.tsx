@@ -1097,7 +1097,7 @@ export const LiveFxTickerCard: React.FC<LiveFxTickerCardProps> = ({
               <select
                 value={newSourceEngine}
                 onChange={(e) => setNewSourceEngine(e.target.value as FxSourceEngine)}
-                aria-label="موتور دریافت نرخ"
+                aria-label="انتخاب منبع نرخ ارز"
                 className="w-full h-8 px-2 rounded-lg border border-slate-200 dark:border-white/[0.11] bg-white dark:bg-white/[0.04] text-xs text-slate-900 dark:text-white focus:outline-none"
               >
                 <option value="tgju">TGJU (شبکه طلا و ارز)</option>
