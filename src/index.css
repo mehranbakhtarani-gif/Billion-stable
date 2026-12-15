@@ -217,3 +217,48 @@ table th {
     break-inside: avoid;
   }
 }
+
+
+/* Scroll containers stay visually quiet until desktop pointer activity. */
+@media (hover: hover) and (pointer: fine) and (min-width: 1024px) {
+  .apex-autohide-scroll {
+    scrollbar-width: none;
+    scrollbar-color: transparent transparent;
+  }
+
+  .apex-autohide-scroll::-webkit-scrollbar {
+    width: 0;
+    height: 0;
+  }
+
+  .apex-autohide-scroll[data-scrolling="true"] {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(100, 116, 139, 0.38) transparent;
+  }
+
+  .apex-autohide-scroll[data-scrolling="true"]::-webkit-scrollbar {
+    width: 5px;
+    height: 5px;
+  }
+
+  .apex-autohide-scroll[data-scrolling="true"]::-webkit-scrollbar-thumb {
+    background: rgba(100, 116, 139, 0.38);
+    border-radius: 999px;
+  }
+}
+
+/* Shared segmented-control shell for consistent theme-aware grouping. */
+.apex-strip-shell {
+  border: 1px solid var(--spatial-card-border, rgba(148, 163, 184, 0.22));
+  background: var(--spatial-card-bg, rgba(255, 255, 255, 0.58));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+html[data-theme="aura"] .apex-strip-shell {
+  border-color: var(--spatial-card-border, rgba(255, 255, 255, 0.12));
+  background: var(--spatial-card-bg, rgba(28, 30, 34, 0.72));
+}
+
+html[data-theme="light"] .apex-strip-shell {
+  background: rgba(255, 255, 255, 0.78);
+}
