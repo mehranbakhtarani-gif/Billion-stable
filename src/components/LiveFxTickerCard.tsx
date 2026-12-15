@@ -75,7 +75,7 @@ export interface LiveFxTickerCardProps {
   onCustomizeCard?: () => void;
 }
 
-const DEFAULT_CURRENCY_CODES = ['USD', 'CNY', 'AED', 'EUR'] as const;
+const DEFAULT_CURRENCY_CODES = ['USD', 'EUR', 'AED', 'USDT'] as const;
 
 const CACHED_FX_STORAGE_KEY = 'holoo_apex_cached_live_fx_v2';
 const FX_SOURCE_STORAGE_KEY = 'holoo_apex_live_fx_source_v1';
@@ -786,7 +786,7 @@ export const LiveFxTickerCard: React.FC<LiveFxTickerCardProps> = ({
 
         <div className="inline-flex items-center gap-1.5 shrink-0">
           <span className="text-[10px] text-slate-500 dark:text-slate-400 font-medium">
-            الصبير فصاو
+            نرخ بازار آزاد
           </span>
           <button
             type="button"
@@ -797,6 +797,15 @@ export const LiveFxTickerCard: React.FC<LiveFxTickerCardProps> = ({
             className="h-6 w-6 rounded-lg text-slate-600 dark:text-slate-300 bg-white/70 dark:bg-white/[0.04] border border-slate-200/80 dark:border-white/[0.09] apex-hover-accent hover:text-slate-900 dark:hover:text-white disabled:opacity-45 inline-flex items-center justify-center transition-colors cursor-pointer"
           >
             <RefreshCw className={`w-3 h-3 ${refreshing ? 'animate-spin' : ''}`} />
+          </button>
+          <button
+            type="button"
+            onClick={() => _onNavigate('currencies', 'rates', 'tr-fx-reval')}
+            title="مدیریت نرخ ارز"
+            aria-label="مدیریت نرخ ارز"
+            className="min-h-8 px-2 rounded-lg text-[10px] font-bold text-slate-700 dark:text-slate-200 bg-white/70 dark:bg-white/[0.04] border border-slate-200/80 dark:border-white/[0.09] apex-hover-accent inline-flex items-center justify-center transition-colors cursor-pointer"
+          >
+            مدیریت نرخ‌ها
           </button>
           <button
             type="button"
@@ -1088,7 +1097,7 @@ export const LiveFxTickerCard: React.FC<LiveFxTickerCardProps> = ({
               <select
                 value={newSourceEngine}
                 onChange={(e) => setNewSourceEngine(e.target.value as FxSourceEngine)}
-                aria-label="موتور دریافت نرخ"
+                aria-label="انتخاب منبع نرخ ارز"
                 className="w-full h-8 px-2 rounded-lg border border-slate-200 dark:border-white/[0.11] bg-white dark:bg-white/[0.04] text-xs text-slate-900 dark:text-white focus:outline-none"
               >
                 <option value="tgju">TGJU (شبکه طلا و ارز)</option>
@@ -1223,7 +1232,7 @@ export const LiveFxTickerCard: React.FC<LiveFxTickerCardProps> = ({
             }`}
           >
             {/* Mobile Compact 4-Column Ticker Strip (matches Mobile Reference) */}
-            <div className="sm:hidden grid grid-cols-2 min-[380px]:grid-cols-4 gap-2">
+            <div className="sm:hidden grid grid-cols-4 gap-1.5">
               {displayedItems.slice(0, 4).map((item, idx) => {
                 const isUp = item.direction === 'up';
                 const isDown = item.direction === 'down';
@@ -1343,7 +1352,7 @@ export const LiveFxTickerCard: React.FC<LiveFxTickerCardProps> = ({
               {/* Left Column (RTL): Luminous Dual-Curve Cyan & Violet Mini Trend Chart */}
               <div className="sm:col-span-6 rounded-xl border border-slate-200/70 dark:border-white/[0.07] bg-slate-100/55 dark:bg-white/[0.02] p-3 flex flex-col justify-between overflow-hidden">
                 <div className="flex items-center justify-between gap-2 text-[10px] text-slate-500 dark:text-slate-400">
-                  <span className="font-semibold">روند لحظه‌ای بازار</span>
+                  <span className="font-semibold">نمای شماتیک تغییرات روزانه</span>
                   <span className="inline-flex items-center gap-2 font-code">
                     <span className="apex-fx-primary-pill inline-flex items-center gap-1 text-cyan-600 dark:text-cyan-300">
                       <span className="apex-fx-primary-dot w-1.5 h-1.5 rounded-full bg-cyan-400" />

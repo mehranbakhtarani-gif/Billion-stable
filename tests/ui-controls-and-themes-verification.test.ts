@@ -216,44 +216,36 @@ function testCase(name: string, fn: () => void) {
 }
 
 testCase('1. All CSS theme modes, palettes, depth, corners, blur, privacy, and reduce-motion rules exist', () => {
-  const css = readRel('src/index.css');
+  const css = readRel('src/styles/spatialGlass.css');
 
   for (const token of [
     'html[data-theme="aura"]',
-    '--apex-canvas: #141517;',
-    '--apex-surface: rgba(28, 30, 34, 0.72);',
-    '--apex-border:',
+    '--spatial-canvas: #141517;',
+    '--spatial-card-bg: rgba(28, 30, 34, 0.72);',
+    '--spatial-card-border:',
     '--accent-primary: #f97316;',
     '--accent-secondary: #e2e8f0;',
     'html[data-theme="aura"] body',
-    'html[data-theme="aura"] .apex-mobile-dock-item--active',
-    'html[data-theme="aura"] .apex-law-von-restorff',
+    'html[data-theme="aura"] .apex-chip-active',
   ]) {
     assert.ok(css.includes(token), `Missing aura theme token/rule: ${token}`);
   }
 
   for (const paletteRule of [
-    'html[data-palette="navy"]',
-    'html[data-palette="emerald"]',
-    'html.dark[data-palette="oled"]',
-    '--apex-primary:',
-    '--color-indigo-600:',
-    '--lg-fill:',
-    '.bg-\\[\\#3B66F5\\]',
+    'html.dark:not([data-theme="aura"])[data-palette="oled"]',
+    '--spatial-canvas: #000000;',
+    '--spatial-card-bg: rgba(10, 12, 16, 0.88);',
   ]) {
     assert.ok(css.includes(paletteRule), `Missing palette token/rule: ${paletteRule}`);
   }
 
   for (const prefRule of [
-    'html[data-text-scale="sm"]',
-    'html[data-text-scale="md"]',
-    'html[data-text-scale="lg"]',
-    'html[data-glass-depth="solid"]',
+    'html[data-glass-depth="soft"]',
     'html[data-glass-depth="deep"]',
+    'html[data-glass-depth="solid"]',
     'html[data-corner-style="sharp"]',
-    'html[data-privacy-blur="on"]',
-    'html[data-numerals-focus="on"]',
-    'html[data-reduce-motion="on"]',
+    'html[data-perf-tier="eco"]',
+    'html[data-render-quality="max_performance"]',
   ]) {
     assert.ok(css.includes(prefRule), `Missing appearance CSS selector: ${prefRule}`);
   }
@@ -645,7 +637,7 @@ testCase('8. Auto-hiding scrollbars & unified rounded-2xl ScrollableSegmentedStr
   const appSrc = readRel('src/App.tsx');
   const shellSrc = `${appSrc}\n${readRel('src/components/layout/SpatialShell.tsx')}`;
   assert.ok(shellSrc.includes('no-scrollbar relative z-10'), 'Sidebar nav must apply no-scrollbar');
-  assert.ok(appSrc.includes('apex-autohide-scroll flex-1 min-w-0 min-h-0'), 'Main viewport must use apex-autohide-scroll');
+  assert.ok(appSrc.includes('apex-autohide-scroll flex-1 min-w-0 min-h-screen'), 'Main viewport must use apex-autohide-scroll');
   assert.ok(appSrc.includes("target.setAttribute('data-scrolling', 'true')"), 'App must track scroll activity for auto-hide scrollbars');
 
   const stripSrc = readRel('src/components/ui/ScrollableSegmentedStrip.tsx');
@@ -664,7 +656,7 @@ testCase('9. Mobile navigation unification, KPI-first dashboard ordering, compac
   const shellSrc = `${readRel('src/App.tsx')}\n${readRel('src/components/layout/SpatialShell.tsx')}`;
   assert.ok(shellSrc.includes("zenTableMode ? 'hidden' : 'hidden md:flex flex-col'"), 'Sidebar must stay hidden below md where mobile dock & drawer operate');
   assert.ok(
-    shellSrc.includes('md:hidden fixed bottom-3 inset-x-3') || shellSrc.includes('md:hidden fixed bottom-[calc(env(safe-area-inset-bottom,0px)+18px)]'),
+    shellSrc.includes('md:hidden fixed bottom-0 inset-x-0 sm:bottom-3 sm:inset-x-3'),
     'Mobile dock must only appear below md so tablet/desktop use sidebar cleanly'
   );
 

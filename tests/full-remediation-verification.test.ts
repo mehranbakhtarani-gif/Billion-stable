@@ -372,10 +372,10 @@ assert.ok(
     appearanceSrc.includes('apex_appearance_studio_v1'),
   'AppearanceStudioPopover must persist backdropBlurPx in localStorage and apply --apex-backdrop-blur'
 );
-const indexCssSrc = fs.readFileSync(path.join(process.cwd(), 'src/index.css'), 'utf8');
+const spatialGlassCssSrc = fs.readFileSync(path.join(process.cwd(), 'src/styles/spatialGlass.css'), 'utf8');
 assert.ok(
-  indexCssSrc.includes('var(--apex-backdrop-blur') && indexCssSrc.includes('.apex-currency-unit'),
-  'index.css must wire --apex-backdrop-blur across glass surfaces and define .apex-currency-unit'
+  spatialGlassCssSrc.includes('var(--apex-backdrop-blur-card') && spatialGlassCssSrc.includes('.apex-currency-unit'),
+  'spatialGlass.css must wire the adaptive card blur token and define .apex-currency-unit'
 );
 const appTsxSrc = fs.readFileSync(path.join(process.cwd(), 'src/App.tsx'), 'utf8');
 assert.ok(

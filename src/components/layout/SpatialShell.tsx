@@ -630,7 +630,7 @@ export const SpatialMobileDrawer: React.FC<SpatialMobileDrawerProps> = ({
           type="button"
           tabIndex={open ? undefined : -1}
           onClick={onClose}
-          className="inline-flex items-center gap-1 px-2.5 min-h-[34px] py-1 rounded-xl border border-slate-200/85 dark:border-white/[0.12] bg-white/80 dark:bg-white/[0.06] text-[11px] font-semibold text-slate-600 dark:text-slate-200 hover:text-slate-900 dark:hover:text-white active:scale-95 transition-transform cursor-pointer shrink-0 touch-manipulation"
+          className="inline-flex items-center gap-1 px-2.5 min-h-[44px] py-1 rounded-xl border border-slate-200/85 dark:border-white/[0.12] bg-white/80 dark:bg-white/[0.06] text-[11px] font-semibold text-slate-600 dark:text-slate-200 hover:text-slate-900 dark:hover:text-white active:scale-95 transition-transform cursor-pointer shrink-0 touch-manipulation"
           aria-label="بستن منو"
         >
           <X className="w-3.5 h-3.5 shrink-0" />
@@ -650,7 +650,7 @@ export const SpatialMobileDrawer: React.FC<SpatialMobileDrawerProps> = ({
                   aria-expanded={isOpen}
                   aria-controls={`mobile-menu-group-${group.id}`}
                   onClick={() => onToggleMobileSectionGroup(group.id)}
-                  className="w-full min-h-[32px] px-2 py-1 rounded-lg flex items-center justify-between text-[10px] font-bold tracking-[0.03em] text-slate-500 dark:text-[#788DB8] hover:text-slate-700 dark:hover:text-[#A5BCFF] active:bg-slate-200/60 dark:active:bg-white/[0.06] transition-colors cursor-pointer select-none touch-manipulation"
+                  className="w-full min-h-[44px] px-2 py-1 rounded-lg flex items-center justify-between text-[10px] font-bold tracking-[0.03em] text-slate-500 dark:text-[#788DB8] hover:text-slate-700 dark:hover:text-[#A5BCFF] active:bg-slate-200/60 dark:active:bg-white/[0.06] transition-colors cursor-pointer select-none touch-manipulation"
                 >
                   <span>{group.title}</span>
                   <ChevronDown
@@ -679,7 +679,7 @@ export const SpatialMobileDrawer: React.FC<SpatialMobileDrawerProps> = ({
                           onMouseEnter={() => onPrefetchModule(item.module)}
                           onFocus={() => onPrefetchModule(item.module)}
                           onClick={() => onNavigate(item.module, item.intent, item.subKey)}
-                          className={`group relative w-full min-h-[34px] flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg text-[11.5px] transition-transform duration-100 active:scale-[0.985] cursor-pointer touch-manipulation ${
+                          className={`group relative w-full min-h-[44px] flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg text-[11.5px] transition-transform duration-100 active:scale-[0.985] cursor-pointer touch-manipulation ${
                             active
                               ? 'apex-nav-active-pill apex-nav-active-text bg-cyan-500/12 dark:bg-cyan-400/12 border border-cyan-500/30 dark:border-cyan-400/30 text-cyan-800 dark:text-white font-semibold shadow-[0_0_16px_-6px_rgba(34,211,238,0.5)]'
                               : 'border border-transparent text-slate-600 dark:text-[#94A3B8] active:bg-slate-200/70 dark:active:bg-white/[0.08] hover:bg-slate-200/55 dark:hover:bg-white/[0.045] hover:text-[#0F172A] dark:hover:text-white font-medium'

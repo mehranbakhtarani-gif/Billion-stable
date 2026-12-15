@@ -51,6 +51,7 @@ async function main() {
     const mainTsx = fs.readFileSync(path.join(ROOT, 'src/main.tsx'), 'utf8');
     assert.ok(mainTsx.includes('@fontsource/vazirmatn/400.css'));
     assert.ok(mainTsx.includes('@fontsource/vazirmatn/700.css'));
+    assert.ok(mainTsx.includes("addEventListener('controllerchange'"), 'offline status must track Service Worker controller activation');
 
     const viteCfg = fs.readFileSync(path.join(ROOT, 'vite.config.ts'), 'utf8');
     assert.ok(viteCfg.includes("registerType: 'prompt'"), 'PWA updates must be controlled (prompt), never destructive auto-reload');

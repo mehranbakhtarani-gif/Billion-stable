@@ -104,6 +104,17 @@ if (import.meta.env.DEV && typeof navigator !== 'undefined' && 'serviceWorker' i
     });
   });
 }
+// Keep the app's offline status truthful as the browser changes the active controller.
+if (typeof navigator !== 'undefined' && 'serviceWorker' in navigator) {
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    setOfflineSwState({
+      registered: true,
+      controlling: Boolean(navigator.serviceWorker.controller),
+      registrationError: null,
+    });
+  });
+}
+
 setOfflineSwUpdater(updateSW);
 
 function SplashReadySignal() {

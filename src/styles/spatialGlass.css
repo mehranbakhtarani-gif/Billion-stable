@@ -343,8 +343,8 @@ html[data-theme="aura"] body {
 .spatial-card {
   position: relative;
   background: rgba(11, 18, 30, 0.58) !important;
-  -webkit-backdrop-filter: blur(24px) saturate(180%) !important;
-  backdrop-filter: blur(24px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(var(--apex-backdrop-blur-card, 24px)) saturate(180%) !important;
+  backdrop-filter: blur(var(--apex-backdrop-blur-card, 24px)) saturate(180%) !important;
   border: 1px solid rgba(255, 255, 255, 0.09) !important;
   border-top: 1px solid rgba(255, 255, 255, 0.18) !important;
   border-radius: 14px !important;
@@ -908,4 +908,16 @@ html[data-render-quality="max_performance"] :is(.spatial-card, .apex-bento-glass
     backdrop-filter: none !important;
     box-shadow: none !important;
   }
+}
+
+
+/* Compact, legible currency suffix used beside financial amounts. */
+.apex-currency-unit {
+  display: inline-block;
+  margin-inline-start: 0.25em;
+  color: var(--spatial-text-muted, #94a3b8);
+  font-size: 0.72em;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
 }

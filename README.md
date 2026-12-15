@@ -1,32 +1,26 @@
-# Billion.co
+# Billion-stable
 
-سامانه جامع حسابداری و مدیریت مالی با رابط فارسی و راست‌چین، معماری Offline-first و قابلیت نصب به‌صورت Progressive Web App (PWA).
+سامانه حسابداری و مدیریت مالی فارسی، راست‌چین، Offline-first و قابل نصب به‌صورت PWA.
 
-## نسخه عملیاتی
+## هویت مخزن و انتشار
 
-- برنامه: https://mehranbakhtarani-gif.github.io/Billion.co/
-- مخزن: https://github.com/mehranbakhtarani-gif/Billion.co
-- گزارش CI: https://github.com/mehranbakhtarani-gif/Billion.co/actions/workflows/ci.yml
-- انتشار PWA: https://github.com/mehranbakhtarani-gif/Billion.co/actions/workflows/pages.yml
+- **مخزن مرجع و مقصد تمام اصلاحات این پروژه:** https://github.com/mehranbakhtarani-gif/Billion-stable
+- **شاخه توسعه و پیش‌نمایش:** `feature/pwa-preview-polish`
+- **پیش‌نمایش مستقل:** https://feature.pwa-preview-polish.billion-stable-pwa-preview.pages.dev
+- **درخواست بازبینی:** https://github.com/mehranbakhtarani-gif/Billion-stable/pull/1
 
-## قابلیت‌های اصلی
-
-- حسابداری، اسناد، فاکتورها، خزانه‌داری و مدیریت طرف‌حساب‌ها
-- کارکرد آفلاین و ذخیره‌سازی محلی
-- نصب روی موبایل و دسکتاپ از طریق PWA
-- همگام‌سازی مستقیم دستگاه‌ها با کنترل تعارض و ثبت رویداد
-- پشتیبان‌گیری و ابزارهای ممیزی فقط‌خواندنی
+نام‌های `Billion.co` و `Billion-app` در برخی فایل‌ها و مستندات قدیمی باقی مانده‌اند و به‌تنهایی مرجع انتخاب مخزن یا مقصد انتشار نیستند. تا زمان یکپارچه‌سازی کامل اسناد، هر تغییر این شاخه باید فقط در مخزن `Billion-stable` انجام شود. شاخه `main` و انتشار اصلی بدون مجوز صریح تغییر نمی‌کنند.
 
 ## توسعه محلی
 
-پیش‌نیاز: Node.js مطابق نسخه CI (24.12.0).
+پیش‌نیاز: Node.js مطابق نسخه CI (در گردش کار فعلی 24.12.0).
 
 ```bash
 npm ci
 npm run dev
 ```
 
-## اعتبارسنجی و ساخت
+## اعتبارسنجی
 
 ```bash
 npm run lint
@@ -35,12 +29,8 @@ npm test
 npm run build
 ```
 
-## انتشار
+## PWA و ایمنی داده
 
-هر تغییر ادغام‌شده در شاخه `main` به‌طور خودکار وارد گردش کار GitHub Pages می‌شود. نصب وابستگی‌ها در CI و انتشار از `package-lock.json` و دستور `npm ci` استفاده می‌کنند تا ساخت قابل تکرار باشد.
+پیکربندی PWA با Vite و Workbox تولید می‌شود. موفقیت Build یا precache به‌تنهایی اثبات نصب واقعی روی دستگاه، اجرای پایدار Service Worker پس از راه‌اندازی مجدد، یا همگام‌سازی عملیاتی سه دستگاه نیست. این موارد باید جداگانه در Chrome Android و دستگاه‌های واقعی آزموده و ثبت شوند.
 
-## نکته داده‌ها
-
-برای جلوگیری از از دست رفتن اطلاعات، Restore یا همگام‌سازی اولیه نباید جایگزین پشتیبان‌گیری و بررسی اختلاف داده‌ها شود. ابزار ممیزی پشتیبان در مسیر زیر در دسترس است:
-
-https://mehranbakhtarani-gif.github.io/Billion.co/safety-backup-content-audit.html
+برای جلوگیری از از دست رفتن اطلاعات، Restore یا همگام‌سازی اولیه نباید جایگزین پشتیبان‌گیری و بررسی اختلاف داده‌ها شود. هیچ آزمایش staging یا production نباید بدون مجوز و دسترسی عملیاتی مناسب اجرا شود.

@@ -116,3 +116,155 @@ table th {
 .apex-module-enter {
   animation: apexModuleEnter 150ms cubic-bezier(0.22, 1, 0.36, 1);
 }
+
+
+/* Invoice printing: keep the live preview on screen and isolate the sheet in print. */
+@page thermal80 {
+  size: 80mm auto;
+  margin: 3mm;
+}
+
+@page thermal58 {
+  size: 58mm auto;
+  margin: 2mm;
+}
+
+@media print {
+  html[data-print-paper='thermal-80mm'] {
+    page: thermal80;
+  }
+
+  html[data-print-paper='thermal-58mm'] {
+    page: thermal58;
+  }
+
+  html[data-invoice-print-active='true'],
+  html[data-invoice-print-active='true'] body {
+    width: auto !important;
+    min-width: 0 !important;
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+    background: #fff !important;
+    color: #000 !important;
+  }
+
+  html[data-invoice-print-active='true'] body * {
+    visibility: hidden !important;
+  }
+
+  html[data-invoice-print-active='true'] .apex-invoice-print-portal,
+  html[data-invoice-print-active='true'] .apex-invoice-print-portal .print-container,
+  html[data-invoice-print-active='true'] .apex-invoice-print-portal .print-container * {
+    visibility: visible !important;
+  }
+
+  html[data-invoice-print-active='true'] .apex-invoice-print-portal {
+    position: static !important;
+    display: block !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    background: #fff !important;
+  }
+
+  html[data-invoice-print-active='true'] .apex-invoice-print-portal > div {
+    display: block !important;
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+  }
+
+  html[data-invoice-print-active='true'] .apex-invoice-print-portal .print-container {
+    position: static !important;
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 auto !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    break-inside: auto;
+  }
+
+  html[data-invoice-print-active='true'] .apex-invoice-print-portal .no-print {
+    display: none !important;
+  }
+
+  html[data-print-paper='thermal-80mm'] .apex-invoice-print-portal .print-container {
+    width: 74mm !important;
+    max-width: 74mm !important;
+    padding: 1.5mm !important;
+    font-size: 9pt !important;
+  }
+
+  html[data-print-paper='thermal-58mm'] .apex-invoice-print-portal .print-container {
+    width: 54mm !important;
+    max-width: 54mm !important;
+    padding: 1mm !important;
+    font-size: 8pt !important;
+  }
+
+  html[data-invoice-print-active='true'] .apex-invoice-print-portal .print-container table {
+    width: 100% !important;
+    table-layout: fixed;
+    border-collapse: collapse;
+  }
+
+  html[data-invoice-print-active='true'] .apex-invoice-print-portal .print-container tr {
+    break-inside: avoid;
+  }
+}
+
+
+/* Scroll containers stay visually quiet until desktop pointer activity. */
+@media (hover: hover) and (pointer: fine) and (min-width: 1024px) {
+  .apex-autohide-scroll {
+    scrollbar-width: none;
+    scrollbar-color: transparent transparent;
+  }
+
+  .apex-autohide-scroll::-webkit-scrollbar {
+    width: 0;
+    height: 0;
+  }
+
+  .apex-autohide-scroll[data-scrolling="true"] {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(100, 116, 139, 0.38) transparent;
+  }
+
+  .apex-autohide-scroll[data-scrolling="true"]::-webkit-scrollbar {
+    width: 5px;
+    height: 5px;
+  }
+
+  .apex-autohide-scroll[data-scrolling="true"]::-webkit-scrollbar-thumb {
+    background: rgba(100, 116, 139, 0.38);
+    border-radius: 999px;
+  }
+}
+
+/* Shared segmented-control shell for consistent theme-aware grouping. */
+.apex-strip-shell {
+  border: 1px solid var(--spatial-card-border, rgba(148, 163, 184, 0.22));
+  background: var(--spatial-card-bg, rgba(255, 255, 255, 0.58));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+html[data-theme="aura"] .apex-strip-shell {
+  border-color: var(--spatial-card-border, rgba(255, 255, 255, 0.12));
+  background: var(--spatial-card-bg, rgba(28, 30, 34, 0.72));
+}
+
+html[data-theme="light"] .apex-strip-shell {
+  background: rgba(255, 255, 255, 0.78);
+}
+
+
+/* Keep the animated active-nav capsule visible beyond the active dock item box. */
+.apex-mobile-dock-item--active {
+  overflow: visible;
+}
