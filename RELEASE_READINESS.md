@@ -51,3 +51,10 @@
    - بررسی واقعی HTTP 403 برای درخواست‌های غیرمجاز `store_clerk` و `accountant` روی کلکسیون‌ها و مسیرهای حساس، و بررسی خطای `403 SHARED_BOOTSTRAP_SECRET_DISABLED`.
 4. **اجرای تست زنده ۳ دستگاه فیزیکی و QA بصری واقعی:**
    - ارتقای هم‌زمان هر ۳ دستگاه به پروتکل P2P Mesh v3، تست کامل آفلاین/آنلاین/تعارض/بازیابی، استفاده از `base: '/'` در Cloudflare Pages و `base: '/Billion.co/'` در سایر Buildها (طبق `vite.config.ts` فعلی)، سپس اجرای E2E سه دستگاه و تأیید نصب/آفلاین PWA روی دستگاه واقعی.
+
+
+> **یادداشت تکمیلی ممیزی — 2026-12-15 (شاخه آزمایشی):**
+> - **Cloudflare Pages Preview:** کامیت `83ed674f419c8fe499d25f607871f3b437d0ab35` با هر پنج مرحله `queued / initialize / clone_repo / build / deploy` موفق منتشر شد. URL مستقیم: `https://8a175e33.billion-stable-pwa-preview.pages.dev`؛ alias شاخه: `https://feature-pwa-preview-polish.billion-stable-pwa-preview.pages.dev`. این نتیجه فقط موفقیت Build/Deploy را ثابت می‌کند.
+> - **GitHub Actions روی همان کامیت:** هر دو اجرای `CI` و `Preview Branch Verification` با نتیجه `action_required` بسته شدند و job قابل ارزیابی برنگرداندند؛ بنابراین برای این کامیت هیچ PASS جدیدی به CI نسبت داده نمی‌شود.
+> - **علت وضعیت بصری Eco در Chromium راه‌دور:** مسیر کد در `src/lib/smartMotion.ts` شناسایی شد. در حالت `auto`، مقدار `navigator.deviceMemory <= 2` به‌تنهایی tier پیشنهادی `eco` را فعال می‌کند؛ `src/components/AppearanceStudioPopover.tsx` نیز برای tier برابر `eco` مقدار Blur را صفر می‌کند. محیط Chromium راه‌دور در اجرای قبلی `deviceMemory=2GB` و `hardwareConcurrency=4` گزارش کرده بود؛ بنابراین خاموش‌بودن Blur با سیاست فعلی تطبیق دارد و به‌تنهایی نشانه خرابی CSS یا تنظیم ذخیره‌شده کاربر نیست. تنظیم آستانه تغییر داده نشد، چون ممکن است دستگاه واقعی ۲GB را بی‌دلیل از حالت کم‌مصرف خارج کند.
+> - **محدودیت شواهد:** اجرای مرورگر راه‌دور، نصب PWA، فعال‌ماندن Service Worker و رفتار آفلاین روی گوشی واقعی را اثبات نمی‌کند. وضعیت Production همچنان `NOT PRODUCTION READY` است.
