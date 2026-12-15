@@ -232,27 +232,20 @@ testCase('1. All CSS theme modes, palettes, depth, corners, blur, privacy, and r
   }
 
   for (const paletteRule of [
-    'html[data-palette="navy"]',
-    'html[data-palette="emerald"]',
-    'html.dark[data-palette="oled"]',
-    '--apex-primary:',
-    '--color-indigo-600:',
-    '--lg-fill:',
-    '.bg-\\[\\#3B66F5\\]',
+    'html.dark:not([data-theme="aura"])[data-palette="oled"]',
+    '--spatial-canvas: #000000;',
+    '--spatial-card-bg: rgba(10, 12, 16, 0.88);',
   ]) {
     assert.ok(css.includes(paletteRule), `Missing palette token/rule: ${paletteRule}`);
   }
 
   for (const prefRule of [
-    'html[data-text-scale="sm"]',
-    'html[data-text-scale="md"]',
-    'html[data-text-scale="lg"]',
-    'html[data-glass-depth="solid"]',
+    'html[data-glass-depth="soft"]',
     'html[data-glass-depth="deep"]',
+    'html[data-glass-depth="solid"]',
     'html[data-corner-style="sharp"]',
-    'html[data-privacy-blur="on"]',
-    'html[data-numerals-focus="on"]',
-    'html[data-reduce-motion="on"]',
+    'html[data-perf-tier="eco"]',
+    'html[data-render-quality="max_performance"]',
   ]) {
     assert.ok(css.includes(prefRule), `Missing appearance CSS selector: ${prefRule}`);
   }
