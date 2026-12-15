@@ -1,8 +1,9 @@
 # Provenance, Behavior & API Contract Notes
 
-## 1. Repository & Workspace Provenance (Verified State)
-- **Authoritative Project Repository**: `https://github.com/mehranbakhtarani-gif/Billion-app` (`mehranbakhtarani-gif/Billion-app`)
-- **Authoritative Working Branch Policy**: Work strictly on the existing `main` branch; do not create or switch branches. Commit/push only when explicitly authorized by the repository owner. Deployments and live migrations require separate explicit authorization.
+## 1. Repository & Workspace Provenance (Verified State — updated 2026-12-15)
+- **Authoritative Project Repository**: `https://github.com/mehranbakhtarani-gif/Billion-stable` (`mehranbakhtarani-gif/Billion-stable`), explicitly confirmed by the repository owner on 2026-12-15.
+- **Current Working Branch Policy**: The authorized audit and preview work is isolated on `feature/pwa-preview-polish`. Do not modify `main`, merge the draft PR, deploy production, or run live migrations without separate explicit authorization.
+- **Legacy References**: `Billion-app` and `Billion.co` references in older reports, app branding, or historical deployment notes are legacy provenance and do not identify the canonical Git repository.
 - **Historical Subpath / Naming Note (Preserved Intentionally)**:
   - `index.html` (`#billion-splash`, `Holo Accounting • Billion.co`) and `vite.config.ts` PWA manifest (`Billion.co`) align with `Billion-app`.
   - Pre-existing `vite.config.ts` still specifies `base: '/Holo-11.29-/'`, and pre-existing `tests/enterprise-mesh-atomicity-audit.test.ts` asserts that exact subpath. Per repository preservation rules (do not alter existing app behavior or test contracts without explicit approval), `vite.config.ts` was preserved untouched; if the repository owner deploys `Billion-app` under a different subpath (e.g., `/Billion-app/` or `/`), both `vite.config.ts` and `tests/enterprise-mesh-atomicity-audit.test.ts` should be updated together in an approved change.
