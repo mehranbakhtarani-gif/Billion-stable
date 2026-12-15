@@ -391,7 +391,13 @@ async function main() {
     assert.equal(accountingCtxSrc.includes('integrityHash'), true, 'AccountingContext must preserve voucher integrityHash on finalization');
 
     const appSrc = fs.readFileSync(path.resolve('src/App.tsx'), 'utf8');
-    assert.equal(appSrc.includes('src={profile.profilePhotoData}'), true, 'App header must render custom profile.profilePhotoData when present');
+    const shellSrc = fs.readFileSync(path.resolve('src/components/layout/SpatialShell.tsx'), 'utf8');
+    assert.equal(
+      appSrc.includes('src={profile.profilePhotoData}') ||
+        (appSrc.includes('profilePhotoData: profile.profilePhotoData') && shellSrc.includes('src={operator.profilePhotoData}')),
+      true,
+      'App header must render custom profile.profilePhotoData when present'
+    );
     const settingsSrc = fs.readFileSync(path.resolve('src/components/SettingsView.tsx'), 'utf8');
     assert.equal(settingsSrc.includes('updateProfilePhoto'), true, 'SettingsView must wire updateProfilePhoto UI');
 

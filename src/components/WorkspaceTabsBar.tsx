@@ -218,7 +218,7 @@ export const WorkspaceTabsBar: React.FC<WorkspaceTabsBarProps> = ({
       data-bar-glass={barGlassStyle}
       className={`no-print mt-0 px-3 sm:px-5 py-1.5 min-w-0 flex items-center justify-between gap-2 relative ${Z_LAYER.workspaceTabs} bg-[#F8FAFE]/85 dark:bg-[#0D1429]/85 ${
         hasBelowBar
-          ? 'border-b border-slate-200/75 dark:border-slate-800/70'
+          ? 'border-b border-slate-200/75 dark:border-white/[0.08]'
           : 'rounded-b-[26px] sm:rounded-b-[28px]'
       }`}
     >

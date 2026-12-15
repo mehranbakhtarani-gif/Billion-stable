@@ -33,7 +33,7 @@ export const MorningBriefingSkeleton: React.FC = () => (
         {[0, 1, 2].map((idx) => (
           <div
             key={idx}
-            className="px-3 py-2 rounded-xl bg-white/55 dark:bg-slate-950/40 border border-slate-200/70 dark:border-slate-800/80 flex items-center justify-between gap-2.5 min-w-[162px]"
+            className="px-3 py-2 rounded-xl bg-white/55 dark:bg-white/[0.03] border border-slate-200/70 dark:border-white/[0.08] flex items-center justify-between gap-2.5 min-w-[162px]"
           >
             <div className="flex items-center gap-2 min-w-0">
               <div className="w-4 h-4 rounded apex-shimmer shrink-0" />
@@ -84,7 +84,7 @@ export const BentoKpiCardSkeleton: React.FC<{
 
     {/* Optional Period-over-Period Row */}
     {showPeriodComparison && (
-      <div className="mt-1.5 flex items-center justify-between gap-2 pt-1.5 border-t border-slate-200/70 dark:border-slate-800/80">
+      <div className="mt-1.5 flex items-center justify-between gap-2 pt-1.5 border-t border-slate-200/70 dark:border-white/[0.08]">
         <div className="h-3 w-32 rounded apex-shimmer" />
         <div className="h-3 w-12 rounded apex-shimmer" />
       </div>
@@ -139,7 +139,7 @@ export const DashboardCompactStripSkeleton: React.FC<{
         {Array.from({ length: Math.min(rows * 3, 3) }).map((_, i) => (
           <div
             key={i}
-            className="p-3 rounded-xl bg-white/55 dark:bg-slate-950/40 border border-slate-200/70 dark:border-slate-800/80 space-y-2"
+            className="p-3 rounded-xl bg-white/55 dark:bg-white/[0.03] border border-slate-200/70 dark:border-white/[0.08] space-y-2"
           >
             <div className="flex items-center justify-between">
               <div className="h-3 w-24 rounded apex-shimmer" />
@@ -165,7 +165,7 @@ export const BentoWidgetCardSkeleton: React.FC<{
           data-hover-elevate="off"
           className="h-full apex-bento-glass apex-bento-glow-neutral rounded-2xl overflow-hidden flex flex-col"
         >
-          <div className="p-5 border-b border-slate-100 dark:border-slate-800/80 flex items-center justify-between gap-3">
+          <div className="p-5 border-b border-slate-100 dark:border-white/[0.08] flex items-center justify-between gap-3">
             <div className="space-y-1.5 min-w-0 flex-1">
               <div className="h-4 sm:h-5 w-40 rounded-md apex-shimmer" />
               <div className="h-3 w-56 max-w-full rounded apex-shimmer" />
@@ -174,12 +174,12 @@ export const BentoWidgetCardSkeleton: React.FC<{
           </div>
 
           <div className="hidden sm:block flex-1">
-            <div className="bg-slate-50/70 dark:bg-slate-950/50 border-b border-slate-100 dark:border-slate-800/80 py-3.5 px-5 grid grid-cols-5 gap-4">
+            <div className="bg-slate-50/70 dark:bg-white/[0.03] border-b border-slate-100 dark:border-white/[0.08] py-3.5 px-5 grid grid-cols-5 gap-4">
               {[72, 110, 64, 84, 70].map((w, idx) => (
                 <div key={idx} style={{ width: `${w}px` }} className="h-3 rounded apex-shimmer" />
               ))}
             </div>
-            <div className="divide-y divide-slate-100 dark:divide-slate-800/80">
+            <div className="divide-y divide-slate-100 dark:divide-white/[0.06]">
               {[0, 1, 2, 3, 4].map((row) => (
                 <div key={row} className="py-3.5 px-5 grid grid-cols-5 gap-4 items-center">
                   <div className="space-y-1.5">
@@ -195,7 +195,7 @@ export const BentoWidgetCardSkeleton: React.FC<{
             </div>
           </div>
 
-          <div className="sm:hidden divide-y divide-slate-100 dark:divide-slate-800/80">
+          <div className="sm:hidden divide-y divide-slate-100 dark:divide-white/[0.06]">
             {[0, 1, 2, 3].map((row) => (
               <div key={row} className="p-4 space-y-2.5">
                 <div className="flex items-center justify-between gap-2">
@@ -232,7 +232,7 @@ export const BentoWidgetCardSkeleton: React.FC<{
               {[0, 1, 2, 3].map((tile) => (
                 <div
                   key={tile}
-                  className="p-3.5 min-h-[78px] rounded-xl bg-slate-50/80 dark:bg-slate-950/50 border border-slate-200/70 dark:border-slate-800/80 flex flex-col justify-between"
+                  className="p-3.5 min-h-[78px] rounded-xl bg-slate-50/80 dark:bg-white/[0.03] border border-slate-200/70 dark:border-white/[0.08] flex flex-col justify-between"
                 >
                   <div className="w-4 h-4 rounded apex-shimmer mb-2" />
                   <div className="space-y-1.5">
@@ -244,7 +244,7 @@ export const BentoWidgetCardSkeleton: React.FC<{
             </div>
           </div>
 
-          <div className="w-full p-4 rounded-xl bg-white/55 dark:bg-slate-950/40 border border-slate-200/70 dark:border-slate-800/80 space-y-2">
+          <div className="w-full p-4 rounded-xl bg-white/55 dark:bg-white/[0.03] border border-slate-200/70 dark:border-white/[0.08] space-y-2">
             <div className="flex items-center justify-between gap-2">
               <div className="h-3.5 w-36 rounded apex-shimmer" />
               <div className="h-3.5 w-12 rounded apex-shimmer" />
@@ -274,7 +274,7 @@ export const BentoWidgetCardSkeleton: React.FC<{
           </div>
 
           {/* Exact h-56 (224px) chart body match */}
-          <div className="h-56 w-full rounded-xl bg-white/40 dark:bg-slate-950/30 border border-slate-200/60 dark:border-slate-800/60 p-4 flex flex-col justify-between">
+          <div className="h-56 w-full rounded-xl bg-white/40 dark:bg-white/[0.03] border border-slate-200/60 dark:border-white/[0.08] p-4 flex flex-col justify-between">
             <div className="flex-1 flex items-end gap-2.5">
               {[38, 52, 47, 64, 59, 76, 71, 88, 80, 94].map((h, idx) => (
                 <div
@@ -284,7 +284,7 @@ export const BentoWidgetCardSkeleton: React.FC<{
                 />
               ))}
             </div>
-            <div className="flex items-center justify-between pt-2.5 border-t border-slate-200/50 dark:border-slate-800/60">
+            <div className="flex items-center justify-between pt-2.5 border-t border-slate-200/50 dark:border-white/[0.08]">
               {[0, 1, 2, 3, 4, 5].map((tick) => (
                 <div key={tick} className="h-2.5 w-10 rounded apex-shimmer" />
               ))}
@@ -312,7 +312,7 @@ export const BentoWidgetCardSkeleton: React.FC<{
             <div className="h-4 w-20 rounded apex-shimmer shrink-0" />
           </div>
 
-          <div className="divide-y divide-slate-100 dark:divide-slate-800/80 border-t border-b border-slate-100 dark:border-slate-800/80">
+          <div className="divide-y divide-slate-100 dark:divide-white/[0.06] border-t border-b border-slate-100 dark:border-white/[0.08]">
             {[0, 1, 2, 3].map((row) => (
               <div key={row} className="py-2.5 flex items-center justify-between gap-2">
                 <div className="space-y-1.5 min-w-0 flex-1">

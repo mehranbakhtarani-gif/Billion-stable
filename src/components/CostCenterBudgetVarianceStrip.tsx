@@ -49,7 +49,7 @@ export const CostCenterBudgetVarianceStrip: React.FC<CostCenterBudgetVarianceStr
   if (rows.length === 0) return null;
 
   return (
-    <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 space-y-3.5 no-print">
+    <div className="apex-bento-glass rounded-xl p-4 space-y-3.5 no-print">
       <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
         <div className="flex items-center gap-2 min-w-0">
           <Building2 className="w-4 h-4 text-indigo-600 dark:text-indigo-400 shrink-0" />
@@ -106,7 +106,7 @@ export const CostCenterBudgetVarianceStrip: React.FC<CostCenterBudgetVarianceStr
           return (
             <div
               key={r.id}
-              className="rounded-lg border border-slate-200/90 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-950/50 px-3 py-2.5 space-y-1.5 text-[11px]"
+              className="rounded-lg border border-slate-200/90 dark:border-white/[0.08] bg-slate-50/50 dark:bg-white/[0.03] px-3 py-2.5 space-y-1.5 text-[11px]"
             >
               <div className="flex items-center justify-between gap-2">
                 <span className="font-bold text-slate-900 dark:text-white truncate">
@@ -128,7 +128,7 @@ export const CostCenterBudgetVarianceStrip: React.FC<CostCenterBudgetVarianceStr
                 </span>
               </div>
 
-              <div className="relative h-2 w-full rounded-full bg-slate-200/80 dark:bg-slate-800 overflow-hidden">
+              <div className="relative h-2 w-full rounded-full bg-slate-200/80 dark:bg-white/[0.06] overflow-hidden">
                 <div
                   style={{ width: `${barWidth}%` }}
                   className={`h-full rounded-full transition-all duration-300 ${barColor}`}

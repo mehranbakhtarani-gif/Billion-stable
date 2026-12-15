@@ -258,7 +258,7 @@ export const BrokerCommissionSettlementPanel: React.FC<BrokerCommissionSettlemen
   return (
     <div className="space-y-4 print-container">
       {/* Header & Basis Switcher */}
-      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+      <div className="apex-bento-glass rounded-xl p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
         <div>
           <h2 className="text-sm font-bold text-slate-900 dark:text-white">
             تسویه پورسانت بازاریابان بر اساس وصول واقعی (نقد و چک پاس‌شده)
@@ -269,13 +269,13 @@ export const BrokerCommissionSettlementPanel: React.FC<BrokerCommissionSettlemen
         </div>
 
         <div className="flex flex-wrap items-center gap-2 no-print">
-          <div className="flex items-center gap-1 p-1 bg-slate-100 dark:bg-slate-950 rounded-lg border border-slate-200 dark:border-slate-800">
+          <div className="flex items-center gap-1 p-1 bg-slate-100 dark:bg-white/[0.035] rounded-lg border border-slate-200 dark:border-white/[0.08]">
             <button
               type="button"
               onClick={() => setBasis('collected')}
               className={`px-3 py-1.5 text-xs font-medium rounded-md whitespace-nowrap cursor-pointer transition-colors ${
                 basis === 'collected'
-                  ? 'bg-white dark:bg-slate-800 text-teal-800 dark:text-teal-300 shadow-xs'
+                  ? 'bg-white dark:bg-white/[0.06] text-teal-800 dark:text-teal-300 shadow-xs'
                   : 'text-slate-600 dark:text-slate-400 hover:text-slate-900'
               }`}
             >
@@ -286,7 +286,7 @@ export const BrokerCommissionSettlementPanel: React.FC<BrokerCommissionSettlemen
               onClick={() => setBasis('accrual')}
               className={`px-3 py-1.5 text-xs font-medium rounded-md whitespace-nowrap cursor-pointer transition-colors ${
                 basis === 'accrual'
-                  ? 'bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-xs'
+                  ? 'bg-white dark:bg-white/[0.06] text-slate-900 dark:text-white shadow-xs'
                   : 'text-slate-600 dark:text-slate-400 hover:text-slate-900'
               }`}
             >
@@ -308,7 +308,7 @@ export const BrokerCommissionSettlementPanel: React.FC<BrokerCommissionSettlemen
             <button
               type="button"
               onClick={handleExportCsv}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 whitespace-nowrap cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg border border-slate-200 dark:border-white/[0.11] bg-white dark:bg-white/[0.035] text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-white/[0.07] whitespace-nowrap cursor-pointer"
             >
               <Download className="w-3.5 h-3.5" />
               <span>اکسل</span>
@@ -319,19 +319,19 @@ export const BrokerCommissionSettlementPanel: React.FC<BrokerCommissionSettlemen
 
       {/* 4 Flat KPI Metrics */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
-        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4">
+        <div className="apex-bento-glass rounded-xl p-4">
           <div className="text-xs text-slate-500">فروش خالص بازاریابان</div>
           <div className="mt-1.5 text-lg font-bold font-code tabular-nums text-slate-900 dark:text-white">
             {formatMoney(totals.netSalesIrr, unit)}
           </div>
         </div>
-        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4">
+        <div className="apex-bento-glass rounded-xl p-4">
           <div className="text-xs text-slate-500">وصول واقعی تاییدشده</div>
           <div className="mt-1.5 text-lg font-bold font-code tabular-nums text-emerald-700 dark:text-emerald-400">
             {formatMoney(totals.actualCollectedIrr, unit)}
           </div>
         </div>
-        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4">
+        <div className="apex-bento-glass rounded-xl p-4">
           <div className="text-xs text-slate-500">
             {basis === 'collected' ? 'مانده پورسانت قابل تسویه (وصول‌شده)' : 'مانده پورسانت کل فروش'}
           </div>
@@ -339,7 +339,7 @@ export const BrokerCommissionSettlementPanel: React.FC<BrokerCommissionSettlemen
             {formatMoney(totals.remainingPayableIrr, unit)}
           </div>
         </div>
-        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4">
+        <div className="apex-bento-glass rounded-xl p-4">
           <div className="text-xs text-slate-500">پورسانت معلق (چک در جریان و نسیه)</div>
           <div className="mt-1.5 text-lg font-bold font-code tabular-nums text-amber-700 dark:text-amber-400">
             {formatMoney(totals.pendingCommIrr, unit)}
@@ -348,11 +348,11 @@ export const BrokerCommissionSettlementPanel: React.FC<BrokerCommissionSettlemen
       </div>
 
       {/* Main Brokers Commission Table */}
-      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden">
+      <div className="apex-bento-glass rounded-xl overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-right text-xs border-collapse">
             <thead>
-              <tr className="border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60 text-slate-500">
+              <tr className="border-b border-slate-200 dark:border-white/[0.08] bg-slate-50/70 dark:bg-[#0D1526]/95 text-slate-500">
                 <th className="py-3 px-3 w-8" />
                 <th className="py-3 px-3">بازاریاب / واسطه</th>
                 <th className="py-3 px-3 text-left">نرخ / فاکتور</th>
@@ -365,7 +365,7 @@ export const BrokerCommissionSettlementPanel: React.FC<BrokerCommissionSettlemen
                 <th className="py-3 px-3 text-left no-print">عملیات تسویه</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+            <tbody className="divide-y divide-slate-100 dark:divide-white/[0.06]">
               {rows.length === 0 ? (
                 <tr>
                   <td colSpan={10} className="py-10 text-center text-slate-500">
@@ -380,7 +380,7 @@ export const BrokerCommissionSettlementPanel: React.FC<BrokerCommissionSettlemen
 
                   return (
                     <React.Fragment key={row.partyId}>
-                      <tr className="hover:bg-slate-50/80 dark:hover:bg-slate-800/40 transition-colors">
+                      <tr className="hover:bg-slate-50/80 dark:hover:bg-white/[0.05] transition-colors">
                         <td className="py-3 px-2 text-center">
                           <button
                             type="button"
@@ -433,7 +433,7 @@ export const BrokerCommissionSettlementPanel: React.FC<BrokerCommissionSettlemen
                             <span className="text-[11px] font-code tabular-nums text-slate-500">
                               {toPersianDigits(row.collectionRatioPct)}٪
                             </span>
-                            <div className="w-16 h-1.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+                            <div className="w-16 h-1.5 bg-slate-100 dark:bg-white/[0.06] rounded-full overflow-hidden">
                               <div
                                 className="h-full bg-emerald-600 rounded-full"
                                 style={{ width: `${row.collectionRatioPct}%` }}
@@ -465,7 +465,7 @@ export const BrokerCommissionSettlementPanel: React.FC<BrokerCommissionSettlemen
                               type="button"
                               onClick={() => handleCopyStatement(row)}
                               title="کپی صورت‌حساب برای ارسال به بازاریاب"
-                              className="p-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
+                              className="p-1.5 rounded-lg border border-slate-200 dark:border-white/[0.11] text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/[0.07] cursor-pointer"
                             >
                               <Copy className="w-3.5 h-3.5" />
                             </button>
@@ -473,7 +473,7 @@ export const BrokerCommissionSettlementPanel: React.FC<BrokerCommissionSettlemen
                               type="button"
                               disabled={payableNow <= 0}
                               onClick={() => openSettlement(row)}
-                              className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-teal-700 hover:bg-teal-800 text-white font-semibold disabled:opacity-40 whitespace-nowrap cursor-pointer"
+                              className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg apex-obsidian-cta font-semibold disabled:opacity-40 whitespace-nowrap cursor-pointer"
                             >
                               <CheckCircle2 className="w-3.5 h-3.5" />
                               <span>تسویه پورسانت</span>
@@ -484,7 +484,7 @@ export const BrokerCommissionSettlementPanel: React.FC<BrokerCommissionSettlemen
 
                       {/* Expandable Invoice-by-Invoice Collection Breakdown */}
                       {isExpanded && (
-                        <tr className="bg-slate-50/70 dark:bg-slate-950/60">
+                        <tr className="bg-slate-50/70 dark:bg-white/[0.03]">
                           <td colSpan={10} className="p-4">
                             <div className="space-y-3">
                               <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-600 dark:text-slate-400">
@@ -517,10 +517,10 @@ export const BrokerCommissionSettlementPanel: React.FC<BrokerCommissionSettlemen
                                   فاکتور فروشی به این بازاریاب منتسب نشده است.
                                 </div>
                               ) : (
-                                <div className="overflow-x-auto border border-slate-200 dark:border-slate-800 rounded-lg bg-white dark:bg-slate-900">
+                                <div className="overflow-x-auto border border-slate-200 dark:border-white/[0.08] rounded-lg bg-white dark:bg-[#0F1626]/80">
                                   <table className="w-full text-right text-[11px] border-collapse">
                                     <thead>
-                                      <tr className="border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 text-slate-500">
+                                      <tr className="border-b border-slate-200 dark:border-white/[0.08] bg-slate-50 dark:bg-[#0D1526]/95 text-slate-500">
                                         <th className="py-2 px-3">شماره فاکتور</th>
                                         <th className="py-2 px-3">تاریخ</th>
                                         <th className="py-2 px-3">مشتری</th>
@@ -533,7 +533,7 @@ export const BrokerCommissionSettlementPanel: React.FC<BrokerCommissionSettlemen
                                         <th className="py-2 px-3 text-left">پورسانت معلق</th>
                                       </tr>
                                     </thead>
-                                    <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+                                    <tbody className="divide-y divide-slate-100 dark:divide-white/[0.06]">
                                       {row.invoices.map((inv) => {
                                         const uncollected =
                                           inv.pendingChequesIrr +
@@ -603,7 +603,7 @@ export const BrokerCommissionSettlementPanel: React.FC<BrokerCommissionSettlemen
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={MODAL_BACKDROP_TRANSITION}
-            className="fixed inset-0 z-[85] bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4 no-print"
+            className="fixed inset-0 z-[85] bg-[#060911]/75 backdrop-blur-xs flex items-center justify-center p-4 no-print"
             onClick={() => setSettlingBroker(null)}
           >
             <motion.form
@@ -613,9 +613,9 @@ export const BrokerCommissionSettlementPanel: React.FC<BrokerCommissionSettlemen
               transition={MODAL_SPRING_TRANSITION}
               onSubmit={handleConfirmSettlement}
               onClick={(e) => e.stopPropagation()}
-              className="w-full max-w-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-2xl overflow-hidden"
+              className="w-full max-w-lg apex-bento-glass rounded-2xl shadow-2xl overflow-hidden"
             >
-            <div className="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+            <div className="px-5 py-4 border-b border-slate-200 dark:border-white/[0.08] flex items-center justify-between">
               <div>
                 <h3 className="text-sm font-bold text-slate-900 dark:text-white">
                   صدور سند تسویه پورسانت — {settlingBroker.partyName}
@@ -643,7 +643,7 @@ export const BrokerCommissionSettlementPanel: React.FC<BrokerCommissionSettlemen
                   className={`p-3 rounded-xl border text-right transition-colors cursor-pointer ${
                     settlementMode === 'direct_payout'
                       ? 'border-teal-600 bg-teal-50/70 dark:bg-teal-950/30 text-teal-900 dark:text-teal-200'
-                      : 'border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400'
+                      : 'border-slate-200 dark:border-white/[0.08] text-slate-600 dark:text-slate-400'
                   }`}
                 >
                   <div className="flex items-center gap-1.5 font-bold">
@@ -660,7 +660,7 @@ export const BrokerCommissionSettlementPanel: React.FC<BrokerCommissionSettlemen
                   className={`p-3 rounded-xl border text-right transition-colors cursor-pointer ${
                     settlementMode === 'accrue_payable'
                       ? 'border-teal-600 bg-teal-50/70 dark:bg-teal-950/30 text-teal-900 dark:text-teal-200'
-                      : 'border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400'
+                      : 'border-slate-200 dark:border-white/[0.08] text-slate-600 dark:text-slate-400'
                   }`}
                 >
                   <div className="flex items-center gap-1.5 font-bold">
@@ -685,7 +685,7 @@ export const BrokerCommissionSettlementPanel: React.FC<BrokerCommissionSettlemen
                     }
                     unitLabel={unit === 'IRT' ? 'تومان' : 'ریال'}
                     placeholder="ورود مبلغ تسویه"
-                    className="py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950"
+                    className="py-2 rounded-lg border border-slate-200 dark:border-white/[0.11] bg-white dark:bg-white/[0.035]"
                   />
                 </div>
                 <div>
@@ -693,7 +693,7 @@ export const BrokerCommissionSettlementPanel: React.FC<BrokerCommissionSettlemen
                   <input
                     value={settlementDate}
                     onChange={(e) => setSettlementDate(e.target.value)}
-                    className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 font-code tabular-nums"
+                    className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-white/[0.11] bg-white dark:bg-white/[0.035] font-code tabular-nums"
                   />
                 </div>
               </div>
@@ -707,7 +707,7 @@ export const BrokerCommissionSettlementPanel: React.FC<BrokerCommissionSettlemen
                   <select
                     value={payoutAccountCode}
                     onChange={(e) => setPayoutAccountCode(e.target.value)}
-                    className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950"
+                    className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-white/[0.11] bg-white dark:bg-[#0D1526]"
                   >
                     {cashBankAccounts.map((acc) => (
                       <option key={acc.id} value={acc.code}>
@@ -723,23 +723,23 @@ export const BrokerCommissionSettlementPanel: React.FC<BrokerCommissionSettlemen
                 <input
                   value={settlementNote}
                   onChange={(e) => setSettlementNote(e.target.value)}
-                  className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950"
+                  className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-white/[0.11] bg-white dark:bg-white/[0.035]"
                 />
               </div>
             </div>
 
-            <div className="px-5 py-3.5 bg-slate-50 dark:bg-slate-950 border-t border-slate-200 dark:border-slate-800 flex items-center justify-end gap-2">
+            <div className="px-5 py-3.5 bg-slate-50 dark:bg-white/[0.035] border-t border-slate-200 dark:border-white/[0.08] flex items-center justify-end gap-2">
               <button
                 type="button"
                 onClick={() => setSettlingBroker(null)}
-                className="px-3.5 py-2 text-xs font-medium rounded-lg border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
+                className="px-3.5 py-2 text-xs font-medium rounded-lg border border-slate-200 dark:border-white/[0.11] text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/[0.07] cursor-pointer"
               >
                 انصراف
               </button>
               <button
                 type="submit"
                 disabled={isPosting || settlementAmountIrr <= 0}
-                className="px-4 py-2 text-xs font-semibold rounded-lg bg-teal-700 hover:bg-teal-800 text-white disabled:opacity-40 cursor-pointer"
+                className="px-4 py-2 text-xs font-semibold rounded-lg apex-obsidian-cta disabled:opacity-40 cursor-pointer"
               >
                 {isPosting ? 'در حال ثبت سند...' : 'تأیید و صدور سند تسویه'}
               </button>

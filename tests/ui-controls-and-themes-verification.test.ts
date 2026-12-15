@@ -219,17 +219,17 @@ testCase('1. All CSS theme modes, palettes, depth, corners, blur, privacy, and r
   const css = readRel('src/index.css');
 
   for (const token of [
-    '.theme-paper {',
-    '--apex-canvas: #f4efe2;',
-    '--apex-surface: #fdfaf2;',
+    'html[data-theme="aura"]',
+    '--apex-canvas: #141517;',
+    '--apex-surface: rgba(28, 30, 34, 0.72);',
     '--apex-border:',
-    '.theme-paper .bg-white\\/95',
-    '.theme-paper .bg-\\[\\#F4F7FC\\]',
-    '.theme-paper .bg-\\[\\#EFF4FD\\]\\/75',
-    '.theme-paper .border-\\[\\#E2EAF7\\]',
-    '.theme-paper .text-\\[\\#0F172A\\]',
+    '--accent-primary: #f97316;',
+    '--accent-secondary: #e2e8f0;',
+    'html[data-theme="aura"] body',
+    'html[data-theme="aura"] .apex-mobile-dock-item--active',
+    'html[data-theme="aura"] .apex-law-von-restorff',
   ]) {
-    assert.ok(css.includes(token), `Missing warm-paper token/rule: ${token}`);
+    assert.ok(css.includes(token), `Missing aura theme token/rule: ${token}`);
   }
 
   for (const paletteRule of [
@@ -643,7 +643,8 @@ testCase('8. Auto-hiding scrollbars & unified rounded-2xl ScrollableSegmentedStr
   assert.ok(indexCss.includes('.apex-strip-shell'), 'Unified .apex-strip-shell styling must exist across themes');
 
   const appSrc = readRel('src/App.tsx');
-  assert.ok(appSrc.includes('no-scrollbar relative z-10'), 'Sidebar nav must apply no-scrollbar');
+  const shellSrc = `${appSrc}\n${readRel('src/components/layout/SpatialShell.tsx')}`;
+  assert.ok(shellSrc.includes('no-scrollbar relative z-10'), 'Sidebar nav must apply no-scrollbar');
   assert.ok(appSrc.includes('apex-autohide-scroll flex-1 min-w-0 min-h-0'), 'Main viewport must use apex-autohide-scroll');
   assert.ok(appSrc.includes("target.setAttribute('data-scrolling', 'true')"), 'App must track scroll activity for auto-hide scrollbars');
 
@@ -660,14 +661,17 @@ testCase('8. Auto-hiding scrollbars & unified rounded-2xl ScrollableSegmentedStr
 });
 
 testCase('9. Mobile navigation unification, KPI-first dashboard ordering, compact header, and Invoices/Vouchers card views hold', () => {
-  const appSrc = readRel('src/App.tsx');
-  assert.ok(appSrc.includes("zenTableMode ? 'hidden' : 'hidden md:flex flex-col'"), 'Sidebar must stay hidden below md where mobile dock & drawer operate');
-  assert.ok(appSrc.includes('md:hidden fixed bottom-[calc(env(safe-area-inset-bottom,0px)+18px)]'), 'Mobile dock must only appear below md so tablet/desktop use sidebar cleanly');
+  const shellSrc = `${readRel('src/App.tsx')}\n${readRel('src/components/layout/SpatialShell.tsx')}`;
+  assert.ok(shellSrc.includes("zenTableMode ? 'hidden' : 'hidden md:flex flex-col'"), 'Sidebar must stay hidden below md where mobile dock & drawer operate');
+  assert.ok(
+    shellSrc.includes('md:hidden fixed bottom-3 inset-x-3') || shellSrc.includes('md:hidden fixed bottom-[calc(env(safe-area-inset-bottom,0px)+18px)]'),
+    'Mobile dock must only appear below md so tablet/desktop use sidebar cleanly'
+  );
 
   const dashSrc = readRel('src/components/DashboardView.tsx');
   assert.ok(dashSrc.includes('<span className="sm:hidden">داشبورد مالی</span>'), 'Dashboard title must render concise mobile label');
-  assert.ok(dashSrc.includes('order-1 xl:order-2 xl:col-span-4'), 'Dashboard KPI cards must render first above the fold on mobile/tablet');
-  assert.ok(dashSrc.includes('order-2 xl:order-1 xl:col-span-8'), 'Hero cashflow chart must render after KPI cards on mobile/tablet');
+  assert.ok(dashSrc.includes('order-1 xl:order-1 xl:col-span-8'), 'Hero cashflow chart must render immediately after KPI cards on mobile/tablet');
+  assert.ok(dashSrc.includes('order-2 xl:order-2 xl:col-span-4'), 'Cheque calendar must render after hero cashflow chart on mobile/tablet');
   assert.ok(dashSrc.includes('showMobileDisplayTools'), 'Dashboard display toggles must tuck cleanly behind compact mobile toggle');
 
   const invSrc = readRel('src/components/InvoicesView.tsx');
@@ -729,10 +733,14 @@ testCase('11. Unclipped Dashboard-to-button transition animations across Scrolla
   );
 
   const appSrc = readRel('src/App.tsx');
-  assert.ok(appSrc.includes('<LayoutGroup id={`sidebar-nav-${layoutPrefix}`}>'), 'Sidebar navigation must be wrapped in LayoutGroup for cross-group pill gliding');
-  assert.ok(appSrc.includes('className="overflow-visible space-y-0.5"'), 'Sidebar section bodies must use overflow-visible so active pill glides across sections unclipped');
-  assert.ok(appSrc.includes('<LayoutGroup id="sidebar-slim-rail">'), 'Slim icon rail must be wrapped in LayoutGroup');
-  assert.ok(appSrc.includes('<LayoutGroup id="mobile-bottom-dock">'), 'Mobile bottom dock must be wrapped in LayoutGroup');
+  const shellSrc = `${appSrc}\n${readRel('src/components/layout/SpatialShell.tsx')}`;
+  assert.ok(
+    shellSrc.includes('<LayoutGroup id="sidebar-nav-desktop">') || shellSrc.includes('<LayoutGroup id={`sidebar-nav-${layoutPrefix}`}>'),
+    'Sidebar navigation must be wrapped in LayoutGroup for cross-group pill gliding'
+  );
+  assert.ok(shellSrc.includes('className="overflow-visible space-y-0.5"'), 'Sidebar section bodies must use overflow-visible so active pill glides across sections unclipped');
+  assert.ok(shellSrc.includes('<LayoutGroup id="sidebar-slim-rail">'), 'Slim icon rail must be wrapped in LayoutGroup');
+  assert.ok(shellSrc.includes('<LayoutGroup id="mobile-bottom-dock">'), 'Mobile bottom dock must be wrapped in LayoutGroup');
   assert.ok(!appSrc.includes('startModuleTransition(() => {'), 'navigate() must commit activeModule synchronously so Framer Motion FLIP layoutId animations trigger on click');
 });
 

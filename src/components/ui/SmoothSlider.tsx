@@ -409,7 +409,7 @@ export const SmoothSlider: React.FC<SmoothSliderProps> = React.memo(
         } ${className}`}
       >
         {/* Track Rail */}
-        <div className="relative w-full h-1.5 rounded-full bg-slate-200/90 dark:bg-slate-700/80 overflow-hidden pointer-events-none">
+        <div className="relative w-full h-1.5 rounded-full bg-slate-200/90 dark:bg-white/[0.12] overflow-hidden pointer-events-none">
           {/* Pure GPU Fill Bar */}
           <div
             ref={fillRef}

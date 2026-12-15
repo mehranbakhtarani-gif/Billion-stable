@@ -245,7 +245,7 @@ export const MoneyInput: React.FC<MoneyInputProps> = ({
         {hasUnit && (
           <span
             aria-hidden="true"
-            className="pointer-events-none absolute left-2 top-1/2 -translate-y-1/2 text-[10px] font-sans font-medium text-slate-500 dark:text-slate-500 select-none whitespace-nowrap"
+            className="pointer-events-none absolute left-2 top-1/2 -translate-y-1/2 text-[10px] font-sans font-medium text-slate-500 dark:text-slate-400 select-none whitespace-nowrap"
           >
             {unitLabel}
           </span>
@@ -253,7 +253,7 @@ export const MoneyInput: React.FC<MoneyInputProps> = ({
         {isFormulaMode && liveFormulaResult !== null && (
           <div
             dir="ltr"
-            className="pointer-events-none absolute -top-6 left-0 z-30 px-2 py-0.5 rounded-md bg-slate-900 dark:bg-indigo-600 text-white text-[10.5px] font-code tabular-nums font-bold shadow-md whitespace-nowrap"
+            className="pointer-events-none absolute -top-6 left-0 z-30 px-2 py-0.5 rounded-md bg-slate-900 dark:bg-[#0D1526]/95 border border-cyan-400/40 text-white dark:text-cyan-200 text-[10.5px] font-code tabular-nums font-bold shadow-lg shadow-cyan-500/20 whitespace-nowrap"
           >
             = {toPersianDigits(formatGroupedNumberInput(liveFormulaResult, allowDecimal, true))}
           </div>

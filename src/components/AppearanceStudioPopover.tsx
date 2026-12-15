@@ -1,12 +1,12 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { Button } from 'glisse';
 import {
-  BookOpen,
   Check,
   Cpu,
   Droplets,
   Eye,
   EyeOff,
+  Flame,
   Gauge,
   Hash,
   Layers,
@@ -352,8 +352,8 @@ const PALETTE_OPTIONS: Array<{
 
 export const AppearanceStudioPopover: React.FC<{
   onSwitchToDark?: () => void;
-  themeMode?: 'dark' | 'light' | 'paper';
-  onSelectThemeMode?: (mode: 'dark' | 'light' | 'paper') => void;
+  themeMode?: 'dark' | 'light' | 'aura';
+  onSelectThemeMode?: (mode: 'dark' | 'light' | 'aura') => void;
   onOpenAdvancedTheme?: () => void;
   open?: boolean;
   onOpenChange?: (next: boolean) => void;
@@ -454,7 +454,7 @@ export const AppearanceStudioPopover: React.FC<{
         tint={open || isCustomized ? 'var(--lg-fill)' : undefined}
         icon={<Palette />}
         onClick={() => setOpen((p) => !p)}
-        title="استودیو ظاهر، پوسته نمایش (روشن/تاریک/کاغذی) و حالت حریم خصوصی (Alt+H)"
+        title="استودیو ظاهر، پوسته نمایش (روشن/تاریک/اورا) و حالت حریم خصوصی (Alt+H)"
         aria-label="استودیو ظاهر و پوسته نمایش"
         aria-expanded={open}
         className="!rounded-full"
@@ -473,7 +473,7 @@ export const AppearanceStudioPopover: React.FC<{
           >
           <div className="flex items-center justify-between gap-2 pb-2 border-b border-slate-200/60 dark:border-white/[0.08]">
             <div className="flex items-center gap-2">
-              <Sparkles className="w-4 h-4 text-[#3B66F5] dark:text-[#6087FF] shrink-0" />
+              <Sparkles className="apex-cal-accent-text w-4 h-4 text-[#3B66F5] dark:text-[#6087FF] shrink-0" />
               <span className="text-xs font-bold text-slate-900 dark:text-white">
                 استودیو ظاهر و نرخ رندر
               </span>
@@ -492,7 +492,7 @@ export const AppearanceStudioPopover: React.FC<{
             </Button>
           </div>
 
-          {/* 3-Mode Theme Switch (Light / Dark / Warm Accounting Paper) */}
+          {/* 3-Mode Theme Switch (Aura / Dark / Light) */}
           {themeMode && onSelectThemeMode && (
             <div className="space-y-1.5">
               <div className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">
@@ -504,7 +504,7 @@ export const AppearanceStudioPopover: React.FC<{
                 value={themeMode}
                 tabWidth="106px"
                 onValueChange={(val) => {
-                  if (val === 'light' || val === 'dark' || val === 'paper') {
+                  if (val === 'light' || val === 'dark' || val === 'aura') {
                     if (val !== 'dark' && prefs.palette === 'oled') {
                       updatePrefs({ palette: 'indigo' });
                     }
@@ -513,11 +513,11 @@ export const AppearanceStudioPopover: React.FC<{
                 }}
                 items={[
                   {
-                    value: 'paper',
+                    value: 'aura',
                     label: (
                       <span dir="rtl" className="inline-flex items-center gap-1.5 text-[11.5px] font-semibold">
-                        <BookOpen className="w-3.5 h-3.5 shrink-0" />
-                        <span>کاغذی</span>
+                        <Flame className="w-3.5 h-3.5 shrink-0 text-orange-400" />
+                        <span>اورا</span>
                       </span>
                     ),
                   },
@@ -585,7 +585,7 @@ export const AppearanceStudioPopover: React.FC<{
                     }}
                     className={`p-2 rounded-2xl border text-right transition-all cursor-pointer ${
                       active
-                        ? `border-indigo-500 bg-indigo-500/12 dark:bg-indigo-500/18 ring-2 ${opt.ring}`
+                        ? `apex-nav-active-pill border-indigo-500 bg-indigo-500/12 dark:bg-indigo-500/18 ring-2 ${opt.ring}`
                         : 'border-slate-200/70 dark:border-white/[0.08] hover:border-slate-300 dark:hover:border-white/20 bg-white/40 dark:bg-white/[0.03]'
                     }`}
                   >
@@ -594,7 +594,7 @@ export const AppearanceStudioPopover: React.FC<{
                         className={`w-6 h-3 rounded-md bg-gradient-to-l ${opt.swatch} shadow-inner`}
                       />
                       {active && (
-                        <Check className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400 shrink-0" />
+                        <Check className="apex-cal-accent-text w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400 shrink-0" />
                       )}
                     </div>
                     <div className="text-[11.5px] font-bold text-slate-900 dark:text-slate-100">

@@ -167,7 +167,7 @@ export const InteractiveOnboardingTour: React.FC<InteractiveOnboardingTourProps>
   return (
     <div className={`fixed inset-0 ${Z_LAYER.tourBackdrop} no-print`} role="dialog" aria-modal="true" aria-label="تور راهنمای تعاملی">
       {/* Subtle backdrop */}
-      <div className="fixed inset-0 bg-slate-950/55" onClick={finishTour} />
+      <div className="fixed inset-0 bg-[#060911]/75" onClick={finishTour} />
 
       {/* Highlight frame around target */}
       {rect && (
@@ -221,14 +221,14 @@ export const InteractiveOnboardingTour: React.FC<InteractiveOnboardingTourProps>
         </p>
 
         {step.shortcut && (
-          <div className="px-2.5 py-1.5 rounded-lg bg-slate-50 dark:bg-slate-950/60 border border-slate-200/80 dark:border-slate-800 flex items-center gap-1.5 text-[11px] text-slate-700 dark:text-slate-300">
+          <div className="px-2.5 py-1.5 rounded-lg bg-slate-50 dark:bg-white/[0.03] border border-slate-200/80 dark:border-white/[0.08] flex items-center gap-1.5 text-[11px] text-slate-700 dark:text-slate-300">
             <Sparkles className="w-3.5 h-3.5 text-teal-600 dark:text-teal-400 shrink-0" />
             <span className="font-code">{step.shortcut}</span>
           </div>
         )}
 
         {/* Step dots + Controls */}
-        <div className="pt-2 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2">
+        <div className="pt-2 border-t border-slate-100 dark:border-white/[0.08] flex items-center justify-between gap-2">
           <div className="flex items-center gap-1">
             {TOUR_STEPS.map((s, idx) => (
               <button
@@ -239,7 +239,7 @@ export const InteractiveOnboardingTour: React.FC<InteractiveOnboardingTourProps>
                 className={`h-1.5 rounded-full transition-all cursor-pointer ${
                   idx === stepIndex
                     ? 'w-5 bg-indigo-600 dark:bg-teal-400'
-                    : 'w-1.5 bg-slate-300 dark:bg-slate-700'
+                    : 'w-1.5 bg-slate-300 dark:bg-white/[0.1]'
                 }`}
               />
             ))}

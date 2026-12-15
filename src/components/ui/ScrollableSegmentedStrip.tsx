@@ -22,9 +22,9 @@ interface ScrollableSegmentedStripProps {
 
 const SIZE_CLASSES: Record<'sm' | 'md' | 'lg', { shell: string; track: string; tab: string }> = {
   sm: {
-    shell: 'p-1 rounded-2xl gap-0.5',
+    shell: 'p-0.5 sm:p-1 rounded-xl sm:rounded-2xl gap-0.5',
     track: 'gap-0.5',
-    tab: 'min-h-[32px] px-3 py-1 text-[11.5px] rounded-xl',
+    tab: 'min-h-[28px] sm:min-h-[32px] px-2 sm:px-3 py-1 text-xs sm:text-[11.5px] rounded-lg sm:rounded-xl',
   },
   md: {
     shell: 'p-1 rounded-2xl gap-1',
@@ -283,7 +283,7 @@ export const ScrollableSegmentedStrip: React.FC<ScrollableSegmentedStripProps> =
           <span
             ref={pillRef}
             aria-hidden="true"
-            className="pointer-events-none absolute top-0 bottom-0 left-0 rounded-xl bg-white dark:bg-[#3B66F5] border border-[#3B66F5]/20 dark:border-[#6087FF]/45 shadow-[0_2px_10px_-2px_rgba(59,102,245,0.22),0_1px_2px_rgba(15,23,42,0.06)] dark:shadow-[0_4px_14px_-3px_rgba(59,102,245,0.45)] will-change-transform"
+            className="pointer-events-none absolute top-0 bottom-0 left-0 rounded-xl bg-white/95 dark:bg-gradient-to-r dark:from-cyan-500/20 dark:to-violet-500/20 border border-cyan-500/30 dark:border-cyan-400/40 shadow-[0_2px_10px_-2px_rgba(8,145,178,0.22),0_1px_2px_rgba(15,23,42,0.06)] dark:shadow-[0_0_16px_-2px_rgba(34,211,238,0.28),inset_0_1px_0_rgba(255,255,255,0.14)] will-change-transform"
             style={{ opacity: 0, width: 0, transform: 'translate3d(0px, 0, 0)' }}
           />
 
@@ -309,7 +309,7 @@ export const ScrollableSegmentedStrip: React.FC<ScrollableSegmentedStripProps> =
                 style={tabWidth ? { minWidth: tabWidth } : undefined}
                 className={`snap-start apex-squash-press relative z-10 inline-flex items-center justify-center whitespace-nowrap select-none font-medium transition-colors duration-150 ${sizeTokens.tab} ${
                   isSelected
-                    ? 'text-[#2554EB] dark:text-white font-semibold'
+                    ? 'text-cyan-700 dark:text-cyan-200 font-semibold'
                     : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100'
                 } ${item.disabled ? 'opacity-40 cursor-not-allowed' : 'cursor-pointer'}`}
               >

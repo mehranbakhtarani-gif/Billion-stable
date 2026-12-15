@@ -129,7 +129,7 @@ export const FinancialConfirmProvider: React.FC<{ children: React.ReactNode }> =
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={MODAL_BACKDROP_TRANSITION}
-            className="fixed inset-0 z-[120] flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm no-print"
+            className="fixed inset-0 z-[120] flex items-center justify-center p-4 bg-[#060911]/75 backdrop-blur-md no-print"
             role="dialog"
             aria-modal="true"
             aria-labelledby="financial-confirm-title"
@@ -144,17 +144,17 @@ export const FinancialConfirmProvider: React.FC<{ children: React.ReactNode }> =
               animate={MODAL_DIALOG_ANIMATE}
               exit={MODAL_DIALOG_EXIT}
               transition={MODAL_SPRING_TRANSITION}
-              className="w-full max-w-md rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 shadow-2xl overflow-hidden"
+              className="apex-glass-popover w-full max-w-md rounded-2xl shadow-2xl overflow-hidden"
             >
-            <div className="flex items-start justify-between gap-3 px-5 pt-5 pb-3 border-b border-slate-100 dark:border-slate-800">
+            <div className="flex items-start justify-between gap-3 px-5 pt-5 pb-3 border-b border-slate-200/75 dark:border-white/[0.08]">
               <div className="flex items-center gap-3 min-w-0">
                 <div
-                  className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${
+                  className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 border ${
                     tone === 'danger'
-                      ? 'bg-rose-100 text-rose-700 dark:bg-rose-950/60 dark:text-rose-300'
+                      ? 'bg-rose-500/15 border-rose-500/30 text-rose-600 dark:text-rose-300'
                       : tone === 'warning'
-                        ? 'bg-amber-100 text-amber-700 dark:bg-amber-950/60 dark:text-amber-300'
-                        : 'bg-teal-100 text-teal-700 dark:bg-teal-950/60 dark:text-teal-300'
+                        ? 'bg-amber-500/15 border-amber-500/30 text-amber-600 dark:text-amber-300'
+                        : 'bg-cyan-500/15 border-cyan-500/30 text-cyan-600 dark:text-cyan-300'
                   }`}
                 >
                   {tone === 'danger' ? (
@@ -171,7 +171,7 @@ export const FinancialConfirmProvider: React.FC<{ children: React.ReactNode }> =
                     {pending.options.title}
                   </h3>
                   {pending.options.irreversible && (
-                    <span className="inline-block mt-1 px-2 py-0.5 text-[10px] font-bold rounded bg-rose-100 text-rose-800 dark:bg-rose-950/70 dark:text-rose-300">
+                    <span className="apex-obsidian-badge-rose inline-block mt-1 px-2 py-0.5 text-[10px] font-bold rounded-full">
                       عملیات حسابداری برگشت‌ناپذیر
                     </span>
                   )}
@@ -180,7 +180,7 @@ export const FinancialConfirmProvider: React.FC<{ children: React.ReactNode }> =
               <button
                 type="button"
                 onClick={() => settle(false)}
-                className="p-1.5 rounded-lg text-slate-500 dark:text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+                className="p-1.5 rounded-xl text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/[0.08] transition-colors"
                 aria-label="بستن"
               >
                 <X className="w-4 h-4" />
@@ -193,7 +193,7 @@ export const FinancialConfirmProvider: React.FC<{ children: React.ReactNode }> =
               </p>
 
               {pending.options.details && pending.options.details.length > 0 && (
-                <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-950/60 divide-y divide-slate-200/70 dark:divide-slate-800/70 text-xs">
+                <div className="rounded-xl border border-slate-200/80 dark:border-white/[0.08] bg-slate-50/75 dark:bg-white/[0.03] divide-y divide-slate-200/70 dark:divide-white/[0.06] text-xs">
                   {pending.options.details.map((item, idx) => (
                     <div key={idx} className="px-3.5 py-2 flex items-center justify-between gap-3">
                       <span className="text-slate-500 dark:text-slate-400">{item.label}</span>
@@ -206,12 +206,12 @@ export const FinancialConfirmProvider: React.FC<{ children: React.ReactNode }> =
               )}
             </div>
 
-            <div className="px-5 py-3.5 bg-slate-50/70 dark:bg-slate-950/50 border-t border-slate-100 dark:border-slate-800 flex items-center justify-end gap-2.5">
+            <div className="px-5 py-3.5 bg-slate-50/70 dark:bg-white/[0.02] border-t border-slate-200/75 dark:border-white/[0.08] flex items-center justify-end gap-2.5">
               <button
                 ref={cancelBtnRef}
                 type="button"
                 onClick={() => settle(false)}
-                className="px-4 py-2 text-xs font-semibold rounded-lg border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-slate-400"
+                className="px-4 py-2 text-xs font-semibold rounded-xl border border-slate-200/90 dark:border-white/[0.1] text-slate-700 dark:text-slate-200 bg-white/80 dark:bg-white/[0.04] hover:bg-slate-100 dark:hover:bg-white/[0.08] focus:outline-none focus:ring-2 focus:ring-cyan-400/30 transition-colors"
               >
                 {pending.options.cancelLabel || 'انصراف (Esc)'}
               </button>
@@ -219,12 +219,12 @@ export const FinancialConfirmProvider: React.FC<{ children: React.ReactNode }> =
                 ref={confirmBtnRef}
                 type="button"
                 onClick={() => settle(true)}
-                className={`px-4 py-2 text-xs font-bold rounded-lg text-white shadow-sm focus:outline-none focus:ring-2 focus:ring-offset-1 ${
+                className={`px-4 py-2 text-xs font-bold rounded-xl text-white shadow-sm focus:outline-none focus:ring-2 focus:ring-offset-1 transition-all ${
                   tone === 'danger'
-                    ? 'bg-rose-600 hover:bg-rose-700 focus:ring-rose-500'
+                    ? 'bg-gradient-to-l from-rose-600 to-rose-700 hover:from-rose-500 hover:to-rose-600 focus:ring-rose-500'
                     : tone === 'warning'
-                      ? 'bg-amber-600 hover:bg-amber-700 focus:ring-amber-500'
-                      : 'bg-teal-700 hover:bg-teal-800 focus:ring-teal-500'
+                      ? 'bg-gradient-to-l from-amber-600 to-orange-600 hover:from-amber-500 hover:to-orange-500 focus:ring-amber-500'
+                      : 'apex-obsidian-cta focus:ring-cyan-400'
                 }`}
               >
                 {pending.options.confirmLabel || 'تأیید و اجرا'}

@@ -220,15 +220,16 @@ export const PartyLedgerDrawer: React.FC<PartyLedgerDrawerProps> = ({
     party ? (
       <>
         {/* Financial KPI Strip */}
-        <div className="grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x sm:divide-x-reverse divide-slate-200 dark:divide-slate-800 border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
+        <div className="grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x sm:divide-x-reverse divide-slate-200/75 dark:divide-white/[0.08] border-b border-slate-200/80 dark:border-white/[0.08] bg-white/60 dark:bg-white/[0.02]">
           {/* Current Balance */}
           <div className="px-4 py-3">
             <div className="text-[11px] font-medium text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
-              <Scale className="w-3.5 h-3.5 text-slate-400" />
+              <Scale className="w-3.5 h-3.5 text-cyan-500 dark:text-cyan-400" />
               <span>مانده فعلی حساب</span>
             </div>
             <div className="mt-1 flex items-baseline gap-1.5">
               <span
+                data-sensitive-money="true"
                 className={`text-base font-extrabold font-code tabular-nums ${
                   currentBalance > 0
                     ? 'text-amber-700 dark:text-amber-400'
@@ -310,7 +311,7 @@ export const PartyLedgerDrawer: React.FC<PartyLedgerDrawerProps> = ({
         </div>
 
         {/* Sub-tabs Bar */}
-        <div className="px-4 py-2.5 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 min-w-0 max-w-full bg-slate-50/40 dark:bg-slate-950/30">
+        <div className="px-4 py-2.5 border-b border-slate-200/80 dark:border-white/[0.08] flex flex-wrap items-center justify-between gap-2 min-w-0 max-w-full bg-slate-50/60 dark:bg-white/[0.02]">
           <ScrollableSegmentedStrip
             size="sm"
             tabWidth="165px"
@@ -364,7 +365,7 @@ export const PartyLedgerDrawer: React.FC<PartyLedgerDrawerProps> = ({
                 <button
                   type="button"
                   onClick={handleExportLedger}
-                  className="inline-flex items-center gap-1 px-2 py-1 rounded-md border border-slate-200 dark:border-slate-700 text-[11px] font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 whitespace-nowrap"
+                  className="inline-flex items-center gap-1 px-2 py-1 rounded-md border border-slate-200 dark:border-white/[0.11] text-[11px] font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/[0.07] whitespace-nowrap"
                 >
                   <Download className="w-3 h-3" />
                   <span>اکسل</span>
@@ -387,24 +388,24 @@ export const PartyLedgerDrawer: React.FC<PartyLedgerDrawerProps> = ({
                 هنوز گردش مالی قطعی برای این طرف‌حساب در سال مالی جاری ثبت نشده است.
               </div>
             ) : (
-              <div className="border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden">
+              <div className="apex-bento-glass rounded-2xl overflow-hidden">
                 <div className="overflow-x-auto">
                   <table className="w-full text-xs text-right">
-                    <thead className="bg-slate-50 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 border-b border-slate-200 dark:border-slate-700">
+                    <thead className="sticky top-0 z-10 bg-slate-50/90 dark:bg-[#0D1526]/95 backdrop-blur-md text-slate-600 dark:text-slate-300 border-b border-slate-200/80 dark:border-white/[0.08]">
                       <tr>
-                        <th className="py-2 px-2.5 font-bold whitespace-nowrap">تاریخ</th>
-                        <th className="py-2 px-2 font-bold whitespace-nowrap">سند</th>
-                        <th className="py-2 px-2.5 font-bold">شرح آرتیکل</th>
-                        <th className="py-2 px-2.5 font-bold text-left whitespace-nowrap">بدهکار</th>
-                        <th className="py-2 px-2.5 font-bold text-left whitespace-nowrap">بستانکار</th>
-                        <th className="py-2 px-2.5 font-bold text-left whitespace-nowrap">مانده</th>
+                        <th className="py-2.5 px-2.5 font-bold whitespace-nowrap">تاریخ</th>
+                        <th className="py-2.5 px-2 font-bold whitespace-nowrap">سند</th>
+                        <th className="py-2.5 px-2.5 font-bold">شرح آرتیکل</th>
+                        <th className="py-2.5 px-2.5 font-bold text-left whitespace-nowrap">بدهکار</th>
+                        <th className="py-2.5 px-2.5 font-bold text-left whitespace-nowrap">بستانکار</th>
+                        <th className="py-2.5 px-2.5 font-bold text-left whitespace-nowrap">مانده</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+                    <tbody className="divide-y divide-slate-100/80 dark:divide-white/[0.05]">
                       {ledgerEntries.map((row, idx) => (
                         <tr
                           key={`${row.voucherId}-${idx}`}
-                          className="hover:bg-slate-50/80 dark:hover:bg-slate-800/40 transition-colors"
+                          className="hover:bg-slate-50/80 dark:hover:bg-cyan-400/[0.05] transition-colors"
                         >
                           <td className="py-2 px-2.5 font-code tabular-nums text-slate-600 dark:text-slate-300 whitespace-nowrap">
                             {toPersianDigits(row.date)}
@@ -444,18 +445,18 @@ export const PartyLedgerDrawer: React.FC<PartyLedgerDrawerProps> = ({
                         </tr>
                       ))}
                     </tbody>
-                    <tfoot className="bg-slate-50 dark:bg-slate-800/90 border-t border-slate-200 dark:border-slate-700 font-bold">
+                    <tfoot className="bg-slate-50/85 dark:bg-white/[0.03] border-t border-slate-200/80 dark:border-white/[0.08] font-bold">
                       <tr>
-                        <td colSpan={3} className="py-2 px-2.5 text-slate-700 dark:text-slate-200">
+                        <td colSpan={3} className="py-2.5 px-2.5 text-slate-700 dark:text-slate-200">
                           جمع گردش ({toPersianDigits(ledgerEntries.length)} ردیف)
                         </td>
-                        <td className="py-2 px-2.5 text-left font-code tabular-nums text-slate-900 dark:text-slate-100 whitespace-nowrap">
+                        <td data-sensitive-money="true" className="py-2.5 px-2.5 text-left font-code tabular-nums text-slate-900 dark:text-slate-100 whitespace-nowrap">
                           {formatMoney(ledgerTotals.debit, unit, false)}
                         </td>
-                        <td className="py-2 px-2.5 text-left font-code tabular-nums text-slate-900 dark:text-slate-100 whitespace-nowrap">
+                        <td data-sensitive-money="true" className="py-2.5 px-2.5 text-left font-code tabular-nums text-slate-900 dark:text-slate-100 whitespace-nowrap">
                           {formatMoney(ledgerTotals.credit, unit, false)}
                         </td>
-                        <td className="py-2 px-2.5 text-left font-code tabular-nums text-emerald-700 dark:text-emerald-400 whitespace-nowrap">
+                        <td data-sensitive-money="true" className="py-2.5 px-2.5 text-left font-code tabular-nums text-emerald-700 dark:text-emerald-400 whitespace-nowrap">
                           {formatMoney(
                             Math.abs(ledgerTotals.debit - ledgerTotals.credit),
                             unit,
@@ -485,18 +486,18 @@ export const PartyLedgerDrawer: React.FC<PartyLedgerDrawerProps> = ({
                 سابقه خرید یا فروشی با این طرف‌حساب ثبت نشده است.
               </div>
             ) : (
-              <div className="border border-slate-200 dark:border-slate-800 rounded-xl overflow-x-auto">
+              <div className="apex-bento-glass rounded-2xl overflow-x-auto">
                 <table className="w-full text-xs text-right">
-                  <thead className="bg-slate-50 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 border-b border-slate-200 dark:border-slate-700">
+                  <thead className="sticky top-0 z-10 bg-slate-50/90 dark:bg-[#0D1526]/95 backdrop-blur-md text-slate-600 dark:text-slate-300 border-b border-slate-200/80 dark:border-white/[0.08]">
                     <tr>
-                      <th className="py-2 px-3 font-bold">کالا / کد</th>
-                      <th className="py-2 px-2.5 font-bold whitespace-nowrap">نوع</th>
-                      <th className="py-2 px-2.5 font-bold whitespace-nowrap">آخرین فاکتور</th>
-                      <th className="py-2 px-2.5 font-bold text-left whitespace-nowrap">مقدار</th>
-                      <th className="py-2 px-3 font-bold text-left whitespace-nowrap">آخرین نرخ واحد</th>
+                      <th className="py-2.5 px-3 font-bold">کالا / کد</th>
+                      <th className="py-2.5 px-2.5 font-bold whitespace-nowrap">نوع</th>
+                      <th className="py-2.5 px-2.5 font-bold whitespace-nowrap">آخرین فاکتور</th>
+                      <th className="py-2.5 px-2.5 font-bold text-left whitespace-nowrap">مقدار</th>
+                      <th className="py-2.5 px-3 font-bold text-left whitespace-nowrap">آخرین نرخ واحد</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+                  <tbody className="divide-y divide-slate-100/80 dark:divide-white/[0.05]">
                     {lastProductPrices.map((row) => {
                       const delta =
                         row.prevUnitPrice && row.prevUnitPrice > 0
@@ -505,7 +506,7 @@ export const PartyLedgerDrawer: React.FC<PartyLedgerDrawerProps> = ({
                       return (
                         <tr
                           key={row.key}
-                          className="hover:bg-slate-50/80 dark:hover:bg-slate-800/40 transition-colors"
+                          className="hover:bg-slate-50/80 dark:hover:bg-cyan-400/[0.05] transition-colors"
                         >
                           <td className="py-2.5 px-3">
                             <div className="font-semibold text-slate-900 dark:text-slate-100">
@@ -583,22 +584,22 @@ export const PartyLedgerDrawer: React.FC<PartyLedgerDrawerProps> = ({
                 {partyCheques.map((ch) => (
                   <div
                     key={ch.id}
-                    className="p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/30 flex items-center justify-between gap-3"
+                    className="apex-bento-glass p-3.5 rounded-2xl flex items-center justify-between gap-3"
                   >
                     <div className="min-w-0">
-                      <div className="flex items-center gap-2 text-xs font-bold text-slate-900 dark:text-slate-100">
+                      <div className="flex flex-wrap items-center gap-2 text-xs font-bold text-slate-900 dark:text-slate-100">
                         <span
-                          className={
+                          className={`px-2 py-0.5 rounded-full text-[10.5px] font-semibold ${
                             ch.direction === 'receivable'
-                              ? 'text-emerald-700 dark:text-emerald-400'
-                              : 'text-amber-700 dark:text-amber-400'
-                          }
+                              ? 'apex-obsidian-badge-emerald'
+                              : 'apex-obsidian-badge-amber'
+                          }`}
                         >
                           {ch.direction === 'receivable' ? 'دریافتی' : 'پرداختی'}
                         </span>
-                        <span className="text-slate-300 dark:text-slate-700">|</span>
+                        <span className="text-slate-300 dark:text-white/15">|</span>
                         <span>{ch.bankName}</span>
-                        <span className="text-slate-300 dark:text-slate-700">|</span>
+                        <span className="text-slate-300 dark:text-white/15">|</span>
                         <span className="font-code tabular-nums text-slate-500 dark:text-slate-400">
                           سررسید {toPersianDigits(ch.dueDate)}
                         </span>
@@ -608,16 +609,16 @@ export const PartyLedgerDrawer: React.FC<PartyLedgerDrawerProps> = ({
                       </div>
                     </div>
                     <div className="text-left shrink-0">
-                      <div className="text-sm font-extrabold font-code tabular-nums text-slate-900 dark:text-slate-100">
+                      <div data-sensitive-money="true" className="text-sm font-extrabold font-code tabular-nums text-slate-900 dark:text-slate-100">
                         {formatMoney(ch.amount, unit)}
                       </div>
                       <div
-                        className={`text-[11px] font-semibold ${
+                        className={`mt-1 inline-block px-2 py-0.5 rounded-full text-[10px] font-semibold ${
                           ch.status === 'bounced'
-                            ? 'text-rose-600 dark:text-rose-400'
+                            ? 'apex-obsidian-badge-rose'
                             : ch.status === 'cleared'
-                              ? 'text-emerald-600 dark:text-emerald-400'
-                              : 'text-slate-500 dark:text-slate-400'
+                              ? 'apex-obsidian-badge-emerald'
+                              : 'apex-obsidian-badge-cyan'
                         }`}
                       >
                         {CHEQUE_STATUS_LABELS[ch.status] || ch.status}
@@ -648,7 +649,7 @@ export const PartyLedgerDrawer: React.FC<PartyLedgerDrawerProps> = ({
       >
         {party && (
           <div dir="rtl" className="flex flex-col h-full min-h-0 text-right">
-            <div className="px-4 py-2 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-2 bg-slate-50/70 dark:bg-slate-950/50 text-xs">
+            <div className="px-4 py-2 border-b border-slate-200 dark:border-white/[0.08] flex items-center justify-between gap-2 bg-slate-50/70 dark:bg-white/[0.03] text-xs">
               <div className="flex flex-wrap items-center gap-2 text-slate-500 dark:text-slate-400 min-w-0">
                 <span className="font-code tabular-nums">کد {toPersianDigits(party.code)}</span>
                 <span>·</span>
@@ -671,7 +672,7 @@ export const PartyLedgerDrawer: React.FC<PartyLedgerDrawerProps> = ({
                     onClose();
                     onOpenFullReport(id);
                   }}
-                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-700 text-[11px] font-semibold text-slate-700 dark:text-slate-200 whitespace-nowrap shrink-0"
+                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-slate-200 dark:border-white/[0.11] text-[11px] font-semibold text-slate-700 dark:text-slate-200 whitespace-nowrap shrink-0"
                 >
                   <ExternalLink className="w-3 h-3" />
                   <span>گزارش کامل</span>
@@ -695,7 +696,7 @@ export const PartyLedgerDrawer: React.FC<PartyLedgerDrawerProps> = ({
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.16 }}
-          className="fixed inset-0 z-[80] flex justify-end bg-slate-950/45 backdrop-blur-[2px]"
+          className="fixed inset-0 z-[80] flex justify-end bg-[#04070E]/75 backdrop-blur-md"
           onClick={onClose}
         >
           <motion.aside
@@ -708,18 +709,18 @@ export const PartyLedgerDrawer: React.FC<PartyLedgerDrawerProps> = ({
             exit={{ x: '-100%' }}
             transition={{ type: 'spring', stiffness: 420, damping: 38, mass: 0.8 }}
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-2xl h-full bg-white dark:bg-slate-900 border-l border-slate-200 dark:border-slate-800 shadow-2xl flex flex-col overflow-hidden"
+            className="apex-glass-popover w-full max-w-2xl h-full border-r border-slate-200/80 dark:border-white/[0.1] shadow-2xl flex flex-col overflow-hidden"
             dir="rtl"
           >
             {/* Header */}
-            <div className="px-5 py-4 border-b border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-950/60 flex items-start justify-between gap-3">
+            <div className="px-5 py-4 border-b border-slate-200/80 dark:border-white/[0.08] bg-slate-50/80 dark:bg-white/[0.025] flex items-start justify-between gap-3">
               <div className="min-w-0">
                 <div className="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
-                  <BookOpen className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" />
+                  <BookOpen className="w-3.5 h-3.5 text-cyan-600 dark:text-cyan-400 shrink-0" />
                   <span>کارت حساب تفصیلی</span>
-                  <span className="text-slate-300 dark:text-slate-700">|</span>
+                  <span className="text-slate-300 dark:text-white/15">|</span>
                   <span className="font-code tabular-nums">کد {toPersianDigits(party.code)}</span>
-                  <span className="text-slate-300 dark:text-slate-700">|</span>
+                  <span className="text-slate-300 dark:text-white/15">|</span>
                   <span>{PARTY_TYPE_LABELS[party.partyType]}</span>
                 </div>
                 <h2 className="mt-1 text-lg font-extrabold text-slate-900 dark:text-slate-50 truncate">
@@ -749,7 +750,7 @@ export const PartyLedgerDrawer: React.FC<PartyLedgerDrawerProps> = ({
                       onClose();
                       onOpenFullReport(id);
                     }}
-                    className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors whitespace-nowrap"
+                    className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border border-slate-200/80 dark:border-white/[0.1] bg-white/75 dark:bg-white/[0.04] text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/[0.09] transition-colors whitespace-nowrap cursor-pointer"
                   >
                     <ExternalLink className="w-3.5 h-3.5" />
                     <span>گزارش کامل</span>
@@ -759,7 +760,7 @@ export const PartyLedgerDrawer: React.FC<PartyLedgerDrawerProps> = ({
                   type="button"
                   onClick={onClose}
                   aria-label="بستن کارت حساب"
-                  className="p-2 min-w-[36px] min-h-[36px] inline-flex items-center justify-center rounded-lg text-slate-500 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-200/70 dark:hover:bg-slate-800 transition-colors"
+                  className="p-2 min-w-[36px] min-h-[36px] inline-flex items-center justify-center rounded-xl text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200/70 dark:hover:bg-white/[0.08] transition-colors cursor-pointer"
                 >
                   <X className="w-4 h-4" />
                 </button>

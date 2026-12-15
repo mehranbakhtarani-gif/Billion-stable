@@ -834,7 +834,7 @@ export const DashboardActionSearch: React.FC<{
     <section
       ref={containerRef}
       aria-label="جستجوی فازی عملکردهای نرم‌افزار در داشبورد"
-      className="relative bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 sm:p-5"
+      className="relative apex-bento-glass rounded-xl p-4 sm:p-5"
     >
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-2 mb-3">
         <div>
@@ -864,7 +864,7 @@ export const DashboardActionSearch: React.FC<{
           }}
           onKeyDown={handleKeyDown}
           placeholder="جستجوی فازی عملکردها... (مثلاً: فاکتور ارزی، راسگیری چک، نرخ دلار، کاردکس نخ، ماده ۱۶۹، انبارگردانی، F2)"
-          className="w-full h-14 pr-12 pl-24 text-base sm:text-lg font-medium bg-slate-50 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-700 rounded-xl text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-teal-600/30 focus:border-teal-600 dark:focus:border-teal-500 transition-colors"
+          className="w-full h-14 pr-12 pl-24 text-base sm:text-lg font-medium bg-slate-50 dark:bg-white/[0.03] border border-slate-200 dark:border-white/[0.11] rounded-xl text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-teal-600/30 focus:border-teal-600 dark:focus:border-teal-500 transition-colors"
         />
         <div className="absolute left-2.5 top-1/2 -translate-y-1/2 flex items-center gap-1.5">
           {query && (
@@ -875,7 +875,7 @@ export const DashboardActionSearch: React.FC<{
                 inputRef.current?.focus();
               }}
               aria-label="پاک کردن جستجو"
-              className="p-1 rounded-md text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-200/60 dark:hover:bg-slate-800 transition-colors"
+              className="p-1 rounded-md text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-200/60 dark:hover:bg-white/[0.07] transition-colors"
             >
               <X className="w-3.5 h-3.5" />
             </button>
@@ -938,7 +938,7 @@ export const DashboardActionSearch: React.FC<{
               className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 ${
                 active
                   ? 'bg-teal-700 text-white'
-                  : 'bg-slate-100/80 dark:bg-slate-800/70 text-slate-600 dark:text-slate-300 hover:bg-slate-200/70 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white'
+                  : 'bg-slate-100/80 dark:bg-white/[0.05] text-slate-600 dark:text-slate-300 hover:bg-slate-200/70 dark:hover:bg-white/[0.07] hover:text-slate-900 dark:hover:text-white'
               }`}
             >
               {tab.label}
@@ -949,7 +949,7 @@ export const DashboardActionSearch: React.FC<{
 
       {/* Quick Recent / Frequent Strip when Dropdown is Closed */}
       {!isOpen && !normQuery && (
-        <div className="mt-3 pt-3 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs">
+        <div className="mt-3 pt-3 border-t border-slate-100 dark:border-white/[0.08] flex flex-wrap items-center gap-x-4 gap-y-2 text-xs">
           <span className="text-slate-500 dark:text-slate-500 shrink-0">
             {recentIds.length > 0 ? 'پرکاربرد و اخیر:' : 'دسترسی فوری:'}
           </span>
@@ -973,8 +973,8 @@ export const DashboardActionSearch: React.FC<{
 
       {/* Live Fuzzy Results Panel */}
       {isOpen && (
-        <div className="mt-3 border border-slate-200 dark:border-slate-800 rounded-lg bg-white dark:bg-slate-950 overflow-hidden">
-          <div className="px-3.5 py-2 bg-slate-50/90 dark:bg-slate-900/80 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400">
+        <div className="mt-3 border border-slate-200 dark:border-white/[0.08] rounded-lg bg-white dark:bg-white/[0.035] overflow-hidden">
+          <div className="px-3.5 py-2 bg-slate-50/90 dark:bg-[#0F1626]/80 border-b border-slate-200 dark:border-white/[0.08] flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400">
             <span>
               {normQuery
                 ? `${toPersianDigits(rankedActions.length)} عملکرد مطابق «${query.trim()}»`
@@ -994,7 +994,7 @@ export const DashboardActionSearch: React.FC<{
               عملکردی مطابق «{query}» در این دسته یافت نشد. می‌توانید دسته «همه عملکردها» را انتخاب کنید.
             </div>
           ) : (
-            <div className="max-h-80 overflow-y-auto divide-y divide-slate-100 dark:divide-slate-800/80">
+            <div className="max-h-80 overflow-y-auto divide-y divide-slate-100 dark:divide-white/[0.06]">
               {displayedResults.map(({ item, isFuzzy }, idx) => {
                 const Icon = item.icon;
                 const isSelected = idx === activeIndex;
@@ -1007,7 +1007,7 @@ export const DashboardActionSearch: React.FC<{
                     className={`w-full px-3.5 py-2.5 flex items-center justify-between gap-3 text-right transition-colors ${
                       isSelected
                         ? 'bg-teal-50/90 dark:bg-teal-950/50'
-                        : 'hover:bg-slate-50 dark:hover:bg-slate-900/60'
+                        : 'hover:bg-slate-50 dark:hover:bg-white/[0.05]'
                     }`}
                   >
                     <div className="flex items-start gap-2.5 min-w-0">

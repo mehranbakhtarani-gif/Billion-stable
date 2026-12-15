@@ -200,10 +200,16 @@ export const DashboardChequeAlerts: React.FC<DashboardChequeAlertsProps> = ({ on
     return (
       <section
         aria-label="وضعیت هشدار هوشمند چک‌ها"
-        className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl px-5 py-4 flex flex-col md:flex-row md:items-center justify-between gap-4"
+        className="apex-bento-glass relative rounded-2xl px-5 py-4 flex flex-col md:flex-row md:items-center justify-between gap-4 overflow-hidden"
       >
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-10 top-0 h-px bg-gradient-to-r from-transparent via-emerald-400/50 to-transparent"
+        />
         <div className="flex items-start sm:items-center gap-3 min-w-0">
-          <CheckCircle2 className="w-5 h-5 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5 sm:mt-0" />
+          <div className="w-9 h-9 rounded-xl bg-emerald-500/12 border border-emerald-400/25 text-emerald-600 dark:text-emerald-300 flex items-center justify-center shrink-0">
+            <CheckCircle2 className="w-5 h-5" />
+          </div>
           <div className="min-w-0">
             <h2 className="text-sm font-bold text-slate-900 dark:text-white">
               هشدار هوشمند سررسید چک‌ها: بدون مورد ضروری در {toPersianDigits(summary.leadDays)} روز آینده
@@ -231,15 +237,15 @@ export const DashboardChequeAlerts: React.FC<DashboardChequeAlertsProps> = ({ on
         </div>
 
         <div className="flex flex-wrap items-center gap-2 shrink-0">
-          <div className="flex items-center gap-1 p-0.5 bg-slate-100 dark:bg-slate-800 rounded-lg">
+          <div className="flex items-center gap-1 p-1 bg-slate-100/80 dark:bg-white/[0.04] border border-slate-200/70 dark:border-white/[0.08] rounded-xl">
             {LEAD_DAY_OPTIONS.map((d) => (
               <button
                 key={d}
                 type="button"
                 onClick={() => setLeadDays(d)}
-                className={`px-2.5 py-1 text-[11px] font-medium rounded-md transition-colors whitespace-nowrap ${
+                className={`px-2.5 py-1 text-[11px] font-semibold rounded-lg transition-colors whitespace-nowrap cursor-pointer ${
                   prefs.leadDays === d
-                    ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-sm'
+                    ? 'bg-white dark:bg-cyan-400/20 text-cyan-700 dark:text-cyan-200 border border-cyan-500/30 shadow-xs'
                     : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
                 }`}
               >
@@ -250,7 +256,7 @@ export const DashboardChequeAlerts: React.FC<DashboardChequeAlertsProps> = ({ on
           <button
             type="button"
             onClick={() => onNavigate('treasury', 'new-cheque', 'tr-cheques')}
-            className="px-3 py-1.5 text-xs font-medium text-teal-700 dark:text-teal-400 hover:bg-teal-50 dark:hover:bg-teal-950/40 rounded-lg transition-colors whitespace-nowrap"
+            className="px-3 py-1.5 text-xs font-semibold text-cyan-700 dark:text-cyan-300 border border-cyan-500/30 bg-cyan-500/10 hover:bg-cyan-500/20 rounded-xl transition-colors whitespace-nowrap cursor-pointer"
           >
             ثبت چک جدید
           </button>
@@ -262,26 +268,32 @@ export const DashboardChequeAlerts: React.FC<DashboardChequeAlertsProps> = ({ on
   return (
     <section
       aria-label="مرکز هشدار هوشمند چک‌های دریافتی و پرداختی"
-      className={`bg-white dark:bg-slate-900 border rounded-xl overflow-hidden ${
+      className={`apex-bento-glass relative rounded-2xl overflow-hidden ${
         hasCritical
-          ? 'border-rose-300 dark:border-rose-900/70'
-          : 'border-amber-300 dark:border-amber-900/70'
+          ? 'border-rose-400/35 dark:border-rose-400/30'
+          : 'border-amber-400/35 dark:border-amber-400/30'
       }`}
     >
+      <span
+        aria-hidden="true"
+        className={`pointer-events-none absolute inset-x-10 top-0 h-px bg-gradient-to-r from-transparent ${
+          hasCritical ? 'via-rose-400/65' : 'via-amber-400/65'
+        } to-transparent`}
+      />
       {/* Top Alert Header & Filter Controls */}
       <div
         className={`px-5 py-4 border-b flex flex-col lg:flex-row lg:items-center justify-between gap-4 ${
           hasCritical
-            ? 'bg-rose-50/60 dark:bg-rose-950/25 border-rose-200/80 dark:border-rose-900/60'
-            : 'bg-amber-50/60 dark:bg-amber-950/20 border-amber-200/80 dark:border-amber-900/50'
+            ? 'bg-rose-50/50 dark:bg-rose-500/[0.08] border-rose-200/70 dark:border-rose-400/20'
+            : 'bg-amber-50/50 dark:bg-amber-500/[0.07] border-amber-200/70 dark:border-amber-400/20'
         }`}
       >
         <div className="flex items-start gap-3 min-w-0">
           <div
-            className={`w-9 h-9 rounded-lg flex items-center justify-center shrink-0 ${
+            className={`w-9 h-9 rounded-xl border flex items-center justify-center shrink-0 ${
               hasCritical
-                ? 'bg-rose-100 dark:bg-rose-900/50 text-rose-700 dark:text-rose-300'
-                : 'bg-amber-100 dark:bg-amber-900/50 text-amber-800 dark:text-amber-300'
+                ? 'bg-rose-500/12 border-rose-400/30 text-rose-700 dark:text-rose-300'
+                : 'bg-amber-500/12 border-amber-400/30 text-amber-800 dark:text-amber-300'
             }`}
           >
             <BellRing className="w-4 h-4" />
@@ -297,7 +309,7 @@ export const DashboardChequeAlerts: React.FC<DashboardChequeAlertsProps> = ({ on
               {summary.overdueCount > 0 && (
                 <>
                   <span aria-hidden="true">·</span>
-                  <span className="font-semibold text-rose-700 dark:text-rose-400">
+                  <span className="font-semibold text-rose-700 dark:text-rose-300">
                     {toPersianDigits(summary.overdueCount)} معوق
                   </span>
                 </>
@@ -305,7 +317,7 @@ export const DashboardChequeAlerts: React.FC<DashboardChequeAlertsProps> = ({ on
               {summary.dueTodayCount > 0 && (
                 <>
                   <span aria-hidden="true">·</span>
-                  <span className="font-semibold text-rose-700 dark:text-rose-400">
+                  <span className="font-semibold text-rose-700 dark:text-rose-300">
                     {toPersianDigits(summary.dueTodayCount)} سررسید امروز
                   </span>
                 </>
@@ -313,7 +325,7 @@ export const DashboardChequeAlerts: React.FC<DashboardChequeAlertsProps> = ({ on
               {summary.bouncedCount > 0 && (
                 <>
                   <span aria-hidden="true">·</span>
-                  <span className="font-semibold text-rose-700 dark:text-rose-400">
+                  <span className="font-semibold text-rose-700 dark:text-rose-300">
                     {toPersianDigits(summary.bouncedCount)} برگشتی
                   </span>
                 </>
@@ -327,7 +339,7 @@ export const DashboardChequeAlerts: React.FC<DashboardChequeAlertsProps> = ({ on
           <div
             role="group"
             aria-label="فیلتر نوع چک"
-            className="flex items-center gap-1 p-1 bg-white/90 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 rounded-lg"
+            className="flex items-center gap-1 p-1 bg-white/80 dark:bg-white/[0.04] border border-slate-200/80 dark:border-white/[0.08] rounded-xl"
           >
             {[
               { id: 'all', label: `همه (${toPersianDigits(summary.urgentAlerts.length)})` },
@@ -348,9 +360,9 @@ export const DashboardChequeAlerts: React.FC<DashboardChequeAlertsProps> = ({ on
                 key={item.id}
                 type="button"
                 onClick={() => setDirFilter(item.id as 'all' | ChequeDirection)}
-                className={`px-2.5 py-1 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 ${
+                className={`px-2.5 py-1 text-xs font-semibold rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                   dirFilter === item.id
-                    ? 'bg-slate-900 dark:bg-teal-700 text-white'
+                    ? 'bg-cyan-500/18 dark:bg-cyan-400/20 text-cyan-800 dark:text-cyan-200 border border-cyan-500/35'
                     : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
                 }`}
               >
@@ -362,16 +374,16 @@ export const DashboardChequeAlerts: React.FC<DashboardChequeAlertsProps> = ({ on
           <div
             role="group"
             aria-label="بازه روز هشدار"
-            className="flex items-center gap-1 p-1 bg-white/90 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 rounded-lg"
+            className="flex items-center gap-1 p-1 bg-white/80 dark:bg-white/[0.04] border border-slate-200/80 dark:border-white/[0.08] rounded-xl"
           >
             {LEAD_DAY_OPTIONS.map((days) => (
               <button
                 key={days}
                 type="button"
                 onClick={() => setLeadDays(days)}
-                className={`px-2.5 py-1 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 ${
+                className={`px-2.5 py-1 text-xs font-semibold rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                   prefs.leadDays === days
-                    ? 'bg-teal-700 text-white'
+                    ? 'bg-cyan-500/18 dark:bg-cyan-400/20 text-cyan-800 dark:text-cyan-200 border border-cyan-500/35'
                     : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
                 }`}
               >
@@ -390,7 +402,7 @@ export const DashboardChequeAlerts: React.FC<DashboardChequeAlertsProps> = ({ on
                   ? 'ارسال فوری یادآوری بومی چک‌های ضروری به سیستم‌عامل'
                   : 'فعال‌سازی اعلان بومی یادآوری سررسید چک (Notifications API)'
               }
-              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-semibold rounded-lg border border-indigo-200 dark:border-indigo-800/70 bg-indigo-50/90 dark:bg-indigo-950/50 text-indigo-700 dark:text-indigo-300 hover:bg-indigo-100 dark:hover:bg-indigo-900/50 transition-colors cursor-pointer disabled:opacity-50 whitespace-nowrap"
+              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-semibold rounded-xl border border-violet-400/30 bg-violet-500/10 text-violet-700 dark:text-violet-300 hover:bg-violet-500/20 transition-colors cursor-pointer disabled:opacity-50 whitespace-nowrap"
             >
               {notifPerm === 'granted' ? (
                 <>
@@ -409,13 +421,16 @@ export const DashboardChequeAlerts: React.FC<DashboardChequeAlertsProps> = ({ on
       </div>
 
       {/* Smart Liquidity & Cashflow Impact Strip */}
-      <div className="px-5 py-3 bg-slate-50/70 dark:bg-slate-950/40 border-b border-slate-200 dark:border-slate-800 grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+      <div className="px-5 py-3 bg-slate-50/60 dark:bg-white/[0.025] border-b border-slate-200/70 dark:border-white/[0.07] grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
         <div className="flex items-center justify-between md:justify-start gap-3">
           <span className="inline-flex items-center gap-1.5 text-slate-500 dark:text-slate-400">
             <ArrowDownLeft className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" />
             <span>جمع دریافتی ضروری:</span>
           </span>
-          <span className="font-code tabular-nums font-bold text-emerald-700 dark:text-emerald-400">
+          <span
+            data-sensitive-money="true"
+            className="font-code tabular-nums font-bold text-emerald-700 dark:text-emerald-300"
+          >
             {formatCompactMoney(summary.urgentReceivableAmount, unit)}
           </span>
         </div>
@@ -425,33 +440,36 @@ export const DashboardChequeAlerts: React.FC<DashboardChequeAlertsProps> = ({ on
             <ArrowUpRight className="w-3.5 h-3.5 text-rose-600 dark:text-rose-400 shrink-0" />
             <span>جمع پرداختی ضروری:</span>
           </span>
-          <span className="font-code tabular-nums font-bold text-rose-700 dark:text-rose-400">
+          <span
+            data-sensitive-money="true"
+            className="font-code tabular-nums font-bold text-rose-700 dark:text-rose-300"
+          >
             {formatCompactMoney(summary.urgentPayableAmount, unit)}
           </span>
         </div>
 
         <div className="flex items-center justify-between md:justify-end gap-2">
           {summary.bankShortfallForPayables > 0 ? (
-            <div className="flex items-center gap-2 text-rose-700 dark:text-rose-400 font-semibold">
+            <div className="flex items-center gap-2 text-rose-700 dark:text-rose-300 font-semibold">
               <ShieldAlert className="w-4 h-4 shrink-0" />
               <span>
                 کسری بانکی پرداختی‌ها:{' '}
-                <span className="font-code tabular-nums">
+                <span className="font-code tabular-nums" data-sensitive-money="true">
                   {formatCompactMoney(summary.bankShortfallForPayables, unit)}
                 </span>
               </span>
               <button
                 type="button"
                 onClick={() => onNavigate('treasury', 'transfer', 'tr-transfer')}
-                className="underline hover:text-rose-900 dark:hover:text-rose-300 whitespace-nowrap"
+                className="underline hover:text-rose-900 dark:hover:text-rose-200 whitespace-nowrap cursor-pointer"
               >
                 انتقال وجه
               </button>
             </div>
           ) : summary.urgentPayableAmount > 0 ? (
-            <div className="flex items-center gap-1.5 text-emerald-700 dark:text-emerald-400 font-medium">
+            <div className="flex items-center gap-1.5 text-emerald-700 dark:text-emerald-300 font-medium">
               <ShieldCheck className="w-4 h-4 shrink-0" />
-              <span>
+              <span data-sensitive-money="true">
                 پوشش بانکی کافی ({formatCompactMoney(summary.totalBankBalance, unit)} موجودی بانک‌ها)
               </span>
             </div>
@@ -460,7 +478,10 @@ export const DashboardChequeAlerts: React.FC<DashboardChequeAlertsProps> = ({ on
               <Landmark className="w-3.5 h-3.5 shrink-0" />
               <span>
                 موجودی بانک‌ها:{' '}
-                <strong className="font-code tabular-nums text-slate-900 dark:text-white">
+                <strong
+                  data-sensitive-money="true"
+                  className="font-code tabular-nums text-slate-900 dark:text-white"
+                >
                   {formatCompactMoney(summary.totalBankBalance, unit)}
                 </strong>
               </span>
@@ -480,7 +501,7 @@ export const DashboardChequeAlerts: React.FC<DashboardChequeAlertsProps> = ({ on
               <button
                 type="button"
                 onClick={restoreAllSnoozed}
-                className="inline-flex items-center gap-1.5 font-semibold text-teal-700 dark:text-teal-400 hover:underline"
+                className="inline-flex items-center gap-1.5 font-semibold text-cyan-700 dark:text-cyan-300 hover:underline cursor-pointer"
               >
                 <RotateCcw className="w-3.5 h-3.5" />
                 <span>نمایش مجدد اعلان‌ها</span>
@@ -491,7 +512,7 @@ export const DashboardChequeAlerts: React.FC<DashboardChequeAlertsProps> = ({ on
           )}
         </div>
       ) : (
-        <div className="divide-y divide-slate-100 dark:divide-slate-800">
+        <div className="divide-y divide-slate-200/60 dark:divide-white/[0.06]">
           {visibleAlerts.map((alert) => {
             const ch = alert.cheque;
             const isReceivable = ch.direction === 'receivable';
@@ -500,26 +521,24 @@ export const DashboardChequeAlerts: React.FC<DashboardChequeAlertsProps> = ({ on
             return (
               <div
                 key={ch.id}
-                className="px-5 py-3.5 hover:bg-slate-50/70 dark:hover:bg-slate-800/30 transition-colors"
+                className="px-5 py-3.5 hover:bg-slate-100/50 dark:hover:bg-white/[0.03] transition-colors"
               >
                 <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-3">
                   {/* Left/Primary Details */}
                   <div className="min-w-0 space-y-1">
                     <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
                       {renderSeverityIndicator(alert)}
-                      <span className="text-slate-300 dark:text-slate-700" aria-hidden="true">
+                      <span className="text-slate-300 dark:text-white/15" aria-hidden="true">
                         ·
                       </span>
                       <span
-                        className={`text-xs font-bold whitespace-nowrap ${
-                          isReceivable
-                            ? 'text-emerald-700 dark:text-emerald-400'
-                            : 'text-rose-700 dark:text-rose-400'
-                        }`}
+                        className={
+                          isReceivable ? 'apex-obsidian-badge-emerald' : 'apex-obsidian-badge-rose'
+                        }
                       >
                         {isReceivable ? 'چک دریافتی' : 'چک پرداختی'}
                       </span>
-                      <span className="text-slate-300 dark:text-slate-700" aria-hidden="true">
+                      <span className="text-slate-300 dark:text-white/15" aria-hidden="true">
                         ·
                       </span>
                       <span className="text-sm font-semibold text-slate-900 dark:text-white truncate">
@@ -554,7 +573,7 @@ export const DashboardChequeAlerts: React.FC<DashboardChequeAlertsProps> = ({ on
                     <p
                       className={`text-xs ${
                         alert.bankSufficient === false || alert.severity === 'bounced'
-                          ? 'text-rose-700 dark:text-rose-400 font-medium'
+                          ? 'text-rose-700 dark:text-rose-300 font-medium'
                           : 'text-slate-600 dark:text-slate-300'
                       }`}
                     >
@@ -565,15 +584,19 @@ export const DashboardChequeAlerts: React.FC<DashboardChequeAlertsProps> = ({ on
                   {/* Right/Amount + Operational Actions */}
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between xl:justify-end gap-3 shrink-0">
                     <div className="text-right sm:text-left">
-                      <div className="text-sm font-bold font-code tabular-nums text-slate-900 dark:text-white whitespace-nowrap">
+                      <div
+                        data-sensitive-money="true"
+                        className="text-sm font-bold font-code tabular-nums text-slate-900 dark:text-white whitespace-nowrap"
+                      >
                         {formatMoney(ch.amount, unit)}
                       </div>
                       {!isReceivable && alert.matchedBankTitle && alert.matchedBankBalance !== undefined && (
                         <div
+                          data-sensitive-money="true"
                           className={`text-[11px] font-code tabular-nums whitespace-nowrap ${
                             alert.bankSufficient
-                              ? 'text-emerald-700 dark:text-emerald-400'
-                              : 'text-rose-700 dark:text-rose-400 font-semibold'
+                              ? 'text-emerald-700 dark:text-emerald-300'
+                              : 'text-rose-700 dark:text-rose-300 font-semibold'
                           }`}
                         >
                           مانده {alert.matchedBankTitle}: {formatCompactMoney(alert.matchedBankBalance, unit)}
@@ -587,9 +610,9 @@ export const DashboardChequeAlerts: React.FC<DashboardChequeAlertsProps> = ({ on
                           type="button"
                           disabled={isBusy}
                           onClick={() => handleDepositToBank(alert)}
-                          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors whitespace-nowrap disabled:opacity-50"
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-xl border border-cyan-500/30 bg-cyan-500/10 text-cyan-700 dark:text-cyan-300 hover:bg-cyan-500/20 transition-colors whitespace-nowrap disabled:opacity-50 cursor-pointer"
                         >
-                          <Building2 className="w-3.5 h-3.5 text-teal-700 dark:text-teal-400" />
+                          <Building2 className="w-3.5 h-3.5" />
                           <span>واگذاری به بانک</span>
                         </button>
                       )}
@@ -601,7 +624,7 @@ export const DashboardChequeAlerts: React.FC<DashboardChequeAlertsProps> = ({ on
                           onClick={() =>
                             isClearing ? setClearingChequeId(null) : openInlineClear(alert)
                           }
-                          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg bg-teal-700 hover:bg-teal-800 text-white transition-colors whitespace-nowrap disabled:opacity-50"
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white transition-colors whitespace-nowrap disabled:opacity-50 cursor-pointer"
                         >
                           <CheckCircle2 className="w-3.5 h-3.5" />
                           <span>{isReceivable ? 'ثبت وصول' : 'ثبت پاس شدن'}</span>
@@ -620,7 +643,7 @@ export const DashboardChequeAlerts: React.FC<DashboardChequeAlertsProps> = ({ on
                       <button
                         type="button"
                         onClick={() => onNavigate('treasury', `cheque:${ch.id}`, 'tr-cheques')}
-                        className="px-2.5 py-1.5 text-xs font-medium rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors whitespace-nowrap"
+                        className="px-2.5 py-1.5 text-xs font-medium rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100/80 dark:hover:bg-white/[0.07] transition-colors whitespace-nowrap cursor-pointer"
                       >
                         خزانه
                       </button>
@@ -630,7 +653,7 @@ export const DashboardChequeAlerts: React.FC<DashboardChequeAlertsProps> = ({ on
                         onClick={() => snoozeForToday(ch.id, summary.todayShamsi)}
                         title="تعویق نمایش این اعلان تا فردا"
                         aria-label="تعویق نمایش این اعلان تا فردا"
-                        className="p-1.5 rounded-lg text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+                        className="p-1.5 rounded-xl text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100/80 dark:hover:bg-white/[0.07] transition-colors cursor-pointer"
                       >
                         <EyeOff className="w-3.5 h-3.5" />
                       </button>
@@ -640,7 +663,7 @@ export const DashboardChequeAlerts: React.FC<DashboardChequeAlertsProps> = ({ on
 
                 {/* Inline Bank Confirmation Bar for 1-Click Cheque Clearing */}
                 {isClearing && (
-                  <div className="mt-3 pt-3 border-t border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
+                  <div className="mt-3 pt-3 border-t border-slate-200/70 dark:border-white/[0.08] flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
                     <div className="flex flex-wrap items-center gap-2">
                       <span className="font-semibold text-slate-700 dark:text-slate-200">
                         {isReceivable
@@ -650,7 +673,7 @@ export const DashboardChequeAlerts: React.FC<DashboardChequeAlertsProps> = ({ on
                       <select
                         value={selectedBankCode}
                         onChange={(e) => setSelectedBankCode(e.target.value)}
-                        className="px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-xs"
+                        className="px-2.5 py-1.5 rounded-xl border border-slate-300/80 dark:border-white/[0.12] bg-white dark:bg-white/[0.05] text-slate-900 dark:text-slate-100 text-xs"
                       >
                         {bankAccounts.map((b) => (
                           <option key={b.code} value={b.code}>
@@ -663,7 +686,7 @@ export const DashboardChequeAlerts: React.FC<DashboardChequeAlertsProps> = ({ on
                       <button
                         type="button"
                         onClick={() => setClearingChequeId(null)}
-                        className="px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800"
+                        className="px-3 py-1.5 rounded-xl border border-slate-200/80 dark:border-white/[0.1] text-slate-600 dark:text-slate-300 hover:bg-slate-100/80 dark:hover:bg-white/[0.06] cursor-pointer"
                       >
                         انصراف
                       </button>
@@ -671,7 +694,7 @@ export const DashboardChequeAlerts: React.FC<DashboardChequeAlertsProps> = ({ on
                         type="button"
                         disabled={isBusy}
                         onClick={() => handleConfirmClear(ch.id)}
-                        className="px-3.5 py-1.5 rounded-lg font-semibold bg-emerald-700 hover:bg-emerald-800 text-white disabled:opacity-50"
+                        className="px-3.5 py-1.5 rounded-xl font-semibold bg-emerald-600 hover:bg-emerald-500 text-white disabled:opacity-50 cursor-pointer"
                       >
                         تایید و صدور سند بانکی
                       </button>
@@ -685,7 +708,7 @@ export const DashboardChequeAlerts: React.FC<DashboardChequeAlertsProps> = ({ on
       )}
 
       {/* Quiet Footer for Snoozed Alerts / Full Treasury Jump */}
-      <div className="px-5 py-2.5 bg-slate-50/50 dark:bg-slate-950/30 border-t border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
+      <div className="px-5 py-2.5 bg-slate-50/50 dark:bg-white/[0.025] border-t border-slate-200/70 dark:border-white/[0.07] flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
         <div className="flex items-center gap-3">
           <span>
             جمع کل چک‌های فعال در جریان: {toPersianDigits(summary.allActiveAlerts.length)} فقره
@@ -696,7 +719,7 @@ export const DashboardChequeAlerts: React.FC<DashboardChequeAlertsProps> = ({ on
               <button
                 type="button"
                 onClick={restoreAllSnoozed}
-                className="inline-flex items-center gap-1 text-teal-700 dark:text-teal-400 font-medium hover:underline"
+                className="inline-flex items-center gap-1 text-cyan-700 dark:text-cyan-300 font-medium hover:underline cursor-pointer"
               >
                 <RotateCcw className="w-3 h-3" />
                 <span>
@@ -709,7 +732,7 @@ export const DashboardChequeAlerts: React.FC<DashboardChequeAlertsProps> = ({ on
         <button
           type="button"
           onClick={() => onNavigate('treasury', 'cheques', 'tr-cheques')}
-          className="font-medium text-teal-700 dark:text-teal-400 hover:underline whitespace-nowrap"
+          className="font-semibold text-cyan-700 dark:text-cyan-300 hover:underline whitespace-nowrap cursor-pointer"
         >
           مدیریت کامل چک‌های صیادی و راس‌گیری ←
         </button>

@@ -101,7 +101,7 @@ export const MeshInitialSetupModal: React.FC<{
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={MODAL_BACKDROP_TRANSITION}
-          className="fixed inset-0 z-[80] flex items-center justify-center p-4 bg-slate-950/65 backdrop-blur-xs no-print"
+          className="fixed inset-0 z-[80] flex items-center justify-center p-4 bg-[#060911]/75 backdrop-blur-xs no-print"
           role="dialog"
           aria-modal="true"
           aria-label="راه‌اندازی همگام‌سازی مستقیم PeerJS بین ۳ دستگاه"
@@ -112,9 +112,9 @@ export const MeshInitialSetupModal: React.FC<{
             animate={MODAL_DIALOG_ANIMATE}
             exit={MODAL_DIALOG_EXIT}
             transition={MODAL_SPRING_TRANSITION}
-            className="w-full max-w-lg max-h-[90dvh] overflow-y-auto bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-2xl text-right"
+            className="w-full max-w-lg max-h-[90dvh] overflow-y-auto apex-bento-glass rounded-2xl shadow-2xl text-right"
           >
-            <div className="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-3">
+            <div className="px-5 py-4 border-b border-slate-200 dark:border-white/[0.08] flex items-center justify-between gap-3">
           <div className="flex items-center gap-2.5 min-w-0">
             <div className="w-9 h-9 rounded-xl bg-teal-600/12 dark:bg-teal-500/15 border border-teal-500/25 flex items-center justify-center shrink-0">
               <Network className="w-4 h-4 text-teal-700 dark:text-teal-300" />
@@ -131,7 +131,7 @@ export const MeshInitialSetupModal: React.FC<{
           <button
             type="button"
             onClick={() => localMesh.dismissInitialSetup()}
-            className="p-1.5 rounded-lg text-slate-500 hover:text-slate-800 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
+            className="p-1.5 rounded-lg text-slate-500 hover:text-slate-800 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/[0.07] transition-colors cursor-pointer"
             aria-label="بستن"
           >
             <X className="w-4 h-4" />
@@ -155,7 +155,7 @@ export const MeshInitialSetupModal: React.FC<{
                     className={`p-3 rounded-xl border text-right transition-colors cursor-pointer ${
                       selected
                         ? 'border-teal-600 bg-teal-50/90 dark:bg-teal-950/45 ring-2 ring-teal-500/20'
-                        : 'border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-950/60 hover:border-teal-400'
+                        : 'border-slate-200 dark:border-white/[0.11] bg-slate-50/70 dark:bg-white/[0.03] hover:border-teal-400'
                     }`}
                   >
                     <div className="flex items-center justify-between">
@@ -200,7 +200,7 @@ export const MeshInitialSetupModal: React.FC<{
                 <button
                   type="button"
                   onClick={handleGeneratePassphrase}
-                  className="inline-flex items-center gap-1 px-2 py-1 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-[11px] font-semibold text-slate-700 dark:text-slate-200 hover:border-teal-500 cursor-pointer"
+                  className="inline-flex items-center gap-1 px-2 py-1 rounded-lg border border-slate-200 dark:border-white/[0.11] bg-white dark:bg-white/[0.06] text-[11px] font-semibold text-slate-700 dark:text-slate-200 hover:border-teal-500 cursor-pointer"
                 >
                   <RefreshCw className="w-3 h-3 text-teal-600" />
                   <span>تولید کلید امن</span>
@@ -209,7 +209,7 @@ export const MeshInitialSetupModal: React.FC<{
                   type="button"
                   onClick={() => void handleCopyPassphrase()}
                   disabled={!trimmedPass}
-                  className="inline-flex items-center gap-1 px-2 py-1 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-[11px] font-semibold text-slate-700 dark:text-slate-200 hover:border-teal-500 disabled:opacity-45 cursor-pointer"
+                  className="inline-flex items-center gap-1 px-2 py-1 rounded-lg border border-slate-200 dark:border-white/[0.11] bg-white dark:bg-white/[0.06] text-[11px] font-semibold text-slate-700 dark:text-slate-200 hover:border-teal-500 disabled:opacity-45 cursor-pointer"
                 >
                   {copiedKey ? (
                     <>
@@ -237,10 +237,10 @@ export const MeshInitialSetupModal: React.FC<{
               dir="ltr"
               autoComplete="off"
               spellCheck={false}
-              className={`w-full px-3 py-2 rounded-lg border bg-slate-50 dark:bg-slate-950 text-xs font-code text-slate-900 dark:text-white focus:outline-none focus:ring-2 ${
+              className={`w-full px-3 py-2 rounded-lg border bg-slate-50 dark:bg-white/[0.035] text-xs font-code text-slate-900 dark:text-white focus:outline-none focus:ring-2 ${
                 isPassWeak && trimmedPass !== localMesh.meshPassphrase
                   ? 'border-amber-400 focus:ring-amber-500/30'
-                  : 'border-slate-200 dark:border-slate-700 focus:ring-teal-500/30'
+                  : 'border-slate-200 dark:border-white/[0.11] focus:ring-teal-500/30'
               }`}
               placeholder="حداقل ۱۲ کاراکتر تصادفی مشترک بین لپ‌تاپ و گوشی‌ها"
             />
@@ -260,7 +260,7 @@ export const MeshInitialSetupModal: React.FC<{
           </div>
 
           {/* 3. Concise Local Storage Note */}
-          <div className="px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800 text-[11px] text-slate-600 dark:text-slate-300 flex items-start gap-2 leading-5">
+          <div className="px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-white/[0.03] border border-slate-200 dark:border-white/[0.08] text-[11px] text-slate-600 dark:text-slate-300 flex items-start gap-2 leading-5">
             <ShieldCheck className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />
             <span>
               داده‌ها دائماً در <span className="font-code font-semibold">IndexedDB</span> این دستگاه نگه‌داری می‌شوند و در صورت انتخاب پوشه محلی، نسخه زنده{' '}
@@ -273,7 +273,7 @@ export const MeshInitialSetupModal: React.FC<{
             <button
               type="button"
               onClick={() => void handleConfirm(false)}
-              className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs font-semibold text-slate-800 dark:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-700 cursor-pointer"
+              className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl border border-slate-200 dark:border-white/[0.11] bg-white dark:bg-white/[0.06] text-xs font-semibold text-slate-800 dark:text-slate-100 hover:bg-slate-50 dark:hover:bg-white/[0.1] cursor-pointer"
             >
               <HardDrive className="w-4 h-4 text-teal-600 dark:text-teal-400" />
               <span>تایید و ادامه با حافظه محلی</span>
@@ -282,7 +282,7 @@ export const MeshInitialSetupModal: React.FC<{
               <button
                 type="button"
                 onClick={() => void handleConfirm(true)}
-                className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-teal-700 hover:bg-teal-800 text-xs font-bold text-white shadow-sm cursor-pointer"
+                className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl apex-obsidian-cta text-xs font-bold text-white shadow-sm cursor-pointer"
               >
                 <FolderOpen className="w-4 h-4" />
                 <span>تایید و انتخاب پوشه بکاپ</span>

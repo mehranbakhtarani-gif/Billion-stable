@@ -148,7 +148,7 @@ export const SmartBreadcrumbBar: React.FC<SmartBreadcrumbBarProps> = ({
 
               {openMenu === 'group' && currentGroup.items && currentGroup.items.length > 0 && (
                 <div className={`absolute right-0 top-full mt-1.5 ${Z_LAYER.popoverSurface} min-w-[245px] max-w-[min(340px,88vw)] rounded-2xl apex-glass-popover p-1.5 text-right`}>
-                  <div className="px-2.5 py-1 text-[10.5px] font-semibold text-slate-500 dark:text-slate-400 border-b border-slate-100 dark:border-slate-800 mb-1 truncate">
+                  <div className="px-2.5 py-1 text-[10.5px] font-semibold text-slate-500 dark:text-slate-400 border-b border-slate-100 dark:border-white/[0.08] mb-1 truncate">
                     پرش سریع در {currentGroup.label}
                   </div>
                   {currentGroup.items.map((item) => {
@@ -164,7 +164,7 @@ export const SmartBreadcrumbBar: React.FC<SmartBreadcrumbBarProps> = ({
                         className={`w-full min-w-0 flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg text-[11.5px] transition-colors cursor-pointer text-right ${
                           isActive
                             ? 'bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 font-semibold'
-                            : 'text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
+                            : 'text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/[0.07]'
                         }`}
                       >
                         <span className="leading-snug min-w-0 truncate">{item.label}</span>
@@ -226,7 +226,7 @@ export const SmartBreadcrumbBar: React.FC<SmartBreadcrumbBarProps> = ({
 
             {openMenu === 'recent' && (
               <div className={`absolute left-0 top-full mt-1.5 ${Z_LAYER.popoverSurface} min-w-[245px] max-w-[min(340px,88vw)] rounded-2xl apex-glass-popover p-1.5 text-right`}>
-                <div className="px-2.5 py-1 text-[10.5px] font-semibold text-slate-500 dark:text-slate-400 border-b border-slate-100 dark:border-slate-800 mb-1 truncate">
+                <div className="px-2.5 py-1 text-[10.5px] font-semibold text-slate-500 dark:text-slate-400 border-b border-slate-100 dark:border-white/[0.08] mb-1 truncate">
                   آخرین بخش‌های دیده‌شده
                 </div>
                 {recentEntries.map((entry, idx) => (
@@ -240,7 +240,7 @@ export const SmartBreadcrumbBar: React.FC<SmartBreadcrumbBarProps> = ({
                     className={`w-full min-w-0 flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg text-[11.5px] transition-colors cursor-pointer text-right ${
                       idx === 0
                         ? 'bg-teal-50 dark:bg-teal-950/40 text-teal-800 dark:text-teal-300 font-semibold'
-                        : 'text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
+                        : 'text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/[0.07]'
                     }`}
                   >
                     <span className="leading-snug min-w-0 truncate">{entry.label}</span>

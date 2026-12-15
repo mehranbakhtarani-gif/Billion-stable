@@ -202,7 +202,7 @@ export const ReportPrintPdfModal: React.FC<ReportPrintPdfModalProps> = ({
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       transition={MODAL_BACKDROP_TRANSITION}
-      className="fixed inset-0 z-[80] bg-slate-950/65 backdrop-blur-[2px] flex items-center justify-center p-2 sm:p-4 overflow-y-auto no-print"
+      className="fixed inset-0 z-[80] bg-[#060911]/75 backdrop-blur-[2px] flex items-center justify-center p-2 sm:p-4 overflow-y-auto no-print"
       role="dialog"
       aria-modal="true"
       aria-label="خروجی PDF و چاپ استاندارد گزارش حسابداری"
@@ -214,10 +214,10 @@ export const ReportPrintPdfModal: React.FC<ReportPrintPdfModalProps> = ({
         exit={MODAL_DIALOG_EXIT}
         transition={MODAL_SPRING_TRANSITION}
         onClick={(e) => e.stopPropagation()}
-        className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-2xl w-full max-w-[1320px] max-h-[92dvh] flex flex-col overflow-hidden"
+        className="apex-bento-glass rounded-2xl shadow-2xl w-full max-w-[1320px] max-h-[92dvh] flex flex-col overflow-hidden"
       >
         {/* Modal Header */}
-        <div className="px-4 sm:px-6 py-3.5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-3 bg-slate-50/80 dark:bg-slate-950/60 shrink-0">
+        <div className="px-4 sm:px-6 py-3.5 border-b border-slate-200 dark:border-white/[0.08] flex items-center justify-between gap-3 bg-slate-50/80 dark:bg-white/[0.03] shrink-0">
           <div className="flex items-center gap-3 min-w-0">
             <div className="w-9 h-9 rounded-xl bg-teal-700/10 dark:bg-teal-400/10 text-teal-700 dark:text-teal-400 flex items-center justify-center shrink-0">
               <FileText className="w-5 h-5" />
@@ -234,7 +234,7 @@ export const ReportPrintPdfModal: React.FC<ReportPrintPdfModalProps> = ({
           <button
             type="button"
             onClick={onClose}
-            className="p-2 rounded-lg text-slate-500 hover:text-slate-800 dark:hover:text-white hover:bg-slate-200/70 dark:hover:bg-slate-800 transition-colors shrink-0"
+            className="p-2 rounded-lg text-slate-500 hover:text-slate-800 dark:hover:text-white hover:bg-slate-200/70 dark:hover:bg-white/[0.07] transition-colors shrink-0"
             title="بستن پنجره"
           >
             <X className="w-4 h-4" />
@@ -244,7 +244,7 @@ export const ReportPrintPdfModal: React.FC<ReportPrintPdfModalProps> = ({
         {/* Body: Settings Sidebar + Live Accounting Sheet Preview */}
         <div className="flex-1 min-h-0 flex flex-col lg:flex-row overflow-hidden">
           {/* Right Settings Column */}
-          <aside className="w-full lg:w-[360px] xl:w-[390px] border-b lg:border-b-0 lg:border-l border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 flex flex-col max-h-[46dvh] lg:max-h-none overflow-y-auto shrink-0">
+          <aside className="w-full lg:w-[360px] xl:w-[390px] border-b lg:border-b-0 lg:border-l border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#0F1626]/80 flex flex-col max-h-[46dvh] lg:max-h-none overflow-y-auto shrink-0">
             <div className="p-4 space-y-5">
               {/* Section 1: Column Picker & Reorder */}
               <div className="space-y-2.5">
@@ -262,28 +262,28 @@ export const ReportPrintPdfModal: React.FC<ReportPrintPdfModalProps> = ({
                   <button
                     type="button"
                     onClick={handleSelectAll}
-                    className="px-2.5 py-1 rounded-md border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/70 text-slate-700 dark:text-slate-200 hover:border-teal-500 transition-colors"
+                    className="px-2.5 py-1 rounded-md border border-slate-200 dark:border-white/[0.11] bg-slate-50 dark:bg-white/[0.05] text-slate-700 dark:text-slate-200 hover:border-teal-500 transition-colors"
                   >
                     انتخاب همه
                   </button>
                   <button
                     type="button"
                     onClick={handleSelectEssentialOnly}
-                    className="px-2.5 py-1 rounded-md border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/70 text-slate-700 dark:text-slate-200 hover:border-teal-500 transition-colors"
+                    className="px-2.5 py-1 rounded-md border border-slate-200 dark:border-white/[0.11] bg-slate-50 dark:bg-white/[0.05] text-slate-700 dark:text-slate-200 hover:border-teal-500 transition-colors"
                   >
                     ستون‌های کلیدی
                   </button>
                   <button
                     type="button"
                     onClick={handleResetDefaults}
-                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/70 text-slate-600 dark:text-slate-300 hover:border-teal-500 transition-colors"
+                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md border border-slate-200 dark:border-white/[0.11] bg-slate-50 dark:bg-white/[0.05] text-slate-600 dark:text-slate-300 hover:border-teal-500 transition-colors"
                   >
                     <RotateCcw className="w-3 h-3" />
                     <span>پیش‌فرض</span>
                   </button>
                 </div>
 
-                <div className="border border-slate-200 dark:border-slate-800 rounded-xl divide-y divide-slate-100 dark:divide-slate-800/80 max-h-60 overflow-y-auto bg-slate-50/40 dark:bg-slate-950/30">
+                <div className="border border-slate-200 dark:border-white/[0.08] rounded-xl divide-y divide-slate-100 dark:divide-white/[0.06] max-h-60 overflow-y-auto bg-slate-50/40 dark:bg-white/[0.03]">
                   {orderedColumns.map((col, idx) => {
                     const checked = colState.selectedKeys.includes(col.key);
                     return (
@@ -291,7 +291,7 @@ export const ReportPrintPdfModal: React.FC<ReportPrintPdfModalProps> = ({
                         key={col.key}
                         className={`px-3 py-2 flex items-center justify-between gap-2 text-xs transition-colors ${
                           checked
-                            ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100'
+                            ? 'bg-white dark:bg-[#0F1626]/80 text-slate-900 dark:text-slate-100'
                             : 'text-slate-500 dark:text-slate-500'
                         }`}
                       >
@@ -304,7 +304,7 @@ export const ReportPrintPdfModal: React.FC<ReportPrintPdfModalProps> = ({
                             className={`w-4 h-4 rounded flex items-center justify-center border transition-colors shrink-0 ${
                               checked
                                 ? 'bg-teal-700 border-teal-700 text-white'
-                                : 'bg-white dark:bg-slate-950 border-slate-300 dark:border-slate-700'
+                                : 'bg-white dark:bg-white/[0.035] border-slate-300 dark:border-white/[0.11]'
                             }`}
                           >
                             {checked && <Check className="w-3 h-3 stroke-[3]" />}
@@ -340,7 +340,7 @@ export const ReportPrintPdfModal: React.FC<ReportPrintPdfModalProps> = ({
               </div>
 
               {/* Section 2: Page & Accounting Standard Style Options */}
-              <div className="space-y-3 pt-2 border-t border-slate-200 dark:border-slate-800">
+              <div className="space-y-3 pt-2 border-t border-slate-200 dark:border-white/[0.08]">
                 <div className="text-xs font-bold text-slate-900 dark:text-white">
                   تنظیمات صفحه‌بندی و قالب رسمی حسابداری
                 </div>
@@ -356,7 +356,7 @@ export const ReportPrintPdfModal: React.FC<ReportPrintPdfModalProps> = ({
                       className={`py-2 px-3 rounded-lg border text-xs font-semibold transition-colors ${
                         orientation === 'portrait'
                           ? 'border-teal-600 bg-teal-50 dark:bg-teal-950/40 text-teal-800 dark:text-teal-300'
-                          : 'border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-400'
+                          : 'border-slate-200 dark:border-white/[0.11] text-slate-600 dark:text-slate-400'
                       }`}
                     >
                       عمودی (Portrait)
@@ -367,7 +367,7 @@ export const ReportPrintPdfModal: React.FC<ReportPrintPdfModalProps> = ({
                       className={`py-2 px-3 rounded-lg border text-xs font-semibold transition-colors ${
                         orientation === 'landscape'
                           ? 'border-teal-600 bg-teal-50 dark:bg-teal-950/40 text-teal-800 dark:text-teal-300'
-                          : 'border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-400'
+                          : 'border-slate-200 dark:border-white/[0.11] text-slate-600 dark:text-slate-400'
                       }`}
                     >
                       افقی (Landscape)
@@ -425,19 +425,19 @@ export const ReportPrintPdfModal: React.FC<ReportPrintPdfModalProps> = ({
                     value={customSubtitle}
                     onChange={(e) => setCustomSubtitle(e.target.value)}
                     placeholder="مثلاً: جهت ارائه به حسابرس مستقل یا بانک"
-                    className="w-full px-3 py-2 text-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-100"
+                    className="w-full px-3 py-2 text-xs rounded-lg border border-slate-200 dark:border-white/[0.11] bg-white dark:bg-white/[0.035] text-slate-900 dark:text-slate-100"
                   />
                 </div>
               </div>
             </div>
 
             {/* Sticky Action Footer inside sidebar */}
-            <div className="mt-auto p-4 border-t border-slate-200 dark:border-slate-800 bg-slate-50/90 dark:bg-slate-950/70 space-y-2">
+            <div className="mt-auto p-4 border-t border-slate-200 dark:border-white/[0.08] bg-slate-50/90 dark:bg-white/[0.03] space-y-2">
               <button
                 type="button"
                 disabled={exportingPdf || printing}
                 onClick={handleExportPdf}
-                className="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-xs font-bold shadow-sm transition-colors disabled:opacity-60"
+                className="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl apex-obsidian-cta text-xs font-bold shadow-sm transition-colors disabled:opacity-60"
               >
                 {exportingPdf ? (
                   <>
@@ -457,7 +457,7 @@ export const ReportPrintPdfModal: React.FC<ReportPrintPdfModalProps> = ({
                   type="button"
                   disabled={printing || exportingPdf}
                   onClick={handlePrint}
-                  className="inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl border border-teal-700 dark:border-teal-500 text-teal-800 dark:text-teal-300 bg-white dark:bg-slate-900 hover:bg-teal-50 dark:hover:bg-teal-950/30 text-xs font-semibold transition-colors disabled:opacity-60"
+                  className="inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl border border-teal-700 dark:border-teal-500 text-teal-800 dark:text-teal-300 bg-white dark:bg-[#0F1626]/80 hover:bg-teal-50 dark:hover:bg-teal-950/30 text-xs font-semibold transition-colors disabled:opacity-60"
                 >
                   {printing ? (
                     <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -469,7 +469,7 @@ export const ReportPrintPdfModal: React.FC<ReportPrintPdfModalProps> = ({
                 <button
                   type="button"
                   onClick={handleExportCsv}
-                  className="inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs font-semibold transition-colors"
+                  className="inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl border border-slate-200 dark:border-white/[0.11] text-slate-700 dark:text-slate-200 bg-white dark:bg-[#0F1626]/80 hover:bg-slate-100 dark:hover:bg-white/[0.07] text-xs font-semibold transition-colors"
                 >
                   <FileSpreadsheet className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
                   <span>خروجی CSV</span>
@@ -479,7 +479,7 @@ export const ReportPrintPdfModal: React.FC<ReportPrintPdfModalProps> = ({
           </aside>
 
           {/* Left Live Preview Canvas (Pure React JSX — standard Iranian accounting layout) */}
-          <section className="flex-1 min-w-0 bg-slate-200/80 dark:bg-slate-950 overflow-auto p-3 sm:p-6">
+          <section className="flex-1 min-w-0 bg-slate-200/80 dark:bg-white/[0.035] overflow-auto p-3 sm:p-6">
             <div className="mb-3 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-600 dark:text-slate-400">
               <span>
                 پیش‌نمایش زنده برگه A4 ({orientation === 'landscape' ? 'افقی' : 'عمودی'}) —{' '}

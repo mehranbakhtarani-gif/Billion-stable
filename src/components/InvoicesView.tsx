@@ -1905,16 +1905,17 @@ export const InvoicesView: React.FC<{ initialIntent?: string; clearIntent?: () =
         optimizeLabel="بازنشانی لیست مجازی"
         onDismiss={dismissMemoryAlert}
       />
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 no-print">
-        <div>
-          <h1 className="text-xl font-bold text-slate-900 dark:text-white">
+      {/* Unified Spatial Obsidian Glass Module Header */}
+      <div className="apex-bento-glass rounded-2xl px-4 sm:px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 no-print">
+        <div className="min-w-0">
+          <h1 className="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white tracking-tight">
             خرید، فروش چندواحدی نخ، پیش‌فاکتور و سامانه مودیان
           </h1>
           <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
             صدور فاکتور فروش (F2) و خرید (F4) با محاسبه خودکار کارتن/عدل، دوک/بوبین و وزن باسکول، طراحی قالب چاپ و ارسال مستقیم در واتساپ و تلگرام
           </p>
         </div>
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2 shrink-0">
           <GlisseButton
             type="button"
             size="md"
@@ -1951,8 +1952,8 @@ export const InvoicesView: React.FC<{ initialIntent?: string; clearIntent?: () =
           <GlisseButton
             type="button"
             size="md"
-            variant="filled"
-            icon={<Zap className="w-4 h-4" />}
+            variant="glass"
+            icon={<Zap className="w-4 h-4 text-cyan-500" />}
             className="whitespace-nowrap"
             onClick={() => setQuickEntrySheetOpen(true)}
           >
@@ -1962,7 +1963,7 @@ export const InvoicesView: React.FC<{ initialIntent?: string; clearIntent?: () =
             type="button"
             size="md"
             variant="filled"
-            tint="#0f766e"
+            tint="#0891b2"
             icon={<Plus className="w-4 h-4" />}
             className="whitespace-nowrap"
             onClick={() => openComposerWithType('sale')}
@@ -1972,24 +1973,109 @@ export const InvoicesView: React.FC<{ initialIntent?: string; clearIntent?: () =
         </div>
       </div>
 
+      {/* 4-Card Spatial Obsidian Glass KPI Strip */}
+      <div className="grid grid-cols-2 xl:grid-cols-4 gap-3.5 no-print">
+        <div className="apex-bento-glass rounded-2xl p-4 flex flex-col justify-between gap-2">
+          <div className="flex items-center justify-between gap-2">
+            <span className="text-[11.5px] font-semibold text-slate-500 dark:text-slate-400">
+              جمع کل فاکتورهای فعال
+            </span>
+            <span className="w-7 h-7 rounded-xl bg-cyan-500/12 border border-cyan-500/25 inline-flex items-center justify-center text-cyan-600 dark:text-cyan-400 shrink-0">
+              <FileSpreadsheet className="w-3.5 h-3.5" />
+            </span>
+          </div>
+          <div data-sensitive-money="true" className="text-base sm:text-lg font-extrabold font-code tabular-nums text-slate-900 dark:text-white truncate">
+            {formatMoney(filteredSummary.totalGrand, unit)}
+          </div>
+          <div className="text-[11px] font-code tabular-nums text-cyan-700 dark:text-cyan-300">
+            {toPersianDigits(filteredSummary.activeCount)} فاکتور معتبر از {toPersianDigits(invoices.length)}
+          </div>
+        </div>
+
+        <div className="apex-bento-glass rounded-2xl p-4 flex flex-col justify-between gap-2">
+          <div className="flex items-center justify-between gap-2">
+            <span className="text-[11.5px] font-semibold text-slate-500 dark:text-slate-400">
+              مانده نسیه باز
+            </span>
+            <span className="w-7 h-7 rounded-xl bg-amber-500/12 border border-amber-500/25 inline-flex items-center justify-center text-amber-600 dark:text-amber-400 shrink-0">
+              <Wallet className="w-3.5 h-3.5" />
+            </span>
+          </div>
+          <div
+            data-sensitive-money="true"
+            className={`text-base sm:text-lg font-extrabold font-code tabular-nums truncate ${
+              filteredSummary.totalCredit > 0
+                ? 'text-amber-700 dark:text-amber-300'
+                : 'text-emerald-700 dark:text-emerald-400'
+            }`}
+          >
+            {formatMoney(filteredSummary.totalCredit, unit)}
+          </div>
+          <div className="text-[11px] font-code tabular-nums text-slate-500 dark:text-slate-400">
+            {needsActionCount > 0 ? (
+              <span className="text-amber-600 dark:text-amber-400 font-semibold">
+                {toPersianDigits(needsActionCount)} مورد نیازمند پیگیری
+              </span>
+            ) : (
+              <span className="text-emerald-600 dark:text-emerald-400">وضعیت تسویه مطلوب</span>
+            )}
+          </div>
+        </div>
+
+        <div className="apex-bento-glass rounded-2xl p-4 flex flex-col justify-between gap-2">
+          <div className="flex items-center justify-between gap-2">
+            <span className="text-[11.5px] font-semibold text-slate-500 dark:text-slate-400">
+              مجموع وزن و بسته‌بندی
+            </span>
+            <span className="w-7 h-7 rounded-xl bg-indigo-500/12 border border-indigo-500/25 inline-flex items-center justify-center text-indigo-600 dark:text-indigo-400 shrink-0">
+              <FileCheck2 className="w-3.5 h-3.5" />
+            </span>
+          </div>
+          <div className="text-base sm:text-lg font-extrabold font-code tabular-nums text-slate-900 dark:text-white truncate">
+            {formatWeight(filteredSummary.totalWeight)}{' '}
+            <span className="text-xs font-sans font-medium text-slate-500 dark:text-slate-400">کیلوگرم</span>
+          </div>
+          <div className="text-[11px] font-code tabular-nums text-slate-500 dark:text-slate-400">
+            {toPersianDigits(filteredSummary.totalCtns)} کارتن / عدل ثبت‌شده
+          </div>
+        </div>
+
+        <div className="apex-bento-glass rounded-2xl p-4 flex flex-col justify-between gap-2">
+          <div className="flex items-center justify-between gap-2">
+            <span className="text-[11.5px] font-semibold text-slate-500 dark:text-slate-400">
+              ارزش افزوده و مودیان
+            </span>
+            <span className="w-7 h-7 rounded-xl bg-emerald-500/12 border border-emerald-500/25 inline-flex items-center justify-center text-emerald-600 dark:text-emerald-400 shrink-0">
+              <Sparkles className="w-3.5 h-3.5" />
+            </span>
+          </div>
+          <div data-sensitive-money="true" className="text-base sm:text-lg font-extrabold font-code tabular-nums text-emerald-700 dark:text-emerald-300 truncate">
+            {formatMoney(filteredSummary.totalVat, unit)}
+          </div>
+          <div className="text-[11px] font-code tabular-nums text-slate-500 dark:text-slate-400">
+            {toPersianDigits(reservedInvoices.length)} پیش‌نویس رزرو در صف
+          </div>
+        </div>
+      </div>
+
       {/* Holoo Apex 9.6 Reserved Invoices Queue */}
       {showReservedDrawer && (
-        <div className="bg-amber-50/60 dark:bg-amber-950/25 border border-amber-200 dark:border-amber-900/70 rounded-xl p-4 space-y-3 text-xs no-print">
+        <div className="apex-bento-glass border-amber-300/60 dark:border-amber-400/25 rounded-2xl p-4 space-y-3 text-xs no-print">
           <div className="flex items-center justify-between gap-2">
             <div className="font-bold text-slate-900 dark:text-white flex items-center gap-2">
-              <PauseCircle className="w-4 h-4 text-amber-600" />
+              <PauseCircle className="w-4 h-4 text-amber-500" />
               <span>صف فاکتورهای رزرو موقت</span>
             </div>
             <button
               type="button"
               onClick={() => setShowReservedDrawer(false)}
-              className="p-1 text-slate-500 hover:text-slate-800"
+              className="p-1.5 rounded-lg text-slate-500 hover:text-slate-800 dark:hover:text-white hover:bg-slate-200/60 dark:hover:bg-white/[0.08] cursor-pointer"
             >
               <X className="w-4 h-4" />
             </button>
           </div>
           {reservedInvoices.length === 0 ? (
-            <p className="text-slate-500">
+            <p className="text-slate-500 dark:text-slate-400">
               هیچ فاکتور رزرو شده‌ای وجود ندارد. هنگام صدور فاکتور می‌توانید با دکمه «رزرو موقت فاکتور» آن را پارک کرده و فاکتور مشتری دیگری را ثبت کنید.
             </p>
           ) : (
@@ -1997,16 +2083,16 @@ export const InvoicesView: React.FC<{ initialIntent?: string; clearIntent?: () =
               {reservedInvoices.map((res) => (
                 <div
                   key={res.id}
-                  className="p-3 rounded-lg bg-white dark:bg-slate-900 border border-amber-200/80 dark:border-slate-800 flex items-center justify-between gap-2"
+                  className="p-3 rounded-xl bg-white/80 dark:bg-white/[0.03] border border-amber-200/70 dark:border-white/[0.08] flex items-center justify-between gap-2"
                 >
                   <div className="min-w-0">
                     <div className="font-bold text-slate-900 dark:text-white truncate">
                       {res.partyName}
                     </div>
-                    <div className="text-[11px] text-slate-500 mt-0.5 font-code">
+                    <div className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 font-code">
                       {TYPE_LABELS[res.invoiceType]} · {toPersianDigits(res.draftItems.length)} قلم · ساعت {res.savedAt}
                     </div>
-                    <div className="text-[11px] font-code font-bold text-teal-700 dark:text-teal-400 mt-0.5">
+                    <div data-sensitive-money="true" className="text-[11px] font-code font-bold text-cyan-700 dark:text-cyan-300 mt-0.5">
                       {formatMoney(res.estimatedTotalIrr, unit)}
                     </div>
                   </div>
@@ -2014,7 +2100,7 @@ export const InvoicesView: React.FC<{ initialIntent?: string; clearIntent?: () =
                     <button
                       type="button"
                       onClick={() => handleResumeReservedInvoice(res)}
-                      className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-md bg-teal-700 hover:bg-teal-800 text-white font-semibold"
+                      className="apex-obsidian-cta inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg font-semibold cursor-pointer"
                     >
                       <PlayCircle className="w-3.5 h-3.5" />
                       <span>ادامه</span>
@@ -2022,7 +2108,7 @@ export const InvoicesView: React.FC<{ initialIntent?: string; clearIntent?: () =
                     <button
                       type="button"
                       onClick={() => handleDeleteReservedInvoice(res.id)}
-                      className="p-1.5 rounded text-slate-500 dark:text-slate-400 hover:text-rose-600"
+                      className="p-1.5 rounded-lg text-slate-500 dark:text-slate-400 hover:text-rose-600 dark:hover:text-rose-400 cursor-pointer"
                       title="حذف فاکتور رزرو"
                     >
                       <Trash2 className="w-3.5 h-3.5" />
@@ -2135,25 +2221,25 @@ export const InvoicesView: React.FC<{ initialIntent?: string; clearIntent?: () =
           }}
           className={
             zenMode
-              ? 'fixed inset-0 z-[72] overflow-y-auto bg-slate-50 dark:bg-slate-950 p-4 sm:p-6 no-print'
-              : 'bg-white dark:bg-slate-900 border-2 border-teal-700/25 dark:border-teal-800/70 rounded-xl overflow-hidden shadow-sm no-print'
+              ? 'fixed inset-0 z-[72] overflow-y-auto bg-[#F4F7FC] dark:bg-[#060911] p-4 sm:p-6 no-print'
+              : 'apex-bento-glass rounded-2xl overflow-hidden shadow-xl no-print border border-cyan-500/25 dark:border-cyan-400/25'
           }
         >
           <div
             className={
               zenMode
-                ? 'max-w-6xl mx-auto bg-white dark:bg-slate-900 border-2 border-teal-700/35 dark:border-teal-800/80 rounded-2xl overflow-hidden shadow-2xl'
+                ? 'apex-glass-popover max-w-6xl mx-auto rounded-2xl overflow-hidden shadow-2xl border border-cyan-500/30 dark:border-cyan-400/30'
                 : ''
             }
           >
-          {/* Holoo Apex 9.6 Classic Window Title Bar */}
-          <div className="px-5 py-3 bg-slate-800 dark:bg-slate-950 text-white flex flex-wrap items-center justify-between gap-3">
+          {/* Holoo Apex 9.6 Obsidian Window Title Bar */}
+          <div className="px-5 py-3.5 bg-slate-900/95 dark:bg-[#080E1C]/95 border-b border-white/[0.08] text-white flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-2.5 text-xs">
-              <FileCheck2 className="w-4 h-4 text-teal-400" />
+              <FileCheck2 className="w-4 h-4 text-cyan-400" />
               <span className="font-bold text-sm">
                 فرم صدور {TYPE_LABELS[invoiceType]}
               </span>
-              <span className="text-slate-500 dark:text-slate-400 hidden md:inline">·</span>
+              <span className="text-slate-500 hidden md:inline">·</span>
               <span className="text-[11px] text-slate-300 hidden md:inline font-code">
                 Enter: فیلد بعدی · Insert: ردیف جدید · F9: تسویه · Alt+Z: تمرکز · Alt+S: ثبت
               </span>
@@ -2163,10 +2249,10 @@ export const InvoicesView: React.FC<{ initialIntent?: string; clearIntent?: () =
                 type="button"
                 onClick={() => setZenMode((prev) => !prev)}
                 title="حالت تمرکز بدون حواس‌پرتی (Alt+Z)"
-                className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[11px] font-semibold transition-colors cursor-pointer whitespace-nowrap ${
+                className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-semibold transition-all cursor-pointer whitespace-nowrap ${
                   zenMode
-                    ? 'bg-teal-500 text-slate-950'
-                    : 'bg-slate-700 text-slate-200 hover:bg-slate-600'
+                    ? 'bg-cyan-400 text-slate-950 shadow-[0_0_12px_rgba(34,211,238,0.45)]'
+                    : 'bg-white/[0.07] border border-white/[0.1] text-slate-200 hover:bg-white/[0.14]'
                 }`}
               >
                 {zenMode ? <Minimize2 className="w-3.5 h-3.5" /> : <Maximize2 className="w-3.5 h-3.5" />}
@@ -2175,10 +2261,10 @@ export const InvoicesView: React.FC<{ initialIntent?: string; clearIntent?: () =
               <button
                 type="button"
                 onClick={() => setShowAiScanner((p) => !p)}
-                className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[11px] font-semibold transition-colors ${
+                className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-semibold transition-all cursor-pointer ${
                   showAiScanner
-                    ? 'bg-teal-500 text-slate-950'
-                    : 'bg-slate-700 text-teal-200 hover:bg-slate-600'
+                    ? 'bg-cyan-400 text-slate-950 shadow-[0_0_12px_rgba(34,211,238,0.45)]'
+                    : 'bg-white/[0.07] border border-white/[0.1] text-cyan-200 hover:bg-white/[0.14]'
                 }`}
               >
                 <Sparkles className="w-3.5 h-3.5" />
@@ -2187,7 +2273,7 @@ export const InvoicesView: React.FC<{ initialIntent?: string; clearIntent?: () =
               <button
                 type="button"
                 onClick={handleReserveCurrentInvoice}
-                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-[11px] font-medium bg-amber-500/20 text-amber-200 hover:bg-amber-500/30 border border-amber-400/30"
+                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-medium bg-amber-500/15 text-amber-200 hover:bg-amber-500/25 border border-amber-400/30 cursor-pointer"
               >
                 <PauseCircle className="w-3.5 h-3.5" />
                 <span>رزرو موقت</span>
@@ -2211,7 +2297,7 @@ export const InvoicesView: React.FC<{ initialIntent?: string; clearIntent?: () =
                 onClick={() => {
                   void requestCloseInvoiceComposer();
                 }}
-                className="p-1 rounded-md text-slate-300 hover:bg-slate-700 cursor-pointer"
+                className="p-1.5 rounded-lg text-slate-300 hover:bg-white/[0.1] cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -2261,7 +2347,7 @@ export const InvoicesView: React.FC<{ initialIntent?: string; clearIntent?: () =
                     <Sparkles className="w-4 h-4 text-teal-600" />
                     <span>تکمیل خودکار فاکتور از صدا، پیام واتساپ مشتری یا عکس فاکتور کاغذی (AI)</span>
                   </div>
-                  <label className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-white dark:bg-slate-900 border border-teal-300 dark:border-teal-800 text-teal-800 dark:text-teal-300 font-semibold cursor-pointer hover:bg-teal-50">
+                  <label className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-white dark:bg-[#0F1626]/80 border border-teal-300 dark:border-teal-800 text-teal-800 dark:text-teal-300 font-semibold cursor-pointer hover:bg-teal-50">
                     <Camera className="w-3.5 h-3.5" />
                     <span>{aiInvoiceImage ? 'تصویر بارگذاری شد (تغییر)' : 'آپلود عکس فاکتور'}</span>
                     <input
@@ -2286,7 +2372,7 @@ export const InvoicesView: React.FC<{ initialIntent?: string; clearIntent?: () =
                     value={aiInvoiceText}
                     onChange={(e) => setAiInvoiceText(e.target.value)}
                     placeholder="بگویید یا بنویسید: سفارش کارخانه بافندگی البرز، ۲۰ کارتن نخ DTY 150/48 کیلویی ۲۱۵ هزار تومان..."
-                    className="flex-1 px-3 py-2 rounded-lg border border-teal-300 dark:border-teal-800 bg-white dark:bg-slate-950"
+                    className="flex-1 px-3 py-2 rounded-lg border border-teal-300 dark:border-teal-800 bg-white dark:bg-white/[0.035]"
                   />
                   <VoiceInputButton
                     compact
@@ -2301,7 +2387,7 @@ export const InvoicesView: React.FC<{ initialIntent?: string; clearIntent?: () =
                     type="button"
                     disabled={aiParsing}
                     onClick={() => void handleAiParseInvoice()}
-                    className="inline-flex items-center justify-center gap-1.5 px-4 py-2 font-semibold text-white bg-teal-700 hover:bg-teal-800 disabled:opacity-60 rounded-lg whitespace-nowrap"
+                    className="inline-flex items-center justify-center gap-1.5 px-4 py-2 font-semibold apex-obsidian-cta disabled:opacity-60 rounded-lg whitespace-nowrap"
                   >
                     {aiParsing ? (
                       <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -2315,7 +2401,7 @@ export const InvoicesView: React.FC<{ initialIntent?: string; clearIntent?: () =
             )}
 
             {/* Holoo 9.6 Barcode Scanner, 4-Tier Price Level & Moadian Electronic Pattern Bar */}
-            <div className="grid grid-cols-1 md:grid-cols-12 gap-2.5 p-3 rounded-lg bg-slate-50 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800 text-xs items-end">
+            <div className="grid grid-cols-1 md:grid-cols-12 gap-2.5 p-3 rounded-lg bg-slate-50 dark:bg-white/[0.03] border border-slate-200 dark:border-white/[0.08] text-xs items-end">
               <div className="md:col-span-4">
                 <label className="block text-[11px] font-medium text-slate-500 mb-1">
                   ورودی سریع بارکدخوان / کد کالا (Enter)
@@ -2334,7 +2420,7 @@ export const InvoicesView: React.FC<{ initialIntent?: string; clearIntent?: () =
                         }
                       }}
                       placeholder="اسکن بارکد یا کد SKU و کلید Enter..."
-                      className="w-full pr-8 pl-2.5 py-1.5 font-code rounded-md border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900"
+                      className="w-full pr-8 pl-2.5 py-1.5 font-code rounded-md border border-slate-300 dark:border-white/[0.11] bg-white dark:bg-[#0F1626]/80"
                     />
                   </div>
                   <button
@@ -2418,7 +2504,7 @@ export const InvoicesView: React.FC<{ initialIntent?: string; clearIntent?: () =
                 طرف‌حساب (کارخانه بافندگی / تأمین‌کننده)
               </label>
               {invoiceType === 'waste' ? (
-                <div className="w-full px-3 py-2 text-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-slate-500">
+                <div className="w-full px-3 py-2 text-xs rounded-lg border border-slate-200 dark:border-white/[0.11] bg-slate-50 dark:bg-white/[0.035] text-slate-500">
                   انبار ضایعات داخلی شرکت
                 </div>
               ) : (
@@ -2451,7 +2537,7 @@ export const InvoicesView: React.FC<{ initialIntent?: string; clearIntent?: () =
               <input
                 value={warehouse}
                 onChange={(e) => setWarehouse(e.target.value)}
-                className="w-full px-3 py-2 text-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 text-slate-900 dark:text-white"
+                className="w-full px-3 py-2 text-xs rounded-xl border border-slate-200/90 dark:border-white/[0.09] bg-white/80 dark:bg-white/[0.03] text-slate-900 dark:text-white focus:outline-none focus:border-cyan-400/60 focus:ring-2 focus:ring-cyan-400/20"
               />
             </div>
             <div>
@@ -2468,7 +2554,7 @@ export const InvoicesView: React.FC<{ initialIntent?: string; clearIntent?: () =
                     if (eff.rateToIrr > 0) setExchangeRate(eff.rateToIrr);
                   }
                 }}
-                className="w-full px-3 py-2 text-xs font-code rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 text-slate-900 dark:text-white"
+                className="w-full px-3 py-2 text-xs font-code rounded-xl border border-slate-200/90 dark:border-white/[0.09] bg-white/80 dark:bg-white/[0.03] text-slate-900 dark:text-white focus:outline-none focus:border-cyan-400/60 focus:ring-2 focus:ring-cyan-400/20"
               />
             </div>
             <div>
@@ -2514,7 +2600,7 @@ export const InvoicesView: React.FC<{ initialIntent?: string; clearIntent?: () =
                   className={`p-3 rounded-lg border text-xs flex flex-col lg:flex-row lg:items-center justify-between gap-3 ${
                     exceedsCredit
                       ? 'border-rose-300 dark:border-rose-800 bg-rose-50/70 dark:bg-rose-950/30'
-                      : 'border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-950/50'
+                      : 'border-slate-200 dark:border-white/[0.08] bg-slate-50/80 dark:bg-white/[0.03]'
                   }`}
                 >
                   <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5">
@@ -2543,7 +2629,7 @@ export const InvoicesView: React.FC<{ initialIntent?: string; clearIntent?: () =
                         return (
                           <span className="mr-2 inline-flex flex-wrap items-center gap-2 align-middle">
                             <span className="inline-flex items-center gap-1.5">
-                              <span className="inline-block w-20 h-1.5 rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden align-middle">
+                              <span className="inline-block w-20 h-1.5 rounded-full bg-slate-200 dark:bg-white/[0.1] overflow-hidden align-middle">
                                 <span
                                   className={`block h-full rounded-full ${
                                     pct > 100
@@ -2639,7 +2725,7 @@ export const InvoicesView: React.FC<{ initialIntent?: string; clearIntent?: () =
           )}
 
           {/* Multi-Currency Selector & Daily Parity Rate Strip */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3 items-center p-3 rounded-lg bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3 items-center p-3 rounded-lg bg-slate-50 dark:bg-white/[0.03] border border-slate-200 dark:border-white/[0.08]">
             <div className="lg:col-span-4">
               <label className="block text-[11px] font-medium text-slate-600 dark:text-slate-400 mb-1">
                 ارز صدور فاکتور
@@ -2680,7 +2766,7 @@ export const InvoicesView: React.FC<{ initialIntent?: string; clearIntent?: () =
                     placeholder="نرخ برابری ارز را به ریال وارد کنید"
                     unitLabel="ریال"
                     hint="مبلغ ریالی هر ۱ واحد ارز (جداکننده سه‌رقمی)"
-                    className="py-1.5 text-xs rounded-lg border border-teal-300 dark:border-teal-800 bg-white dark:bg-slate-900 text-slate-900 dark:text-white"
+                    className="py-1.5 text-xs rounded-lg border border-teal-300 dark:border-teal-800 bg-white dark:bg-[#0F1626]/80 text-slate-900 dark:text-white"
                   />
                 </div>
                 <div className="lg:col-span-4 text-[11px] text-slate-600 dark:text-slate-300 space-y-0.5 pt-1">
@@ -2750,39 +2836,39 @@ export const InvoicesView: React.FC<{ initialIntent?: string; clearIntent?: () =
               </div>
             </div>
 
-            {/* Keyboard-Only Fast Grid Entry Guide Strip (Glisse Glass) */}
-            <div className="mb-2 px-3 py-1.5 rounded-xl bg-teal-50/75 dark:bg-teal-950/30 border border-teal-200/80 dark:border-teal-800/60 flex flex-wrap items-center justify-between gap-2 text-[11px] text-teal-900 dark:text-teal-200">
+            {/* Keyboard-Only Fast Grid Entry Guide Strip (Spatial Obsidian Glass) */}
+            <div className="mb-2 px-3 py-1.5 rounded-xl bg-cyan-50/75 dark:bg-cyan-500/[0.08] border border-cyan-300/60 dark:border-cyan-400/25 flex flex-wrap items-center justify-between gap-2 text-[11px] text-cyan-950 dark:text-cyan-200">
               <span className="inline-flex items-center gap-1.5 font-semibold min-w-0">
-                <Keyboard className="w-3.5 h-3.5 text-teal-700 dark:text-teal-400 shrink-0" />
+                <Keyboard className="w-3.5 h-3.5 text-cyan-600 dark:text-cyan-400 shrink-0" />
                 <span className="truncate">ثبت فوق‌سریع کیبوردی (بدون ماوس):</span>
               </span>
               <div className="flex flex-wrap items-center gap-1 font-code text-[10.5px]">
-                <span className="px-1.5 py-0.5 rounded bg-white/90 dark:bg-slate-900 border border-teal-200 dark:border-teal-800">نخ/کالا</span>
+                <span className="px-1.5 py-0.5 rounded-md bg-white/90 dark:bg-white/[0.06] border border-cyan-200 dark:border-white/[0.12]">نخ/کالا</span>
                 <span>↵</span>
                 {showCartonCol && (
                   <>
-                    <span className="px-1.5 py-0.5 rounded bg-white/90 dark:bg-slate-900 border border-teal-200 dark:border-teal-800">کارتن</span>
+                    <span className="px-1.5 py-0.5 rounded-md bg-white/90 dark:bg-white/[0.06] border border-cyan-200 dark:border-white/[0.12]">کارتن</span>
                     <span>↵</span>
                   </>
                 )}
                 {showBobbinCol && (
                   <>
-                    <span className="px-1.5 py-0.5 rounded bg-white/90 dark:bg-slate-900 border border-teal-200 dark:border-teal-800">بوبین</span>
+                    <span className="px-1.5 py-0.5 rounded-md bg-white/90 dark:bg-white/[0.06] border border-cyan-200 dark:border-white/[0.12]">بوبین</span>
                     <span>↵</span>
                   </>
                 )}
-                <span className="px-1.5 py-0.5 rounded bg-white/90 dark:bg-slate-900 border border-teal-200 dark:border-teal-800">وزن (کیلو)</span>
+                <span className="px-1.5 py-0.5 rounded-md bg-white/90 dark:bg-white/[0.06] border border-cyan-200 dark:border-white/[0.12]">وزن (کیلو)</span>
                 <span>↵</span>
-                <span className="px-1.5 py-0.5 rounded bg-white/90 dark:bg-slate-900 border border-teal-200 dark:border-teal-800">فی واحد</span>
+                <span className="px-1.5 py-0.5 rounded-md bg-white/90 dark:bg-white/[0.06] border border-cyan-200 dark:border-white/[0.12]">فی واحد</span>
                 <span>↵</span>
-                <span className="px-1.5 py-0.5 rounded bg-white/90 dark:bg-slate-900 border border-teal-200 dark:border-teal-800">تخفیف</span>
+                <span className="px-1.5 py-0.5 rounded-md bg-white/90 dark:bg-white/[0.06] border border-cyan-200 dark:border-white/[0.12]">تخفیف</span>
                 <span>↵</span>
-                <span className="px-1.5 py-0.5 rounded bg-teal-700 text-white font-sans font-semibold">ردیف جدید خودکار (Enter / Insert)</span>
+                <span className="px-1.5 py-0.5 rounded-md bg-cyan-600 text-white font-sans font-semibold">ردیف جدید خودکار (Enter / Insert)</span>
               </div>
             </div>
 
-            <div className="border border-slate-200 dark:border-slate-800 rounded-lg divide-y divide-slate-100 dark:divide-slate-800 overflow-visible">
-              <div className="hidden lg:grid lg:grid-cols-12 gap-2 px-3 py-2 bg-slate-50 dark:bg-slate-950 text-[11px] font-medium text-slate-500 rounded-t-lg">
+            <div className="border border-slate-200/80 dark:border-white/[0.08] rounded-2xl divide-y divide-slate-100/80 dark:divide-white/[0.06] overflow-visible bg-white/50 dark:bg-white/[0.02]">
+              <div className="hidden lg:grid lg:grid-cols-12 gap-2 px-3 py-2.5 bg-slate-50/90 dark:bg-[#0D1526]/90 text-[11px] font-semibold text-slate-500 dark:text-slate-400 rounded-t-2xl">
                 <div className={showBobbinCol ? 'col-span-3' : showCartonCol ? 'col-span-4' : 'col-span-5'}>
                   نخ / کالا (انتخاب نام یا کد کالا)
                 </div>
@@ -2915,7 +3001,7 @@ export const InvoicesView: React.FC<{ initialIntent?: string; clearIntent?: () =
                           placeholder="تعداد کارتن"
                           unitLabel={prod?.secondaryUnit || 'کارتن'}
                           hint={`ورود به ${prod?.secondaryUnit || 'کارتن'} (Enter ← ستون بعد)`}
-                          className="py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 text-slate-900 dark:text-white"
+                          className="py-1.5 rounded-lg border border-slate-200 dark:border-white/[0.11] bg-white dark:bg-white/[0.035] text-slate-900 dark:text-white"
                         />
                       </div>
                     )}
@@ -2951,7 +3037,7 @@ export const InvoicesView: React.FC<{ initialIntent?: string; clearIntent?: () =
                           placeholder="تعداد بوبین"
                           unitLabel={prod?.bobbinUnit || 'بوبین'}
                           hint={`ورود به ${prod?.bobbinUnit || 'بوبین'} (Enter ← وزن)`}
-                          className="py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 text-slate-900 dark:text-white"
+                          className="py-1.5 rounded-lg border border-slate-200 dark:border-white/[0.11] bg-white dark:bg-white/[0.035] text-slate-900 dark:text-white"
                         />
                       </div>
                     )}
@@ -2981,7 +3067,7 @@ export const InvoicesView: React.FC<{ initialIntent?: string; clearIntent?: () =
                         placeholder={`مقدار به ${prod?.unit || 'کیلوگرم'}`}
                         unitLabel={prod?.unit || 'کیلوگرم'}
                         hint={`واحد اصلی: ${prod?.unit || 'کیلوگرم'} (Enter ← فی واحد)`}
-                        className="py-1.5 font-semibold rounded-lg border border-teal-300 dark:border-teal-800 bg-white dark:bg-slate-950 text-slate-900 dark:text-white"
+                        className="py-1.5 font-semibold rounded-lg border border-teal-300 dark:border-teal-800 bg-white dark:bg-white/[0.035] text-slate-900 dark:text-white"
                       />
                     </div>
 
@@ -3035,7 +3121,7 @@ export const InvoicesView: React.FC<{ initialIntent?: string; clearIntent?: () =
                         placeholder={isFxMode ? `فی به ${currencyCode}` : 'قیمت واحد به ریال'}
                         unitLabel={isFxMode ? currencyCode : 'ریال'}
                         hint={isFxMode ? `نرخ هر ${prod?.unit || 'کیلوگرم'} (Enter ← تخفیف)` : `فی هر ${prod?.unit || 'کیلوگرم'} (Enter ← تخفیف)`}
-                        className="py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 text-slate-900 dark:text-white"
+                        className="py-1.5 rounded-lg border border-slate-200 dark:border-white/[0.11] bg-white dark:bg-white/[0.035] text-slate-900 dark:text-white"
                       />
                       {isFxMode && comp && (
                         <div className="text-[10px] text-slate-500 dark:text-slate-400 mt-0.5 font-code tabular-nums">
@@ -3126,7 +3212,7 @@ export const InvoicesView: React.FC<{ initialIntent?: string; clearIntent?: () =
                         placeholder="تخفیف"
                         unitLabel={isFxMode ? currencyCode : 'ریال'}
                         hint="Enter ← ردیف بعدی خودکار"
-                        className="py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 text-slate-900 dark:text-white"
+                        className="py-1.5 rounded-lg border border-slate-200 dark:border-white/[0.11] bg-white dark:bg-white/[0.035] text-slate-900 dark:text-white"
                       />
                     </div>
 
@@ -3182,7 +3268,7 @@ export const InvoicesView: React.FC<{ initialIntent?: string; clearIntent?: () =
                       placeholder="مبلغ نقدی"
                       unitLabel="ریال"
                       hint="دریافت/پرداخت نقدی صندوق"
-                      className="py-1.5 text-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950"
+                      className="py-1.5 text-xs rounded-lg border border-slate-200 dark:border-white/[0.11] bg-white dark:bg-white/[0.035]"
                     />
                   </div>
                   <div>
@@ -3193,7 +3279,7 @@ export const InvoicesView: React.FC<{ initialIntent?: string; clearIntent?: () =
                       placeholder="مبلغ بانکی"
                       unitLabel="ریال"
                       hint="واریز کارتخوان یا حواله بانکی"
-                      className="py-1.5 text-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950"
+                      className="py-1.5 text-xs rounded-lg border border-slate-200 dark:border-white/[0.11] bg-white dark:bg-white/[0.035]"
                     />
                   </div>
                   <div>
@@ -3204,7 +3290,7 @@ export const InvoicesView: React.FC<{ initialIntent?: string; clearIntent?: () =
                       placeholder="مبلغ چک"
                       unitLabel="ریال"
                       hint="جمع چک‌های دریافتی/پرداختی"
-                      className="py-1.5 text-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950"
+                      className="py-1.5 text-xs rounded-lg border border-slate-200 dark:border-white/[0.11] bg-white dark:bg-white/[0.035]"
                     />
                   </div>
                 </div>
@@ -3240,8 +3326,8 @@ export const InvoicesView: React.FC<{ initialIntent?: string; clearIntent?: () =
               </div>
             )}
 
-            <div className="bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-lg p-4 space-y-2 text-xs">
-              <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-200 dark:border-slate-800 text-[11px] text-slate-600 dark:text-slate-400">
+            <div className="bg-slate-50 dark:bg-white/[0.035] border border-slate-200 dark:border-white/[0.08] rounded-lg p-4 space-y-2 text-xs">
+              <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-200 dark:border-white/[0.08] text-[11px] text-slate-600 dark:text-slate-400">
                 <span>
                   جمع وزن:{' '}
                   <strong className="font-code text-slate-900 dark:text-white">
@@ -3278,14 +3364,14 @@ export const InvoicesView: React.FC<{ initialIntent?: string; clearIntent?: () =
                 <span className="font-code tabular-nums">{formatMoney(vatTotal, unit)}</span>
               </div>
               {isFxMode && (
-                <div className="flex justify-between text-sm font-bold text-teal-800 dark:text-teal-300 pt-2 border-t border-slate-200 dark:border-slate-800">
+                <div className="flex justify-between text-sm font-bold text-teal-800 dark:text-teal-300 pt-2 border-t border-slate-200 dark:border-white/[0.08]">
                   <span>جمع کل ارزی ({currencyCode}):</span>
                   <span className="font-code tabular-nums">
                     {formatForeignMoney(foreignGrandTotal, currencyCode, currencies, fxDecimals)}
                   </span>
                 </div>
               )}
-              <div className="flex justify-between text-sm font-bold text-slate-900 dark:text-white pt-2 border-t border-slate-200 dark:border-slate-800">
+              <div className="flex justify-between text-sm font-bold text-slate-900 dark:text-white pt-2 border-t border-slate-200 dark:border-white/[0.08]">
                 <span>{isFxMode ? 'معادل کل فاکتور (ریال/تومان):' : 'جمع کل فاکتور:'}</span>
                 <span className="font-code tabular-nums text-teal-700 dark:text-teal-400">
                   {formatMoney(grandTotal, unit)}
@@ -3379,8 +3465,8 @@ export const InvoicesView: React.FC<{ initialIntent?: string; clearIntent?: () =
                           alert.severity === 'critical'
                             ? 'bg-rose-50/90 dark:bg-rose-950/45 border-rose-200 dark:border-rose-900/70 text-rose-900 dark:text-rose-200'
                             : alert.severity === 'warning'
-                              ? 'bg-white/80 dark:bg-slate-900/60 border-amber-200/80 dark:border-amber-900/60 text-amber-950 dark:text-amber-100'
-                              : 'bg-slate-50/80 dark:bg-slate-900/50 border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300'
+                              ? 'bg-white/80 dark:bg-white/[0.04] border-amber-200/80 dark:border-amber-900/60 text-amber-950 dark:text-amber-100'
+                              : 'bg-slate-50/80 dark:bg-white/[0.03] border-slate-200 dark:border-white/[0.08] text-slate-700 dark:text-slate-300'
                         }`}
                       >
                         <div className="font-bold">{alert.title}</div>
@@ -3392,7 +3478,7 @@ export const InvoicesView: React.FC<{ initialIntent?: string; clearIntent?: () =
               );
             })()}
 
-          <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-slate-200 dark:border-slate-800">
+          <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-slate-200 dark:border-white/[0.08]">
             <div className="text-[11px] text-slate-500">
               الگوی مودیان: <strong>{MOADIAN_PATTERN_LABELS[moadianPattern].label}</strong> ({moadianType === 'type1' ? 'نوع ۱' : 'نوع ۲'})
             </div>
@@ -3410,7 +3496,7 @@ export const InvoicesView: React.FC<{ initialIntent?: string; clearIntent?: () =
                 onClick={() => {
                   void requestCloseInvoiceComposer();
                 }}
-                className="px-3.5 py-2 text-xs font-medium rounded-lg border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200"
+                className="px-3.5 py-2 text-xs font-medium rounded-lg border border-slate-200 dark:border-white/[0.11] text-slate-700 dark:text-slate-200"
               >
                 انصراف
               </button>
@@ -3472,7 +3558,7 @@ export const InvoicesView: React.FC<{ initialIntent?: string; clearIntent?: () =
             }
           >
             <div className="space-y-4 text-xs">
-              <div className="p-3.5 rounded-xl bg-slate-50/80 dark:bg-slate-950/70 border border-slate-200/80 dark:border-slate-800 flex items-center justify-between">
+              <div className="p-3.5 rounded-xl bg-slate-50/80 dark:bg-white/[0.03] border border-slate-200/80 dark:border-white/[0.08] flex items-center justify-between">
                 <div>
                   <div className="text-slate-500">مبلغ قابل تسویه فاکتور ({selectedComposerParty?.name})</div>
                   <div className="text-lg font-bold font-code tabular-nums text-teal-700 dark:text-teal-400 mt-0.5">
@@ -3566,7 +3652,7 @@ export const InvoicesView: React.FC<{ initialIntent?: string; clearIntent?: () =
                     placeholder="مبلغ نقدی به ریال"
                     unitLabel="ریال"
                     hint="بخش نقدی تسویه فاکتور"
-                    className="py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950"
+                    className="py-2 rounded-lg border border-slate-200 dark:border-white/[0.11] bg-white dark:bg-white/[0.035]"
                   />
                 </div>
                 <div>
@@ -3577,7 +3663,7 @@ export const InvoicesView: React.FC<{ initialIntent?: string; clearIntent?: () =
                     placeholder="مبلغ بانکی به ریال"
                     unitLabel="ریال"
                     hint="بخش واریزی به حساب بانکی"
-                    className="py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950"
+                    className="py-2 rounded-lg border border-slate-200 dark:border-white/[0.11] bg-white dark:bg-white/[0.035]"
                   />
                 </div>
                 <div>
@@ -3588,7 +3674,7 @@ export const InvoicesView: React.FC<{ initialIntent?: string; clearIntent?: () =
                     placeholder="مبلغ چک به ریال"
                     unitLabel="ریال"
                     hint="بخش پرداختی با چک صیادی"
-                    className="py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950"
+                    className="py-2 rounded-lg border border-slate-200 dark:border-white/[0.11] bg-white dark:bg-white/[0.035]"
                   />
                 </div>
               </div>
@@ -3607,14 +3693,14 @@ export const InvoicesView: React.FC<{ initialIntent?: string; clearIntent?: () =
           className={`w-full py-2 px-3 rounded-xl border text-xs font-bold inline-flex items-center justify-between gap-2 transition-colors cursor-pointer ${
             showMobileAdvancedTools || agingBucket !== 'all' || onlyNeedsAction || onlyCreditOpen || onlyFx
               ? 'bg-teal-50 dark:bg-teal-950/40 border-teal-300 dark:border-teal-800 text-teal-800 dark:text-teal-300'
-              : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-200'
+              : 'bg-white dark:bg-[#0F1626]/80 border-slate-200 dark:border-white/[0.08] text-slate-700 dark:text-slate-200'
           }`}
         >
           <span className="inline-flex items-center gap-1.5">
             <SlidersHorizontal className="w-3.5 h-3.5 shrink-0" />
             <span>فیلترهای پیشرفته، سنی‌سازی و ابزارهای مقایسه/چاپ</span>
           </span>
-          <span className="inline-flex items-center gap-1 text-[11px] font-code px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800">
+          <span className="inline-flex items-center gap-1 text-[11px] font-code px-2 py-0.5 rounded-md bg-slate-100 dark:bg-white/[0.06]">
             <span>{showMobileAdvancedTools ? 'بستن' : 'نمایش'}</span>
             <motion.span
               animate={{ rotate: showMobileAdvancedTools ? 180 : 0 }}
@@ -3643,13 +3729,13 @@ export const InvoicesView: React.FC<{ initialIntent?: string; clearIntent?: () =
         />
       </AnimatedFilterPanel>
 
-      {/* Invoices Table (Clean single-layer translucent container for 120fps scrolling + unstacked Glisse toolbar controls) */}
+      {/* Invoices Table (Spatial Obsidian Glass container for 120fps scrolling + unstacked toolbar controls) */}
       <TableFocusWrapper
         tableKey="invoices"
         title="جدول فاکتورهای خرید و فروش"
         subtitle={`${toPersianDigits(filteredInvoices.length)} فاکتور`}
         disableResize={invoiceListViewMode === 'cards'}
-        className="glisse-table-surface rounded-[26px] overflow-hidden no-print"
+        className="apex-bento-glass rounded-2xl overflow-hidden no-print"
         toolbarExtra={
           <div className="flex items-center gap-1.5">
             <AnimatedFilterBadge show={pinnedInvoices.pinnedCount > 0}>
@@ -3657,7 +3743,7 @@ export const InvoicesView: React.FC<{ initialIntent?: string; clearIntent?: () =
                 type="button"
                 onClick={pinnedInvoices.clearPinned}
                 title="برداشتن پین همه فاکتورهای سنجاق‌شده"
-                className="inline-flex items-center gap-1 px-2 py-1 rounded-md text-[11px] font-medium text-amber-800 dark:text-amber-300 bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/70 hover:bg-amber-100 whitespace-nowrap cursor-pointer"
+                className="inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-medium text-amber-800 dark:text-amber-300 bg-amber-50 dark:bg-amber-400/12 border border-amber-300/60 dark:border-amber-400/25 hover:bg-amber-100 dark:hover:bg-amber-400/20 whitespace-nowrap cursor-pointer"
               >
                 <Pin className="w-3 h-3 fill-amber-500" />
                 <span>{toPersianDigits(pinnedInvoices.pinnedCount)} پین‌شده</span>
@@ -3677,22 +3763,22 @@ export const InvoicesView: React.FC<{ initialIntent?: string; clearIntent?: () =
               }}
               aria-expanded={showInlineTableSearch || Boolean(tableQuickFilter.trim())}
               title={showInlineTableSearch ? 'پنهان کردن جستجوی درون‌جدولی' : 'نمایش جستجوی درون‌جدولی (کلید /)'}
-              className={`inline-flex items-center gap-1 px-2 py-1 rounded-lg border text-[11px] font-medium whitespace-nowrap transition-colors cursor-pointer ${
+              className={`inline-flex items-center gap-1 px-2 py-1 rounded-xl border text-[11px] font-medium whitespace-nowrap transition-all cursor-pointer ${
                 showInlineTableSearch || Boolean(tableQuickFilter.trim())
-                  ? 'border-teal-200 dark:border-teal-800 bg-teal-50/80 dark:bg-teal-950/40 text-teal-800 dark:text-teal-300'
-                  : 'border-slate-200 dark:border-slate-700 bg-white/80 dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
+                  ? 'border-cyan-500/45 bg-cyan-50/80 dark:bg-cyan-400/15 text-cyan-800 dark:text-cyan-300'
+                  : 'border-slate-200/80 dark:border-white/[0.09] bg-white/80 dark:bg-white/[0.03] text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
               }`}
             >
               <Search className="w-3.5 h-3.5 shrink-0" />
               <span className="hidden md:inline">جستجو</span>
             </button>
-            <div className="inline-flex items-center gap-0.5 p-0.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-100/70 dark:bg-slate-900">
+            <div className="inline-flex items-center gap-0.5 p-0.5 rounded-xl border border-slate-200/80 dark:border-white/[0.09] bg-slate-100/80 dark:bg-white/[0.04]">
               <button
                 type="button"
                 onClick={() => setPersistedInvoiceListViewMode('table')}
-                className={`inline-flex items-center gap-1 px-2 py-1 rounded-md text-[11px] font-medium whitespace-nowrap transition-colors cursor-pointer ${
+                className={`inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-medium whitespace-nowrap transition-all cursor-pointer ${
                   invoiceListViewMode === 'table'
-                    ? 'bg-white dark:bg-slate-800 text-teal-800 dark:text-teal-300 shadow-sm'
+                    ? 'bg-white dark:bg-cyan-400/15 text-cyan-800 dark:text-cyan-300 dark:ring-1 dark:ring-cyan-400/35 shadow-sm'
                     : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
                 }`}
               >
@@ -3702,9 +3788,9 @@ export const InvoicesView: React.FC<{ initialIntent?: string; clearIntent?: () =
               <button
                 type="button"
                 onClick={() => setPersistedInvoiceListViewMode('cards')}
-                className={`inline-flex items-center gap-1 px-2 py-1 rounded-md text-[11px] font-medium whitespace-nowrap transition-colors cursor-pointer ${
+                className={`inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-medium whitespace-nowrap transition-all cursor-pointer ${
                   invoiceListViewMode === 'cards'
-                    ? 'bg-white dark:bg-slate-800 text-teal-800 dark:text-teal-300 shadow-sm'
+                    ? 'bg-white dark:bg-cyan-400/15 text-cyan-800 dark:text-cyan-300 dark:ring-1 dark:ring-cyan-400/35 shadow-sm'
                     : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
                 }`}
               >
@@ -3897,7 +3983,7 @@ export const InvoicesView: React.FC<{ initialIntent?: string; clearIntent?: () =
           <AnimatedFilterPanel
             open={showMobileAdvancedTools}
             alwaysOpenAbove="sm"
-            innerClassName="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-slate-200/70 dark:border-slate-800/80 min-w-0"
+            innerClassName="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-slate-200/70 dark:border-white/[0.08] min-w-0"
           >
             <div className="flex flex-wrap items-center gap-1.5 min-w-0">
               <button
@@ -3906,7 +3992,7 @@ export const InvoicesView: React.FC<{ initialIntent?: string; clearIntent?: () =
                 className={`min-w-0 px-2.5 py-1 rounded-md text-[11px] font-medium whitespace-nowrap transition-colors cursor-pointer ${
                   !onlyNeedsAction && !onlyCreditOpen && !onlyFx && !tableQuickFilter && filterType === 'all'
                     ? 'bg-slate-900 dark:bg-teal-600 text-white'
-                    : 'bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
+                    : 'bg-white dark:bg-[#0F1626]/80 border border-slate-200 dark:border-white/[0.08] text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/[0.07]'
                 }`}
               >
                 <span className="truncate">همه موارد</span>
@@ -3935,7 +4021,7 @@ export const InvoicesView: React.FC<{ initialIntent?: string; clearIntent?: () =
                               : 'bg-teal-700 text-white'
                             : isAttentionPreset && needsActionCount > 0
                               ? 'bg-amber-50 dark:bg-amber-950/40 border border-amber-300 dark:border-amber-800 text-amber-900 dark:text-amber-300 hover:bg-amber-100 dark:hover:bg-amber-950/60'
-                              : 'bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
+                              : 'apex-bento-glass text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/[0.07]'
                         }`}
                       >
                         {isAttentionPreset && <AlertTriangle className="w-3 h-3 shrink-0" />}
@@ -3985,7 +4071,7 @@ export const InvoicesView: React.FC<{ initialIntent?: string; clearIntent?: () =
                         }
                       }}
                       placeholder="نام فیلتر (مثلاً نسیه البرز)..."
-                      className="w-40 min-w-0 px-2 py-1 text-[11px] rounded-md border border-teal-300 dark:border-teal-800 bg-white dark:bg-slate-900 text-slate-900 dark:text-white"
+                      className="w-40 min-w-0 px-2 py-1 text-[11px] rounded-md border border-teal-300 dark:border-teal-800 bg-white dark:bg-[#0F1626]/80 text-slate-900 dark:text-white"
                       autoFocus
                     />
                     <button
@@ -4109,7 +4195,7 @@ export const InvoicesView: React.FC<{ initialIntent?: string; clearIntent?: () =
         >
           <table className="w-full text-right border-collapse">
             <thead className="sticky top-0 z-10">
-              <tr className="border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 text-xs text-slate-500 dark:text-slate-400">
+              <tr className="border-b border-slate-200/80 dark:border-white/[0.08] bg-slate-50/95 dark:bg-[#0D1526]/95 backdrop-blur-md text-xs text-slate-500 dark:text-slate-400">
                 <th className={`${tableDensity === 'compact' ? 'py-2 px-2.5' : 'py-3 px-3'} w-9 text-center`}>
                   <input
                     type="checkbox"
@@ -4119,10 +4205,10 @@ export const InvoicesView: React.FC<{ initialIntent?: string; clearIntent?: () =
                       filteredInvoices.every((inv) => selectedInvoiceIds.has(inv.id))
                     }
                     onChange={toggleSelectAllFiltered}
-                    className="rounded border-slate-300 dark:border-slate-600 text-teal-600 focus:ring-teal-500 cursor-pointer"
+                    className="rounded border-slate-300 dark:border-white/25 text-cyan-500 focus:ring-cyan-400 cursor-pointer"
                   />
                 </th>
-                <th className={`${tableDensity === 'compact' ? 'py-2 px-3' : 'py-3 px-4'} font-medium whitespace-nowrap ${invCols.stickyPrimary ? 'apex-sticky-col' : ''}`}>شماره فاکتور</th>
+                <th className={`${tableDensity === 'compact' ? 'py-2 px-3' : 'py-3 px-4'} font-semibold whitespace-nowrap ${invCols.stickyPrimary ? 'apex-sticky-col' : ''}`}>شماره فاکتور</th>
                 {invCols.isVisible('typeStatus') && (
                   <th className={`${tableDensity === 'compact' ? 'py-2 px-3' : 'py-3 px-4'} font-medium whitespace-nowrap`}>نوع و وضعیت</th>
                 )}
@@ -4233,7 +4319,7 @@ export const InvoicesView: React.FC<{ initialIntent?: string; clearIntent?: () =
                         exit="exit"
                         aria-busy="true"
                         aria-label="در حال بارگذاری ردیف‌های جدول فاکتورها"
-                        className={`divide-y divide-slate-100 dark:divide-slate-800/80 ${
+                        className={`divide-y divide-slate-100 dark:divide-white/[0.06] ${
                           tableDensity === 'compact' ? 'text-[11.5px]' : 'text-xs'
                         }`}
                       >
@@ -4248,7 +4334,7 @@ export const InvoicesView: React.FC<{ initialIntent?: string; clearIntent?: () =
                               variants={SKELETON_ROW_VARIANTS}
                               style={shimmerStyle}
                               aria-hidden="true"
-                              className="bg-white/35 dark:bg-slate-900/25 transform-gpu will-change-transform"
+                              className="bg-white/35 dark:bg-white/[0.025] transform-gpu will-change-transform"
                             >
                               <td className={`${checkCellPad} text-center border-r-[3px] border-r-slate-200 dark:border-r-slate-700`}>
                                 <div className="w-3.5 h-3.5 mx-auto rounded apex-shimmer" />
@@ -4314,7 +4400,7 @@ export const InvoicesView: React.FC<{ initialIntent?: string; clearIntent?: () =
                     initial={prefersReducedMotion ? false : 'hidden'}
                     animate="visible"
                     exit="exit"
-                    className={`divide-y divide-slate-100 dark:divide-slate-800 ${
+                    className={`divide-y divide-slate-100 dark:divide-white/[0.06] ${
                       tableDensity === 'compact' ? 'text-[11.5px]' : 'text-xs'
                     }`}
                   >
@@ -4362,7 +4448,7 @@ export const InvoicesView: React.FC<{ initialIntent?: string; clearIntent?: () =
                                 key={inv.id}
                                 aria-hidden="true"
                                 style={deferredStyle}
-                                className="bg-slate-50/35 dark:bg-slate-900/35"
+                                className="bg-slate-50/35 dark:bg-white/[0.03]"
                               >
                                 <td colSpan={invCols.visibleCount + 1} className="px-4 py-2">
                                   <div className="flex items-center justify-between gap-4">
@@ -4389,14 +4475,14 @@ export const InvoicesView: React.FC<{ initialIntent?: string; clearIntent?: () =
                             inv.creditAmount > 0;
 
                           const rowBgClass = isCancelled
-                            ? 'opacity-55 bg-slate-50/50 dark:bg-slate-900/40'
+                            ? 'opacity-55 bg-slate-50/50 dark:bg-white/[0.015]'
                             : inspectedInvoiceId === inv.id || highlightedInvoiceId === inv.id
-                              ? 'bg-teal-50/80 dark:bg-teal-950/35'
+                              ? 'bg-cyan-50/80 dark:bg-cyan-400/[0.11]'
                               : isOfficialTax
-                                ? 'bg-emerald-50/30 dark:bg-emerald-950/15 hover:bg-emerald-50/65 dark:hover:bg-emerald-950/25'
+                                ? 'bg-emerald-50/20 dark:bg-emerald-500/[0.03] hover:bg-emerald-50/55 dark:hover:bg-cyan-400/[0.06]'
                                 : isProforma
-                                  ? 'bg-amber-50/45 dark:bg-amber-950/20 hover:bg-amber-50/80 dark:hover:bg-amber-950/30'
-                                  : 'hover:bg-slate-50 dark:hover:bg-slate-800/40';
+                                  ? 'bg-amber-50/35 dark:bg-amber-500/[0.04] hover:bg-amber-50/70 dark:hover:bg-cyan-400/[0.06]'
+                                  : 'hover:bg-slate-50/80 dark:hover:bg-cyan-400/[0.06]';
 
                           const accentBorderClass = isCancelled
                             ? 'border-r-[3px] border-r-slate-300 dark:border-r-slate-700'
@@ -4456,7 +4542,7 @@ export const InvoicesView: React.FC<{ initialIntent?: string; clearIntent?: () =
                                 checked={selectedInvoiceIds.has(inv.id)}
                                 onChange={() => toggleInvoiceSelection(inv.id)}
                                 aria-label={`انتخاب فاکتور ${inv.invoiceNumber}`}
-                                className="rounded border-slate-300 dark:border-slate-600 text-teal-600 focus:ring-teal-500 cursor-pointer"
+                                className="rounded border-slate-300 dark:border-white/[0.14] text-teal-600 focus:ring-teal-500 cursor-pointer"
                               />
                             </td>
                             <td
@@ -4518,17 +4604,17 @@ export const InvoicesView: React.FC<{ initialIntent?: string; clearIntent?: () =
                                       ? 'پیش‌فاکتور'
                                       : TYPE_LABELS[inv.invoiceType]}
                                 </div>
-                                <div
-                                  className={`text-[10.5px] ${
+                                <span
+                                  className={`mt-1 inline-block px-2 py-0.5 rounded-full text-[10px] font-semibold ${
                                     isCancelled
-                                      ? 'text-rose-600 dark:text-rose-400 font-semibold'
+                                      ? 'apex-obsidian-badge-rose'
                                       : inv.status === 'settled'
-                                        ? 'text-emerald-700 dark:text-emerald-400'
-                                        : 'text-amber-700 dark:text-amber-400'
+                                        ? 'apex-obsidian-badge-emerald'
+                                        : 'apex-obsidian-badge-amber'
                                   }`}
                                 >
                                   {STATUS_LABELS[inv.status]}
-                                </div>
+                                </span>
                               </td>
                             )}
                             {invCols.isVisible('date') && (
@@ -4690,7 +4776,7 @@ export const InvoicesView: React.FC<{ initialIntent?: string; clearIntent?: () =
                               {swipedInvoiceId === inv.id && (
                                 <div
                                   onClick={(e) => e.stopPropagation()}
-                                  className="mt-2 p-2 rounded-xl bg-slate-900/95 dark:bg-slate-950/95 text-white border border-teal-400/35 shadow-lg flex flex-wrap items-center gap-1.5 text-[11px]"
+                                  className="mt-2 p-2 rounded-xl bg-slate-900/95 dark:bg-[#0A101E]/95 text-white border border-teal-400/35 shadow-lg flex flex-wrap items-center gap-1.5 text-[11px]"
                                 >
                                   <span className="text-[10px] text-teal-300 font-semibold pl-1">
                                     عملیات لمسی {inv.invoiceNumber}:
@@ -4826,9 +4912,9 @@ export const InvoicesView: React.FC<{ initialIntent?: string; clearIntent?: () =
                         setInspectorAutoSettle(false);
                         setInspectedInvoiceId(inv.id);
                       }}
-                      className={`rounded-2xl border p-3.5 flex flex-col justify-between gap-2.5 transition-colors cursor-pointer bg-white/85 dark:bg-[#0D1630]/85 border-slate-200/85 dark:border-white/[0.09] hover:border-teal-400/70 dark:hover:border-teal-700/70 ${cardAccent} ${
+                      className={`apex-bento-glass rounded-2xl p-3.5 flex flex-col justify-between gap-2.5 transition-all cursor-pointer hover:border-cyan-400/50 dark:hover:border-cyan-400/40 ${cardAccent} ${
                         inspectedInvoiceId === inv.id || highlightedInvoiceId === inv.id
-                          ? 'ring-2 ring-teal-500/45 bg-teal-50/50 dark:bg-teal-950/30'
+                          ? 'ring-2 ring-cyan-400/50 bg-cyan-50/40 dark:bg-cyan-400/[0.08]'
                           : ''
                       }`}
                     >
@@ -4839,7 +4925,7 @@ export const InvoicesView: React.FC<{ initialIntent?: string; clearIntent?: () =
                             checked={selectedInvoiceIds.has(inv.id)}
                             onChange={() => toggleInvoiceSelection(inv.id)}
                             aria-label={`انتخاب فاکتور ${inv.invoiceNumber}`}
-                            className="rounded border-slate-300 dark:border-slate-600 text-teal-600 focus:ring-teal-500 cursor-pointer shrink-0"
+                            className="rounded border-slate-300 dark:border-white/25 text-cyan-500 focus:ring-cyan-400 cursor-pointer shrink-0"
                           />
                           <button
                             type="button"
@@ -4875,7 +4961,7 @@ export const InvoicesView: React.FC<{ initialIntent?: string; clearIntent?: () =
                                 e.stopPropagation();
                                 setDrawerPartyId(inv.partyId);
                               }}
-                              className="text-xs font-semibold text-slate-900 dark:text-slate-100 hover:text-teal-700 dark:hover:text-teal-400 hover:underline underline-offset-2 truncate max-w-full block text-right cursor-pointer"
+                              className="text-xs font-semibold text-slate-900 dark:text-slate-100 hover:text-cyan-700 dark:hover:text-cyan-300 hover:underline underline-offset-2 truncate max-w-full block text-right cursor-pointer"
                             >
                               {inv.partyName}
                             </button>
@@ -4884,12 +4970,20 @@ export const InvoicesView: React.FC<{ initialIntent?: string; clearIntent?: () =
                               {inv.partyName}
                             </span>
                           )}
-                          <div className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 flex flex-wrap items-center gap-1.5">
+                          <div className="text-[11px] text-slate-500 dark:text-slate-400 mt-1 flex flex-wrap items-center gap-1.5">
                             <span>
                               {isOfficialTax ? 'رسمی / مودیان' : isProforma ? 'پیش‌فاکتور' : TYPE_LABELS[inv.invoiceType]}
                             </span>
                             <span aria-hidden="true">·</span>
-                            <span className={isCancelled ? 'text-rose-600 dark:text-rose-400 font-semibold' : inv.status === 'settled' ? 'text-emerald-700 dark:text-emerald-400' : 'text-amber-700 dark:text-amber-400'}>
+                            <span
+                              className={`px-2 py-0.5 rounded-full text-[10px] font-semibold ${
+                                isCancelled
+                                  ? 'apex-obsidian-badge-rose'
+                                  : inv.status === 'settled'
+                                    ? 'apex-obsidian-badge-emerald'
+                                    : 'apex-obsidian-badge-amber'
+                              }`}
+                            >
                               {STATUS_LABELS[inv.status]}
                             </span>
                             {rowKg > 0 && (
@@ -4906,7 +5000,7 @@ export const InvoicesView: React.FC<{ initialIntent?: string; clearIntent?: () =
                       </div>
 
                       {/* Law 16 (Uniform Connectedness): Continuous connected invoice lifecycle stepper */}
-                      <div className="pt-1.5 border-t border-slate-100 dark:border-slate-800/80">
+                      <div className="pt-1.5 border-t border-slate-100 dark:border-white/[0.08]">
                         <ConnectedStatusStepper
                           compact
                           steps={[
@@ -4939,7 +5033,7 @@ export const InvoicesView: React.FC<{ initialIntent?: string; clearIntent?: () =
                         />
                       </div>
 
-                      <div className="grid grid-cols-2 gap-2 pt-2 border-t border-slate-100 dark:border-slate-800/80 text-xs">
+                      <div className="grid grid-cols-2 gap-2 pt-2 border-t border-slate-100 dark:border-white/[0.08] text-xs">
                         <div>
                           <div className="text-[10.5px] text-slate-500 dark:text-slate-400">جمع کل</div>
                           <div className="font-code font-bold tabular-nums text-slate-900 dark:text-white mt-0.5">
@@ -4964,7 +5058,7 @@ export const InvoicesView: React.FC<{ initialIntent?: string; clearIntent?: () =
                         </div>
                       </div>
 
-                      <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100 dark:border-slate-800/80 text-[11px]">
+                      <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100 dark:border-white/[0.08] text-[11px]">
                         <div className="flex flex-wrap items-center gap-2.5">
                           <button
                             type="button"
@@ -5036,7 +5130,7 @@ export const InvoicesView: React.FC<{ initialIntent?: string; clearIntent?: () =
         )}
         </ContextMenu>
         {invoiceVirtualList.isVirtualized && (
-          <div className="px-4 py-1.5 border-t border-slate-100 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/50 flex items-center justify-between text-[11px] text-slate-500 font-code tabular-nums">
+          <div className="px-4 py-1.5 border-t border-slate-100 dark:border-white/[0.08] bg-slate-50/70 dark:bg-white/[0.03] flex items-center justify-between text-[11px] text-slate-500 font-code tabular-nums">
             <span>
               نمایش ردیف {toPersianDigits(invoiceVirtualList.viewportStart + 1)} تا{' '}
               {toPersianDigits(Math.min(filteredInvoices.length, invoiceVirtualList.viewportEnd))}
@@ -5048,14 +5142,14 @@ export const InvoicesView: React.FC<{ initialIntent?: string; clearIntent?: () =
         )}
         {filteredInvoices.length > 0 && (
           <>
-            {/* Sticky Glisse Mini-Summary Pill pinned inside table scroll view */}
+            {/* Sticky Spatial Obsidian Mini-Summary Pill pinned inside table scroll view */}
             <div className="sticky bottom-2 z-20 px-3 pb-2 pt-1 pointer-events-none no-print flex justify-center">
               <Glass
                 role="status"
                 aria-label="کپسول شناور خلاصه زنده فاکتورها"
-                className="pointer-events-auto max-w-full px-3.5 py-1.5 rounded-full border border-teal-500/35 bg-white/90 dark:bg-slate-950/90 shadow-lg flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-[11px]"
+                className="pointer-events-auto max-w-full px-3.5 py-1.5 rounded-full border border-cyan-400/35 bg-white/92 dark:bg-[#0B1120]/92 backdrop-blur-xl shadow-[0_8px_24px_rgba(3,7,18,0.45)] flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-[11px]"
               >
-                <span className="font-bold text-teal-800 dark:text-teal-300 whitespace-nowrap">
+                <span className="font-bold text-cyan-800 dark:text-cyan-300 whitespace-nowrap">
                   {toPersianDigits(filteredSummary.activeCount)} فاکتور فعال
                 </span>
                 <span className="text-slate-300 dark:text-slate-700" aria-hidden="true">·</span>
@@ -5091,7 +5185,7 @@ export const InvoicesView: React.FC<{ initialIntent?: string; clearIntent?: () =
                     window.scrollTo({ top: 0, behavior: 'smooth' });
                   }}
                   title="پرش به بالای جدول"
-                  className="inline-flex items-center gap-0.5 px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-teal-50 dark:hover:bg-teal-950/50 text-slate-700 dark:text-slate-200 font-medium cursor-pointer"
+                  className="inline-flex items-center gap-0.5 px-2 py-0.5 rounded-full bg-slate-100 dark:bg-white/[0.06] hover:bg-teal-50 dark:hover:bg-teal-950/50 text-slate-700 dark:text-slate-200 font-medium cursor-pointer"
                 >
                   <ArrowUp className="w-3 h-3" />
                   <span className="hidden sm:inline">بالا</span>
@@ -5258,10 +5352,10 @@ export const InvoicesView: React.FC<{ initialIntent?: string; clearIntent?: () =
 
       {/* Customizable Official Printable & Shareable Invoice Modal */}
       {printInvoice && printShare && typeof document !== 'undefined' && createPortal(
-        <div dir="rtl" className="apex-invoice-print-portal fixed inset-0 z-[80] flex items-start justify-center bg-slate-950/65 p-3 md:p-6 overflow-y-auto">
+        <div dir="rtl" className="apex-invoice-print-portal fixed inset-0 z-[80] flex items-start justify-center bg-[#060911]/75 p-3 md:p-6 overflow-y-auto">
           <div className="w-full max-w-5xl space-y-3 my-auto">
             {/* Top Live Customizer & Quick Actions Bar (no-print) */}
-            <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-3.5 space-y-3 no-print">
+            <div className="apex-bento-glass rounded-xl p-3.5 space-y-3 no-print">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
                   <button
@@ -5270,7 +5364,7 @@ export const InvoicesView: React.FC<{ initialIntent?: string; clearIntent?: () =
                     className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg border ${
                       showPrintCustomizer
                         ? 'bg-teal-700 text-white border-teal-700'
-                        : 'border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800'
+                        : 'border-slate-200 dark:border-white/[0.11] text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-white/[0.07]'
                     }`}
                   >
                     <SlidersHorizontal className="w-3.5 h-3.5" />
@@ -5292,7 +5386,7 @@ export const InvoicesView: React.FC<{ initialIntent?: string; clearIntent?: () =
                     href={buildSmsUrl(printParty?.phone, printShare.text)}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg border border-slate-200 dark:border-white/[0.11] text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-white/[0.07]"
                   >
                     <MessageSquare className="w-3.5 h-3.5" />
                     <span>پیامک</span>
@@ -5310,7 +5404,7 @@ export const InvoicesView: React.FC<{ initialIntent?: string; clearIntent?: () =
                   <button
                     type="button"
                     onClick={() => handleCopyText(printShare.text, 'متن کامل فاکتور')}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg border border-slate-200 dark:border-white/[0.11] text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-white/[0.07]"
                   >
                     <Copy className="w-3.5 h-3.5" />
                     <span>کپی متن</span>
@@ -5328,7 +5422,7 @@ export const InvoicesView: React.FC<{ initialIntent?: string; clearIntent?: () =
                       URL.revokeObjectURL(url);
                       showToast(`فایل JSON سامانه مودیان فاکتور ${printInvoice.invoiceNumber} دانلود شد.`);
                     }}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg border border-slate-200 dark:border-white/[0.11] text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-white/[0.07]"
                   >
                     <Download className="w-3.5 h-3.5" />
                     <span>JSON مودیان</span>
@@ -5336,7 +5430,7 @@ export const InvoicesView: React.FC<{ initialIntent?: string; clearIntent?: () =
                   <button
                     type="button"
                     onClick={() => window.print()}
-                    className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-semibold text-white bg-teal-700 hover:bg-teal-800 rounded-lg"
+                    className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-semibold apex-obsidian-cta rounded-lg"
                   >
                     <Printer className="w-3.5 h-3.5" />
                     <span>چاپ / PDF</span>
@@ -5344,7 +5438,7 @@ export const InvoicesView: React.FC<{ initialIntent?: string; clearIntent?: () =
                   <button
                     type="button"
                     onClick={() => setPrintInvoice(null)}
-                    className="p-1.5 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800"
+                    className="p-1.5 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-white/[0.07]"
                     aria-label="بستن"
                   >
                     <X className="w-4 h-4" />
@@ -5353,7 +5447,7 @@ export const InvoicesView: React.FC<{ initialIntent?: string; clearIntent?: () =
               </div>
 
               {showPrintCustomizer && (
-                <div className="pt-3 border-t border-slate-200 dark:border-slate-800 grid grid-cols-1 md:grid-cols-4 gap-3 text-xs">
+                <div className="pt-3 border-t border-slate-200 dark:border-white/[0.08] grid grid-cols-1 md:grid-cols-4 gap-3 text-xs">
                   <div>
                     <label className="block text-[11px] text-slate-500 mb-1">قالب فاکتور</label>
                     <select
@@ -5361,7 +5455,7 @@ export const InvoicesView: React.FC<{ initialIntent?: string; clearIntent?: () =
                       onChange={(e) =>
                         updatePrintSettings({ template: e.target.value as InvoiceTemplateStyle })
                       }
-                      className="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950"
+                      className="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-white/[0.11] bg-white dark:bg-[#0D1526]"
                     >
                       {Object.entries(TEMPLATE_LABELS).map(([k, v]) => (
                         <option key={k} value={k}>
@@ -5377,7 +5471,7 @@ export const InvoicesView: React.FC<{ initialIntent?: string; clearIntent?: () =
                       onChange={(e) =>
                         updatePrintSettings({ unitDisplayMode: e.target.value as InvoiceUnitMode })
                       }
-                      className="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950"
+                      className="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-white/[0.11] bg-white dark:bg-[#0D1526]"
                     >
                       {Object.entries(UNIT_MODE_LABELS).map(([k, v]) => (
                         <option key={k} value={k}>
@@ -5393,7 +5487,7 @@ export const InvoicesView: React.FC<{ initialIntent?: string; clearIntent?: () =
                       onChange={(e) =>
                         updatePrintSettings({ paperSize: e.target.value as InvoicePaperSize })
                       }
-                      className="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950"
+                      className="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-white/[0.11] bg-white dark:bg-[#0D1526]"
                     >
                       {Object.entries(PAPER_SIZE_LABELS).map(([k, v]) => (
                         <option key={k} value={k}>
@@ -6100,7 +6194,7 @@ export const InvoicesView: React.FC<{ initialIntent?: string; clearIntent?: () =
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 24 }}
             transition={{ type: 'spring', stiffness: 460, damping: 36 }}
-            className="fixed bottom-[calc(env(safe-area-inset-bottom,0px)+94px)] lg:bottom-4 left-1/2 -translate-x-1/2 z-[45] w-[min(calc(100vw-2rem),780px)] rounded-2xl border border-slate-700/80 bg-slate-900/95 dark:bg-slate-950/95 text-white shadow-2xl backdrop-blur-md px-4 py-2.5 flex flex-wrap items-center justify-between gap-3 no-print"
+            className="fixed bottom-[calc(env(safe-area-inset-bottom,0px)+130px)] md:bottom-4 left-1/2 -translate-x-1/2 z-[52] w-[min(calc(100vw-2rem),780px)] rounded-2xl border border-slate-700/80 bg-slate-900/95 dark:bg-[#0A101E]/95 text-white shadow-2xl backdrop-blur-md px-4 py-2.5 flex flex-wrap items-center justify-between gap-3 no-print"
           >
             <div className="flex flex-wrap items-center gap-3 text-xs">
               <span className="inline-flex items-center gap-1.5 font-extrabold text-teal-400">

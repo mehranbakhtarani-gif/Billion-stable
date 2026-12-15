@@ -83,7 +83,7 @@ export const PinnedAccountsBar: React.FC<PinnedAccountsBarProps> = ({
   };
 
   return (
-    <div className="relative flex flex-wrap items-center gap-1.5 text-[11px] bg-slate-50/75 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 rounded-lg px-3 py-2">
+    <div className="relative flex flex-wrap items-center gap-1.5 text-[11px] bg-slate-50/75 dark:bg-white/[0.03] border border-slate-200 dark:border-white/[0.08] rounded-lg px-3 py-2">
       <span className="inline-flex items-center gap-1 font-bold text-slate-600 dark:text-slate-300 ml-1 whitespace-nowrap">
         <Pin className="w-3.5 h-3.5 text-teal-600 dark:text-teal-400" />
         <span>حساب‌های پرتکرار:</span>
@@ -92,7 +92,7 @@ export const PinnedAccountsBar: React.FC<PinnedAccountsBarProps> = ({
       {pinnedAccounts.map((acc) => (
         <div
           key={acc.code}
-          className="group inline-flex items-center rounded-md border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:border-teal-500 dark:hover:border-teal-600 transition-colors"
+          className="group inline-flex items-center rounded-md border border-slate-200 dark:border-white/[0.11] bg-white dark:bg-[#0F1626]/80 hover:border-teal-500 dark:hover:border-teal-600 transition-colors"
         >
           <button
             type="button"
@@ -120,7 +120,7 @@ export const PinnedAccountsBar: React.FC<PinnedAccountsBarProps> = ({
         <button
           type="button"
           onClick={() => setPickerOpen((v) => !v)}
-          className="inline-flex items-center gap-1 px-2 py-1 rounded-md border border-dashed border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-teal-500 hover:text-teal-700 dark:hover:text-teal-400 font-semibold cursor-pointer whitespace-nowrap"
+          className="inline-flex items-center gap-1 px-2 py-1 rounded-md border border-dashed border-slate-300 dark:border-white/[0.11] text-slate-600 dark:text-slate-300 hover:border-teal-500 hover:text-teal-700 dark:hover:text-teal-400 font-semibold cursor-pointer whitespace-nowrap"
         >
           <Plus className="w-3 h-3" />
           <span>سنجاق حساب</span>
@@ -133,7 +133,7 @@ export const PinnedAccountsBar: React.FC<PinnedAccountsBarProps> = ({
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 4, scale: 0.98 }}
               transition={{ duration: 0.13 }}
-              className="absolute right-0 top-full mt-1.5 z-40 w-72 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 shadow-xl p-2.5 space-y-2"
+              className="apex-glass-popover absolute right-0 top-full mt-1.5 z-[70] w-72 rounded-xl p-2.5 space-y-2"
             >
               <div className="relative">
                 <Search className="w-3.5 h-3.5 text-slate-400 absolute right-2.5 top-1/2 -translate-y-1/2" />
@@ -142,10 +142,10 @@ export const PinnedAccountsBar: React.FC<PinnedAccountsBarProps> = ({
                   onChange={(e) => setSearch(e.target.value)}
                   placeholder="جستجوی کد یا عنوان حساب معین..."
                   autoFocus
-                  className="w-full pr-8 pl-2.5 py-1.5 text-xs rounded-md border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950"
+                  className="w-full pr-8 pl-2.5 py-1.5 text-xs rounded-md border border-slate-200 dark:border-white/[0.11] bg-slate-50 dark:bg-white/[0.035]"
                 />
               </div>
-              <div className="max-h-48 overflow-y-auto divide-y divide-slate-100 dark:divide-slate-800">
+              <div className="max-h-48 overflow-y-auto divide-y divide-slate-100 dark:divide-white/[0.06]">
                 {pickerCandidates.length === 0 ? (
                   <div className="py-3 text-center text-[11px] text-slate-500 dark:text-slate-400">
                     حساب دیگری برای سنجاق یافت نشد.

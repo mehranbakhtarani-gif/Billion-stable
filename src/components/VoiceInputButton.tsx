@@ -132,7 +132,7 @@ export const VoiceInputButton: React.FC<VoiceInputButtonProps> = ({
       } rounded-lg font-semibold border transition-colors whitespace-nowrap shrink-0 ${
         listening
           ? 'bg-rose-600 text-white border-rose-600 hover:bg-rose-700'
-          : 'bg-white dark:bg-slate-900 text-indigo-700 dark:text-indigo-300 border-indigo-200 dark:border-indigo-800 hover:bg-indigo-50 dark:hover:bg-indigo-950/50'
+          : 'bg-white dark:bg-[#0F1626]/80 text-indigo-700 dark:text-indigo-300 border-indigo-200 dark:border-indigo-800 hover:bg-indigo-50 dark:hover:bg-indigo-950/50'
       } disabled:opacity-50 ${className}`}
     >
       {listening ? <MicOff className="w-3.5 h-3.5" /> : <Mic className="w-3.5 h-3.5" />}

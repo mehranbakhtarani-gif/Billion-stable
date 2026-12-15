@@ -407,7 +407,7 @@ export const BrandStudioView: React.FC = () => {
   return (
     <div className="space-y-6 min-w-0 max-w-full">
       <Glass
-        className="p-4 sm:p-5 rounded-2xl border border-slate-200/80 dark:border-slate-800/80 bg-white/85 dark:bg-slate-900/85 flex flex-col lg:flex-row lg:items-center justify-between gap-3 min-w-0 max-w-full overflow-hidden"
+        className="apex-bento-glass p-4 sm:p-5 rounded-2xl flex flex-col lg:flex-row lg:items-center justify-between gap-3 min-w-0 max-w-full overflow-hidden"
       >
         <div className="min-w-0 max-w-full flex-1">
           <h1 className="text-base sm:text-xl font-bold text-slate-900 dark:text-white leading-snug">
@@ -431,7 +431,7 @@ export const BrandStudioView: React.FC = () => {
               { value: 'all', label: <span dir="rtl">نمای کامل (قالب چاپ + گرافیک)</span> },
             ]}
           />
-          <div className="inline-flex items-center gap-1.5 text-[11px] font-medium text-teal-800 dark:text-teal-300 bg-teal-50 dark:bg-teal-950/50 border border-teal-200 dark:border-teal-800 rounded-lg px-3 py-1.5 shrink-0">
+          <div className="apex-obsidian-badge-cyan inline-flex items-center gap-1.5 text-[11px] font-medium rounded-xl px-3 py-1.5 shrink-0">
             <ShieldCheck className="w-3.5 h-3.5 shrink-0" />
             <span>پردازش ۱۰۰٪ محلی و آفلاین</span>
           </div>
@@ -448,11 +448,11 @@ export const BrandStudioView: React.FC = () => {
         <div className="grid grid-cols-1 xl:grid-cols-12 gap-5 items-start">
           {/* Controls Column */}
           <Glass
-            className="xl:col-span-5 p-5 rounded-2xl border border-slate-200/80 dark:border-slate-800/80 bg-white/90 dark:bg-slate-900/90 space-y-4"
+            className="apex-bento-glass xl:col-span-5 p-5 rounded-2xl space-y-4"
           >
-            <div className="flex items-center justify-between gap-2 border-b border-slate-100 dark:border-slate-800 pb-2.5">
+            <div className="flex items-center justify-between gap-2 border-b border-slate-200/70 dark:border-white/[0.08] pb-2.5">
               <div className="flex items-center gap-2 min-w-0">
-                <Sliders className="w-4 h-4 text-teal-600 shrink-0" />
+                <Sliders className="w-4 h-4 text-cyan-600 dark:text-cyan-400 shrink-0" />
                 <h2 className="text-xs sm:text-sm font-bold text-slate-900 dark:text-white truncate">
                   شخصی‌سازی زنده قالب چاپ فاکتور (Split-View)
                 </h2>
@@ -487,7 +487,7 @@ export const BrandStudioView: React.FC = () => {
                       className={`p-2.5 rounded-xl border text-right transition-all cursor-pointer ${
                         active
                           ? 'border-teal-600 bg-teal-50/80 dark:bg-teal-950/40 text-teal-900 dark:text-teal-200 shadow-2xs'
-                          : 'border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800/50 text-slate-700 dark:text-slate-300'
+                          : 'border-slate-200 dark:border-white/[0.08] hover:bg-slate-50 dark:hover:bg-white/[0.05] text-slate-700 dark:text-slate-300'
                       }`}
                     >
                       <div className="text-xs font-bold truncate">{TEMPLATE_LABELS[tpl].title}</div>
@@ -515,7 +515,7 @@ export const BrandStudioView: React.FC = () => {
                       className={`px-2.5 py-1.5 rounded-lg text-xs font-medium border cursor-pointer ${
                         printSettings.paperSize === ps
                           ? 'bg-teal-700 text-white border-teal-700'
-                          : 'border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300'
+                          : 'border-slate-200 dark:border-white/[0.11] text-slate-700 dark:text-slate-300'
                       }`}
                     >
                       {PAPER_SIZE_LABELS[ps]}
@@ -533,7 +533,7 @@ export const BrandStudioView: React.FC = () => {
                   onChange={(e) =>
                     updatePrintSettings({ unitDisplayMode: e.target.value as InvoiceUnitMode })
                   }
-                  className="w-full px-2.5 py-1.5 text-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-100"
+                  className="w-full px-2.5 py-1.5 text-xs rounded-lg border border-slate-200 dark:border-white/[0.11] bg-slate-50 dark:bg-white/[0.04] text-slate-800 dark:text-slate-100"
                 >
                   {(Object.keys(UNIT_MODE_LABELS) as InvoiceUnitMode[]).map((um) => (
                     <option key={um} value={um}>
@@ -561,8 +561,8 @@ export const BrandStudioView: React.FC = () => {
                         onClick={() => updatePrintSettings({ accentColor: colorKey })}
                         className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] border cursor-pointer ${
                           active
-                            ? 'border-slate-900 dark:border-white font-bold bg-slate-100 dark:bg-slate-800'
-                            : 'border-slate-200 dark:border-slate-700 opacity-80 hover:opacity-100'
+                            ? 'border-slate-900 dark:border-white font-bold bg-slate-100 dark:bg-white/[0.06]'
+                            : 'border-slate-200 dark:border-white/[0.11] opacity-80 hover:opacity-100'
                         }`}
                       >
                         <span className={`w-2.5 h-2.5 rounded-full ${acc.swatch}`} />
@@ -583,7 +583,7 @@ export const BrandStudioView: React.FC = () => {
                   onChange={(e) =>
                     updatePrintSettings({ fontFamily: e.target.value as InvoicePersianFont })
                   }
-                  className="w-full px-2.5 py-1.5 text-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-100 mb-2"
+                  className="w-full px-2.5 py-1.5 text-xs rounded-lg border border-slate-200 dark:border-white/[0.11] bg-slate-50 dark:bg-white/[0.04] text-slate-800 dark:text-slate-100 mb-2"
                 >
                   {(Object.keys(PERSIAN_FONT_OPTIONS) as InvoicePersianFont[]).map((fk) => (
                     <option key={fk} value={fk}>
@@ -612,14 +612,14 @@ export const BrandStudioView: React.FC = () => {
               <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
                 ۶. چیدمان و نمایش ستون‌های جدول چاپ
               </label>
-              <div className="flex flex-wrap gap-1.5 p-2 rounded-xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200/80 dark:border-slate-800">
+              <div className="flex flex-wrap gap-1.5 p-2 rounded-xl bg-slate-50 dark:bg-white/[0.03] border border-slate-200/80 dark:border-white/[0.08]">
                 {printSettings.columnOrder.map((col, idx) => (
                   <div
                     key={col.key}
                     className={`inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] border ${
                       col.visible
-                        ? 'bg-white dark:bg-slate-900 border-teal-300 dark:border-teal-800 text-slate-800 dark:text-slate-100 font-medium'
-                        : 'bg-slate-100/70 dark:bg-slate-900/40 border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400 line-through'
+                        ? 'bg-white dark:bg-white/[0.05] border-teal-300 dark:border-teal-800 text-slate-800 dark:text-slate-100 font-medium'
+                        : 'bg-slate-100/70 dark:bg-white/[0.03] border-slate-200 dark:border-white/[0.08] text-slate-500 dark:text-slate-400 line-through'
                     }`}
                   >
                     <button
@@ -655,29 +655,29 @@ export const BrandStudioView: React.FC = () => {
             </div>
 
             {/* Glisse Switch Toggles */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-2 border-t border-slate-100 dark:border-slate-800 text-xs">
-              <label className="flex items-center justify-between gap-2 p-2 rounded-lg bg-slate-50/70 dark:bg-slate-950/50 cursor-pointer">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-2 border-t border-slate-100 dark:border-white/[0.08] text-xs">
+              <label className="flex items-center justify-between gap-2 p-2 rounded-lg bg-slate-50/70 dark:bg-white/[0.03] cursor-pointer">
                 <span className="text-slate-700 dark:text-slate-200">مانده حساب قبل و بعد مشتری</span>
                 <Switch
                   checked={printSettings.showPartyBalance}
                   onCheckedChange={(v) => updatePrintSettings({ showPartyBalance: v })}
                 />
               </label>
-              <label className="flex items-center justify-between gap-2 p-2 rounded-lg bg-slate-50/70 dark:bg-slate-950/50 cursor-pointer">
+              <label className="flex items-center justify-between gap-2 p-2 rounded-lg bg-slate-50/70 dark:bg-white/[0.03] cursor-pointer">
                 <span className="text-slate-700 dark:text-slate-200">مبلغ کل به حروف فارسی</span>
                 <Switch
                   checked={printSettings.showAmountInWords}
                   onCheckedChange={(v) => updatePrintSettings({ showAmountInWords: v })}
                 />
               </label>
-              <label className="flex items-center justify-between gap-2 p-2 rounded-lg bg-slate-50/70 dark:bg-slate-950/50 cursor-pointer">
+              <label className="flex items-center justify-between gap-2 p-2 rounded-lg bg-slate-50/70 dark:bg-white/[0.03] cursor-pointer">
                 <span className="text-slate-700 dark:text-slate-200">کادر مهر و امضای طرفین</span>
                 <Switch
                   checked={printSettings.showSignatures}
                   onCheckedChange={(v) => updatePrintSettings({ showSignatures: v })}
                 />
               </label>
-              <label className="flex items-center justify-between gap-2 p-2 rounded-lg bg-slate-50/70 dark:bg-slate-950/50 cursor-pointer">
+              <label className="flex items-center justify-between gap-2 p-2 rounded-lg bg-slate-50/70 dark:bg-white/[0.03] cursor-pointer">
                 <span className="text-slate-700 dark:text-slate-200">کادر QR سامانه مودیان</span>
                 <Switch
                   checked={printSettings.showTaxQrBox}
@@ -848,7 +848,7 @@ export const BrandStudioView: React.FC = () => {
         {/* Controls Column */}
         <form
           onSubmit={handleGenerate}
-          className="xl:col-span-5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5 space-y-5"
+          className="xl:col-span-5 apex-bento-glass rounded-xl p-5 space-y-5"
         >
           <div className="space-y-2">
             <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300">
@@ -864,7 +864,7 @@ export const BrandStudioView: React.FC = () => {
                     setAspectRatio(preset.ratio);
                     setTheme(preset.theme);
                   }}
-                  className="text-right p-2.5 text-xs rounded-lg border border-slate-200 dark:border-slate-700 hover:border-teal-600 dark:hover:border-teal-500 bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-200 transition-colors"
+                  className="text-right p-2.5 text-xs rounded-lg border border-slate-200 dark:border-white/[0.11] hover:border-teal-600 dark:hover:border-teal-500 bg-slate-50 dark:bg-white/[0.035] text-slate-800 dark:text-slate-200 transition-colors"
                 >
                   {preset.label}
                 </button>
@@ -881,7 +881,7 @@ export const BrandStudioView: React.FC = () => {
               value={prompt}
               onChange={(e) => setPrompt(e.target.value)}
               placeholder="عنوان سربرگ فاکتور، جلد گزارش مالی سالانه یا بنر معرفی شرکت..."
-              className="w-full p-3 text-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 text-slate-900 dark:text-white leading-6 focus:outline-none focus:ring-2 focus:ring-teal-600/30"
+              className="w-full p-3 text-xs rounded-lg border border-slate-200 dark:border-white/[0.11] bg-white dark:bg-white/[0.035] text-slate-900 dark:text-white leading-6 focus:outline-none focus:ring-2 focus:ring-teal-600/30"
             />
           </div>
 
@@ -899,7 +899,7 @@ export const BrandStudioView: React.FC = () => {
                   className={`px-2.5 py-2 text-[11px] font-medium rounded-lg border transition-colors ${
                     theme === key
                       ? 'border-teal-700 bg-teal-50 dark:bg-teal-950/40 text-teal-900 dark:text-teal-200'
-                      : 'border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-400'
+                      : 'border-slate-200 dark:border-white/[0.11] text-slate-600 dark:text-slate-400'
                   }`}
                 >
                   {PALETTES[key].label}
@@ -919,10 +919,10 @@ export const BrandStudioView: React.FC = () => {
                   key={sz}
                   type="button"
                   onClick={() => setImageSize(sz)}
-                  className={`py-2 text-xs font-code font-semibold rounded-lg border transition-colors ${
+                  className={`py-2 text-xs font-code font-semibold rounded-xl border transition-all ${
                     imageSize === sz
-                      ? 'border-teal-700 bg-teal-700 text-white'
-                      : 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800'
+                      ? 'bg-gradient-to-r from-cyan-500/20 to-violet-500/20 border-cyan-500/50 text-cyan-800 dark:text-cyan-200 shadow-[0_0_12px_rgba(34,211,238,0.16)]'
+                      : 'border-slate-200 dark:border-white/[0.11] bg-white/80 dark:bg-white/[0.035] text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-white/[0.07]'
                   }`}
                 >
                   {sz}
@@ -942,10 +942,10 @@ export const BrandStudioView: React.FC = () => {
                   key={ar}
                   type="button"
                   onClick={() => setAspectRatio(ar)}
-                  className={`py-2 text-xs font-code font-medium rounded-lg border transition-colors ${
+                  className={`py-2 text-xs font-code font-medium rounded-xl border transition-all ${
                     aspectRatio === ar
-                      ? 'border-teal-700 bg-teal-700 text-white'
-                      : 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800'
+                      ? 'bg-gradient-to-r from-cyan-500/20 to-violet-500/20 border-cyan-500/50 text-cyan-800 dark:text-cyan-200 shadow-[0_0_12px_rgba(34,211,238,0.16)]'
+                      : 'border-slate-200 dark:border-white/[0.11] bg-white/80 dark:bg-white/[0.035] text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-white/[0.07]'
                   }`}
                 >
                   {ar}
@@ -957,7 +957,7 @@ export const BrandStudioView: React.FC = () => {
           <button
             type="submit"
             disabled={isGenerating}
-            className="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 text-sm font-semibold text-white bg-teal-700 hover:bg-teal-800 disabled:opacity-60 rounded-lg transition-colors"
+            className="apex-obsidian-cta w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 text-sm font-semibold disabled:opacity-60 rounded-xl transition-all"
           >
             {isGenerating ? (
               <>
@@ -974,8 +974,8 @@ export const BrandStudioView: React.FC = () => {
         </form>
 
         {/* Preview Column */}
-        <div className="xl:col-span-7 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5 flex flex-col justify-between space-y-4">
-          <div className="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-3">
+        <div className="xl:col-span-7 apex-bento-glass rounded-xl p-5 flex flex-col justify-between space-y-4">
+          <div className="flex items-center justify-between border-b border-slate-200 dark:border-white/[0.08] pb-3">
             <div className="text-sm font-bold text-slate-900 dark:text-white">
               پیش‌نمایش خروجی استودیو محلی
             </div>
@@ -991,7 +991,7 @@ export const BrandStudioView: React.FC = () => {
             </div>
           )}
 
-          <div className="flex-1 flex items-center justify-center bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-lg overflow-hidden min-h-[340px]">
+          <div className="flex-1 flex items-center justify-center bg-slate-50 dark:bg-white/[0.035] border border-slate-200 dark:border-white/[0.08] rounded-lg overflow-hidden min-h-[340px]">
             {generatedUrl ? (
               <img
                 src={generatedUrl}

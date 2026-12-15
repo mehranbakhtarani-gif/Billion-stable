@@ -71,7 +71,7 @@ export const HolooOperationsPanel: React.FC<HolooOperationsPanelProps> = ({
   return (
     <div className="space-y-5">
       {/* Sub-mode Switcher (Integrated / Fast Mod / Classic 9.6 / Favorites) */}
-      <div className="bg-white dark:bg-[#151A24] border border-slate-200/80 dark:border-white/[0.07] rounded-2xl p-2 flex flex-wrap items-center justify-between gap-2">
+      <div className="apex-bento-glass rounded-2xl p-2 flex flex-wrap items-center justify-between gap-2">
         <div
           className="flex flex-wrap items-center gap-1"
           role="tablist"
@@ -89,22 +89,22 @@ export const HolooOperationsPanel: React.FC<HolooOperationsPanelProps> = ({
                 onClick={() => onChangeViewMode(tab.id)}
                 className={`relative inline-flex items-center gap-2 px-3.5 min-h-[42px] sm:min-h-[38px] rounded-xl text-xs transition-colors whitespace-nowrap cursor-pointer ${
                   active
-                    ? 'text-white font-semibold'
-                    : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 font-medium'
+                    ? 'text-cyan-700 dark:text-cyan-200 font-semibold'
+                    : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100/70 dark:hover:bg-white/[0.06] font-medium'
                 }`}
               >
                 {active && (
                   <motion.div
                     layoutId="holooOpsSubTab"
                     transition={snappySpring}
-                    className="absolute inset-0 bg-indigo-600 rounded-xl shadow-sm"
+                    className="absolute inset-0 rounded-xl bg-gradient-to-l from-cyan-500/20 via-indigo-500/18 to-violet-500/20 border border-cyan-400/40 shadow-[0_0_16px_rgba(34,211,238,0.16)]"
                   />
                 )}
                 <Icon className="w-3.5 h-3.5 shrink-0 relative z-10" />
                 <span className="relative z-10">{tab.label}</span>
                 <span
                   className={`hidden md:inline text-[10.5px] relative z-10 ${
-                    active ? 'text-indigo-100' : 'text-slate-500 dark:text-slate-500'
+                    active ? 'text-cyan-700/80 dark:text-cyan-200/80' : 'text-slate-500 dark:text-slate-500'
                   }`}
                 >
                   · {tab.sublabel}
@@ -138,7 +138,7 @@ export const HolooOperationsPanel: React.FC<HolooOperationsPanelProps> = ({
               <button
                 type="button"
                 onClick={() => onNavigate('settings', 'local-backup', 'tool-local-backup')}
-                className="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors font-code tabular-nums cursor-pointer"
+                className="hover:text-cyan-600 dark:hover:text-cyan-300 transition-colors font-code tabular-nums cursor-pointer"
               >
                 پشتیبان داخلی: {toPersianDigits(lastLocalBackupAt)}
               </button>
@@ -161,9 +161,9 @@ export const HolooOperationsPanel: React.FC<HolooOperationsPanelProps> = ({
             return (
               <div
                 key={cat.title}
-                className="bg-white dark:bg-[#151A24] border border-slate-200/80 dark:border-white/[0.07] rounded-2xl p-4 space-y-3"
+                className="apex-bento-glass rounded-2xl p-4 space-y-3"
               >
-                <div className="flex items-center gap-2 pb-2.5 border-b border-slate-100 dark:border-slate-800">
+                <div className="flex items-center gap-2 pb-2.5 border-b border-slate-200/70 dark:border-white/[0.07]">
                   <Icon className={`w-4 h-4 shrink-0 ${cat.accent}`} />
                   <h2 className="text-xs font-bold text-slate-900 dark:text-white">{cat.title}</h2>
                 </div>
@@ -173,10 +173,10 @@ export const HolooOperationsPanel: React.FC<HolooOperationsPanelProps> = ({
                       key={lk.label}
                       type="button"
                       onClick={lk.action}
-                      className="w-full text-right px-2.5 py-2 rounded-xl text-xs text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/70 hover:text-indigo-700 dark:hover:text-indigo-300 transition-colors flex items-center justify-between gap-2 cursor-pointer"
+                      className="w-full text-right px-2.5 py-2 rounded-xl text-xs text-slate-700 dark:text-slate-300 hover:bg-slate-100/70 dark:hover:bg-white/[0.06] hover:text-cyan-700 dark:hover:text-cyan-300 transition-colors flex items-center justify-between gap-2 cursor-pointer"
                     >
                       <span className="leading-snug">{lk.label}</span>
-                      <span className="text-slate-500 dark:text-slate-400 text-[10px]">←</span>
+                      <span className="text-slate-400 dark:text-slate-500 text-[10px]">←</span>
                     </button>
                   ))}
                 </div>
@@ -203,7 +203,7 @@ export const HolooOperationsPanel: React.FC<HolooOperationsPanelProps> = ({
               <button
                 type="button"
                 onClick={() => onChangeViewMode('integrated')}
-                className="text-xs font-medium text-indigo-600 dark:text-indigo-400 hover:underline cursor-pointer"
+                className="text-xs font-medium text-cyan-700 dark:text-cyan-300 hover:underline cursor-pointer"
               >
                 مشاهده همه عملیات برای پین کردن
               </button>
@@ -233,7 +233,7 @@ export const HolooOperationsPanel: React.FC<HolooOperationsPanelProps> = ({
                   }}
                   className={`group relative flex items-center gap-3 ${
                     viewMode === 'fast' ? 'p-4' : 'p-3.5'
-                  } rounded-2xl bg-white dark:bg-[#151A24] border border-slate-200/80 dark:border-white/[0.07] ${item.borderHover} hover:shadow-sm transition-all text-right cursor-pointer`}
+                  } rounded-2xl apex-bento-glass hover:border-cyan-400/40 ${item.borderHover} transition-all text-right cursor-pointer`}
                 >
                   <div
                     className={`${

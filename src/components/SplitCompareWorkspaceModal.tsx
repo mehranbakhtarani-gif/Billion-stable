@@ -174,7 +174,7 @@ export const SplitCompareWorkspaceModal: React.FC<SplitCompareWorkspaceModalProp
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={MODAL_BACKDROP_TRANSITION}
-          className="fixed inset-0 z-[78] flex items-center justify-center bg-slate-950/65 p-3 sm:p-5 overflow-y-auto no-print"
+          className="fixed inset-0 z-[78] flex items-center justify-center bg-[#060911]/75 p-3 sm:p-5 overflow-y-auto no-print"
           onClick={onClose}
         >
           <motion.div
@@ -186,11 +186,11 @@ export const SplitCompareWorkspaceModal: React.FC<SplitCompareWorkspaceModalProp
             animate={MODAL_DIALOG_ANIMATE}
             exit={MODAL_DIALOG_EXIT}
             transition={MODAL_SPRING_TRANSITION}
-            className="w-full max-w-6xl max-h-[92dvh] flex flex-col rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden"
+            className="w-full max-w-6xl max-h-[92dvh] flex flex-col rounded-2xl apex-bento-glass shadow-2xl overflow-hidden"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Modal Header */}
-        <div className="px-5 py-3.5 border-b border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-950/60 flex flex-wrap items-center justify-between gap-3">
+        <div className="px-5 py-3.5 border-b border-slate-200 dark:border-white/[0.08] bg-slate-50/80 dark:bg-white/[0.03] flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2.5">
             <Columns2 className="w-5 h-5 text-teal-700 dark:text-teal-400 shrink-0" />
             <div>
@@ -204,13 +204,13 @@ export const SplitCompareWorkspaceModal: React.FC<SplitCompareWorkspaceModalProp
           </div>
 
           <div className="flex items-center gap-2">
-            <div className="inline-flex items-center gap-0.5 p-0.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-100/80 dark:bg-slate-900">
+            <div className="inline-flex items-center gap-0.5 p-0.5 rounded-lg border border-slate-200 dark:border-white/[0.11] bg-slate-100/80 dark:bg-[#0F1626]/80">
               <button
                 type="button"
                 onClick={() => setMode('parties')}
                 className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-md text-xs font-medium whitespace-nowrap transition-colors cursor-pointer ${
                   mode === 'parties'
-                    ? 'bg-white dark:bg-slate-800 text-teal-800 dark:text-teal-300 shadow-sm'
+                    ? 'bg-white dark:bg-white/[0.06] text-teal-800 dark:text-teal-300 shadow-sm'
                     : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
                 }`}
               >
@@ -222,7 +222,7 @@ export const SplitCompareWorkspaceModal: React.FC<SplitCompareWorkspaceModalProp
                 onClick={() => setMode('periods')}
                 className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-md text-xs font-medium whitespace-nowrap transition-colors cursor-pointer ${
                   mode === 'periods'
-                    ? 'bg-white dark:bg-slate-800 text-teal-800 dark:text-teal-300 shadow-sm'
+                    ? 'bg-white dark:bg-white/[0.06] text-teal-800 dark:text-teal-300 shadow-sm'
                     : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
                 }`}
               >
@@ -234,7 +234,7 @@ export const SplitCompareWorkspaceModal: React.FC<SplitCompareWorkspaceModalProp
               type="button"
               onClick={onClose}
               aria-label="بستن مقایسه دوتایی"
-              className="p-2 min-w-[36px] min-h-[36px] inline-flex items-center justify-center rounded-lg text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
+              className="p-2 min-w-[36px] min-h-[36px] inline-flex items-center justify-center rounded-lg text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/[0.07] cursor-pointer"
             >
               <X className="w-4 h-4" />
             </button>
@@ -246,7 +246,7 @@ export const SplitCompareWorkspaceModal: React.FC<SplitCompareWorkspaceModalProp
           {mode === 'parties' ? (
             <>
               {summaryA && summaryB && (
-                <div className="px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/50 flex flex-wrap items-center justify-between gap-3 text-xs">
+                <div className="px-4 py-2.5 rounded-xl border border-slate-200 dark:border-white/[0.08] bg-slate-50/70 dark:bg-white/[0.03] flex flex-wrap items-center justify-between gap-3 text-xs">
                   <div className="flex items-center gap-2 text-slate-600 dark:text-slate-300">
                     <GitCompareArrows className="w-4 h-4 text-teal-600 dark:text-teal-400" />
                     <span>اختلاف مانده حساب دو طرف‌حساب:</span>
@@ -267,16 +267,16 @@ export const SplitCompareWorkspaceModal: React.FC<SplitCompareWorkspaceModalProp
                 ].map((pane, idx) => (
                   <div
                     key={idx}
-                    className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/80 overflow-hidden flex flex-col"
+                    className="rounded-xl apex-bento-glass overflow-hidden flex flex-col"
                   >
-                    <div className="p-3.5 border-b border-slate-100 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-950/40 flex items-center justify-between gap-2">
+                    <div className="p-3.5 border-b border-slate-100 dark:border-white/[0.08] bg-slate-50/60 dark:bg-white/[0.03] flex items-center justify-between gap-2">
                       <span className="text-[11px] font-semibold text-slate-500 shrink-0">
                         {pane.label}
                       </span>
                       <select
                         value={pane.selectedId}
                         onChange={(e) => pane.onChange(e.target.value)}
-                        className="flex-1 max-w-xs px-2.5 py-1.5 text-xs font-semibold rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-white"
+                        className="flex-1 max-w-xs px-2.5 py-1.5 text-xs font-semibold rounded-lg border border-slate-200 dark:border-white/[0.11] bg-white dark:bg-[#0D1526] text-slate-900 dark:text-white"
                       >
                         {parties.map((p) => (
                           <option key={p.id} value={p.id}>
@@ -289,7 +289,7 @@ export const SplitCompareWorkspaceModal: React.FC<SplitCompareWorkspaceModalProp
                     {pane.data ? (
                       <div className="p-4 space-y-4">
                         <div className="grid grid-cols-2 gap-3">
-                          <div className="p-3 rounded-lg border border-slate-200/80 dark:border-slate-800 bg-slate-50/40 dark:bg-slate-950/40">
+                          <div className="p-3 rounded-lg border border-slate-200/80 dark:border-white/[0.08] bg-slate-50/40 dark:bg-white/[0.03]">
                             <div className="text-[10.5px] text-slate-500">مانده حساب جاری</div>
                             <div className="text-sm font-code tabular-nums font-bold text-slate-900 dark:text-white mt-1">
                               {formatMoney(Math.abs(pane.data.balance), unit)}
@@ -298,7 +298,7 @@ export const SplitCompareWorkspaceModal: React.FC<SplitCompareWorkspaceModalProp
                               {pane.data.balance > 0 ? 'بدهکار' : pane.data.balance < 0 ? 'بستانکار' : 'تسویه'}
                             </div>
                           </div>
-                          <div className="p-3 rounded-lg border border-slate-200/80 dark:border-slate-800 bg-slate-50/40 dark:bg-slate-950/40">
+                          <div className="p-3 rounded-lg border border-slate-200/80 dark:border-white/[0.08] bg-slate-50/40 dark:bg-white/[0.03]">
                             <div className="text-[10.5px] text-slate-500">جمع فروش / خرید</div>
                             <div className="text-xs font-code tabular-nums font-bold text-emerald-700 dark:text-emerald-400 mt-1">
                               فروش: {formatMoney(pane.data.sales, unit, false)}
@@ -307,13 +307,13 @@ export const SplitCompareWorkspaceModal: React.FC<SplitCompareWorkspaceModalProp
                               خرید: {formatMoney(pane.data.purchases, unit, false)}
                             </div>
                           </div>
-                          <div className="p-3 rounded-lg border border-slate-200/80 dark:border-slate-800 bg-slate-50/40 dark:bg-slate-950/40">
+                          <div className="p-3 rounded-lg border border-slate-200/80 dark:border-white/[0.08] bg-slate-50/40 dark:bg-white/[0.03]">
                             <div className="text-[10.5px] text-slate-500">سقف اعتبار</div>
                             <div className="text-xs font-code tabular-nums font-semibold text-slate-800 dark:text-slate-200 mt-1">
                               {formatMoney(pane.data.party.creditLimit, unit)}
                             </div>
                           </div>
-                          <div className="p-3 rounded-lg border border-slate-200/80 dark:border-slate-800 bg-slate-50/40 dark:bg-slate-950/40">
+                          <div className="p-3 rounded-lg border border-slate-200/80 dark:border-white/[0.08] bg-slate-50/40 dark:bg-white/[0.03]">
                             <div className="text-[10.5px] text-slate-500">چک‌های در جریان</div>
                             <div className="text-xs font-code tabular-nums font-semibold text-amber-700 dark:text-amber-400 mt-1">
                               {formatMoney(pane.data.openChequesTotal, unit)}
@@ -328,16 +328,16 @@ export const SplitCompareWorkspaceModal: React.FC<SplitCompareWorkspaceModalProp
                           <div className="text-[11px] font-semibold text-slate-600 dark:text-slate-400 mb-2">
                             آخرین گردش‌های دفتر تفصیلی
                           </div>
-                          <div className="border border-slate-200/80 dark:border-slate-800 rounded-lg overflow-x-auto">
+                          <div className="border border-slate-200/80 dark:border-white/[0.08] rounded-lg overflow-x-auto">
                             <table className="w-full text-right text-[11px] border-collapse">
                               <thead>
-                                <tr className="bg-slate-50 dark:bg-slate-950/60 border-b border-slate-200 dark:border-slate-800 text-slate-500">
+                                <tr className="bg-slate-50 dark:bg-[#0D1526]/95 border-b border-slate-200 dark:border-white/[0.08] text-slate-500">
                                   <th className="py-1.5 px-2.5">تاریخ</th>
                                   <th className="py-1.5 px-2.5">شرح</th>
                                   <th className="py-1.5 px-2.5 text-left">گردش</th>
                                 </tr>
                               </thead>
-                              <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+                              <tbody className="divide-y divide-slate-100 dark:divide-white/[0.06]">
                                 {pane.data.ledger.map((row, rIdx) => (
                                   <tr key={rIdx}>
                                     <td className="py-1.5 px-2.5 font-code text-slate-500 whitespace-nowrap">
@@ -382,7 +382,7 @@ export const SplitCompareWorkspaceModal: React.FC<SplitCompareWorkspaceModalProp
             <>
               {/* Delta Summary Strip */}
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                <div className="p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-950/50">
+                <div className="p-3.5 rounded-xl border border-slate-200 dark:border-white/[0.08] bg-slate-50/60 dark:bg-white/[0.03]">
                   <div className="text-[11px] text-slate-500">تغییر فروش دوره دوم نسبت به اول</div>
                   <div className="mt-1 flex items-baseline justify-between gap-2">
                     <span className="font-code tabular-nums font-bold text-sm text-slate-900 dark:text-white">
@@ -400,7 +400,7 @@ export const SplitCompareWorkspaceModal: React.FC<SplitCompareWorkspaceModalProp
                     </span>
                   </div>
                 </div>
-                <div className="p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-950/50">
+                <div className="p-3.5 rounded-xl border border-slate-200 dark:border-white/[0.08] bg-slate-50/60 dark:bg-white/[0.03]">
                   <div className="text-[11px] text-slate-500">تغییر خرید دوره دوم نسبت به اول</div>
                   <div className="mt-1 flex items-baseline justify-between gap-2">
                     <span className="font-code tabular-nums font-bold text-sm text-slate-900 dark:text-white">
@@ -412,7 +412,7 @@ export const SplitCompareWorkspaceModal: React.FC<SplitCompareWorkspaceModalProp
                     </span>
                   </div>
                 </div>
-                <div className="p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-950/50">
+                <div className="p-3.5 rounded-xl border border-slate-200 dark:border-white/[0.08] bg-slate-50/60 dark:bg-white/[0.03]">
                   <div className="text-[11px] text-slate-500">تغییر تراز عملیاتی (فروش منهای خرید)</div>
                   <div className="mt-1 flex items-baseline justify-between gap-2">
                     <span className="font-code tabular-nums font-bold text-sm text-slate-900 dark:text-white">
@@ -453,9 +453,9 @@ export const SplitCompareWorkspaceModal: React.FC<SplitCompareWorkspaceModalProp
                 ].map((pane, idx) => (
                   <div
                     key={idx}
-                    className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/80 overflow-hidden"
+                    className="rounded-xl apex-bento-glass overflow-hidden"
                   >
-                    <div className="p-3.5 border-b border-slate-100 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-950/40 flex flex-wrap items-center justify-between gap-2">
+                    <div className="p-3.5 border-b border-slate-100 dark:border-white/[0.08] bg-slate-50/60 dark:bg-white/[0.03] flex flex-wrap items-center justify-between gap-2">
                       <span className="text-xs font-bold text-slate-800 dark:text-slate-100">
                         {pane.title}
                       </span>
@@ -463,38 +463,38 @@ export const SplitCompareWorkspaceModal: React.FC<SplitCompareWorkspaceModalProp
                         <input
                           value={pane.from}
                           onChange={(e) => pane.setFrom(e.target.value)}
-                          className="w-24 px-2 py-1 text-center rounded border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900"
+                          className="w-24 px-2 py-1 text-center rounded border border-slate-200 dark:border-white/[0.11] bg-white dark:bg-[#0F1626]/80"
                         />
                         <span className="text-slate-500 dark:text-slate-400">→</span>
                         <input
                           value={pane.to}
                           onChange={(e) => pane.setTo(e.target.value)}
-                          className="w-24 px-2 py-1 text-center rounded border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900"
+                          className="w-24 px-2 py-1 text-center rounded border border-slate-200 dark:border-white/[0.11] bg-white dark:bg-[#0F1626]/80"
                         />
                       </div>
                     </div>
 
                     <div className="p-4 space-y-4">
                       <div className="grid grid-cols-2 gap-3">
-                        <div className="p-3 rounded-lg border border-slate-200/80 dark:border-slate-800 bg-slate-50/40 dark:bg-slate-950/40">
+                        <div className="p-3 rounded-lg border border-slate-200/80 dark:border-white/[0.08] bg-slate-50/40 dark:bg-white/[0.03]">
                           <div className="text-[10.5px] text-slate-500">جمع فروش خالص</div>
                           <div className="text-sm font-code tabular-nums font-bold text-emerald-700 dark:text-emerald-400 mt-1">
                             {formatMoney(pane.stats.salesTotal, unit)}
                           </div>
                         </div>
-                        <div className="p-3 rounded-lg border border-slate-200/80 dark:border-slate-800 bg-slate-50/40 dark:bg-slate-950/40">
+                        <div className="p-3 rounded-lg border border-slate-200/80 dark:border-white/[0.08] bg-slate-50/40 dark:bg-white/[0.03]">
                           <div className="text-[10.5px] text-slate-500">جمع خرید خالص</div>
                           <div className="text-sm font-code tabular-nums font-bold text-sky-700 dark:text-sky-400 mt-1">
                             {formatMoney(pane.stats.purchaseTotal, unit)}
                           </div>
                         </div>
-                        <div className="p-3 rounded-lg border border-slate-200/80 dark:border-slate-800 bg-slate-50/40 dark:bg-slate-950/40">
+                        <div className="p-3 rounded-lg border border-slate-200/80 dark:border-white/[0.08] bg-slate-50/40 dark:bg-white/[0.03]">
                           <div className="text-[10.5px] text-slate-500">ارزش افزوده فروش</div>
                           <div className="text-xs font-code tabular-nums font-semibold text-slate-800 dark:text-slate-200 mt-1">
                             {formatMoney(pane.stats.vatTotal, unit)}
                           </div>
                         </div>
-                        <div className="p-3 rounded-lg border border-slate-200/80 dark:border-slate-800 bg-slate-50/40 dark:bg-slate-950/40">
+                        <div className="p-3 rounded-lg border border-slate-200/80 dark:border-white/[0.08] bg-slate-50/40 dark:bg-white/[0.03]">
                           <div className="text-[10.5px] text-slate-500">حجم عملیات</div>
                           <div className="text-xs font-code tabular-nums font-semibold text-slate-800 dark:text-slate-200 mt-1">
                             {toPersianDigits(pane.stats.invoiceCount)} فاکتور ·{' '}
@@ -507,16 +507,16 @@ export const SplitCompareWorkspaceModal: React.FC<SplitCompareWorkspaceModalProp
                         <div className="text-[11px] font-semibold text-slate-600 dark:text-slate-400 mb-2">
                           پرتراکنش‌ترین حساب‌های معین در این بازه
                         </div>
-                        <div className="border border-slate-200/80 dark:border-slate-800 rounded-lg overflow-x-auto">
+                        <div className="border border-slate-200/80 dark:border-white/[0.08] rounded-lg overflow-x-auto">
                           <table className="w-full text-right text-[11px] border-collapse">
                             <thead>
-                              <tr className="bg-slate-50 dark:bg-slate-950/60 border-b border-slate-200 dark:border-slate-800 text-slate-500">
+                              <tr className="bg-slate-50 dark:bg-[#0D1526]/95 border-b border-slate-200 dark:border-white/[0.08] text-slate-500">
                                 <th className="py-1.5 px-2.5">حساب</th>
                                 <th className="py-1.5 px-2.5 text-left">گردش بدهکار</th>
                                 <th className="py-1.5 px-2.5 text-left">گردش بستانکار</th>
                               </tr>
                             </thead>
-                            <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+                            <tbody className="divide-y divide-slate-100 dark:divide-white/[0.06]">
                               {pane.stats.topAccounts.map((acc) => (
                                 <tr key={acc.code}>
                                   <td className="py-1.5 px-2.5 truncate max-w-[170px]">

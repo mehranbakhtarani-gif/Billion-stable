@@ -619,18 +619,18 @@ export const TableFocusWrapper: React.FC<TableFocusWrapperProps> = ({
       ref={containerRef}
       className={
         isFullscreen
-          ? `fixed inset-0 ${Z_LAYER.fullscreenTable} bg-white dark:bg-slate-950 flex flex-col p-3 sm:p-4 overflow-hidden`
+          ? `fixed inset-0 ${Z_LAYER.fullscreenTable} bg-[#F4F7FC] dark:bg-[#060911] flex flex-col p-3 sm:p-4 overflow-hidden`
           : className
       }
     >
       {/* Compact Table Visual & Focus Control Strip */}
       <div
-        className={`px-3.5 py-2 border-b border-slate-200 dark:border-slate-800 bg-slate-50/75 dark:bg-slate-950/60 flex flex-wrap items-center justify-between gap-2 text-[11px] no-print ${
-          isFullscreen ? 'rounded-t-xl border-x border-t' : ''
+        className={`px-3.5 py-2 border-b border-slate-200/80 dark:border-white/[0.08] bg-slate-50/80 dark:bg-white/[0.025] backdrop-blur-md flex flex-wrap items-center justify-between gap-2 text-[11px] no-print ${
+          isFullscreen ? 'rounded-t-2xl border-x border-t' : ''
         }`}
       >
         <div className="flex items-center gap-2 min-w-0">
-          <span className="font-semibold text-slate-700 dark:text-slate-200 truncate">{title}</span>
+          <span className="font-bold text-slate-800 dark:text-slate-100 truncate">{title}</span>
           {subtitle && (
             <>
               <span className="text-slate-300 dark:text-slate-700" aria-hidden="true">
@@ -645,15 +645,15 @@ export const TableFocusWrapper: React.FC<TableFocusWrapperProps> = ({
           {toolbarExtra}
 
           {/* Table Visual Mode Toggles (Option 7) */}
-          <div className="inline-flex items-center gap-0.5 p-0.5 rounded-lg bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+          <div className="inline-flex items-center gap-0.5 p-0.5 rounded-xl bg-slate-100/90 dark:bg-white/[0.04] border border-slate-200/80 dark:border-white/[0.08]">
             <button
               type="button"
               onClick={() => updateVisualPrefs({ gridlines: !visualPrefs.gridlines })}
               title="خطوط شبکه‌ای اکسل (جداکننده عمودی ستون‌ها)"
-              className={`inline-flex items-center gap-1 px-2 py-1 rounded-md transition-colors whitespace-nowrap cursor-pointer ${
+              className={`inline-flex items-center gap-1 px-2 py-1 rounded-lg transition-all whitespace-nowrap cursor-pointer ${
                 visualPrefs.gridlines
-                  ? 'bg-white dark:bg-slate-800 text-teal-700 dark:text-teal-400 font-semibold shadow-2xs'
-                  : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'
+                  ? 'bg-white dark:bg-cyan-400/15 text-cyan-700 dark:text-cyan-300 dark:ring-1 dark:ring-cyan-400/35 font-semibold shadow-2xs'
+                  : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-100'
               }`}
             >
               <Grid className="w-3.5 h-3.5 shrink-0" />
@@ -663,10 +663,10 @@ export const TableFocusWrapper: React.FC<TableFocusWrapperProps> = ({
               type="button"
               onClick={() => updateVisualPrefs({ zebra: !visualPrefs.zebra })}
               title="راه‌راه کردن ردیف‌ها (Zebra Striping)"
-              className={`inline-flex items-center gap-1 px-2 py-1 rounded-md transition-colors whitespace-nowrap cursor-pointer ${
+              className={`inline-flex items-center gap-1 px-2 py-1 rounded-lg transition-all whitespace-nowrap cursor-pointer ${
                 visualPrefs.zebra
-                  ? 'bg-white dark:bg-slate-800 text-teal-700 dark:text-teal-400 font-semibold shadow-2xs'
-                  : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'
+                  ? 'bg-white dark:bg-cyan-400/15 text-cyan-700 dark:text-cyan-300 dark:ring-1 dark:ring-cyan-400/35 font-semibold shadow-2xs'
+                  : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-100'
               }`}
             >
               <Rows3 className="w-3.5 h-3.5 shrink-0" />
@@ -676,10 +676,10 @@ export const TableFocusWrapper: React.FC<TableFocusWrapperProps> = ({
               type="button"
               onClick={() => updateVisualPrefs({ crosshair: !visualPrefs.crosshair })}
               title="برجسته‌سازی همزمان سطر و ستون هنگام حرکت ماوس (Crosshair)"
-              className={`inline-flex items-center gap-1 px-2 py-1 rounded-md transition-colors whitespace-nowrap cursor-pointer ${
+              className={`inline-flex items-center gap-1 px-2 py-1 rounded-lg transition-all whitespace-nowrap cursor-pointer ${
                 visualPrefs.crosshair
-                  ? 'bg-white dark:bg-slate-800 text-teal-700 dark:text-teal-400 font-semibold shadow-2xs'
-                  : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'
+                  ? 'bg-white dark:bg-cyan-400/15 text-cyan-700 dark:text-cyan-300 dark:ring-1 dark:ring-cyan-400/35 font-semibold shadow-2xs'
+                  : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-100'
               }`}
             >
               <Crosshair className="w-3.5 h-3.5 shrink-0" />
@@ -689,10 +689,10 @@ export const TableFocusWrapper: React.FC<TableFocusWrapperProps> = ({
               type="button"
               onClick={() => updateVisualPrefs({ heatmap: !visualPrefs.heatmap })}
               title="رنگ‌بندی حرارتی خودکار اعداد بر اساس بزرگی مبالغ در هر ستون (Financial Heatmap)"
-              className={`inline-flex items-center gap-1 px-2 py-1 rounded-md transition-colors whitespace-nowrap cursor-pointer ${
+              className={`inline-flex items-center gap-1 px-2 py-1 rounded-lg transition-all whitespace-nowrap cursor-pointer ${
                 visualPrefs.heatmap
-                  ? 'bg-white dark:bg-slate-800 text-amber-700 dark:text-amber-400 font-semibold shadow-2xs'
-                  : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'
+                  ? 'bg-white dark:bg-amber-400/15 text-amber-700 dark:text-amber-300 dark:ring-1 dark:ring-amber-400/35 font-semibold shadow-2xs'
+                  : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-100'
               }`}
             >
               <Flame className="w-3.5 h-3.5 shrink-0" />
@@ -702,10 +702,10 @@ export const TableFocusWrapper: React.FC<TableFocusWrapperProps> = ({
               type="button"
               onClick={() => updateVisualPrefs({ dataBars: !visualPrefs.dataBars })}
               title="نوار داده‌ای داخل سلول مبالغ متناسب با بیشترین رقم ستون (Inline Data Bars)"
-              className={`inline-flex items-center gap-1 px-2 py-1 rounded-md transition-colors whitespace-nowrap cursor-pointer ${
+              className={`inline-flex items-center gap-1 px-2 py-1 rounded-lg transition-all whitespace-nowrap cursor-pointer ${
                 visualPrefs.dataBars
-                  ? 'bg-white dark:bg-slate-800 text-indigo-700 dark:text-indigo-400 font-semibold shadow-2xs'
-                  : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'
+                  ? 'bg-white dark:bg-indigo-400/15 text-indigo-700 dark:text-indigo-300 dark:ring-1 dark:ring-indigo-400/35 font-semibold shadow-2xs'
+                  : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-100'
               }`}
             >
               <BarChartHorizontal className="w-3.5 h-3.5 shrink-0" />
@@ -721,10 +721,10 @@ export const TableFocusWrapper: React.FC<TableFocusWrapperProps> = ({
                 });
               }}
               title="انتخاب چند سلول عددی برای جمع و میانگین لحظه‌ای (یا Alt+کلیک روی اعداد)"
-              className={`inline-flex items-center gap-1 px-2 py-1 rounded-md transition-colors whitespace-nowrap cursor-pointer ${
+              className={`inline-flex items-center gap-1 px-2 py-1 rounded-lg transition-all whitespace-nowrap cursor-pointer ${
                 cellSelectMode || cellStats
-                  ? 'bg-white dark:bg-slate-800 text-indigo-700 dark:text-indigo-300 font-semibold shadow-2xs'
-                  : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'
+                  ? 'bg-white dark:bg-indigo-400/15 text-indigo-700 dark:text-indigo-300 dark:ring-1 dark:ring-indigo-400/35 font-semibold shadow-2xs'
+                  : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-100'
               }`}
             >
               <Calculator className="w-3.5 h-3.5 shrink-0" />
@@ -738,7 +738,7 @@ export const TableFocusWrapper: React.FC<TableFocusWrapperProps> = ({
               type="button"
               onClick={handleResetWidths}
               title="بازنشانی عرض ستون‌های تغییریافته به حالت پیش‌فرض"
-              className="inline-flex items-center gap-1 px-2 py-1 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 whitespace-nowrap cursor-pointer"
+              className="inline-flex items-center gap-1 px-2 py-1 rounded-xl border border-slate-200/80 dark:border-white/[0.09] bg-white/80 dark:bg-white/[0.03] text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/[0.08] whitespace-nowrap cursor-pointer transition-colors"
             >
               <RotateCcw className="w-3 h-3 shrink-0" />
               <span>بازنشانی عرض</span>
@@ -750,10 +750,10 @@ export const TableFocusWrapper: React.FC<TableFocusWrapperProps> = ({
             type="button"
             onClick={() => setIsFullscreen((prev) => !prev)}
             title={isFullscreen ? 'خروج از حالت تمرکز جدول (Esc)' : 'حالت تمرکز مطلق روی جدول (تمام‌صفحه)'}
-            className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border transition-colors whitespace-nowrap cursor-pointer ${
+            className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-xl border transition-all whitespace-nowrap cursor-pointer ${
               isFullscreen
-                ? 'border-teal-600 bg-teal-700 text-white font-semibold hover:bg-teal-800'
-                : 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800'
+                ? 'border-cyan-400/50 bg-cyan-500/20 text-cyan-800 dark:text-cyan-200 font-semibold hover:bg-cyan-500/30 shadow-[0_0_16px_rgba(34,211,238,0.2)]'
+                : 'border-slate-200/80 dark:border-white/[0.09] bg-white/80 dark:bg-white/[0.03] text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/[0.08]'
             }`}
           >
             {isFullscreen ? (
@@ -772,13 +772,19 @@ export const TableFocusWrapper: React.FC<TableFocusWrapperProps> = ({
       </div>
 
       {/* Table Content Area (expands smoothly to fill remaining height when Fullscreen) */}
-      <div className={isFullscreen ? 'flex-1 min-h-0 flex flex-col border-x border-b border-slate-200 dark:border-slate-800 rounded-b-xl overflow-y-auto bg-white dark:bg-slate-900' : ''}>
+      <div
+        className={
+          isFullscreen
+            ? 'flex-1 min-h-0 flex flex-col border-x border-b border-slate-200/80 dark:border-white/[0.08] rounded-b-2xl overflow-y-auto bg-white/95 dark:bg-[#0B1120]/90 backdrop-blur-xl'
+            : ''
+        }
+      >
         {children}
       </div>
 
       {/* Option 4: Sticky Glisse Glassmorphic Summary Footer pinned at bottom of financial table */}
       {stickySummary && (
-        <div className="sticky bottom-0 z-20 px-4 py-2.5 border-t border-slate-200/90 dark:border-slate-800/90 bg-white/92 dark:bg-slate-950/92 backdrop-blur-md text-[11.5px] no-print shadow-[0_-6px_18px_-12px_rgba(15,23,42,0.18)] transform-gpu">
+        <div className="sticky bottom-0 z-20 px-4 py-2.5 border-t border-slate-200/80 dark:border-white/[0.08] bg-white/90 dark:bg-[#0B1120]/92 backdrop-blur-xl text-[11.5px] no-print shadow-[0_-6px_18px_-12px_rgba(15,23,42,0.18)] transform-gpu">
           {stickySummary}
         </div>
       )}
@@ -788,25 +794,25 @@ export const TableFocusWrapper: React.FC<TableFocusWrapperProps> = ({
         <div
           role="status"
           aria-live="polite"
-          className={`fixed bottom-24 lg:bottom-4 left-1/2 -translate-x-1/2 ${Z_LAYER.floatingBar} max-w-[94vw] px-4 py-2 rounded-2xl bg-slate-900/95 dark:bg-slate-950/95 text-white border border-indigo-400/45 shadow-2xl backdrop-blur-md flex flex-wrap items-center gap-x-3.5 gap-y-1 text-[11.5px] no-print transform-gpu`}
+          className={`fixed bottom-24 lg:bottom-4 left-1/2 -translate-x-1/2 ${Z_LAYER.floatingBar} max-w-[94vw] px-4 py-2 rounded-2xl bg-[#0B1120]/95 text-white border border-cyan-400/35 shadow-[0_14px_38px_rgba(3,7,18,0.65),0_0_24px_rgba(34,211,238,0.16)] backdrop-blur-xl flex flex-wrap items-center gap-x-3.5 gap-y-1 text-[11.5px] no-print transform-gpu`}
         >
-          <span className="inline-flex items-center gap-1.5 font-bold text-indigo-300 whitespace-nowrap">
+          <span className="inline-flex items-center gap-1.5 font-bold text-cyan-300 whitespace-nowrap">
             <Calculator className="w-3.5 h-3.5 shrink-0" />
             <span>{toPersianDigits(cellStats.count)} سلول منتخب</span>
           </span>
-          <span className="font-code tabular-nums whitespace-nowrap">
+          <span className="font-code tabular-nums whitespace-nowrap" data-sensitive-money="true">
             جمع: <strong className="text-white">{toPersianDigits(cellStats.sum.toLocaleString('en-US'))}</strong>
           </span>
           <span className="text-slate-600" aria-hidden="true">·</span>
-          <span className="font-code tabular-nums whitespace-nowrap">
-            میانگین: <strong className="text-sky-300">{toPersianDigits(cellStats.avg.toLocaleString('en-US'))}</strong>
+          <span className="font-code tabular-nums whitespace-nowrap" data-sensitive-money="true">
+            میانگین: <strong className="text-cyan-300">{toPersianDigits(cellStats.avg.toLocaleString('en-US'))}</strong>
           </span>
           <span className="text-slate-600" aria-hidden="true">·</span>
-          <span className="font-code tabular-nums whitespace-nowrap">
+          <span className="font-code tabular-nums whitespace-nowrap" data-sensitive-money="true">
             کمینه: <strong className="text-slate-200">{toPersianDigits(cellStats.min.toLocaleString('en-US'))}</strong>
           </span>
           <span className="text-slate-600" aria-hidden="true">·</span>
-          <span className="font-code tabular-nums whitespace-nowrap">
+          <span className="font-code tabular-nums whitespace-nowrap" data-sensitive-money="true">
             بیشینه: <strong className="text-emerald-300">{toPersianDigits(cellStats.max.toLocaleString('en-US'))}</strong>
           </span>
           <button
@@ -820,7 +826,7 @@ export const TableFocusWrapper: React.FC<TableFocusWrapperProps> = ({
                 // ignore clipboard error
               }
             }}
-            className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-white/10 hover:bg-white/20 text-[11px] font-semibold cursor-pointer whitespace-nowrap"
+            className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-white/10 hover:bg-cyan-400/20 text-[11px] font-semibold cursor-pointer whitespace-nowrap transition-colors"
           >
             {copiedCellSum ? <Check className="w-3 h-3 text-emerald-400" /> : <Copy className="w-3 h-3" />}
             <span>{copiedCellSum ? 'کپی شد' : 'کپی جمع'}</span>
@@ -832,7 +838,7 @@ export const TableFocusWrapper: React.FC<TableFocusWrapperProps> = ({
               setCellSelectMode(false);
             }}
             aria-label="پاک کردن انتخاب سلول‌ها"
-            className="p-1 rounded-md text-slate-500 dark:text-slate-400 hover:text-white hover:bg-white/10 cursor-pointer"
+            className="p-1 rounded-lg text-slate-400 hover:text-white hover:bg-white/10 cursor-pointer"
           >
             <X className="w-3.5 h-3.5" />
           </button>

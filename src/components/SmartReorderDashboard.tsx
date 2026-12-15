@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   AlertTriangle,
   Check,
@@ -270,19 +270,21 @@ export const SmartReorderDashboard: React.FC<SmartReorderDashboardProps> = ({
   }, [allRows, urgencyFilter, warehouseFilter, categoryFilter, searchQuery]);
 
   // Default selection: if user hasn't manually toggled anything yet, use actionable items on demand
-  const isRowSelected = (row: ReorderRow): boolean => {
-    if (selectedIds[row.product.id] !== undefined) return selectedIds[row.product.id];
-    return (
-      row.urgency === 'out_of_stock' ||
-      row.urgency === 'critical' ||
-      row.urgency === 'reorder'
-    );
-  };
+  const isRowSelected = useCallback(
+    (row: ReorderRow): boolean => {
+      if (selectedIds[row.product.id] !== undefined) return selectedIds[row.product.id];
+      return (
+        row.urgency === 'out_of_stock' ||
+        row.urgency === 'critical' ||
+        row.urgency === 'reorder'
+      );
+    },
+    [selectedIds]
+  );
 
   const selectedRows = useMemo(
     () => filteredRows.filter((r) => isRowSelected(r) && r.effectiveOrderQty > 0),
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    [filteredRows, selectedIds]
+    [filteredRows, isRowSelected]
   );
 
   const selectedTotals = useMemo(
@@ -401,43 +403,46 @@ export const SmartReorderDashboard: React.FC<SmartReorderDashboardProps> = ({
   return (
     <div className="space-y-5">
       {/* Executive KPI Strip */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
-        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4">
-          <div className="text-xs text-slate-500 dark:text-slate-400">اقلام بحرانی و اتمام موجودی</div>
-          <div className="mt-1.5 flex items-baseline justify-between">
-            <span className="text-2xl font-bold font-code tabular-nums text-rose-700 dark:text-rose-400">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
+        <div className="apex-bento-glass rounded-2xl p-4 relative overflow-hidden">
+          <div className="text-[11px] font-medium text-slate-500 dark:text-slate-400">اقلام بحرانی و اتمام موجودی</div>
+          <div className="mt-2 flex items-baseline justify-between gap-2">
+            <span className="text-xl sm:text-2xl font-extrabold font-code tabular-nums text-rose-600 dark:text-rose-400">
               {toPersianDigits(kpis.criticalCount)}
             </span>
-            <span className="text-[11px] text-slate-500">اولویت فوری</span>
+            <span className="apex-obsidian-badge-rose text-[10px]">اولویت فوری</span>
           </div>
         </div>
 
-        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4">
-          <div className="text-xs text-slate-500 dark:text-slate-400">کل کالاهای زیر نقطه سفارش</div>
-          <div className="mt-1.5 flex items-baseline justify-between">
-            <span className="text-2xl font-bold font-code tabular-nums text-amber-700 dark:text-amber-400">
+        <div className="apex-bento-glass rounded-2xl p-4 relative overflow-hidden">
+          <div className="text-[11px] font-medium text-slate-500 dark:text-slate-400">کل کالاهای زیر نقطه سفارش</div>
+          <div className="mt-2 flex items-baseline justify-between gap-2">
+            <span className="text-xl sm:text-2xl font-extrabold font-code tabular-nums text-amber-600 dark:text-amber-300">
               {toPersianDigits(kpis.reorderCount)}
             </span>
-            <span className="text-[11px] text-slate-500">
-              از {toPersianDigits(products.length)} کالا · {toPersianDigits(kpis.watchlistCount)} نزدیک هشدار
+            <span className="text-[10.5px] text-slate-500 dark:text-slate-400 truncate">
+              از {toPersianDigits(products.length)} · {toPersianDigits(kpis.watchlistCount)} نزدیک هشدار
             </span>
           </div>
         </div>
 
-        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4">
-          <div className="text-xs text-slate-500 dark:text-slate-400">جمع مقدار پیشنهادی خرید</div>
-          <div className="mt-1.5 flex items-baseline justify-between">
-            <span className="text-2xl font-bold font-code tabular-nums text-slate-900 dark:text-white">
+        <div className="apex-bento-glass rounded-2xl p-4 relative overflow-hidden">
+          <div className="text-[11px] font-medium text-slate-500 dark:text-slate-400">جمع مقدار پیشنهادی خرید</div>
+          <div className="mt-2 flex items-baseline justify-between gap-2">
+            <span className="text-xl sm:text-2xl font-extrabold font-code tabular-nums text-slate-900 dark:text-white">
               {formatWeight(kpis.totalSuggestedQty)}
             </span>
-            <span className="text-[11px] text-slate-500">کیلوگرم / واحد</span>
+            <span className="text-[10.5px] text-slate-500 dark:text-slate-400">کیلوگرم / واحد</span>
           </div>
         </div>
 
-        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4">
-          <div className="text-xs text-slate-500 dark:text-slate-400">برآورد بودجه خرید مجدد</div>
-          <div className="mt-1.5 flex items-baseline justify-between gap-2">
-            <span className="text-lg font-bold font-code tabular-nums text-teal-700 dark:text-teal-400 truncate">
+        <div className="apex-bento-glass rounded-2xl p-4 relative overflow-hidden">
+          <div className="text-[11px] font-medium text-slate-500 dark:text-slate-400">برآورد بودجه خرید مجدد</div>
+          <div className="mt-2 flex items-baseline justify-between gap-2">
+            <span
+              data-sensitive-money="true"
+              className="text-lg font-extrabold font-code tabular-nums text-cyan-700 dark:text-cyan-300 truncate"
+            >
               {formatMoney(kpis.totalEstimatedBudgetIrr, unit)}
             </span>
           </div>
@@ -445,10 +450,10 @@ export const SmartReorderDashboard: React.FC<SmartReorderDashboardProps> = ({
       </div>
 
       {/* Filters & Coverage Policy Controls */}
-      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 space-y-3">
+      <div className="apex-bento-glass rounded-2xl p-4 space-y-3">
         <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-3">
           {/* Segmented Urgency Filter */}
-          <div className="flex items-center gap-1 p-1 bg-slate-100 dark:bg-slate-950 rounded-lg border border-slate-200 dark:border-slate-800 overflow-x-auto">
+          <div className="flex items-center gap-1 p-1 bg-slate-100/80 dark:bg-white/[0.04] rounded-xl border border-slate-200/80 dark:border-white/[0.08] overflow-x-auto">
             {(
               [
                 { id: 'actionable', label: `نیازمند سفارش (${toPersianDigits(kpis.reorderCount)})` },
@@ -461,10 +466,10 @@ export const SmartReorderDashboard: React.FC<SmartReorderDashboardProps> = ({
                 key={btn.id}
                 type="button"
                 onClick={() => setUrgencyFilter(btn.id)}
-                className={`px-3 py-1.5 text-xs font-medium rounded-md whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
+                className={`px-3 py-1.5 text-xs font-semibold rounded-lg whitespace-nowrap shrink-0 transition-all cursor-pointer ${
                   urgencyFilter === btn.id
-                    ? 'bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-xs'
-                    : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
+                    ? 'bg-white dark:bg-cyan-400/[0.14] text-cyan-800 dark:text-cyan-200 border border-cyan-500/30 dark:border-cyan-400/35 shadow-xs'
+                    : 'border border-transparent text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100'
                 }`}
               >
                 {btn.label}
@@ -474,8 +479,8 @@ export const SmartReorderDashboard: React.FC<SmartReorderDashboardProps> = ({
 
           {/* Safety Buffer Policy */}
           <div className="flex flex-wrap items-center gap-2 text-xs">
-            <span className="inline-flex items-center gap-1 text-slate-500 whitespace-nowrap">
-              <SlidersHorizontal className="w-3.5 h-3.5" />
+            <span className="inline-flex items-center gap-1 text-slate-500 dark:text-slate-400 whitespace-nowrap">
+              <SlidersHorizontal className="w-3.5 h-3.5 text-cyan-600 dark:text-cyan-400" />
               <span>سیاست سقف سفارش:</span>
             </span>
             <select
@@ -484,7 +489,7 @@ export const SmartReorderDashboard: React.FC<SmartReorderDashboardProps> = ({
                 setCoveragePolicy(e.target.value as CoveragePolicy);
                 setQtyOverrides({});
               }}
-              className="px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 text-slate-800 dark:text-slate-200"
+              className="px-2.5 py-1.5 rounded-xl border border-slate-200/90 dark:border-white/[0.09] bg-white/80 dark:bg-[#0D1526] text-slate-800 dark:text-slate-100 focus:outline-none focus:border-cyan-400/60 focus:ring-2 focus:ring-cyan-400/20"
             >
               <option value="1.5x">۱.۵ برابر نقطه سفارش</option>
               <option value="2x">۲ برابر نقطه سفارش (استاندارد)</option>
@@ -495,7 +500,7 @@ export const SmartReorderDashboard: React.FC<SmartReorderDashboardProps> = ({
               <button
                 type="button"
                 onClick={() => setQtyOverrides({})}
-                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 whitespace-nowrap cursor-pointer"
+                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl border border-slate-200/90 dark:border-white/[0.09] bg-white/70 dark:bg-white/[0.04] text-slate-600 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/[0.08] whitespace-nowrap cursor-pointer transition-colors"
               >
                 <RotateCcw className="w-3.5 h-3.5" />
                 <span>بازنشانی مقادیر</span>
@@ -512,13 +517,13 @@ export const SmartReorderDashboard: React.FC<SmartReorderDashboardProps> = ({
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="جستجو بر اساس کد کالا، نام نخ، لات یا انبار..."
-              className="w-full pr-9 pl-3 py-2 rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-950 text-slate-900 dark:text-white focus:outline-none focus:border-teal-600"
+              className="w-full pr-9 pl-3 py-2 rounded-xl border border-slate-200/90 dark:border-white/[0.09] bg-white/80 dark:bg-white/[0.03] text-slate-900 dark:text-white focus:outline-none focus:border-cyan-400/60 focus:ring-2 focus:ring-cyan-400/20 transition-all"
             />
           </div>
           <select
             value={warehouseFilter}
             onChange={(e) => setWarehouseFilter(e.target.value)}
-            className="px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 text-slate-800 dark:text-slate-200"
+            className="px-3 py-2 rounded-xl border border-slate-200/90 dark:border-white/[0.09] bg-white/80 dark:bg-[#0D1526] text-slate-800 dark:text-slate-100 focus:outline-none focus:border-cyan-400/60 focus:ring-2 focus:ring-cyan-400/20"
           >
             <option value="all">همه انبارها</option>
             {warehouses.map((w) => (
@@ -530,7 +535,7 @@ export const SmartReorderDashboard: React.FC<SmartReorderDashboardProps> = ({
           <select
             value={categoryFilter}
             onChange={(e) => setCategoryFilter(e.target.value)}
-            className="px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 text-slate-800 dark:text-slate-200"
+            className="px-3 py-2 rounded-xl border border-slate-200/90 dark:border-white/[0.09] bg-white/80 dark:bg-[#0D1526] text-slate-800 dark:text-slate-100 focus:outline-none focus:border-cyan-400/60 focus:ring-2 focus:ring-cyan-400/20"
           >
             <option value="all">همه گروه‌های کالا</option>
             {categories.map((c) => (
@@ -543,26 +548,29 @@ export const SmartReorderDashboard: React.FC<SmartReorderDashboardProps> = ({
       </div>
 
       {/* Purchase Requisition Action Strip */}
-      <div className="bg-slate-50 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 rounded-xl px-4 py-3 flex flex-col lg:flex-row lg:items-center justify-between gap-3 text-xs">
-        <div className="flex flex-wrap items-center gap-3 text-slate-700 dark:text-slate-300">
-          <ShoppingCart className="w-4 h-4 text-teal-700 dark:text-teal-400 shrink-0" />
+      <div className="apex-bento-glass rounded-2xl px-4 py-3 flex flex-col lg:flex-row lg:items-center justify-between gap-3 text-xs border-cyan-500/20 dark:border-cyan-400/20">
+        <div className="flex flex-wrap items-center gap-3 text-slate-700 dark:text-slate-200">
+          <ShoppingCart className="w-4 h-4 text-cyan-600 dark:text-cyan-400 shrink-0" />
           <span>
             اقلام انتخاب‌شده برای سفارش خرید:{' '}
             <strong className="font-code tabular-nums text-slate-900 dark:text-white">
               {toPersianDigits(selectedTotals.count)} کالا
             </strong>
           </span>
-          <span className="text-slate-300 dark:text-slate-700">|</span>
+          <span className="text-slate-300 dark:text-white/15">|</span>
           <span>
             جمع مقدار:{' '}
             <strong className="font-code tabular-nums text-slate-900 dark:text-white">
               {formatWeight(selectedTotals.qty)}
             </strong>
           </span>
-          <span className="text-slate-300 dark:text-slate-700">|</span>
+          <span className="text-slate-300 dark:text-white/15">|</span>
           <span>
             برآورد کل خرید:{' '}
-            <strong className="font-code tabular-nums text-teal-700 dark:text-teal-400">
+            <strong
+              data-sensitive-money="true"
+              className="font-code tabular-nums text-cyan-700 dark:text-cyan-300"
+            >
               {formatMoney(selectedTotals.costIrr, unit)}
             </strong>
           </span>
@@ -573,7 +581,7 @@ export const SmartReorderDashboard: React.FC<SmartReorderDashboardProps> = ({
             type="button"
             onClick={handleCopyRequisitionText}
             disabled={selectedTotals.count === 0}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 disabled:opacity-40 whitespace-nowrap cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-200/90 dark:border-white/[0.09] bg-white/80 dark:bg-white/[0.04] text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/[0.08] disabled:opacity-40 whitespace-nowrap cursor-pointer transition-colors"
           >
             <Copy className="w-3.5 h-3.5" />
             <span>کپی برای واتساپ تأمین‌کننده</span>
@@ -582,7 +590,7 @@ export const SmartReorderDashboard: React.FC<SmartReorderDashboardProps> = ({
             type="button"
             onClick={handleExportRequisitionCsv}
             disabled={selectedTotals.count === 0}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 disabled:opacity-40 whitespace-nowrap cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-200/90 dark:border-white/[0.09] bg-white/80 dark:bg-white/[0.04] text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/[0.08] disabled:opacity-40 whitespace-nowrap cursor-pointer transition-colors"
           >
             <Download className="w-3.5 h-3.5" />
             <span>خروجی اکسل سفارش</span>
@@ -591,7 +599,7 @@ export const SmartReorderDashboard: React.FC<SmartReorderDashboardProps> = ({
             type="button"
             onClick={() => setShowRequisitionPrint(true)}
             disabled={selectedTotals.count === 0}
-            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-teal-700 hover:bg-teal-800 text-white font-semibold disabled:opacity-40 whitespace-nowrap cursor-pointer"
+            className="apex-obsidian-cta inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-white font-semibold disabled:opacity-40 whitespace-nowrap cursor-pointer"
           >
             <Printer className="w-3.5 h-3.5" />
             <span>چاپ درخواست خرید انبار</span>
@@ -600,20 +608,20 @@ export const SmartReorderDashboard: React.FC<SmartReorderDashboardProps> = ({
       </div>
 
       {/* Main Reorder Recommendations Data Grid */}
-      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden">
-        <div className="overflow-x-auto">
+      <div className="apex-bento-glass rounded-2xl overflow-hidden">
+        <div className="overflow-x-auto max-h-[620px]">
           <table className="w-full text-right text-xs border-collapse">
-            <thead>
-              <tr className="border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60 text-slate-500">
+            <thead className="sticky top-0 z-10 bg-slate-50/95 dark:bg-[#0D1526]/95 backdrop-blur-md">
+              <tr className="border-b border-slate-200/90 dark:border-white/[0.08] text-slate-500 dark:text-slate-400">
                 <th className="py-3 px-3 w-10 text-center">
                   <button
                     type="button"
                     onClick={toggleAllFiltered}
                     title="انتخاب / لغو انتخاب همه"
-                    className="inline-flex items-center justify-center text-slate-500 hover:text-teal-700 cursor-pointer"
+                    className="inline-flex items-center justify-center text-slate-500 dark:text-slate-400 hover:text-cyan-600 dark:hover:text-cyan-300 cursor-pointer"
                   >
                     {allFilteredSelected ? (
-                      <CheckSquare className="w-4 h-4 text-teal-700 dark:text-teal-400" />
+                      <CheckSquare className="w-4 h-4 text-cyan-600 dark:text-cyan-400" />
                     ) : (
                       <Square className="w-4 h-4" />
                     )}
@@ -628,7 +636,7 @@ export const SmartReorderDashboard: React.FC<SmartReorderDashboardProps> = ({
                 <th className="py-3 px-3 text-left">عملیات</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+            <tbody className="divide-y divide-slate-100/80 dark:divide-white/[0.06]">
               {filteredRows.length === 0 ? (
                 <tr>
                   <td colSpan={8} className="py-12 px-4 text-center">
@@ -646,7 +654,7 @@ export const SmartReorderDashboard: React.FC<SmartReorderDashboardProps> = ({
                         <button
                           type="button"
                           onClick={() => setUrgencyFilter('all')}
-                          className="mt-1 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 cursor-pointer"
+                          className="mt-1 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-white/[0.11] text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-white/[0.07] cursor-pointer"
                         >
                           مشاهده همه کالاها و تنظیم نقطه سفارش
                         </button>
@@ -664,9 +672,9 @@ export const SmartReorderDashboard: React.FC<SmartReorderDashboardProps> = ({
                   return (
                     <tr
                       key={p.id}
-                      className={`hover:bg-slate-50/80 dark:hover:bg-slate-800/40 transition-colors ${
+                      className={`hover:bg-slate-50/80 dark:hover:bg-cyan-400/[0.05] transition-colors ${
                         row.urgency === 'out_of_stock' || row.urgency === 'critical'
-                          ? 'bg-rose-50/20 dark:bg-rose-950/10'
+                          ? 'bg-rose-50/30 dark:bg-rose-500/[0.06]'
                           : ''
                       }`}
                     >
@@ -674,10 +682,10 @@ export const SmartReorderDashboard: React.FC<SmartReorderDashboardProps> = ({
                         <button
                           type="button"
                           onClick={() => toggleSingle(p.id, checked)}
-                          className="inline-flex items-center justify-center text-slate-500 dark:text-slate-400 hover:text-teal-700 cursor-pointer"
+                          className="inline-flex items-center justify-center text-slate-500 dark:text-slate-400 hover:text-cyan-600 dark:hover:text-cyan-300 cursor-pointer"
                         >
                           {checked ? (
-                            <CheckSquare className="w-4 h-4 text-teal-700 dark:text-teal-400" />
+                            <CheckSquare className="w-4 h-4 text-cyan-600 dark:text-cyan-400" />
                           ) : (
                             <Square className="w-4 h-4" />
                           )}
@@ -686,8 +694,8 @@ export const SmartReorderDashboard: React.FC<SmartReorderDashboardProps> = ({
 
                       <td className="py-3 px-3">
                         <div className="font-semibold text-slate-900 dark:text-white">{p.name}</div>
-                        <div className="text-[11px] text-slate-500 mt-0.5 flex flex-wrap items-center gap-1.5">
-                          <span className="font-code">{p.sku}</span>
+                        <div className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 flex flex-wrap items-center gap-1.5">
+                          <span className="font-code text-cyan-700 dark:text-cyan-300">{p.sku}</span>
                           <span aria-hidden="true">·</span>
                           <span>{p.warehouse}</span>
                           <span aria-hidden="true">·</span>
@@ -719,14 +727,14 @@ export const SmartReorderDashboard: React.FC<SmartReorderDashboardProps> = ({
                                 if (e.key === 'Enter') saveEditReorderPoint(p);
                                 if (e.key === 'Escape') setEditingRpId(null);
                               }}
-                              className="w-20 px-2 py-1 text-left font-code tabular-nums rounded border border-teal-600 bg-white dark:bg-slate-950 text-slate-900 dark:text-white"
+                              className="w-20 px-2 py-1 text-left font-code tabular-nums rounded-lg border border-cyan-500/60 bg-white/90 dark:bg-white/[0.05] text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-cyan-400/20"
                               autoFocus
                             />
                             <button
                               type="button"
                               disabled={savingRp}
                               onClick={() => saveEditReorderPoint(p)}
-                              className="p-1 rounded bg-teal-700 text-white hover:bg-teal-800 cursor-pointer"
+                              className="apex-obsidian-cta p-1 rounded-lg text-white cursor-pointer"
                               title="ذخیره نقطه سفارش"
                             >
                               <Check className="w-3.5 h-3.5" />
@@ -734,7 +742,7 @@ export const SmartReorderDashboard: React.FC<SmartReorderDashboardProps> = ({
                             <button
                               type="button"
                               onClick={() => setEditingRpId(null)}
-                              className="p-1 rounded border border-slate-200 dark:border-slate-700 text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
+                              className="p-1 rounded-lg border border-slate-200 dark:border-white/[0.1] text-slate-500 hover:bg-slate-100 dark:hover:bg-white/[0.08] cursor-pointer"
                               title="انصراف"
                             >
                               <X className="w-3.5 h-3.5" />
@@ -749,14 +757,14 @@ export const SmartReorderDashboard: React.FC<SmartReorderDashboardProps> = ({
                               type="button"
                               onClick={() => startEditReorderPoint(p)}
                               title="ویرایش سریع نقطه سفارش"
-                              className="p-1 rounded text-slate-500 dark:text-slate-400 hover:text-teal-700 dark:hover:text-teal-400 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
+                              className="p-1 rounded-lg text-slate-500 dark:text-slate-400 hover:text-cyan-700 dark:hover:text-cyan-300 hover:bg-slate-100 dark:hover:bg-white/[0.06] cursor-pointer"
                             >
                               <Edit3 className="w-3.5 h-3.5" />
                             </button>
                           </div>
                         )}
                         {/* Subtle horizontal ratio indicator */}
-                        <div className="mt-1.5 w-28 mr-auto h-1.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+                        <div className="mt-1.5 w-28 mr-auto h-1.5 bg-slate-100 dark:bg-white/[0.08] rounded-full overflow-hidden">
                           <div
                             className={`h-full rounded-full ${meta.barClass}`}
                             style={{ width: `${row.coveragePct}%` }}
@@ -771,7 +779,7 @@ export const SmartReorderDashboard: React.FC<SmartReorderDashboardProps> = ({
                           )}
                           <span>{meta.label}</span>
                         </div>
-                        <div className="text-[11px] text-slate-500 mt-0.5 font-code tabular-nums">
+                        <div className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 font-code tabular-nums">
                           {row.forecast && row.forecast.avgDailyVelocityKg > 0 ? (
                             <>
                               مصرف روزانه: {formatWeight(Math.round(row.forecast.avgDailyVelocityKg * 10) / 10)}
@@ -797,22 +805,28 @@ export const SmartReorderDashboard: React.FC<SmartReorderDashboardProps> = ({
                               const val = Math.max(0, Number(normalizeDigitsToAscii(e.target.value)) || 0);
                               setQtyOverrides((prev) => ({ ...prev, [p.id]: val }));
                             }}
-                            className="w-24 px-2 py-1 text-left font-code tabular-nums font-semibold rounded-md border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 text-slate-900 dark:text-white focus:outline-none focus:border-teal-600"
+                            className="w-24 px-2 py-1 text-left font-code tabular-nums font-semibold rounded-lg border border-slate-200/90 dark:border-white/[0.1] bg-white/80 dark:bg-white/[0.04] text-slate-900 dark:text-white focus:outline-none focus:border-cyan-400/60 focus:ring-2 focus:ring-cyan-400/20"
                           />
-                          <span className="text-[11px] text-slate-500">{p.unit}</span>
+                          <span className="text-[11px] text-slate-500 dark:text-slate-400">{p.unit}</span>
                         </div>
                         {row.cartonsEquivalent > 0 && (
-                          <div className="text-[11px] text-slate-500 mt-0.5 font-code tabular-nums">
+                          <div className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 font-code tabular-nums">
                             ≈ {toPersianDigits(row.cartonsEquivalent)} {p.secondaryUnit || 'کارتن'}
                           </div>
                         )}
                       </td>
 
                       <td className="py-3 px-3 text-left">
-                        <div className="font-code tabular-nums font-semibold text-slate-900 dark:text-white">
+                        <div
+                          data-sensitive-money="true"
+                          className="font-code tabular-nums font-semibold text-slate-900 dark:text-white"
+                        >
                           {formatMoney(row.estimatedCostIrr, unit, false)}
                         </div>
-                        <div className="text-[11px] text-slate-500 font-code tabular-nums">
+                        <div
+                          data-sensitive-money="true"
+                          className="text-[11px] text-slate-500 dark:text-slate-400 font-code tabular-nums"
+                        >
                           فی: {formatMoney(p.buyPrice, unit, false)}
                         </div>
                       </td>
@@ -821,7 +835,7 @@ export const SmartReorderDashboard: React.FC<SmartReorderDashboardProps> = ({
                         <button
                           type="button"
                           onClick={() => onOpenProductKardex(p)}
-                          className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 whitespace-nowrap cursor-pointer"
+                          className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl border border-slate-200/90 dark:border-white/[0.09] bg-white/70 dark:bg-white/[0.04] text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-cyan-400/[0.1] hover:border-cyan-400/40 whitespace-nowrap cursor-pointer transition-colors"
                         >
                           <ExternalLink className="w-3.5 h-3.5" />
                           <span>کاردکس</span>
@@ -844,7 +858,7 @@ export const SmartReorderDashboard: React.FC<SmartReorderDashboardProps> = ({
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={MODAL_BACKDROP_TRANSITION}
-            className="fixed inset-0 z-[80] bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4"
+            className="fixed inset-0 z-[80] bg-[#04070E]/75 backdrop-blur-md flex items-center justify-center p-4"
             onClick={() => setShowRequisitionPrint(false)}
           >
             <motion.div
@@ -853,28 +867,28 @@ export const SmartReorderDashboard: React.FC<SmartReorderDashboardProps> = ({
               exit={MODAL_DIALOG_EXIT}
               transition={MODAL_SPRING_TRANSITION}
               onClick={(e) => e.stopPropagation()}
-              className="w-full max-w-4xl max-h-[90vh] bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-2xl overflow-hidden flex flex-col"
+              className="apex-glass-popover w-full max-w-4xl max-h-[90vh] rounded-2xl shadow-2xl overflow-hidden flex flex-col"
             >
-            <div className="px-5 py-3.5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-3 no-print">
+            <div className="px-5 py-3.5 border-b border-slate-200/80 dark:border-white/[0.08] flex flex-wrap items-center justify-between gap-3 no-print">
               <div>
                 <h2 className="text-sm font-bold text-slate-900 dark:text-white">
                   پیش‌نمایش فرم درخواست خرید انبار (بر اساس نقطه سفارش)
                 </h2>
-                <p className="text-xs text-slate-500">
+                <p className="text-xs text-slate-500 dark:text-slate-400">
                   {toPersianDigits(selectedTotals.count)} کالا انتخاب‌شده · برآورد کل {formatMoney(selectedTotals.costIrr, unit)}
                 </p>
               </div>
-              <div className="flex items-center gap-2">
+              <div className="flex flex-wrap items-center gap-2">
                 <input
                   value={requisitionNote}
                   onChange={(e) => setRequisitionNote(e.target.value)}
                   placeholder="توضیحات خطاب به واحد خرید..."
-                  className="w-56 px-2.5 py-1.5 text-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950"
+                  className="w-56 px-2.5 py-1.5 text-xs rounded-xl border border-slate-200/90 dark:border-white/[0.09] bg-white/80 dark:bg-white/[0.04] text-slate-900 dark:text-white focus:outline-none focus:border-cyan-400/60"
                 />
                 <button
                   type="button"
                   onClick={() => window.print()}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-semibold text-white bg-teal-700 hover:bg-teal-800 rounded-lg cursor-pointer whitespace-nowrap"
+                  className="apex-obsidian-cta inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-semibold text-white rounded-xl cursor-pointer whitespace-nowrap"
                 >
                   <Printer className="w-3.5 h-3.5" />
                   <span>چاپ A4</span>
@@ -883,7 +897,7 @@ export const SmartReorderDashboard: React.FC<SmartReorderDashboardProps> = ({
                   type="button"
                   onClick={() => setShowRequisitionPrint(false)}
                   aria-label="بستن پیش‌نمایش درخواست خرید"
-                  className="p-1.5 text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 rounded-lg cursor-pointer"
+                  className="p-1.5 text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/[0.08] rounded-lg cursor-pointer"
                 >
                   <X className="w-4 h-4" />
                 </button>

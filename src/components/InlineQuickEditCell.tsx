@@ -116,7 +116,7 @@ export const InlineQuickEditCell: React.FC<InlineQuickEditCellProps> = ({
               }
             }}
             placeholder={placeholder}
-            className={`px-2 py-1 text-[11px] rounded-md border bg-white dark:bg-slate-950 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500/40 ${
+            className={`px-2 py-1 text-[11px] rounded-md border bg-white dark:bg-white/[0.035] text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500/40 ${
               error
                 ? 'border-rose-500'
                 : 'border-indigo-400 dark:border-indigo-600'
@@ -136,7 +136,7 @@ export const InlineQuickEditCell: React.FC<InlineQuickEditCellProps> = ({
             disabled={saving}
             onClick={cancel}
             title="انصراف (Esc)"
-            className="p-1 rounded-md bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 shrink-0 cursor-pointer"
+            className="p-1 rounded-md bg-slate-200 dark:bg-white/[0.06] hover:bg-slate-300 dark:hover:bg-white/[0.1] text-slate-700 dark:text-slate-300 shrink-0 cursor-pointer"
           >
             <X className="w-3 h-3" />
           </button>

@@ -855,10 +855,11 @@ export const InventoryView: React.FC<{ initialIntent?: string; clearIntent?: () 
   const formBobbinPreview = computeBobbins(stock, kgPerCarton, bobbinsPerCarton);
 
   return (
-    <div className="space-y-6">
-      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+    <div className="space-y-5">
+      {/* Unified Spatial Obsidian Module Header */}
+      <div className="apex-bento-glass rounded-2xl p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div>
-          <h1 className="text-xl font-bold text-slate-900 dark:text-white">
+          <h1 className="text-lg sm:text-xl font-extrabold tracking-tight text-slate-900 dark:text-white">
             انبارداری چندواحدی نخ نساجی، کاردکس و انبارگردانی (F6)
           </h1>
           <div className="text-xs text-slate-500 dark:text-slate-400 mt-1 flex flex-wrap gap-2">
@@ -866,21 +867,24 @@ export const InventoryView: React.FC<{ initialIntent?: string; clearIntent?: () 
             <span>·</span>
             <span>
               کل موجودی وزنی:{' '}
-              <strong className="font-code tabular-nums text-slate-800 dark:text-slate-200">
+              <strong className="font-code tabular-nums text-slate-800 dark:text-slate-100">
                 {formatWeight(inventoryStats.totalKg)} کیلوگرم
               </strong>
             </span>
             <span>·</span>
             <span>
               معادل:{' '}
-              <strong className="font-code tabular-nums text-teal-800 dark:text-teal-400">
+              <strong className="font-code tabular-nums text-cyan-700 dark:text-cyan-300">
                 {formatWeight(inventoryStats.totalCartons)} کارتن/عدل
               </strong>
             </span>
             <span>·</span>
             <span>
               ارزش کل موجودی (بهای تمام‌شده):{' '}
-              <strong className="font-code tabular-nums text-slate-800 dark:text-slate-200">
+              <strong
+                data-sensitive-money="true"
+                className="font-code tabular-nums text-slate-800 dark:text-slate-100"
+              >
                 {formatMoney(inventoryStats.totalValue, unit)}
               </strong>
             </span>
@@ -899,17 +903,17 @@ export const InventoryView: React.FC<{ initialIntent?: string; clearIntent?: () 
           />
           <button
             onClick={() => setShowImportModal(true)}
-            className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 whitespace-nowrap"
+            className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium rounded-xl border border-slate-200/90 dark:border-white/[0.09] bg-white/80 dark:bg-white/[0.04] text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/[0.08] whitespace-nowrap cursor-pointer transition-colors"
           >
-            <FileSpreadsheet className="w-4 h-4 text-emerald-700 dark:text-emerald-400" />
+            <FileSpreadsheet className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
             <span>ورود گروهی Excel / CSV</span>
           </button>
           <button
             onClick={() => (bulkMode ? setBulkMode(false) : enterBulkMode())}
-            className={`inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold rounded-lg border whitespace-nowrap ${
+            className={`inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold rounded-xl border whitespace-nowrap cursor-pointer transition-all ${
               bulkMode
-                ? 'bg-amber-600 text-white border-amber-600'
-                : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800'
+                ? 'bg-amber-500/90 text-white border-amber-400/60 shadow-sm shadow-amber-500/20'
+                : 'border-slate-200/90 dark:border-white/[0.09] bg-white/80 dark:bg-white/[0.04] text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/[0.08]'
             }`}
           >
             <CheckSquare className="w-4 h-4" />
@@ -917,21 +921,21 @@ export const InventoryView: React.FC<{ initialIntent?: string; clearIntent?: () 
           </button>
           <button
             onClick={() => setShowPriceListBuilder(true)}
-            className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium rounded-lg border border-teal-200 dark:border-teal-800 bg-teal-50/70 dark:bg-teal-950/30 text-teal-800 dark:text-teal-300 hover:bg-teal-100 dark:hover:bg-teal-950/60 whitespace-nowrap cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium rounded-xl border border-cyan-500/30 dark:border-cyan-400/30 bg-cyan-50/70 dark:bg-cyan-400/[0.1] text-cyan-800 dark:text-cyan-200 hover:bg-cyan-100 dark:hover:bg-cyan-400/[0.16] whitespace-nowrap cursor-pointer transition-colors"
           >
             <Printer className="w-4 h-4" />
             <span>لیست قیمت رسمی</span>
           </button>
           <button
             onClick={() => setShowPriceModal(true)}
-            className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 whitespace-nowrap"
+            className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium rounded-xl border border-slate-200/90 dark:border-white/[0.09] bg-white/80 dark:bg-white/[0.04] text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/[0.08] whitespace-nowrap cursor-pointer transition-colors"
           >
             <Percent className="w-4 h-4" />
             <span>تغییر گروهی نرخ</span>
           </button>
           <button
             onClick={openCreate}
-            className="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold text-white bg-teal-700 hover:bg-teal-800 rounded-lg whitespace-nowrap"
+            className="apex-obsidian-cta inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold text-white rounded-xl whitespace-nowrap cursor-pointer"
           >
             <Plus className="w-4 h-4" />
             <span>معرفی کالای جدید</span>
@@ -939,16 +943,76 @@ export const InventoryView: React.FC<{ initialIntent?: string; clearIntent?: () 
         </div>
       </div>
 
+      {/* 4-Card Spatial Obsidian KPI Strip */}
+      <div className="grid grid-cols-2 xl:grid-cols-4 gap-3.5 no-print">
+        <div className="apex-bento-glass rounded-2xl p-4">
+          <div className="flex items-center justify-between gap-2 text-[11px] text-slate-500 dark:text-slate-400">
+            <span>تنوع اقلام و کد نخ</span>
+            <Layers className="w-3.5 h-3.5 text-cyan-600 dark:text-cyan-400" />
+          </div>
+          <div className="mt-2 text-lg sm:text-xl font-extrabold font-code tabular-nums text-slate-900 dark:text-white">
+            {toPersianDigits(products.length)} <span className="text-xs font-normal text-slate-500 dark:text-slate-400">قلم</span>
+          </div>
+          <div className="mt-1 text-[10.5px] text-slate-500 dark:text-slate-400">
+            در {toPersianDigits(warehouses.length)} انبار فعال
+          </div>
+        </div>
+        <div className="apex-bento-glass rounded-2xl p-4">
+          <div className="flex items-center justify-between gap-2 text-[11px] text-slate-500 dark:text-slate-400">
+            <span>موجودی کل وزنی و بسته‌بندی</span>
+            <ClipboardCheck className="w-3.5 h-3.5 text-violet-600 dark:text-violet-400" />
+          </div>
+          <div className="mt-2 text-lg sm:text-xl font-extrabold font-code tabular-nums text-slate-900 dark:text-white">
+            {formatWeight(inventoryStats.totalKg)} <span className="text-xs font-normal text-slate-500 dark:text-slate-400">کیلوگرم</span>
+          </div>
+          <div className="mt-1 text-[10.5px] font-code tabular-nums text-cyan-700 dark:text-cyan-300">
+            ≈ {formatWeight(inventoryStats.totalCartons)} کارتن / عدل
+          </div>
+        </div>
+        <div className="apex-bento-glass rounded-2xl p-4">
+          <div className="flex items-center justify-between gap-2 text-[11px] text-slate-500 dark:text-slate-400">
+            <span>ارزش بهای تمام‌شده انبار</span>
+            <Sparkles className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
+          </div>
+          <div
+            data-sensitive-money="true"
+            className="mt-2 text-lg sm:text-xl font-extrabold font-code tabular-nums text-emerald-700 dark:text-emerald-300 truncate"
+          >
+            {formatMoney(inventoryStats.totalValue, unit)}
+          </div>
+          <div className="mt-1 text-[10.5px] text-slate-500 dark:text-slate-400">
+            ارزش‌گذاری میانگین موزون / FIFO
+          </div>
+        </div>
+        <div className="apex-bento-glass rounded-2xl p-4">
+          <div className="flex items-center justify-between gap-2 text-[11px] text-slate-500 dark:text-slate-400">
+            <span>هشدار کسری و نقطه سفارش</span>
+            <AlertTriangle className="w-3.5 h-3.5 text-rose-600 dark:text-rose-400" />
+          </div>
+          <div className="mt-2 flex items-baseline justify-between gap-2">
+            <span className="text-lg sm:text-xl font-extrabold font-code tabular-nums text-rose-600 dark:text-rose-400">
+              {toPersianDigits(products.filter((p) => p.stock <= p.reorderPoint).length)}
+            </span>
+            <span className="apex-obsidian-badge-amber text-[10px]">
+              نیازمند سفارش
+            </span>
+          </div>
+          <div className="mt-1 text-[10.5px] text-slate-500 dark:text-slate-400">
+            کنترل هوشمند موجودی ایمنی
+          </div>
+        </div>
+      </div>
+
       {/* Inventory Workspace Mode Switcher: Catalog vs Smart Reorder Alert Dashboard */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 dark:border-slate-800 pb-3 no-print min-w-0">
-        <div className="flex flex-wrap max-w-full items-center gap-1 p-1 bg-slate-100 dark:bg-slate-900 rounded-lg border border-slate-200 dark:border-slate-800">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200/80 dark:border-white/[0.08] pb-3 no-print min-w-0">
+        <div className="flex flex-wrap max-w-full items-center gap-1 p-1 bg-slate-100/80 dark:bg-white/[0.04] rounded-xl border border-slate-200/80 dark:border-white/[0.08]">
           <button
             type="button"
             onClick={() => setInventoryMode('catalog')}
-            className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-semibold rounded-md whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
+            className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-semibold rounded-lg whitespace-nowrap shrink-0 transition-all cursor-pointer ${
               inventoryMode === 'catalog'
-                ? 'bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-xs'
-                : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
+                ? 'bg-white dark:bg-cyan-400/[0.14] text-cyan-800 dark:text-cyan-200 border border-cyan-500/30 dark:border-cyan-400/35 shadow-xs'
+                : 'border border-transparent text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100'
             }`}
           >
             <Layers className="w-3.5 h-3.5" />
@@ -957,10 +1021,10 @@ export const InventoryView: React.FC<{ initialIntent?: string; clearIntent?: () 
           <button
             type="button"
             onClick={() => setInventoryMode('reorder')}
-            className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-semibold rounded-md whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
+            className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-semibold rounded-lg whitespace-nowrap shrink-0 transition-all cursor-pointer ${
               inventoryMode === 'reorder'
-                ? 'bg-white dark:bg-slate-800 text-rose-700 dark:text-rose-400 shadow-xs'
-                : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
+                ? 'bg-white dark:bg-rose-500/[0.16] text-rose-700 dark:text-rose-300 border border-rose-500/30 dark:border-rose-400/35 shadow-xs'
+                : 'border border-transparent text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100'
             }`}
           >
             <AlertTriangle className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400" />
@@ -969,7 +1033,7 @@ export const InventoryView: React.FC<{ initialIntent?: string; clearIntent?: () 
             </span>
           </button>
         </div>
-        <div className="text-xs text-slate-500">
+        <div className="text-xs text-slate-500 dark:text-slate-400">
           {inventoryMode === 'reorder'
             ? 'پیشنهاد خودکار خرید مجدد کالاها بر اساس نقطه سفارش و سرعت مصرف'
             : 'مدیریت موجودی چندواحدی، انبارگردانی، کاردکس و انتقال بین انبارها'}
@@ -987,10 +1051,10 @@ export const InventoryView: React.FC<{ initialIntent?: string; clearIntent?: () 
       ) : (
         <>
       {/* Global Fuzzy Search Bar for Textile Yarn Inventory */}
-      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 space-y-3">
+      <div className="apex-bento-glass rounded-2xl p-4 space-y-3">
         <div className="flex flex-col lg:flex-row lg:items-end gap-3">
           <div className="flex-1">
-            <label className="block text-[11px] font-medium text-slate-500 mb-1">
+            <label className="block text-[11px] font-medium text-slate-500 dark:text-slate-400 mb-1">
               جستجوی هوشمند فازی نخ (کد SKU، نوع نخ، نمره/دنیر، شماره لات رنگرزی، کشور مبدأ یا انبار)
             </label>
             <FuzzyTableSearch
@@ -1021,7 +1085,7 @@ export const InventoryView: React.FC<{ initialIntent?: string; clearIntent?: () 
                 onClick={() => setWarehouseFilter('all')}
                 className={`relative px-3 py-1.5 text-xs font-medium rounded-xl whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
                   warehouseFilter === 'all'
-                    ? 'text-[#2554EB] dark:text-white font-semibold'
+                    ? 'text-cyan-800 dark:text-cyan-200 font-semibold'
                     : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100'
                 }`}
               >
@@ -1029,7 +1093,7 @@ export const InventoryView: React.FC<{ initialIntent?: string; clearIntent?: () 
                   <motion.span
                     layoutId="inventory-warehouse-active-bg"
                     transition={FILTER_PILL_SPRING}
-                    className="absolute inset-0 rounded-xl bg-white dark:bg-[#3B66F5] shadow-xs"
+                    className="absolute inset-0 rounded-xl bg-white dark:bg-cyan-400/[0.15] border border-cyan-500/30 dark:border-cyan-400/35 shadow-xs"
                   />
                 )}
                 <span className="relative z-10">همه انبارها</span>
@@ -1043,7 +1107,7 @@ export const InventoryView: React.FC<{ initialIntent?: string; clearIntent?: () 
                     onClick={() => setWarehouseFilter(w)}
                     className={`relative px-3 py-1.5 text-xs font-medium rounded-xl whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
                       isActive
-                        ? 'text-[#2554EB] dark:text-white font-semibold'
+                        ? 'text-cyan-800 dark:text-cyan-200 font-semibold'
                         : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100'
                     }`}
                   >
@@ -1051,7 +1115,7 @@ export const InventoryView: React.FC<{ initialIntent?: string; clearIntent?: () 
                       <motion.span
                         layoutId="inventory-warehouse-active-bg"
                         transition={FILTER_PILL_SPRING}
-                        className="absolute inset-0 rounded-xl bg-white dark:bg-[#3B66F5] shadow-xs"
+                        className="absolute inset-0 rounded-xl bg-white dark:bg-cyan-400/[0.15] border border-cyan-500/30 dark:border-cyan-400/35 shadow-xs"
                       />
                     )}
                     <span className="relative z-10">{w}</span>
@@ -1065,10 +1129,10 @@ export const InventoryView: React.FC<{ initialIntent?: string; clearIntent?: () 
 
       {/* Bulk Stocktaking Banner */}
       <AnimatedFilterPanel open={bulkMode} alwaysOpenAbove={false}>
-        <div className="bg-amber-50/70 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900/60 rounded-xl p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4 text-xs">
+        <div className="apex-bento-glass border-amber-400/40 dark:border-amber-400/30 bg-amber-50/70 dark:bg-amber-500/[0.08] rounded-2xl p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4 text-xs">
           <div className="space-y-1">
             <div className="font-bold text-slate-900 dark:text-white flex items-center gap-2">
-              <ClipboardCheck className="w-4 h-4 text-amber-700 dark:text-amber-400" />
+              <ClipboardCheck className="w-4 h-4 text-amber-600 dark:text-amber-400" />
               <span>حالت انبارگردانی و اصلاح گروهی وزن (کیلوگرم) فعال است</span>
             </div>
             <p className="text-slate-600 dark:text-slate-300">
@@ -1077,10 +1141,10 @@ export const InventoryView: React.FC<{ initialIntent?: string; clearIntent?: () 
             <div className="flex flex-wrap gap-3 pt-1 font-code">
               <span>اقلام تغییریافته: <strong>{toPersianDigits(bulkSummary.changedItems)}</strong></span>
               <span className="text-rose-700 dark:text-rose-400">
-                جمع کسری: <strong>{formatMoney(bulkSummary.shortageValue, unit)}</strong>
+                جمع کسری: <strong data-sensitive-money="true">{formatMoney(bulkSummary.shortageValue, unit)}</strong>
               </span>
               <span className="text-emerald-700 dark:text-emerald-400">
-                جمع اضافی: <strong>{formatMoney(bulkSummary.surplusValue, unit)}</strong>
+                جمع اضافی: <strong data-sensitive-money="true">{formatMoney(bulkSummary.surplusValue, unit)}</strong>
               </span>
             </div>
           </div>
@@ -1089,12 +1153,12 @@ export const InventoryView: React.FC<{ initialIntent?: string; clearIntent?: () 
               value={bulkReason}
               onChange={(e) => setBulkReason(e.target.value)}
               placeholder="شرح سند انبارگردانی..."
-              className="w-56 px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950"
+              className="w-56 px-3 py-2 rounded-xl border border-slate-200/90 dark:border-white/[0.1] bg-white/80 dark:bg-white/[0.04] text-slate-900 dark:text-white focus:outline-none focus:border-cyan-400/60 focus:ring-2 focus:ring-cyan-400/20"
             />
             <button
               onClick={handleCommitBulkStocktaking}
               disabled={bulkSummary.changedItems === 0}
-              className="px-4 py-2 font-semibold text-white bg-teal-700 hover:bg-teal-800 disabled:opacity-50 rounded-lg whitespace-nowrap"
+              className="apex-obsidian-cta px-4 py-2 font-semibold text-white disabled:opacity-50 rounded-xl whitespace-nowrap cursor-pointer"
             >
               ثبت انبارگردانی و صدور سند تعدیل
             </button>
@@ -1106,12 +1170,12 @@ export const InventoryView: React.FC<{ initialIntent?: string; clearIntent?: () 
       {showForm && (
         <form
           onSubmit={handleSubmit}
-          className="bg-white dark:bg-slate-900 border-2 border-teal-700/25 dark:border-teal-800/70 rounded-xl overflow-hidden shadow-sm"
+          className="apex-bento-glass border-cyan-500/30 dark:border-cyan-400/30 rounded-2xl overflow-hidden shadow-lg"
         >
           {/* Holoo 9.6 Form Title Bar */}
-          <div className="px-5 py-3 bg-slate-800 dark:bg-slate-950 text-white flex flex-wrap items-center justify-between gap-3">
+          <div className="px-5 py-3.5 bg-slate-900/95 dark:bg-black/40 border-b border-slate-800 dark:border-white/[0.08] text-white flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-2 text-xs">
-              <Layers className="w-4 h-4 text-teal-400" />
+              <Layers className="w-4 h-4 text-cyan-400" />
               <span className="font-bold text-sm">
                 {editingProduct
                   ? `ویرایش کارت کالا — ${editingProduct.sku}`
@@ -1124,14 +1188,14 @@ export const InventoryView: React.FC<{ initialIntent?: string; clearIntent?: () 
                 setShowForm(false);
                 setEditingProduct(null);
               }}
-              className="p-1 text-slate-300 hover:bg-slate-700 rounded-md"
+              className="p-1 text-slate-300 hover:bg-white/10 rounded-lg cursor-pointer"
             >
               <X className="w-4 h-4" />
             </button>
           </div>
 
           {/* Holoo 9.6 Product Card Section Tabs */}
-          <div className="px-5 pt-3 bg-slate-50 dark:bg-slate-950/70 border-b border-slate-200 dark:border-slate-800 flex flex-wrap gap-1 text-xs">
+          <div className="px-5 pt-3 bg-slate-50/80 dark:bg-white/[0.02] border-b border-slate-200/80 dark:border-white/[0.08] flex flex-wrap gap-1.5 text-xs">
             {(
               [
                 { id: 'main', label: '۱. مشخصات اصلی، گروه و بارکد' },
@@ -1144,10 +1208,10 @@ export const InventoryView: React.FC<{ initialIntent?: string; clearIntent?: () 
                 key={t.id}
                 type="button"
                 onClick={() => setFormTab(t.id)}
-                className={`px-3.5 py-2 rounded-t-lg font-semibold border border-b-0 transition-colors ${
+                className={`px-3.5 py-2 rounded-t-xl font-semibold border border-b-0 transition-all cursor-pointer ${
                   formTab === t.id
-                    ? 'bg-white dark:bg-slate-900 text-teal-800 dark:text-teal-300 border-slate-200 dark:border-slate-800'
-                    : 'bg-transparent border-transparent text-slate-500 hover:text-slate-800 dark:hover:text-slate-200'
+                    ? 'bg-white dark:bg-cyan-400/[0.12] text-cyan-800 dark:text-cyan-200 border-slate-200 dark:border-cyan-400/30'
+                    : 'bg-transparent border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-100'
                 }`}
               >
                 {t.label}
@@ -1160,12 +1224,12 @@ export const InventoryView: React.FC<{ initialIntent?: string; clearIntent?: () 
               <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-3.5">
                 <div>
                   <div className="flex items-center justify-between mb-1">
-                    <label className="text-slate-500">کد کالا / SKU</label>
+                    <label className="text-slate-500 dark:text-slate-400">کد کالا / SKU</label>
                     {!editingProduct && (
                       <button
                         type="button"
                         onClick={() => setSku(generateSmartSku(category, products))}
-                        className="text-[10.5px] font-semibold text-teal-700 dark:text-teal-400 hover:underline"
+                        className="text-[10.5px] font-semibold text-cyan-700 dark:text-cyan-400 hover:underline cursor-pointer"
                       >
                         تولید کد
                       </button>
@@ -1176,16 +1240,16 @@ export const InventoryView: React.FC<{ initialIntent?: string; clearIntent?: () 
                     disabled={!!editingProduct}
                     onChange={(e) => setSku(e.target.value)}
                     placeholder="YRN-DTY-300"
-                    className="w-full px-3 py-2 font-code rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 disabled:opacity-60"
+                    className="w-full px-3 py-2 font-code rounded-xl border border-slate-200/90 dark:border-white/[0.09] bg-white/80 dark:bg-white/[0.03] text-slate-900 dark:text-white focus:outline-none focus:border-cyan-400/60 focus:ring-2 focus:ring-cyan-400/20 disabled:opacity-60"
                   />
                 </div>
                 <div>
                   <div className="flex items-center justify-between mb-1">
-                    <label className="text-slate-500">بارکد کالا (EAN-13 / اسکنر)</label>
+                    <label className="text-slate-500 dark:text-slate-400">بارکد کالا (EAN-13 / اسکنر)</label>
                     <button
                       type="button"
                       onClick={() => setBarcode(generateSmartBarcode(sku || 'YRN'))}
-                      className="text-[10.5px] font-semibold text-teal-700 dark:text-teal-400 hover:underline"
+                      className="text-[10.5px] font-semibold text-cyan-700 dark:text-cyan-400 hover:underline cursor-pointer"
                     >
                       تولید بارکد
                     </button>
@@ -1195,28 +1259,28 @@ export const InventoryView: React.FC<{ initialIntent?: string; clearIntent?: () 
                     onChange={(e) => setBarcode(e.target.value)}
                     dir="ltr"
                     placeholder="6260000000001"
-                    className="w-full px-3 py-2 font-code text-left rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950"
+                    className="w-full px-3 py-2 font-code text-left rounded-xl border border-slate-200/90 dark:border-white/[0.09] bg-white/80 dark:bg-white/[0.03] text-slate-900 dark:text-white focus:outline-none focus:border-cyan-400/60 focus:ring-2 focus:ring-cyan-400/20"
                   />
                 </div>
                 <div className="md:col-span-2">
-                  <label className="block text-slate-500 mb-1">نام کامل کالا / نخ نساجی *</label>
+                  <label className="block text-slate-500 dark:text-slate-400 mb-1">نام کامل کالا / نخ نساجی *</label>
                   <input
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     placeholder="نام کامل نخ یا کالا را وارد کنید"
-                    className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950"
+                    className="w-full px-3 py-2 rounded-xl border border-slate-200/90 dark:border-white/[0.09] bg-white/80 dark:bg-white/[0.03] text-slate-900 dark:text-white focus:outline-none focus:border-cyan-400/60 focus:ring-2 focus:ring-cyan-400/20"
                   />
                   <div className="mt-1 text-[10px] text-slate-500 dark:text-slate-400">عنوان دقیق جهت نمایش در فاکتور و انبار</div>
                 </div>
 
                 <div>
-                  <label className="block text-slate-500 mb-1">گروه اصلی کالا</label>
+                  <label className="block text-slate-500 dark:text-slate-400 mb-1">گروه اصلی کالا</label>
                   <input
                     list="yarn-categories-list"
                     value={category}
                     onChange={(e) => setCategory(e.target.value)}
                     placeholder="انتخاب یا تایپ گروه کالا"
-                    className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950"
+                    className="w-full px-3 py-2 rounded-xl border border-slate-200/90 dark:border-white/[0.09] bg-white/80 dark:bg-white/[0.03] text-slate-900 dark:text-white focus:outline-none focus:border-cyan-400/60 focus:ring-2 focus:ring-cyan-400/20"
                   />
                   <datalist id="yarn-categories-list">
                     {YARN_CATEGORIES.map((c) => (
@@ -1225,13 +1289,13 @@ export const InventoryView: React.FC<{ initialIntent?: string; clearIntent?: () 
                   </datalist>
                 </div>
                 <div>
-                  <label className="block text-slate-500 mb-1">انبار پیش‌فرض</label>
+                  <label className="block text-slate-500 dark:text-slate-400 mb-1">انبار پیش‌فرض</label>
                   <input
                     list="yarn-warehouses-list"
                     value={warehouse}
                     onChange={(e) => setWarehouse(e.target.value)}
                     placeholder="انتخاب یا ورود نام انبار"
-                    className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950"
+                    className="w-full px-3 py-2 rounded-xl border border-slate-200/90 dark:border-white/[0.09] bg-white/80 dark:bg-white/[0.03] text-slate-900 dark:text-white focus:outline-none focus:border-cyan-400/60 focus:ring-2 focus:ring-cyan-400/20"
                   />
                   <datalist id="yarn-warehouses-list">
                     {YARN_WAREHOUSES.map((w) => (
@@ -1240,22 +1304,22 @@ export const InventoryView: React.FC<{ initialIntent?: string; clearIntent?: () 
                   </datalist>
                 </div>
                 <div>
-                  <label className="block text-slate-500 mb-1">محل قفسه / ردیف انبار (Bin)</label>
+                  <label className="block text-slate-500 dark:text-slate-400 mb-1">محل قفسه / ردیف انبار (Bin)</label>
                   <input
                     value={binLocation}
                     onChange={(e) => setBinLocation(e.target.value)}
                     placeholder="ورود شماره ردیف یا قفسه انبار"
-                    className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950"
+                    className="w-full px-3 py-2 rounded-xl border border-slate-200/90 dark:border-white/[0.09] bg-white/80 dark:bg-white/[0.03] text-slate-900 dark:text-white focus:outline-none focus:border-cyan-400/60 focus:ring-2 focus:ring-cyan-400/20"
                   />
                 </div>
                 <div>
-                  <label className="block text-slate-500 mb-1">کشور مبدأ واردات</label>
+                  <label className="block text-slate-500 dark:text-slate-400 mb-1">کشور مبدأ واردات</label>
                   <input
                     list="yarn-origins-list"
                     value={originCountry}
                     onChange={(e) => setOriginCountry(e.target.value)}
                     placeholder="انتخاب یا ورود کشور تولیدکننده"
-                    className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950"
+                    className="w-full px-3 py-2 rounded-xl border border-slate-200/90 dark:border-white/[0.09] bg-white/80 dark:bg-white/[0.03] text-slate-900 dark:text-white focus:outline-none focus:border-cyan-400/60 focus:ring-2 focus:ring-cyan-400/20"
                   />
                   <datalist id="yarn-origins-list">
                     {ORIGIN_COUNTRIES.map((c) => (
@@ -1264,48 +1328,48 @@ export const InventoryView: React.FC<{ initialIntent?: string; clearIntent?: () 
                   </datalist>
                 </div>
                 <div>
-                  <label className="block text-slate-500 mb-1">نمره / دنیر نخ (Count/Denier)</label>
+                  <label className="block text-slate-500 dark:text-slate-400 mb-1">نمره / دنیر نخ (Count/Denier)</label>
                   <input
                     value={yarnCount}
                     onChange={(e) => setYarnCount(e.target.value)}
                     placeholder="ورود نمره یا دنیر نخ"
-                    className="w-full px-3 py-2 font-code rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950"
+                    className="w-full px-3 py-2 font-code rounded-xl border border-slate-200/90 dark:border-white/[0.09] bg-white/80 dark:bg-white/[0.03] text-slate-900 dark:text-white focus:outline-none focus:border-cyan-400/60 focus:ring-2 focus:ring-cyan-400/20"
                   />
                 </div>
                 <div>
-                  <label className="block text-slate-500 mb-1">شماره لات رنگرزی / پارت</label>
+                  <label className="block text-slate-500 dark:text-slate-400 mb-1">شماره لات رنگرزی / پارت</label>
                   <input
                     value={lotNumber}
                     onChange={(e) => setLotNumber(e.target.value)}
                     placeholder="ورود کد لات یا پارت تولید"
-                    className="w-full px-3 py-2 font-code rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950"
+                    className="w-full px-3 py-2 font-code rounded-xl border border-slate-200/90 dark:border-white/[0.09] bg-white/80 dark:bg-white/[0.03] text-slate-900 dark:text-white focus:outline-none focus:border-cyan-400/60 focus:ring-2 focus:ring-cyan-400/20"
                   />
                 </div>
               </div>
             )}
 
             {formTab === 'units' && (
-              <div className="p-4 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-3">
+              <div className="p-4 rounded-xl bg-slate-50/70 dark:bg-white/[0.02] border border-slate-200/80 dark:border-white/[0.08] space-y-3">
                 <div className="font-semibold text-slate-800 dark:text-slate-200">
                   تنظیمات چندواحدی کالا (تبدیل خودکار کارتن/عدل ↔ کیلوگرم باسکول ↔ بوبین/دوک)
                 </div>
                 <div className="grid grid-cols-1 md:grid-cols-5 gap-3">
                   <div>
-                    <label className="block text-slate-500 mb-1">واحد مبنای انبار (وزن)</label>
+                    <label className="block text-slate-500 dark:text-slate-400 mb-1">واحد مبنای انبار (وزن)</label>
                     <input
                       value={itemUnit}
                       onChange={(e) => setItemUnit(e.target.value)}
                       placeholder="کیلوگرم / متر / عدد"
-                      className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900"
+                      className="w-full px-3 py-2 rounded-xl border border-slate-200/90 dark:border-white/[0.09] bg-white/80 dark:bg-white/[0.03] text-slate-900 dark:text-white focus:outline-none focus:border-cyan-400/60 focus:ring-2 focus:ring-cyan-400/20"
                     />
                     <div className="mt-1 text-[10px] text-slate-500 dark:text-slate-400">واحد پایه ثبت موجودی</div>
                   </div>
                   <div>
-                    <label className="block text-slate-500 mb-1">واحد بسته‌بندی (دوم)</label>
+                    <label className="block text-slate-500 dark:text-slate-400 mb-1">واحد بسته‌بندی (دوم)</label>
                     <select
                       value={secondaryUnit}
                       onChange={(e) => setSecondaryUnit(e.target.value)}
-                      className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900"
+                      className="w-full px-3 py-2 rounded-xl border border-slate-200/90 dark:border-white/[0.09] bg-white/80 dark:bg-white/[0.04] text-slate-900 dark:text-white focus:outline-none focus:border-cyan-400/60 focus:ring-2 focus:ring-cyan-400/20"
                     >
                       <option value="کارتن">کارتن</option>
                       <option value="عدل">عدل (کیسه)</option>
@@ -1313,7 +1377,7 @@ export const InventoryView: React.FC<{ initialIntent?: string; clearIntent?: () 
                     </select>
                   </div>
                   <div>
-                    <label className="block text-slate-500 mb-1">وزن هر {secondaryUnit} (کیلوگرم)</label>
+                    <label className="block text-slate-500 dark:text-slate-400 mb-1">وزن هر {secondaryUnit} (کیلوگرم)</label>
                     <MoneyInput
                       allowDecimal
                       value={kgPerCarton}
@@ -1321,15 +1385,15 @@ export const InventoryView: React.FC<{ initialIntent?: string; clearIntent?: () 
                       placeholder={`وزن خالص هر ${secondaryUnit}`}
                       unitLabel={itemUnit || 'کیلوگرم'}
                       hint="مبنای تبدیل خودکار بسته به وزن"
-                      className="py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900"
+                      className="py-2 rounded-xl border border-slate-200/90 dark:border-white/[0.09] bg-white/80 dark:bg-white/[0.03]"
                     />
                   </div>
                   <div>
-                    <label className="block text-slate-500 mb-1">واحد شمارش (سوم)</label>
+                    <label className="block text-slate-500 dark:text-slate-400 mb-1">واحد شمارش (سوم)</label>
                     <select
                       value={bobbinUnit}
                       onChange={(e) => setBobbinUnit(e.target.value)}
-                      className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900"
+                      className="w-full px-3 py-2 rounded-xl border border-slate-200/90 dark:border-white/[0.09] bg-white/80 dark:bg-white/[0.04] text-slate-900 dark:text-white focus:outline-none focus:border-cyan-400/60 focus:ring-2 focus:ring-cyan-400/20"
                     >
                       <option value="بوبین">بوبین</option>
                       <option value="دوک">دوک</option>
@@ -1338,19 +1402,19 @@ export const InventoryView: React.FC<{ initialIntent?: string; clearIntent?: () 
                     </select>
                   </div>
                   <div>
-                    <label className="block text-slate-500 mb-1">تعداد {bobbinUnit} در هر {secondaryUnit}</label>
+                    <label className="block text-slate-500 dark:text-slate-400 mb-1">تعداد {bobbinUnit} در هر {secondaryUnit}</label>
                     <MoneyInput
                       value={bobbinsPerCarton}
                       onValueChange={(n) => setBobbinsPerCarton(Math.max(0, Math.round(n)))}
                       placeholder={`تعداد ${bobbinUnit} در بسته`}
                       unitLabel={bobbinUnit}
                       hint="جهت شمارش دوک / بوبین در فاکتور"
-                      className="py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900"
+                      className="py-2 rounded-xl border border-slate-200/90 dark:border-white/[0.09] bg-white/80 dark:bg-white/[0.03]"
                     />
                   </div>
                 </div>
                 {formCartonPreview > 0 && (
-                  <div className="pt-2 text-teal-800 dark:text-teal-300 font-code">
+                  <div className="pt-2 text-cyan-700 dark:text-cyan-300 font-code">
                     پیش‌نمایش موجودی فعلی: {formatWeight(stock)} {itemUnit || 'کیلوگرم'} = {formatWeight(formCartonPreview)} {secondaryUnit}
                     {formBobbinPreview > 0 ? ` = ${formatNumber(formBobbinPreview)} ${bobbinUnit}` : ''}
                   </div>
@@ -1360,9 +1424,9 @@ export const InventoryView: React.FC<{ initialIntent?: string; clearIntent?: () 
 
             {formTab === 'pricing' && (
               <div className="space-y-4">
-                <div className="flex flex-wrap items-center justify-between gap-2 p-3 rounded-lg bg-teal-50/60 dark:bg-teal-950/30 border border-teal-200/80 dark:border-teal-900">
-                  <div className="flex items-center gap-1.5 font-semibold text-teal-900 dark:text-teal-200">
-                    <Calculator className="w-4 h-4 text-teal-600" />
+                <div className="flex flex-wrap items-center justify-between gap-2 p-3 rounded-xl bg-cyan-50/70 dark:bg-cyan-400/[0.08] border border-cyan-500/25 dark:border-cyan-400/25">
+                  <div className="flex items-center gap-1.5 font-semibold text-cyan-900 dark:text-cyan-200">
+                    <Calculator className="w-4 h-4 text-cyan-600 dark:text-cyan-400" />
                     <span>ماشین‌حساب هوشمند قیمت‌گذاری ۴ سطحی:</span>
                   </div>
                   <div className="flex flex-wrap items-center gap-1.5">
@@ -1371,7 +1435,7 @@ export const InventoryView: React.FC<{ initialIntent?: string; clearIntent?: () 
                         key={pct}
                         type="button"
                         onClick={() => applySmartPricingMargin(pct)}
-                        className="px-2.5 py-1 rounded-md bg-white dark:bg-slate-900 border border-teal-300 dark:border-teal-800 text-teal-800 dark:text-teal-300 font-semibold hover:bg-teal-100 dark:hover:bg-teal-950"
+                        className="px-2.5 py-1 rounded-lg bg-white/90 dark:bg-white/[0.06] border border-cyan-400/35 text-cyan-800 dark:text-cyan-200 font-semibold hover:bg-cyan-100 dark:hover:bg-cyan-400/[0.16] cursor-pointer transition-colors"
                       >
                         حاشیه سود +{toPersianDigits(pct)}٪
                       </button>
@@ -1381,7 +1445,7 @@ export const InventoryView: React.FC<{ initialIntent?: string; clearIntent?: () 
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
                   <div>
-                    <label className="block text-slate-500 mb-1">بهای خرید هر {itemUnit || 'کیلوگرم'}</label>
+                    <label className="block text-slate-500 dark:text-slate-400 mb-1">بهای خرید هر {itemUnit || 'کیلوگرم'}</label>
                     <MoneyInput
                       value={buyPrice}
                       onValueChange={(n) => setBuyPrice(n)}
@@ -1397,11 +1461,11 @@ export const InventoryView: React.FC<{ initialIntent?: string; clearIntent?: () 
                         Math.abs(Number(editingProduct.inventoryValueIrr) || 0) > 0 ||
                         (editingProduct.costLayers ?? []).some((layer) => Number(layer.remainingQty) > 0.0001)
                       ) ? 'برای کالای دارای موجودی، بهای واقعی از اسناد خرید و لایه‌های FIFO/میانگین تأمین می‌شود.' : 'بهای مرجع کالای بدون موجودی؛ ارزش موجودی از لایه‌های بهای تمام‌شده محاسبه می‌شود.'}
-                      className="py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950"
+                      className="py-2 rounded-xl border border-slate-200/90 dark:border-white/[0.09] bg-white/80 dark:bg-white/[0.03]"
                     />
                   </div>
                   <div>
-                    <label className="block text-teal-700 dark:text-teal-400 font-semibold mb-1">
+                    <label className="block text-cyan-700 dark:text-cyan-300 font-semibold mb-1">
                       نرخ ۱ — فروش نقدی / پایه
                     </label>
                     <MoneyInput
@@ -1409,43 +1473,43 @@ export const InventoryView: React.FC<{ initialIntent?: string; clearIntent?: () 
                       onValueChange={(n) => setSellPrice(n)}
                       placeholder="ورود قیمت فروش پایه"
                       unitLabel="ریال"
-                      className="py-2 rounded-lg border border-teal-300 dark:border-teal-800 bg-white dark:bg-slate-950"
+                      className="py-2 rounded-xl border border-cyan-500/40 dark:border-cyan-400/40 bg-white/80 dark:bg-white/[0.04]"
                     />
                     <div className="text-[10.5px] text-emerald-700 dark:text-emerald-400 mt-0.5 font-code">
                       سود: {sellPrice > 0 ? toPersianDigits((((sellPrice - buyPrice) / sellPrice) * 100).toFixed(1)) : '۰'}٪
                     </div>
                   </div>
                   <div>
-                    <label className="block text-slate-500 mb-1">نرخ ۲ — عمده‌فروشی</label>
+                    <label className="block text-slate-500 dark:text-slate-400 mb-1">نرخ ۲ — عمده‌فروشی</label>
                     <MoneyInput
                       value={wholesalePrice}
                       onValueChange={(n) => setWholesalePrice(n)}
                       placeholder="قیمت فروش عمده"
                       unitLabel="ریال"
                       hint="برای خریداران عمده"
-                      className="py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950"
+                      className="py-2 rounded-xl border border-slate-200/90 dark:border-white/[0.09] bg-white/80 dark:bg-white/[0.03]"
                     />
                   </div>
                   <div>
-                    <label className="block text-slate-500 mb-1">نرخ ۳ — همکار</label>
+                    <label className="block text-slate-500 dark:text-slate-400 mb-1">نرخ ۳ — همکار</label>
                     <MoneyInput
                       value={partnerPrice}
                       onValueChange={(n) => setPartnerPrice(n)}
                       placeholder="قیمت فروش همکار"
                       unitLabel="ریال"
                       hint="ویژه همکاران صنفی"
-                      className="py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950"
+                      className="py-2 rounded-xl border border-slate-200/90 dark:border-white/[0.09] bg-white/80 dark:bg-white/[0.03]"
                     />
                   </div>
                   <div>
-                    <label className="block text-slate-500 mb-1">نرخ ۴ — کارخانه / تیراژ</label>
+                    <label className="block text-slate-500 dark:text-slate-400 mb-1">نرخ ۴ — کارخانه / تیراژ</label>
                     <MoneyInput
                       value={factoryPrice}
                       onValueChange={(n) => setFactoryPrice(n)}
                       placeholder="قیمت فروش کارخانه‌ای"
                       unitLabel="ریال"
                       hint="سفارش‌های تناژ بالا"
-                      className="py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950"
+                      className="py-2 rounded-xl border border-slate-200/90 dark:border-white/[0.09] bg-white/80 dark:bg-white/[0.03]"
                     />
                   </div>
                 </div>
@@ -1455,7 +1519,7 @@ export const InventoryView: React.FC<{ initialIntent?: string; clearIntent?: () 
             {formTab === 'stock' && (
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3.5">
                 <div>
-                  <label className="block text-slate-500 mb-1">موجودی فعلی</label>
+                  <label className="block text-slate-500 dark:text-slate-400 mb-1">موجودی فعلی</label>
                   <MoneyInput
                     allowDecimal
                     value={stock}
@@ -1464,11 +1528,11 @@ export const InventoryView: React.FC<{ initialIntent?: string; clearIntent?: () 
                     placeholder={editingProduct ? 'برای تغییر موجودی از انبارگردانی استفاده کنید' : 'ورود موجودی اولیه'}
                     unitLabel={itemUnit || 'کیلوگرم'}
                     hint={editingProduct ? 'موجودی فقط از مسیر انبارگردانی و سند تعدیل قابل تغییر است.' : 'موجودی اولیه کالا هنگام افتتاح کارت کالا'}
-                    className="py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950"
+                    className="py-2 rounded-xl border border-slate-200/90 dark:border-white/[0.09] bg-white/80 dark:bg-white/[0.03]"
                   />
                 </div>
                 <div>
-                  <label className="block text-slate-500 mb-1">نقطه سفارش / حداقل موجودی</label>
+                  <label className="block text-slate-500 dark:text-slate-400 mb-1">نقطه سفارش / حداقل موجودی</label>
                   <MoneyInput
                     allowDecimal
                     value={reorderPoint}
@@ -1476,11 +1540,11 @@ export const InventoryView: React.FC<{ initialIntent?: string; clearIntent?: () 
                     placeholder="حداقل موجودی هشدار"
                     unitLabel={itemUnit || 'کیلوگرم'}
                     hint="کمتر از این مقدار هشدار سفارش می‌دهد"
-                    className="py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950"
+                    className="py-2 rounded-xl border border-slate-200/90 dark:border-white/[0.09] bg-white/80 dark:bg-white/[0.03]"
                   />
                 </div>
                 <div>
-                  <label className="block text-slate-500 mb-1">حداکثر ظرفیت موجودی</label>
+                  <label className="block text-slate-500 dark:text-slate-400 mb-1">حداکثر ظرفیت موجودی</label>
                   <MoneyInput
                     allowDecimal
                     value={maxStock}
@@ -1488,7 +1552,7 @@ export const InventoryView: React.FC<{ initialIntent?: string; clearIntent?: () 
                     placeholder="سقف ظرفیت نگهداری"
                     unitLabel={itemUnit || 'کیلوگرم'}
                     hint="سقف مجاز انبار برای این کالا"
-                    className="py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950"
+                    className="py-2 rounded-xl border border-slate-200/90 dark:border-white/[0.09] bg-white/80 dark:bg-white/[0.03]"
                   />
                 </div>
                 <div className="flex items-end pb-2">
@@ -1497,7 +1561,7 @@ export const InventoryView: React.FC<{ initialIntent?: string; clearIntent?: () 
                       type="checkbox"
                       checked={vatExempt}
                       onChange={(e) => setVatExempt(e.target.checked)}
-                      className="rounded border-slate-300 text-teal-700"
+                      className="rounded border-slate-300 dark:border-white/20 text-cyan-600 focus:ring-cyan-400/40"
                     />
                     معاف از مالیات ارزش افزوده (۱۰٪)
                   </label>
@@ -1505,8 +1569,8 @@ export const InventoryView: React.FC<{ initialIntent?: string; clearIntent?: () 
               </div>
             )}
 
-            <div className="flex items-center justify-between gap-2 pt-3 border-t border-slate-200 dark:border-slate-800">
-              <div className="text-[11px] text-slate-500 font-code">
+            <div className="flex items-center justify-between gap-2 pt-3 border-t border-slate-200/80 dark:border-white/[0.08]">
+              <div className="text-[11px] text-slate-500 dark:text-slate-400 font-code">
                 بارکد: {barcode || '—'} · فروش پایه: {formatMoney(sellPrice, unit)}
               </div>
               <div className="flex items-center gap-2">
@@ -1516,13 +1580,13 @@ export const InventoryView: React.FC<{ initialIntent?: string; clearIntent?: () 
                     setShowForm(false);
                     setEditingProduct(null);
                   }}
-                  className="px-4 py-2 text-xs rounded-lg border border-slate-200 dark:border-slate-700"
+                  className="px-4 py-2 text-xs rounded-xl border border-slate-200/90 dark:border-white/[0.09] bg-white/70 dark:bg-white/[0.04] text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/[0.08] cursor-pointer"
                 >
                   انصراف
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2 text-xs font-semibold text-white bg-teal-700 hover:bg-teal-800 rounded-lg"
+                  className="apex-obsidian-cta px-5 py-2 text-xs font-semibold text-white rounded-xl cursor-pointer"
                 >
                   {editingProduct ? 'ذخیره تغییرات کالا' : 'ثبت کالا در انبار'}
                 </button>
@@ -1538,7 +1602,7 @@ export const InventoryView: React.FC<{ initialIntent?: string; clearIntent?: () 
           title="لیست کالاها و موجودی انبار"
           subtitle={`${toPersianDigits(filtered.length)} قلم کالا`}
           disableResize={catalogViewMode === 'cards'}
-          className="xl:col-span-8 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden"
+          className="xl:col-span-8 apex-bento-glass rounded-2xl overflow-hidden"
           toolbarExtra={
             <div className="flex items-center gap-1.5">
               {pinnedProducts.pinnedCount > 0 && (
@@ -1546,21 +1610,21 @@ export const InventoryView: React.FC<{ initialIntent?: string; clearIntent?: () 
                   type="button"
                   onClick={pinnedProducts.clearPinned}
                   title="برداشتن سنجاق همه کالاها"
-                  className="inline-flex items-center gap-1 px-2 py-1 rounded-md text-[11px] font-medium text-amber-800 dark:text-amber-300 bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/70 hover:bg-amber-100 whitespace-nowrap cursor-pointer"
+                  className="inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-medium text-amber-800 dark:text-amber-300 bg-amber-50 dark:bg-amber-500/[0.12] border border-amber-200 dark:border-amber-400/30 hover:bg-amber-100 whitespace-nowrap cursor-pointer"
                 >
                   <Pin className="w-3 h-3 fill-amber-500" />
                   <span>{toPersianDigits(pinnedProducts.pinnedCount)}</span>
                   <X className="w-3 h-3 opacity-70" />
                 </button>
               )}
-              <div className="inline-flex items-center gap-0.5 p-0.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-100/70 dark:bg-slate-900">
+              <div className="inline-flex items-center gap-0.5 p-0.5 rounded-xl border border-slate-200/80 dark:border-white/[0.08] bg-slate-100/70 dark:bg-white/[0.04]">
                 <button
                   type="button"
                   onClick={() => setPersistedCatalogViewMode('table')}
-                  className={`inline-flex items-center gap-1 px-2 py-1 rounded-md text-[11px] font-medium whitespace-nowrap transition-colors cursor-pointer ${
+                  className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-medium whitespace-nowrap transition-all cursor-pointer ${
                     catalogViewMode === 'table'
-                      ? 'bg-white dark:bg-slate-800 text-teal-800 dark:text-teal-300 shadow-sm'
-                      : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                      ? 'bg-white dark:bg-cyan-400/[0.14] text-cyan-800 dark:text-cyan-200 border border-cyan-500/25 dark:border-cyan-400/30 shadow-xs'
+                      : 'border border-transparent text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
                   }`}
                 >
                   <Table2 className="w-3.5 h-3.5 shrink-0" />
@@ -1569,10 +1633,10 @@ export const InventoryView: React.FC<{ initialIntent?: string; clearIntent?: () 
                 <button
                   type="button"
                   onClick={() => setPersistedCatalogViewMode('cards')}
-                  className={`inline-flex items-center gap-1 px-2 py-1 rounded-md text-[11px] font-medium whitespace-nowrap transition-colors cursor-pointer ${
+                  className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-medium whitespace-nowrap transition-all cursor-pointer ${
                     catalogViewMode === 'cards'
-                      ? 'bg-white dark:bg-slate-800 text-teal-800 dark:text-teal-300 shadow-sm'
-                      : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                      ? 'bg-white dark:bg-cyan-400/[0.14] text-cyan-800 dark:text-cyan-200 border border-cyan-500/25 dark:border-cyan-400/30 shadow-xs'
+                      : 'border border-transparent text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
                   }`}
                 >
                   <LayoutGrid className="w-3.5 h-3.5 shrink-0" />
@@ -1598,12 +1662,12 @@ export const InventoryView: React.FC<{ initialIntent?: string; clearIntent?: () 
                       setStockInputMode('kg');
                       setStockEditValue(String(p.stock));
                     }}
-                    className={`flex flex-col justify-between gap-3 p-4 rounded-xl border cursor-pointer transition-colors ${
+                    className={`flex flex-col justify-between gap-3 p-4 rounded-2xl border cursor-pointer transition-all ${
                       selectedProduct?.id === p.id
-                        ? 'border-teal-500 dark:border-teal-600 bg-teal-50/50 dark:bg-teal-950/30'
+                        ? 'border-cyan-500/50 dark:border-cyan-400/50 bg-cyan-50/60 dark:bg-cyan-400/[0.08] shadow-sm shadow-cyan-500/10'
                         : isBelowMin
-                          ? 'border-rose-300 dark:border-rose-900/70 bg-rose-50/40 dark:bg-rose-950/20 hover:border-rose-400'
-                          : 'border-slate-200 dark:border-slate-800 bg-slate-50/40 dark:bg-slate-950/40 hover:border-slate-300 dark:hover:border-slate-700'
+                          ? 'border-rose-300/80 dark:border-rose-400/30 bg-rose-50/40 dark:bg-rose-500/[0.06] hover:border-rose-400'
+                          : 'border-slate-200/80 dark:border-white/[0.08] bg-white/60 dark:bg-white/[0.025] hover:border-cyan-400/35 dark:hover:bg-white/[0.045]'
                     }`}
                   >
                     <div className="space-y-2.5">
@@ -1613,11 +1677,11 @@ export const InventoryView: React.FC<{ initialIntent?: string; clearIntent?: () 
                             {isBelowMin && (
                               <AlertTriangle className="w-3.5 h-3.5 text-rose-600 dark:text-rose-400 shrink-0" />
                             )}
-                            <span className="font-semibold text-teal-800 dark:text-teal-400">{p.sku}</span>
+                            <span className="font-semibold text-cyan-700 dark:text-cyan-300">{p.sku}</span>
                             {p.lotNumber && (
                               <>
-                                <span className="text-slate-300 dark:text-slate-700">·</span>
-                                <span className="text-slate-500">لات {p.lotNumber}</span>
+                                <span className="text-slate-300 dark:text-white/20">·</span>
+                                <span className="text-slate-500 dark:text-slate-400">لات {p.lotNumber}</span>
                               </>
                             )}
                           </div>
@@ -1649,7 +1713,7 @@ export const InventoryView: React.FC<{ initialIntent?: string; clearIntent?: () 
                         )}
                       </div>
 
-                      <div className="grid grid-cols-2 gap-2 pt-2.5 border-t border-slate-200/80 dark:border-slate-800">
+                      <div className="grid grid-cols-2 gap-2 pt-2.5 border-t border-slate-200/80 dark:border-white/[0.08]">
                         <div>
                           <div className="text-[10.5px] text-slate-500">نرخ خرید / فروش</div>
                           <div className="text-xs font-code tabular-nums text-slate-600 dark:text-slate-400 mt-0.5">
@@ -1681,7 +1745,7 @@ export const InventoryView: React.FC<{ initialIntent?: string; clearIntent?: () 
                     </div>
 
                     <div
-                      className="pt-2.5 border-t border-slate-200/80 dark:border-slate-800 flex items-center justify-between gap-2 text-[11px]"
+                      className="pt-2.5 border-t border-slate-200/80 dark:border-white/[0.08] flex items-center justify-between gap-2 text-[11px]"
                       onClick={(e) => e.stopPropagation()}
                     >
                       <span
@@ -1753,8 +1817,8 @@ export const InventoryView: React.FC<{ initialIntent?: string; clearIntent?: () 
             className="overflow-auto max-h-[600px]"
           >
             <table className="w-full text-right text-xs border-collapse">
-              <thead className="sticky top-0 z-10 bg-slate-50 dark:bg-slate-950">
-                <tr className="border-b border-slate-200 dark:border-slate-800 text-slate-500">
+              <thead className="sticky top-0 z-10 bg-slate-50/95 dark:bg-white/[0.06] backdrop-blur-md">
+                <tr className="border-b border-slate-200/90 dark:border-white/[0.08] text-slate-500 dark:text-slate-400">
                   <th className={`py-3 px-4 ${invCols.stickyPrimary ? 'apex-sticky-col' : ''}`}>کد / لات</th>
                   <th className="py-3 px-4">مشخصات نخ و انبار</th>
                   {invCols.isVisible('buyPrice') && <th className="py-3 px-4 text-left">نرخ خرید (کیلو)</th>}
@@ -1770,7 +1834,7 @@ export const InventoryView: React.FC<{ initialIntent?: string; clearIntent?: () 
                   <th className="py-3 px-3">عملیات</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+              <tbody className="divide-y divide-slate-100/80 dark:divide-white/[0.06]">
                 {productVirtualList.topPadding > 0 && (
                   <tr aria-hidden="true">
                     <td colSpan={invCols.visibleCount} style={{ height: productVirtualList.topPadding, padding: 0, border: 0 }} />
@@ -1786,14 +1850,14 @@ export const InventoryView: React.FC<{ initialIntent?: string; clearIntent?: () 
                         key={p.id}
                         aria-hidden="true"
                         style={{ height: productVirtualList.rowHeight }}
-                        className="bg-slate-50/35 dark:bg-slate-900/35"
+                        className="bg-slate-50/35 dark:bg-white/[0.03]"
                       >
                         <td colSpan={invCols.visibleCount} className="px-4 py-2">
                           <div className="flex items-center justify-between gap-4">
-                            <div className="h-3 w-20 rounded bg-slate-200/70 dark:bg-slate-800" />
-                            <div className="h-3 flex-1 max-w-xs rounded bg-slate-200/60 dark:bg-slate-800/75" />
-                            <div className="h-3 w-24 rounded bg-slate-200/60 dark:bg-slate-800/70" />
-                            <div className="h-3 w-20 rounded bg-slate-200/70 dark:bg-slate-800" />
+                            <div className="h-3 w-20 rounded bg-slate-200/70 dark:bg-white/[0.06]" />
+                            <div className="h-3 flex-1 max-w-xs rounded bg-slate-200/60 dark:bg-white/[0.05]" />
+                            <div className="h-3 w-24 rounded bg-slate-200/60 dark:bg-white/[0.05]" />
+                            <div className="h-3 w-20 rounded bg-slate-200/70 dark:bg-white/[0.06]" />
                           </div>
                         </td>
                       </tr>
@@ -1815,10 +1879,10 @@ export const InventoryView: React.FC<{ initialIntent?: string; clearIntent?: () 
                       }}
                       className={`cursor-pointer transition-colors ${
                         selectedProduct?.id === p.id
-                          ? 'bg-teal-50/70 dark:bg-teal-950/30'
+                          ? 'bg-cyan-50/75 dark:bg-cyan-400/[0.1]'
                           : isBelowMin
-                            ? 'bg-rose-50/55 dark:bg-rose-950/20 hover:bg-rose-50/90 dark:hover:bg-rose-950/35'
-                            : 'hover:bg-slate-50 dark:hover:bg-slate-800/40'
+                            ? 'bg-rose-50/55 dark:bg-rose-500/[0.07] hover:bg-rose-50/90 dark:hover:bg-rose-500/[0.12]'
+                            : 'hover:bg-slate-50/90 dark:hover:bg-cyan-400/[0.05]'
                       }`}
                     >
                       <td
@@ -1858,10 +1922,10 @@ export const InventoryView: React.FC<{ initialIntent?: string; clearIntent?: () 
                               <AlertTriangle className="w-3.5 h-3.5" />
                             </span>
                           )}
-                          <span className="font-semibold text-teal-800 dark:text-teal-400">{p.sku}</span>
+                          <span className="font-semibold text-cyan-700 dark:text-cyan-300">{p.sku}</span>
                         </div>
                         {p.lotNumber && (
-                          <div className="text-[10.5px] text-slate-500 mt-0.5">لات {p.lotNumber}</div>
+                          <div className="text-[10.5px] text-slate-500 dark:text-slate-400 mt-0.5">لات {p.lotNumber}</div>
                         )}
                       </td>
                       <td className="py-3 px-4">
@@ -1958,7 +2022,7 @@ export const InventoryView: React.FC<{ initialIntent?: string; clearIntent?: () 
                               placeholder="شمارش"
                               unitLabel={p.unit || 'کیلوگرم'}
                               wrapperClassName="w-32"
-                              className="py-1 rounded border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950"
+                              className="py-1 rounded border border-slate-300 dark:border-white/[0.11] bg-white dark:bg-white/[0.035]"
                             />
                             {Math.abs(rowDiff) >= 0.01 && (
                               <span
@@ -2069,7 +2133,7 @@ export const InventoryView: React.FC<{ initialIntent?: string; clearIntent?: () 
           </div>
           )}
           {catalogViewMode === 'table' && productVirtualList.isVirtualized && (
-            <div className="px-4 py-1.5 border-t border-slate-100 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/50 flex items-center justify-between text-[11px] text-slate-500 font-code tabular-nums">
+            <div className="px-4 py-1.5 border-t border-slate-100 dark:border-white/[0.08] bg-slate-50/70 dark:bg-white/[0.03] flex items-center justify-between text-[11px] text-slate-500 font-code tabular-nums">
               <span>
                 نمایش ردیف {toPersianDigits(productVirtualList.viewportStart + 1)} تا{' '}
                 {toPersianDigits(Math.min(filtered.length, productVirtualList.viewportEnd))}
@@ -2095,34 +2159,34 @@ export const InventoryView: React.FC<{ initialIntent?: string; clearIntent?: () 
         </TableFocusWrapper>
 
         {/* Side Operations Panel: Multi-Unit Stocktaking, Warehouse Transfer & Kardex */}
-        <div className="xl:col-span-4 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5 space-y-4">
+        <div className="xl:col-span-4 apex-bento-glass rounded-2xl p-5 space-y-4">
           {selectedProduct ? (
             <>
               <div>
                 <h2 className="text-sm font-bold text-slate-900 dark:text-white">
                   {selectedProduct.name}
                 </h2>
-                <p className="text-xs text-slate-500 mt-0.5">
-                  {selectedProduct.sku} · {selectedProduct.warehouse}
+                <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                  <span className="font-code text-cyan-700 dark:text-cyan-300">{selectedProduct.sku}</span> · {selectedProduct.warehouse}
                   {selectedProduct.lotNumber ? ` · لات ${selectedProduct.lotNumber}` : ''}
                 </p>
-                <div className="mt-2 grid grid-cols-3 gap-2 text-center bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-lg p-2 text-[11px]">
+                <div className="mt-2.5 grid grid-cols-3 gap-2 text-center bg-slate-50/80 dark:bg-white/[0.03] border border-slate-200/80 dark:border-white/[0.08] rounded-xl p-2.5 text-[11px]">
                   <div>
-                    <div className="text-slate-500">وزن کل</div>
+                    <div className="text-slate-500 dark:text-slate-400">وزن کل</div>
                     <div className="font-code font-bold text-slate-900 dark:text-white mt-0.5">
                       {formatWeight(selectedProduct.stock)} {selectedProduct.unit}
                     </div>
                   </div>
-                  <div className="border-r border-slate-200 dark:border-slate-800">
-                    <div className="text-slate-500">{selectedProduct.secondaryUnit || 'کارتن'}</div>
-                    <div className="font-code font-bold text-teal-700 dark:text-teal-400 mt-0.5">
+                  <div className="border-r border-slate-200/80 dark:border-white/[0.08]">
+                    <div className="text-slate-500 dark:text-slate-400">{selectedProduct.secondaryUnit || 'کارتن'}</div>
+                    <div className="font-code font-bold text-cyan-700 dark:text-cyan-300 mt-0.5">
                       {selectedProduct.kgPerCarton
                         ? formatWeight(computeCartons(selectedProduct.stock, selectedProduct.kgPerCarton))
                         : '—'}
                     </div>
                   </div>
-                  <div className="border-r border-slate-200 dark:border-slate-800">
-                    <div className="text-slate-500">{selectedProduct.bobbinUnit || 'بوبین'}</div>
+                  <div className="border-r border-slate-200/80 dark:border-white/[0.08]">
+                    <div className="text-slate-500 dark:text-slate-400">{selectedProduct.bobbinUnit || 'بوبین'}</div>
                     <div className="font-code font-bold text-slate-800 dark:text-slate-200 mt-0.5">
                       {selectedProduct.kgPerCarton && selectedProduct.bobbinsPerCarton
                         ? formatNumber(
@@ -2138,7 +2202,7 @@ export const InventoryView: React.FC<{ initialIntent?: string; clearIntent?: () 
                 </div>
               </div>
 
-              <div className="flex items-center gap-1 p-1 bg-slate-100 dark:bg-slate-950 rounded-lg text-[11px]">
+              <div className="flex items-center gap-1 p-1 bg-slate-100/80 dark:bg-white/[0.04] border border-slate-200/80 dark:border-white/[0.08] rounded-xl text-[11px]">
                 {(
                   [
                     { id: 'stocktake', label: 'اصلاح موجودی / باسکول' },
@@ -2149,10 +2213,10 @@ export const InventoryView: React.FC<{ initialIntent?: string; clearIntent?: () 
                   <button
                     key={t.id}
                     onClick={() => setPanelTab(t.id)}
-                    className={`flex-1 py-1.5 rounded font-medium ${
+                    className={`flex-1 py-1.5 rounded-lg font-semibold transition-all cursor-pointer ${
                       panelTab === t.id
-                        ? 'bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-sm'
-                        : 'text-slate-500'
+                        ? 'bg-white dark:bg-cyan-400/[0.14] text-cyan-800 dark:text-cyan-200 border border-cyan-500/25 dark:border-cyan-400/30 shadow-xs'
+                        : 'border border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'
                     }`}
                   >
                     {t.label}
@@ -2161,24 +2225,24 @@ export const InventoryView: React.FC<{ initialIntent?: string; clearIntent?: () 
               </div>
 
               {panelTab === 'stocktake' && (
-                <div className="p-3.5 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-3 text-xs">
+                <div className="p-3.5 rounded-xl bg-slate-50/70 dark:bg-white/[0.025] border border-slate-200/80 dark:border-white/[0.08] space-y-3 text-xs">
                   <div className="font-semibold text-slate-800 dark:text-slate-200 flex items-center justify-between gap-2">
                     <span className="flex items-center gap-1.5">
-                      <ClipboardCheck className="w-4 h-4 text-teal-700 dark:text-teal-400" />
+                      <ClipboardCheck className="w-4 h-4 text-cyan-600 dark:text-cyan-400" />
                       <span>ثبت شمارش + سند تعدیل دوبل</span>
                     </span>
                     {selectedProduct.kgPerCarton && selectedProduct.kgPerCarton > 0 && (
-                      <div className="flex items-center gap-1 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded p-0.5 text-[10.5px]">
+                      <div className="flex items-center gap-1 bg-white/80 dark:bg-white/[0.05] border border-slate-200/90 dark:border-white/[0.09] rounded-lg p-0.5 text-[10.5px]">
                         <button
                           type="button"
                           onClick={() => {
                             setStockInputMode('kg');
                             setStockEditValue(String(countedQtyKg));
                           }}
-                          className={`px-2 py-0.5 rounded ${
+                          className={`px-2 py-0.5 rounded-md cursor-pointer transition-colors ${
                             stockInputMode === 'kg'
-                              ? 'bg-teal-700 text-white font-semibold'
-                              : 'text-slate-500'
+                              ? 'bg-cyan-600 text-white font-semibold'
+                              : 'text-slate-500 dark:text-slate-400'
                           }`}
                         >
                           کیلوگرم
@@ -2191,10 +2255,10 @@ export const InventoryView: React.FC<{ initialIntent?: string; clearIntent?: () 
                               String(computeCartons(countedQtyKg, selectedProduct.kgPerCarton))
                             );
                           }}
-                          className={`px-2 py-0.5 rounded ${
+                          className={`px-2 py-0.5 rounded-md cursor-pointer transition-colors ${
                             stockInputMode === 'carton'
-                              ? 'bg-teal-700 text-white font-semibold'
-                              : 'text-slate-500'
+                              ? 'bg-cyan-600 text-white font-semibold'
+                              : 'text-slate-500 dark:text-slate-400'
                           }`}
                         >
                           {selectedProduct.secondaryUnit || 'کارتن'}
@@ -2204,7 +2268,7 @@ export const InventoryView: React.FC<{ initialIntent?: string; clearIntent?: () 
                   </div>
 
                   <div>
-                    <label className="block text-[11px] text-slate-500 mb-1">
+                    <label className="block text-[11px] text-slate-500 dark:text-slate-400 mb-1">
                       {stockInputMode === 'carton'
                         ? `تعداد ${selectedProduct.secondaryUnit || 'کارتن'} شمارش‌شده (هر واحد ${formatWeight(
                             selectedProduct.kgPerCarton ?? 0
@@ -2233,26 +2297,26 @@ export const InventoryView: React.FC<{ initialIntent?: string; clearIntent?: () 
                           : selectedProduct.unit || 'کیلوگرم'
                       }
                       hint="موجودی واقعی شمارش‌شده را وارد کنید"
-                      className="py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900"
+                      className="py-1.5 rounded-xl border border-slate-200/90 dark:border-white/[0.09] bg-white/80 dark:bg-white/[0.03]"
                     />
                     {stockInputMode === 'carton' && (
-                      <div className="text-[11px] text-teal-700 dark:text-teal-400 mt-1 font-code">
+                      <div className="text-[11px] text-cyan-700 dark:text-cyan-300 mt-1 font-code">
                         معادل وزنی محاسبه‌شده: {formatWeight(countedQtyKg)} کیلوگرم
                       </div>
                     )}
                   </div>
 
                   <div>
-                    <label className="block text-[11px] text-slate-500 mb-1">شرح سند تعدیل</label>
+                    <label className="block text-[11px] text-slate-500 dark:text-slate-400 mb-1">شرح سند تعدیل</label>
                     <input
                       value={stockReason}
                       onChange={(e) => setStockReason(e.target.value)}
                       placeholder="علت کسری یا اضافی انبارگردانی را بنویسید"
-                      className="w-full px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900"
+                      className="w-full px-3 py-1.5 rounded-xl border border-slate-200/90 dark:border-white/[0.09] bg-white/80 dark:bg-white/[0.03] text-slate-900 dark:text-white focus:outline-none focus:border-cyan-400/60 focus:ring-2 focus:ring-cyan-400/20"
                     />
                   </div>
                   {Math.abs(diffQty) >= 0.01 && (
-                    <div className="text-[11px] p-2 rounded bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+                    <div className="text-[11px] p-2.5 rounded-xl bg-white/80 dark:bg-white/[0.04] border border-slate-200/80 dark:border-white/[0.08]">
                       {diffQty < 0 ? (
                         <span className="text-rose-700 dark:text-rose-400">
                           کسری {formatWeight(Math.abs(diffQty))} {selectedProduct.unit} · سند
@@ -2272,7 +2336,7 @@ export const InventoryView: React.FC<{ initialIntent?: string; clearIntent?: () 
                     onClick={() =>
                       adjustProductStockWithVoucher(selectedProduct.id, countedQtyKg, stockReason)
                     }
-                    className="w-full py-2 text-xs font-semibold text-white bg-teal-700 hover:bg-teal-800 rounded-lg"
+                    className="apex-obsidian-cta w-full py-2 text-xs font-semibold text-white rounded-xl cursor-pointer"
                   >
                     ثبت شمارش و صدور سند تعدیل انبار
                   </button>
@@ -2280,39 +2344,39 @@ export const InventoryView: React.FC<{ initialIntent?: string; clearIntent?: () 
               )}
 
               {panelTab === 'transfer' && (
-                <div className="p-3.5 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-3 text-xs">
+                <div className="p-3.5 rounded-xl bg-slate-50/70 dark:bg-white/[0.025] border border-slate-200/80 dark:border-white/[0.08] space-y-3 text-xs">
                   <div className="font-semibold text-slate-800 dark:text-slate-200 flex items-center gap-1.5">
-                    <ArrowRightLeft className="w-4 h-4 text-teal-700 dark:text-teal-400" />
+                    <ArrowRightLeft className="w-4 h-4 text-cyan-600 dark:text-cyan-400" />
                     <span>حواله انتقال نخ بین انبارها</span>
                   </div>
-                  <div className="text-[11px] text-slate-500">
-                    انبار فعلی: <strong>{selectedProduct.warehouse}</strong>
+                  <div className="text-[11px] text-slate-500 dark:text-slate-400">
+                    انبار فعلی: <strong className="text-slate-800 dark:text-slate-200">{selectedProduct.warehouse}</strong>
                   </div>
                   <div>
-                    <label className="block text-[11px] text-slate-500 mb-1">مقدار انتقال ({selectedProduct.unit})</label>
+                    <label className="block text-[11px] text-slate-500 dark:text-slate-400 mb-1">مقدار انتقال ({selectedProduct.unit})</label>
                     <MoneyInput
                       allowDecimal
                       value={transferQty}
                       onValueChange={(value) => setTransferQty(value > 0 ? String(value) : '')}
                       placeholder={`حداکثر ${formatWeight(selectedProduct.stock)}`}
                       hint="مقدار باید مثبت و از موجودی قابل انتقال بیشتر نباشد."
-                      className="py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900"
+                      className="py-2 rounded-xl border border-slate-200/90 dark:border-white/[0.09] bg-white/80 dark:bg-white/[0.03]"
                     />
                   </div>
                   <div>
-                    <label className="block text-[11px] text-slate-500 mb-1">انبار مقصد</label>
+                    <label className="block text-[11px] text-slate-500 dark:text-slate-400 mb-1">انبار مقصد</label>
                     <input
                       list="yarn-warehouses-list"
                       value={targetWarehouse}
                       onChange={(e) => setTargetWarehouse(e.target.value)}
                       placeholder="نام انبار مقصد..."
-                      className="w-full px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900"
+                      className="w-full px-3 py-1.5 rounded-xl border border-slate-200/90 dark:border-white/[0.09] bg-white/80 dark:bg-white/[0.03] text-slate-900 dark:text-white focus:outline-none focus:border-cyan-400/60 focus:ring-2 focus:ring-cyan-400/20"
                     />
                   </div>
                   <button
                     disabled={!(Number(transferQty) > 0) || Number(transferQty) > selectedProduct.stock || !targetWarehouse.trim()}
                     onClick={() => transferProductWarehouse(selectedProduct.id, targetWarehouse, Number(transferQty))}
-                    className="w-full py-2 text-xs font-semibold text-white bg-teal-700 hover:bg-teal-800 disabled:opacity-50 rounded-lg"
+                    className="apex-obsidian-cta w-full py-2 text-xs font-semibold text-white disabled:opacity-50 rounded-xl cursor-pointer"
                   >
                     ثبت حواله انتقال به انبار مقصد
                   </button>
@@ -2328,18 +2392,18 @@ export const InventoryView: React.FC<{ initialIntent?: string; clearIntent?: () 
                     <button
                       type="button"
                       onClick={() => setShowFullKardexModal(true)}
-                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-[11px] font-semibold bg-teal-700 hover:bg-teal-800 text-white"
+                      className="apex-obsidian-cta inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-semibold text-white cursor-pointer"
                     >
                       <Maximize2 className="w-3 h-3" />
                       <span>جدول ۴بخشی کاردکس</span>
                     </button>
                   </div>
                   {kardexRows.length === 0 ? (
-                    <p className="text-xs text-slate-500">
+                    <p className="text-xs text-slate-500 dark:text-slate-400">
                       هنوز گردش فاکتوری برای این نخ ثبت نشده است.
                     </p>
                   ) : (
-                    <div className="divide-y divide-slate-100 dark:divide-slate-800 border-t border-slate-100 dark:border-slate-800">
+                    <div className="divide-y divide-slate-100/80 dark:divide-white/[0.06] border-t border-slate-100/80 dark:border-white/[0.08]">
                       {kardexRows.slice(0, visibleKardexCount).map((kr, idx) => (
                         <div
                           key={idx}
@@ -2349,10 +2413,10 @@ export const InventoryView: React.FC<{ initialIntent?: string; clearIntent?: () 
                             <div className="font-medium text-slate-900 dark:text-slate-100 truncate">
                               {kr.typeLabel} · {kr.invoiceNumber}
                             </div>
-                            <div className="text-[11px] text-slate-500">
+                            <div className="text-[11px] text-slate-500 dark:text-slate-400">
                               <span className="font-code">{toPersianDigits(kr.date)}</span> · {kr.partyName}
                             </div>
-                            <div className="text-[10.5px] font-code text-slate-500 mt-0.5">
+                            <div className="text-[10.5px] font-code text-slate-500 dark:text-slate-400 mt-0.5">
                               مانده: {formatWeight(kr.balQty)} کیلو · نرخ میانگین: {formatMoney(kr.avgRate, unit, false)}
                             </div>
                           </div>
@@ -2366,7 +2430,10 @@ export const InventoryView: React.FC<{ initialIntent?: string; clearIntent?: () 
                                 -{formatWeight(kr.outQty)} کیلو
                               </div>
                             )}
-                            <div className="text-[10px] text-slate-500">
+                            <div
+                              data-sensitive-money="true"
+                              className="text-[10px] text-slate-500 dark:text-slate-400"
+                            >
                               مانده ریالی: {formatMoney(kr.balValue, unit, false)}
                             </div>
                           </div>
@@ -2374,13 +2441,13 @@ export const InventoryView: React.FC<{ initialIntent?: string; clearIntent?: () 
                       ))}
                       {kardexRows.length > visibleKardexCount && (
                         <div className="pt-2.5 flex items-center justify-between gap-2 text-[11px]">
-                          <span className="text-slate-500">
+                          <span className="text-slate-500 dark:text-slate-400">
                             {toPersianDigits(visibleKardexCount)} از {toPersianDigits(kardexRows.length)} ردیف کاردکس
                           </span>
                           <button
                             type="button"
                             onClick={() => setVisibleKardexCount((c) => c + 60)}
-                            className="px-2.5 py-1 rounded-md bg-teal-700 hover:bg-teal-800 text-white font-semibold"
+                            className="apex-obsidian-cta px-2.5 py-1 rounded-lg text-white font-semibold cursor-pointer"
                           >
                             بارگذاری بیشتر
                           </button>
@@ -2409,7 +2476,7 @@ export const InventoryView: React.FC<{ initialIntent?: string; clearIntent?: () 
             role="dialog"
             aria-modal="true"
             aria-label="تغییر گروهی نرخ کالاها"
-            className="fixed inset-0 z-[80] flex items-center justify-center bg-slate-950/60 p-4 overflow-y-auto"
+            className="fixed inset-0 z-[80] flex items-center justify-center bg-[#04070E]/75 backdrop-blur-md p-4 overflow-y-auto"
           >
             <motion.form
               initial={MODAL_DIALOG_INITIAL}
@@ -2426,9 +2493,9 @@ export const InventoryView: React.FC<{ initialIntent?: string; clearIntent?: () 
                 );
                 setShowPriceModal(false);
               }}
-              className="w-full max-w-md max-h-[90dvh] overflow-y-auto rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 space-y-4 text-xs"
+              className="apex-glass-popover w-full max-w-md max-h-[90dvh] overflow-y-auto rounded-2xl p-5 space-y-4 text-xs shadow-2xl"
             >
-            <div className="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-3">
+            <div className="flex items-center justify-between border-b border-slate-200/80 dark:border-white/[0.08] pb-3">
               <h3 className="text-sm font-bold text-slate-900 dark:text-white">
                 تغییر گروهی نرخ کیلوگرم نخ‌ها ({toPersianDigits(filtered.length)} قلم)
               </h3>
@@ -2436,25 +2503,25 @@ export const InventoryView: React.FC<{ initialIntent?: string; clearIntent?: () 
                 type="button"
                 aria-label="بستن"
                 onClick={() => setShowPriceModal(false)}
-                className="p-1 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
+                className="p-1 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-white/[0.08] cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
             <div className="space-y-3">
               <div>
-                <label className="block text-slate-500 mb-1">نوع قیمت هدف</label>
+                <label className="block text-slate-500 dark:text-slate-400 mb-1">نوع قیمت هدف</label>
                 <select
                   value={priceTarget}
                   onChange={(e) => setPriceTarget(e.target.value as 'sellPrice' | 'buyPrice')}
-                  className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950"
+                  className="w-full px-3 py-2 rounded-xl border border-slate-200/90 dark:border-white/[0.09] bg-white/80 dark:bg-white/[0.04] text-slate-900 dark:text-white focus:outline-none focus:border-cyan-400/60 focus:ring-2 focus:ring-cyan-400/20"
                 >
                   <option value="sellPrice">قیمت فروش هر کیلوگرم</option>
                   <option value="buyPrice">بهای خرید هر کیلوگرم</option>
                 </select>
               </div>
               <div>
-                <label className="block text-slate-500 mb-1">
+                <label className="block text-slate-500 dark:text-slate-400 mb-1">
                   درصد تغییر (مثبت برای افزایش، منفی برای کاهش)
                 </label>
                 <MoneyInput
@@ -2465,7 +2532,7 @@ export const InventoryView: React.FC<{ initialIntent?: string; clearIntent?: () 
                   placeholder="ورود درصد تغییر قیمت"
                   unitLabel="٪"
                   hint="عدد مثبت برای افزایش و عدد منفی برای کاهش قیمت"
-                  className="py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950"
+                  className="py-2 rounded-xl border border-slate-200/90 dark:border-white/[0.09] bg-white/80 dark:bg-white/[0.03]"
                 />
               </div>
             </div>
@@ -2473,13 +2540,13 @@ export const InventoryView: React.FC<{ initialIntent?: string; clearIntent?: () 
               <button
                 type="button"
                 onClick={() => setShowPriceModal(false)}
-                className="px-4 py-2 rounded-lg border border-slate-200 dark:border-slate-700"
+                className="px-4 py-2 rounded-xl border border-slate-200/90 dark:border-white/[0.09] bg-white/70 dark:bg-white/[0.04] text-slate-700 dark:text-slate-200 cursor-pointer"
               >
                 انصراف
               </button>
               <button
                 type="submit"
-                className="px-5 py-2 font-semibold text-white bg-teal-700 hover:bg-teal-800 rounded-lg"
+                className="apex-obsidian-cta px-5 py-2 font-semibold text-white rounded-xl cursor-pointer"
               >
                 اعمال تغییر نرخ گروهی
               </button>
@@ -2501,7 +2568,7 @@ export const InventoryView: React.FC<{ initialIntent?: string; clearIntent?: () 
             role="dialog"
             aria-modal="true"
             aria-label="کاردکس ۴بخشی کالا"
-            className="fixed inset-0 z-[80] flex items-center justify-center bg-slate-950/65 p-3 sm:p-4 overflow-y-auto"
+            className="fixed inset-0 z-[80] flex items-center justify-center bg-[#04070E]/75 backdrop-blur-md p-3 sm:p-4 overflow-y-auto"
           >
             <motion.div
               initial={MODAL_DIALOG_INITIAL}
@@ -2509,14 +2576,14 @@ export const InventoryView: React.FC<{ initialIntent?: string; clearIntent?: () 
               exit={MODAL_DIALOG_EXIT}
               transition={MODAL_SPRING_TRANSITION}
               onClick={(e) => e.stopPropagation()}
-              className="w-full max-w-6xl max-h-[92dvh] overflow-y-auto rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl text-xs print-container"
+              className="apex-glass-popover w-full max-w-6xl max-h-[92dvh] overflow-y-auto rounded-2xl shadow-2xl text-xs print-container"
             >
-            <div className="px-5 py-4 bg-slate-50 dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
+            <div className="px-5 py-4 bg-slate-50/90 dark:bg-white/[0.03] border-b border-slate-200/80 dark:border-white/[0.08] flex flex-wrap items-center justify-between gap-3">
               <div>
                 <h3 className="text-sm font-bold text-slate-900 dark:text-white">
                   کاردکس ۴بخشی تعدادی و ریالی کالا (میانگین موزون) — {selectedProduct.name}
                 </h3>
-                <p className="text-[11px] text-slate-500 mt-0.5">
+                <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
                   کد {selectedProduct.sku} · انبار: {selectedProduct.warehouse} · واحد: {selectedProduct.unit}
                   {selectedProduct.lotNumber ? ` · لات ${selectedProduct.lotNumber}` : ''}
                 </p>
@@ -2558,7 +2625,7 @@ export const InventoryView: React.FC<{ initialIntent?: string; clearIntent?: () 
                     );
                     showToast('فایل اکسل کاردکس کالا دریافت شد.');
                   }}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 font-medium"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-200/90 dark:border-white/[0.09] bg-white/80 dark:bg-white/[0.04] font-medium cursor-pointer"
                 >
                   <Download className="w-3.5 h-3.5" />
                   <span>خروجی اکسل</span>
@@ -2566,7 +2633,7 @@ export const InventoryView: React.FC<{ initialIntent?: string; clearIntent?: () 
                 <button
                   type="button"
                   onClick={() => window.print()}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-teal-700 hover:bg-teal-800 text-white font-semibold"
+                  className="apex-obsidian-cta inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-white font-semibold cursor-pointer"
                 >
                   <Printer className="w-3.5 h-3.5" />
                   <span>چاپ کاردکس</span>
@@ -2575,7 +2642,7 @@ export const InventoryView: React.FC<{ initialIntent?: string; clearIntent?: () 
                   type="button"
                   aria-label="بستن کاردکس"
                   onClick={() => setShowFullKardexModal(false)}
-                  className="p-1.5 rounded-lg text-slate-500 hover:bg-slate-200 dark:hover:bg-slate-800 cursor-pointer"
+                  className="p-1.5 rounded-lg text-slate-500 hover:bg-slate-200 dark:hover:bg-white/[0.08] cursor-pointer"
                 >
                   <X className="w-4 h-4" />
                 </button>
@@ -2584,42 +2651,42 @@ export const InventoryView: React.FC<{ initialIntent?: string; clearIntent?: () 
 
             <div className="overflow-x-auto max-h-[70dvh]">
               <table className="w-full text-right border-collapse">
-                <thead>
-                  <tr className="border-b border-slate-200 dark:border-slate-800 bg-slate-100/80 dark:bg-slate-950 text-[11px] font-bold text-slate-600 dark:text-slate-300">
-                    <th colSpan={3} className="py-2 px-3 border-l border-slate-200 dark:border-slate-800 text-center">
+                <thead className="sticky top-0 z-10 bg-slate-50/95 dark:bg-white/[0.06] backdrop-blur-md">
+                  <tr className="border-b border-slate-200/90 dark:border-white/[0.08] text-[11px] font-bold text-slate-600 dark:text-slate-300">
+                    <th colSpan={3} className="py-2 px-3 border-l border-slate-200/80 dark:border-white/[0.08] text-center">
                       مشخصات سند / فاکتور
                     </th>
-                    <th colSpan={3} className="py-2 px-3 border-l border-slate-200 dark:border-slate-800 text-center text-emerald-700 dark:text-emerald-400">
+                    <th colSpan={3} className="py-2 px-3 border-l border-slate-200/80 dark:border-white/[0.08] text-center text-emerald-700 dark:text-emerald-400">
                       وارده (ورودی انبار)
                     </th>
-                    <th colSpan={3} className="py-2 px-3 border-l border-slate-200 dark:border-slate-800 text-center text-rose-700 dark:text-rose-400">
+                    <th colSpan={3} className="py-2 px-3 border-l border-slate-200 dark:border-white/[0.08] text-center text-rose-700 dark:text-rose-400">
                       صادره (خروجی انبار)
                     </th>
                     <th colSpan={3} className="py-2 px-3 text-center text-teal-700 dark:text-teal-400">
                       مانده (میانگین موزون)
                     </th>
                   </tr>
-                  <tr className="border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/60 text-[10.5px] text-slate-500">
+                  <tr className="border-b border-slate-200 dark:border-white/[0.08] bg-slate-50 dark:bg-white/[0.05] text-[10.5px] text-slate-500 dark:text-slate-400">
                     <th className="py-2 px-2.5">تاریخ</th>
                     <th className="py-2 px-2.5">شماره</th>
-                    <th className="py-2 px-2.5 border-l border-slate-200 dark:border-slate-800">شرح و طرف‌حساب</th>
+                    <th className="py-2 px-2.5 border-l border-slate-200 dark:border-white/[0.08]">شرح و طرف‌حساب</th>
                     <th className="py-2 px-2 text-left">وزن</th>
                     <th className="py-2 px-2 text-left">نرخ</th>
-                    <th className="py-2 px-2 text-left border-l border-slate-200 dark:border-slate-800">مبلغ</th>
+                    <th className="py-2 px-2 text-left border-l border-slate-200 dark:border-white/[0.08]">مبلغ</th>
                     <th className="py-2 px-2 text-left">وزن</th>
                     <th className="py-2 px-2 text-left">نرخ میانگین</th>
-                    <th className="py-2 px-2 text-left border-l border-slate-200 dark:border-slate-800">بها</th>
+                    <th className="py-2 px-2 text-left border-l border-slate-200 dark:border-white/[0.08]">بها</th>
                     <th className="py-2 px-2 text-left">مانده وزن</th>
                     <th className="py-2 px-2 text-left">میانگین موزون</th>
                     <th className="py-2 px-2.5 text-left">مانده ریالی</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100 dark:divide-slate-800 font-code tabular-nums">
+                <tbody className="divide-y divide-slate-100 dark:divide-white/[0.06] font-code tabular-nums">
                   {kardexRows.map((r, idx) => (
-                    <tr key={idx} className="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+                    <tr key={idx} className="hover:bg-slate-50 dark:hover:bg-white/[0.05]">
                       <td className="py-2 px-2.5">{toPersianDigits(r.date)}</td>
                       <td className="py-2 px-2.5 font-semibold">{r.invoiceNumber}</td>
-                      <td className="py-2 px-2.5 font-sans border-l border-slate-200 dark:border-slate-800">
+                      <td className="py-2 px-2.5 font-sans border-l border-slate-200 dark:border-white/[0.08]">
                         <div className="font-medium text-slate-900 dark:text-white">{r.typeLabel}</div>
                         <div className="text-[10.5px] text-slate-500">{r.partyName}</div>
                       </td>
@@ -2629,7 +2696,7 @@ export const InventoryView: React.FC<{ initialIntent?: string; clearIntent?: () 
                       <td className="py-2 px-2 text-left text-slate-600 dark:text-slate-300">
                         {r.inRate > 0 ? formatMoney(r.inRate, unit, false) : '—'}
                       </td>
-                      <td className="py-2 px-2 text-left border-l border-slate-200 dark:border-slate-800">
+                      <td className="py-2 px-2 text-left border-l border-slate-200 dark:border-white/[0.08]">
                         {r.inTotal > 0 ? formatMoney(r.inTotal, unit, false) : '—'}
                       </td>
                       <td className="py-2 px-2 text-left text-rose-700 dark:text-rose-400">
@@ -2638,7 +2705,7 @@ export const InventoryView: React.FC<{ initialIntent?: string; clearIntent?: () 
                       <td className="py-2 px-2 text-left text-slate-600 dark:text-slate-300">
                         {r.outRate > 0 ? formatMoney(r.outRate, unit, false) : '—'}
                       </td>
-                      <td className="py-2 px-2 text-left border-l border-slate-200 dark:border-slate-800">
+                      <td className="py-2 px-2 text-left border-l border-slate-200 dark:border-white/[0.08]">
                         {r.outTotal > 0 ? formatMoney(r.outTotal, unit, false) : '—'}
                       </td>
                       <td className="py-2 px-2 text-left font-bold text-slate-900 dark:text-white">
@@ -2672,7 +2739,7 @@ export const InventoryView: React.FC<{ initialIntent?: string; clearIntent?: () 
             role="dialog"
             aria-modal="true"
             aria-label="ورود گروهی کالا از اکسل"
-            className="fixed inset-0 z-[80] flex items-center justify-center bg-slate-950/60 p-4 overflow-y-auto"
+            className="fixed inset-0 z-[80] flex items-center justify-center bg-[#04070E]/75 backdrop-blur-md p-4 overflow-y-auto"
           >
             <motion.div
               initial={MODAL_DIALOG_INITIAL}
@@ -2680,11 +2747,11 @@ export const InventoryView: React.FC<{ initialIntent?: string; clearIntent?: () 
               exit={MODAL_DIALOG_EXIT}
               transition={MODAL_SPRING_TRANSITION}
               onClick={(e) => e.stopPropagation()}
-              className="w-full max-w-3xl max-h-[90dvh] overflow-y-auto rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 space-y-4 text-xs shadow-2xl"
+              className="apex-glass-popover w-full max-w-3xl max-h-[90dvh] overflow-y-auto rounded-2xl p-5 space-y-4 text-xs shadow-2xl"
             >
-            <div className="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-3">
+            <div className="flex items-center justify-between border-b border-slate-200/80 dark:border-white/[0.08] pb-3">
               <div className="flex items-center gap-2">
-                <FileSpreadsheet className="w-4 h-4 text-emerald-600" />
+                <FileSpreadsheet className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
                 <h3 className="text-sm font-bold text-slate-900 dark:text-white">
                   ورود گروهی کالا از فایل اکسل / CSV
                 </h3>
@@ -2693,13 +2760,13 @@ export const InventoryView: React.FC<{ initialIntent?: string; clearIntent?: () 
                 type="button"
                 aria-label="بستن"
                 onClick={() => setShowImportModal(false)}
-                className="p-1 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
+                className="p-1 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-white/[0.08] cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
-            <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500">
+            <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500 dark:text-slate-400">
               <span>
                 ستون‌ها: کد کالا، نام کالا، گروه، انبار، نمره، وزن کارتن، قیمت خرید (ریال)، قیمت فروش (ریال)، موجودی، نقطه سفارش
               </span>
@@ -2711,11 +2778,11 @@ export const InventoryView: React.FC<{ initialIntent?: string; clearIntent?: () 
                       'SKU,نام کالا,گروه,انبار,نمره,وزن کارتن,خرید,فروش,موجودی,نقطه سفارش\nYRN-DTY-501,نخ پلی‌استر DTY 150/48 سوپربرایت AA,نخ پلی‌استر DTY,انبار مرکزی نخ شادآباد,150/48,30,1920000,2280000,4500,900\nYRN-CTN-502,نخ پنبه شانه هندی Ne 30/1 کامپکت,نخ پنبه شانه (Combed),انبار پخش یزد,Ne 30/1,45,3100000,3650000,2700,600'
                     )
                   }
-                  className="text-teal-700 dark:text-teal-400 font-semibold hover:underline"
+                  className="text-cyan-700 dark:text-cyan-400 font-semibold hover:underline cursor-pointer"
                 >
                   درج نمونه آماده
                 </button>
-                <label className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md border border-slate-300 dark:border-slate-700 cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 font-medium">
+                <label className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-slate-200/90 dark:border-white/[0.1] bg-white/70 dark:bg-white/[0.04] cursor-pointer hover:bg-slate-100 dark:hover:bg-white/[0.08] text-slate-700 dark:text-slate-200 font-medium">
                   <Upload className="w-3.5 h-3.5" />
                   <span>انتخاب فایل Excel / CSV</span>
                   <input
@@ -2758,13 +2825,13 @@ export const InventoryView: React.FC<{ initialIntent?: string; clearIntent?: () 
               value={csvInput}
               onChange={(e) => setCsvInput(e.target.value)}
               placeholder="ردیف‌های اکسل را مستقیم اینجا Paste کنید یا فایل CSV را انتخاب نمایید..."
-              className="w-full p-3 font-code text-[11px] rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950"
+              className="w-full p-3 font-code text-[11px] rounded-xl border border-slate-200/90 dark:border-white/[0.09] bg-white/80 dark:bg-white/[0.03] text-slate-900 dark:text-white focus:outline-none focus:border-cyan-400/60"
             />
 
             {parsedImportRows.length > 0 && (
-              <div className="max-h-48 overflow-auto border border-slate-200 dark:border-slate-800 rounded-lg">
+              <div className="max-h-48 overflow-auto border border-slate-200/80 dark:border-white/[0.08] rounded-xl">
                 <table className="w-full text-right text-[11px] border-collapse">
-                  <thead className="bg-slate-50 dark:bg-slate-950 text-slate-500 border-b border-slate-200 dark:border-slate-800">
+                  <thead className="sticky top-0 bg-slate-50/95 dark:bg-white/[0.06] text-slate-500 dark:text-slate-400 border-b border-slate-200/80 dark:border-white/[0.08]">
                     <tr>
                       <th className="py-1.5 px-2.5">کد کالا</th>
                       <th className="py-1.5 px-2.5">نام کالا</th>
@@ -2773,14 +2840,14 @@ export const InventoryView: React.FC<{ initialIntent?: string; clearIntent?: () 
                       <th className="py-1.5 px-2.5 text-left">موجودی</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+                  <tbody className="divide-y divide-slate-100/80 dark:divide-white/[0.06]">
                     {parsedImportRows.map((r, i) => (
                       <tr key={i}>
-                        <td className="py-1.5 px-2.5 font-code font-semibold text-teal-700 dark:text-teal-400">
+                        <td className="py-1.5 px-2.5 font-code font-semibold text-cyan-700 dark:text-cyan-300">
                           {r.sku}
                         </td>
                         <td className="py-1.5 px-2.5">{r.name}</td>
-                        <td className="py-1.5 px-2.5 text-slate-500">{r.warehouse}</td>
+                        <td className="py-1.5 px-2.5 text-slate-500 dark:text-slate-400">{r.warehouse}</td>
                         <td className="py-1.5 px-2.5 text-left font-code tabular-nums">
                           {formatMoney(r.sellPrice, unit, false)}
                         </td>
@@ -2794,15 +2861,15 @@ export const InventoryView: React.FC<{ initialIntent?: string; clearIntent?: () 
               </div>
             )}
 
-            <div className="flex items-center justify-between pt-2 border-t border-slate-200 dark:border-slate-800">
-              <span className="text-slate-500 font-code">
+            <div className="flex items-center justify-between pt-2 border-t border-slate-200/80 dark:border-white/[0.08]">
+              <span className="text-slate-500 dark:text-slate-400 font-code">
                 {toPersianDigits(parsedImportRows.length)} ردیف معتبر آماده ورود
               </span>
               <div className="flex items-center gap-2">
                 <button
                   type="button"
                   onClick={() => setShowImportModal(false)}
-                  className="px-4 py-2 rounded-lg border border-slate-200 dark:border-slate-700"
+                  className="px-4 py-2 rounded-xl border border-slate-200/90 dark:border-white/[0.09] bg-white/70 dark:bg-white/[0.04] cursor-pointer"
                 >
                   انصراف
                 </button>
@@ -2810,7 +2877,7 @@ export const InventoryView: React.FC<{ initialIntent?: string; clearIntent?: () 
                   type="button"
                   disabled={parsedImportRows.length === 0 || importingBulk}
                   onClick={() => void handleBulkImportProducts()}
-                  className="inline-flex items-center gap-1.5 px-5 py-2 font-semibold text-white bg-teal-700 hover:bg-teal-800 disabled:opacity-50 rounded-lg"
+                  className="apex-obsidian-cta inline-flex items-center gap-1.5 px-5 py-2 font-semibold text-white disabled:opacity-50 rounded-xl cursor-pointer"
                 >
                   <Sparkles className="w-3.5 h-3.5" />
                   <span>{importingBulk ? 'در حال ثبت...' : `ثبت گروهی (${toPersianDigits(parsedImportRows.length)} کالا)`}</span>
@@ -2834,7 +2901,7 @@ export const InventoryView: React.FC<{ initialIntent?: string; clearIntent?: () 
             role="dialog"
             aria-modal="true"
             aria-label="طراحی و چاپ لیبل بارکد"
-            className="fixed inset-0 z-[80] flex items-center justify-center bg-slate-950/65 p-4 overflow-y-auto"
+            className="fixed inset-0 z-[80] flex items-center justify-center bg-[#04070E]/75 backdrop-blur-md p-4 overflow-y-auto"
           >
             <motion.div
               initial={MODAL_DIALOG_INITIAL}
@@ -2842,29 +2909,29 @@ export const InventoryView: React.FC<{ initialIntent?: string; clearIntent?: () 
               exit={MODAL_DIALOG_EXIT}
               transition={MODAL_SPRING_TRANSITION}
               onClick={(e) => e.stopPropagation()}
-              className="w-full max-w-2xl max-h-[90dvh] overflow-y-auto rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 space-y-4 text-xs shadow-2xl print-container"
+              className="apex-glass-popover w-full max-w-2xl max-h-[90dvh] overflow-y-auto rounded-2xl p-5 space-y-4 text-xs shadow-2xl print-container"
             >
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 dark:border-slate-800 pb-3 no-print">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200/80 dark:border-white/[0.08] pb-3 no-print">
               <div className="flex items-center gap-2">
-                <Barcode className="w-4 h-4 text-teal-700 dark:text-teal-400" />
+                <Barcode className="w-4 h-4 text-cyan-600 dark:text-cyan-400" />
                 <h3 className="text-sm font-bold text-slate-900 dark:text-white">
                   طراحی و چاپ لیبل بارکد کارتن/بوبین
                 </h3>
               </div>
               <div className="flex items-center gap-2">
-                <label className="text-[11px] text-slate-500">تعداد لیبل:</label>
+                <label className="text-[11px] text-slate-500 dark:text-slate-400">تعداد لیبل:</label>
                 <MoneyInput
                   value={barcodeCopies}
                   onValueChange={(n) => setBarcodeCopies(Math.max(1, Math.min(24, Math.round(n) || 1)))}
                   placeholder="تعداد"
                   unitLabel="عدد"
                   wrapperClassName="w-24"
-                  className="py-1 rounded border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950"
+                  className="py-1 rounded-lg border border-slate-200/90 dark:border-white/[0.1] bg-white/80 dark:bg-white/[0.04]"
                 />
                 <button
                   type="button"
                   onClick={() => window.print()}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-teal-700 hover:bg-teal-800 text-white font-semibold cursor-pointer"
+                  className="apex-obsidian-cta inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-white font-semibold cursor-pointer"
                 >
                   <Printer className="w-3.5 h-3.5" />
                   <span>چاپ لیبل</span>
@@ -2873,7 +2940,7 @@ export const InventoryView: React.FC<{ initialIntent?: string; clearIntent?: () 
                   type="button"
                   aria-label="بستن"
                   onClick={() => setBarcodeProduct(null)}
-                  className="p-1.5 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
+                  className="p-1.5 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-white/[0.08] cursor-pointer"
                 >
                   <X className="w-4 h-4" />
                 </button>

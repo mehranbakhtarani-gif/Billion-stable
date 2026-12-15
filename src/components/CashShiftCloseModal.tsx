@@ -254,7 +254,7 @@ export const CashShiftCloseModal: React.FC<CashShiftCloseModalProps> = ({ open, 
       >
           {/* System Expected vs Physical Summary Strip */}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-            <div className="p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60">
+            <div className="p-3.5 rounded-xl border border-slate-200 dark:border-white/[0.08] bg-slate-50/70 dark:bg-white/[0.03]">
               <div className="text-[11px] text-slate-500">مانده سیستمی صندوق ({cashAccount?.title || 'صندوق'})</div>
               <div className="mt-1 text-base font-bold font-code tabular-nums text-slate-900 dark:text-white">
                 {formatMoney(systemSummary.expectedCashIrr, unit)}
@@ -264,7 +264,7 @@ export const CashShiftCloseModal: React.FC<CashShiftCloseModalProps> = ({ open, 
               </div>
             </div>
 
-            <div className="p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60">
+            <div className="p-3.5 rounded-xl border border-slate-200 dark:border-white/[0.08] bg-slate-50/70 dark:bg-white/[0.03]">
               <div className="text-[11px] text-slate-500">شمارش فیزیکی نقد + پوز</div>
               <div className="mt-1 text-base font-bold font-code tabular-nums text-teal-700 dark:text-teal-400">
                 {formatMoney(countedCashIrr + countedPosIrr, unit)}
@@ -328,16 +328,16 @@ export const CashShiftCloseModal: React.FC<CashShiftCloseModalProps> = ({ open, 
               </button>
             </div>
 
-            <div className="border border-slate-200 dark:border-slate-800 rounded-xl overflow-x-auto">
+            <div className="border border-slate-200 dark:border-white/[0.08] rounded-xl overflow-x-auto">
               <table className="w-full text-right border-collapse">
                 <thead>
-                  <tr className="bg-slate-50 dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800 text-[11px] text-slate-500">
+                  <tr className="bg-slate-50 dark:bg-[#0D1526]/95 border-b border-slate-200 dark:border-white/[0.08] text-[11px] text-slate-500">
                     <th className="py-2 px-3">نوع اسکناس / چک‌پول</th>
                     <th className="py-2 px-3 w-28 text-center">تعداد برگ</th>
                     <th className="py-2 px-3 text-left">جمع مبلغ</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+                <tbody className="divide-y divide-slate-100 dark:divide-white/[0.06]">
                   {DENOMINATIONS.map((d) => {
                     const qty = counts[d.valueIrr] || 0;
                     return (
@@ -358,7 +358,7 @@ export const CashShiftCloseModal: React.FC<CashShiftCloseModalProps> = ({ open, 
                                 [d.valueIrr]: Math.max(0, Math.floor(Number(normalizeDigitsToAscii(e.target.value)) || 0)),
                               }))
                             }
-                            className="w-24 px-2.5 py-1 text-center font-code tabular-nums rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950"
+                            className="w-24 px-2.5 py-1 text-center font-code tabular-nums rounded-lg border border-slate-200 dark:border-white/[0.11] bg-white dark:bg-white/[0.035]"
                           />
                         </td>
                         <td className="py-2 px-3 text-left font-code tabular-nums font-semibold text-slate-900 dark:text-white">
@@ -383,7 +383,7 @@ export const CashShiftCloseModal: React.FC<CashShiftCloseModalProps> = ({ open, 
                 onValueChange={(n) => setLooseCashIrr(Math.max(0, Math.round(n)))}
                 unitLabel="ریال"
                 placeholder="۰"
-                className="py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950"
+                className="py-2 rounded-lg border border-slate-200 dark:border-white/[0.11] bg-white dark:bg-white/[0.035]"
               />
             </div>
 
@@ -396,7 +396,7 @@ export const CashShiftCloseModal: React.FC<CashShiftCloseModalProps> = ({ open, 
                 onValueChange={(n) => setCountedPosIrr(Math.max(0, Math.round(n)))}
                 unitLabel="ریال"
                 placeholder="جمع رسید پوز پایان روز"
-                className="py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950"
+                className="py-2 rounded-lg border border-slate-200 dark:border-white/[0.11] bg-white dark:bg-white/[0.035]"
               />
             </div>
           </div>
@@ -427,7 +427,7 @@ export const CashShiftCloseModal: React.FC<CashShiftCloseModalProps> = ({ open, 
 
           {/* Previous Z-Reports Log */}
           {history.length > 0 && (
-            <div className="pt-3 border-t border-slate-200 dark:border-slate-800 space-y-2">
+            <div className="pt-3 border-t border-slate-200 dark:border-white/[0.08] space-y-2">
               <div className="text-[11px] font-bold text-slate-700 dark:text-slate-300">
                 تاریخچه گزارش‌های Z بسته‌شده ({toPersianDigits(history.length)} شیفت اخیر)
               </div>
@@ -435,7 +435,7 @@ export const CashShiftCloseModal: React.FC<CashShiftCloseModalProps> = ({ open, 
                 {history.slice(0, 5).map((h) => (
                   <div
                     key={h.id}
-                    className="px-3 py-2 rounded-lg border border-slate-200/80 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-950/60 flex flex-wrap items-center justify-between gap-2 text-[11px]"
+                    className="px-3 py-2 rounded-lg border border-slate-200/80 dark:border-white/[0.08] bg-slate-50/60 dark:bg-white/[0.03] flex flex-wrap items-center justify-between gap-2 text-[11px]"
                   >
                     <span className="text-slate-700 dark:text-slate-300">
                       <strong className="font-code">{toPersianDigits(h.date)}</strong> · ساعت {h.closedAt} · {h.cashier}

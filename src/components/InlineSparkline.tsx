@@ -125,9 +125,9 @@ export const InlineSparkline: React.FC<InlineSparklineProps> = ({
     <div className="relative inline-flex flex-col items-start group">
       {/* Tooltip on hover */}
       {hoveredIdx !== null && (
-        <div className="absolute -top-8 left-1/2 -translate-x-1/2 z-30 px-2 py-0.5 rounded bg-slate-900 text-white text-[10px] font-code whitespace-nowrap shadow-md pointer-events-none">
+        <div className="apex-glass-popover absolute -top-8 left-1/2 -translate-x-1/2 z-30 px-2 py-0.5 rounded-lg text-slate-900 dark:text-white text-[10px] font-code whitespace-nowrap pointer-events-none">
           <span>{activeLabel}: </span>
-          <span className="font-bold text-teal-300">{formattedActiveVal}</span>
+          <span className="apex-cal-accent-text font-bold">{formattedActiveVal}</span>
         </div>
       )}
 

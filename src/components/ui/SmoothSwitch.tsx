@@ -56,7 +56,7 @@ export const SmoothSwitch: React.FC<SmoothSwitchProps> = React.memo(
         className={`relative inline-flex items-center shrink-0 rounded-full border transition-colors duration-150 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500/60 focus-visible:ring-offset-1 ${trackDims} ${
           checked
             ? TONE_ON_CLASSES[tone]
-            : 'bg-slate-200/95 dark:bg-slate-700/85 border-slate-300/80 dark:border-white/15'
+            : 'bg-slate-200/95 dark:bg-white/[0.12] border-slate-300/80 dark:border-white/15'
         } ${disabled ? 'opacity-45 cursor-not-allowed' : 'cursor-pointer'} ${className}`}
       >
         <span

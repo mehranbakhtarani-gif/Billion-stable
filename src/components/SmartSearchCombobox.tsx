@@ -229,7 +229,7 @@ export const SmartSearchCombobox: React.FC<SmartSearchComboboxProps> = ({
                 : selectedOption.label
               : placeholder
           }
-          className={`w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-teal-600/30 focus:border-teal-600 transition-colors ${
+          className={`w-full rounded-lg border border-slate-200 dark:border-white/[0.11] bg-white dark:bg-white/[0.035] text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-teal-600/30 focus:border-teal-600 transition-colors ${
             compact ? 'pr-8 pl-7 py-1.5 text-xs' : 'pr-9 pl-8 py-2 text-xs'
           }`}
           autoComplete="off"
@@ -264,13 +264,13 @@ export const SmartSearchCombobox: React.FC<SmartSearchComboboxProps> = ({
       </div>
 
       {open && (
-        <div className="absolute right-0 left-0 mt-1 z-50 max-w-full rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 shadow-xl overflow-hidden flex flex-col">
+        <div className="absolute right-0 left-0 mt-1 z-50 max-w-full rounded-xl bg-white dark:bg-[#0F1626]/80 border border-slate-200 dark:border-white/[0.11] shadow-xl overflow-hidden flex flex-col">
           {rankedSuggestions.length === 0 ? (
             <div className="px-4 py-3 text-xs text-slate-500 text-center">{emptyText}</div>
           ) : (
             <ul
               ref={listRef}
-              className={`max-h-64 overflow-y-auto divide-y divide-slate-100 dark:divide-slate-800 ${listClassName}`}
+              className={`max-h-64 overflow-y-auto divide-y divide-slate-100 dark:divide-white/[0.06] ${listClassName}`}
               role="listbox"
             >
               {rankedSuggestions.map((opt, idx) => {
@@ -289,8 +289,8 @@ export const SmartSearchCombobox: React.FC<SmartSearchComboboxProps> = ({
                         isActive
                           ? 'bg-teal-50 dark:bg-teal-950/60'
                           : isSelected
-                            ? 'bg-slate-50 dark:bg-slate-800/60'
-                            : 'hover:bg-slate-50 dark:hover:bg-slate-800/40'
+                            ? 'bg-slate-50 dark:bg-white/[0.05]'
+                            : 'hover:bg-slate-50 dark:hover:bg-white/[0.05]'
                       }`}
                     >
                       <div className="min-w-0">
@@ -331,7 +331,7 @@ export const SmartSearchCombobox: React.FC<SmartSearchComboboxProps> = ({
               })}
             </ul>
           )}
-          <div className="px-3 py-1.5 bg-slate-50 dark:bg-slate-950 border-t border-slate-100 dark:border-slate-800 text-[10px] text-slate-500 dark:text-slate-400 flex items-center justify-between gap-2 shrink-0">
+          <div className="px-3 py-1.5 bg-slate-50 dark:bg-white/[0.035] border-t border-slate-100 dark:border-white/[0.08] text-[10px] text-slate-500 dark:text-slate-400 flex items-center justify-between gap-2 shrink-0">
             <span className="truncate">جستجوی فازی هوشمند (اعداد فارسی/انگلیسی، نیم‌فاصله و تطابق املایی)</span>
             <span className="font-code shrink-0">↑ ↓ Enter</span>
           </div>

@@ -78,7 +78,7 @@ export const RowHoverPreview: React.FC<RowHoverPreviewProps> = ({
             role="tooltip"
             dir="rtl"
             style={{ top: coords.top, left: coords.left, width: 320 }}
-            className="fixed z-[85] pointer-events-none rounded-xl border border-slate-200 dark:border-slate-700 bg-white/98 dark:bg-slate-900/98 backdrop-blur-md shadow-xl p-3 text-right text-xs text-slate-800 dark:text-slate-100"
+            className="fixed z-[85] pointer-events-none rounded-xl apex-glass-popover shadow-xl p-3 text-right text-xs text-slate-800 dark:text-slate-100"
           >
             {content}
           </div>,
@@ -107,7 +107,7 @@ export const InvoicePreviewContent: React.FC<{ invoice: Invoice; unit: CurrencyU
 
   return (
     <div className="space-y-2">
-      <div className="flex items-start justify-between gap-2 border-b border-slate-100 dark:border-slate-800 pb-2">
+      <div className="flex items-start justify-between gap-2 border-b border-slate-100 dark:border-white/[0.08] pb-2">
         <div className="min-w-0">
           <div className="font-code font-bold text-slate-900 dark:text-white">
             فاکتور {invoice.invoiceNumber}
@@ -142,7 +142,7 @@ export const InvoicePreviewContent: React.FC<{ invoice: Invoice; unit: CurrencyU
         )}
       </div>
 
-      <div className="pt-2 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-[11px]">
+      <div className="pt-2 border-t border-slate-100 dark:border-white/[0.08] flex items-center justify-between text-[11px]">
         <span className="text-slate-500 font-code tabular-nums">
           وزن کل: {formatWeight(totalWeight)} کیلو
         </span>
@@ -171,7 +171,7 @@ export const VoucherPreviewContent: React.FC<{ voucher: Voucher; unit: CurrencyU
 
   return (
     <div className="space-y-2">
-      <div className="flex items-start justify-between gap-2 border-b border-slate-100 dark:border-slate-800 pb-2">
+      <div className="flex items-start justify-between gap-2 border-b border-slate-100 dark:border-white/[0.08] pb-2">
         <div className="min-w-0">
           <div className="font-code font-bold text-slate-900 dark:text-white">
             سند حسابداری #{toPersianDigits(voucher.voucherNumber)}
@@ -214,7 +214,7 @@ export const VoucherPreviewContent: React.FC<{ voucher: Voucher; unit: CurrencyU
         )}
       </div>
 
-      <div className="pt-2 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-[11px]">
+      <div className="pt-2 border-t border-slate-100 dark:border-white/[0.08] flex items-center justify-between text-[11px]">
         <span className="text-slate-500">
           {toPersianDigits(voucher.lines.length)} آرتیکل ·{' '}
           {voucher.status === 'permanent' ? 'دائم' : 'موقت'}

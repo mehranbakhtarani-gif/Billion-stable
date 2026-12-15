@@ -3,9 +3,12 @@ import {
   AlertTriangle,
   Check,
   Copy,
+  Flame,
+  Moon,
   Palette,
   RotateCcw,
   Save,
+  Sun,
 } from 'lucide-react';
 import { useAccounting } from '../context/AccountingContext';
 import { toPersianDigits } from '../shared/format';
@@ -64,8 +67,14 @@ const COLOR_CONTROLS: ColorControlMeta[] = [
   },
 ];
 
-export const UiThemeCustomizerPanel: React.FC<{ highlighted?: boolean }> = ({
+export const UiThemeCustomizerPanel: React.FC<{
+  highlighted?: boolean;
+  themeMode?: 'dark' | 'light' | 'aura';
+  onSelectThemeMode?: (mode: 'dark' | 'light' | 'aura') => void;
+}> = ({
   highlighted = false,
+  themeMode,
+  onSelectThemeMode,
 }) => {
   const { showToast } = useAccounting();
   const [theme, setTheme] = useState<UiThemeConfig>(() => loadUiThemeFromStorage());
@@ -212,14 +221,14 @@ export const UiThemeCustomizerPanel: React.FC<{ highlighted?: boolean }> = ({
   return (
     <section
       aria-label="شخصی‌سازی رنگ‌بندی محیط کاربری"
-      className={`bg-white dark:bg-slate-900 border rounded-xl p-5 space-y-5 transition-all ${
+      className={`spatial-card apex-bento-glass border rounded-2xl p-5 space-y-5 transition-all ${
         highlighted
           ? 'border-indigo-500 ring-2 ring-indigo-500/20'
-          : 'border-slate-200 dark:border-slate-800'
+          : 'border-slate-200 dark:border-white/[0.08]'
       }`}
     >
       {/* Header Row */}
-      <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 pb-4 border-b border-slate-200/80 dark:border-slate-800">
+      <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 pb-4 border-b border-slate-200/80 dark:border-white/[0.08]">
         <div className="flex items-start gap-3">
           <div className="w-9 h-9 rounded-lg bg-indigo-50 dark:bg-indigo-950/50 border border-indigo-200/70 dark:border-indigo-800/60 flex items-center justify-center shrink-0 mt-0.5">
             <Palette className="w-5 h-5 text-indigo-600 dark:text-indigo-400" />
@@ -249,7 +258,7 @@ export const UiThemeCustomizerPanel: React.FC<{ highlighted?: boolean }> = ({
           <button
             type="button"
             onClick={handleCopyPalette}
-            className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium rounded-lg border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium rounded-lg border border-slate-200 dark:border-white/[0.11] text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-white/[0.07] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
           >
             {copiedPalette ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
             <span>{copiedPalette ? 'کپی شد' : 'کپی پالت'}</span>
@@ -258,13 +267,82 @@ export const UiThemeCustomizerPanel: React.FC<{ highlighted?: boolean }> = ({
             type="button"
             onClick={handleReset}
             disabled={isDefault}
-            className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium rounded-lg border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 disabled:opacity-45 disabled:cursor-not-allowed transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium rounded-lg border border-slate-200 dark:border-white/[0.11] text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-white/[0.07] disabled:opacity-45 disabled:cursor-not-allowed transition-colors whitespace-nowrap shrink-0 cursor-pointer"
           >
             <RotateCcw className="w-3.5 h-3.5" />
             <span>بازگشت به پیش‌فرض</span>
           </button>
         </div>
       </div>
+
+      {/* 3-Mode Theme Switcher (Aura / Dark / Light) */}
+      {themeMode && onSelectThemeMode && (
+        <div className="space-y-2 pb-4 border-b border-slate-200/80 dark:border-white/[0.08]">
+          <div className="flex items-center justify-between gap-2">
+            <h3 className="text-xs font-semibold text-slate-800 dark:text-slate-200">
+              پوسته نمایش اصلی سیستم (اورا / تاریک / روشن)
+            </h3>
+            <span className="text-[11px] text-slate-500 dark:text-slate-400">
+              تمام کارت‌ها، نمودارها و ابزارها در هر ۳ پوسته یکپارچه هستند
+            </span>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            {(
+              [
+                {
+                  id: 'aura' as const,
+                  label: 'اورا (Aura)',
+                  desc: 'شیشه ذغالی دودی با درخشش مرجانی و نقره‌ای',
+                  icon: Flame,
+                  iconClass: 'text-orange-400',
+                },
+                {
+                  id: 'dark' as const,
+                  label: 'تاریک (Dark)',
+                  desc: 'فضای عمیق اوبسیدین با تاکید فیروزه‌ای و بنفش',
+                  icon: Moon,
+                  iconClass: 'text-cyan-400',
+                },
+                {
+                  id: 'light' as const,
+                  label: 'روشن (Light)',
+                  desc: 'شیشه مات روشن با کنتراست بالا برای روز',
+                  icon: Sun,
+                  iconClass: 'text-amber-500',
+                },
+              ] as const
+            ).map((item) => {
+              const Icon = item.icon;
+              const active = themeMode === item.id;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => onSelectThemeMode(item.id)}
+                  className={`p-3 rounded-xl border text-right transition-all cursor-pointer flex items-start justify-between gap-2 ${
+                    active
+                      ? 'apex-nav-active-pill border-cyan-500/50 bg-white/80 dark:bg-white/[0.08]'
+                      : 'border-slate-200/80 dark:border-white/[0.08] bg-white/60 dark:bg-white/[0.04] hover:border-slate-300 dark:hover:border-white/[0.16]'
+                  }`}
+                >
+                  <div className="space-y-0.5 min-w-0">
+                    <div className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-900 dark:text-white">
+                      <Icon className={`w-3.5 h-3.5 shrink-0 ${item.iconClass}`} />
+                      <span className={active ? 'apex-nav-active-text' : ''}>{item.label}</span>
+                    </div>
+                    <p className="text-[10.5px] text-slate-500 dark:text-slate-400 leading-4">
+                      {item.desc}
+                    </p>
+                  </div>
+                  {active && (
+                    <Check className="apex-cal-accent-text w-4 h-4 text-cyan-600 dark:text-cyan-300 shrink-0 mt-0.5" />
+                  )}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      )}
 
       {/* Section 1: Curated Corporate Presets */}
       <div className="space-y-2.5">
@@ -288,7 +366,7 @@ export const UiThemeCustomizerPanel: React.FC<{ highlighted?: boolean }> = ({
                 className={`text-right p-3 rounded-lg border transition-colors cursor-pointer flex items-start justify-between gap-3 ${
                   active
                     ? 'border-indigo-500 bg-indigo-50/60 dark:bg-indigo-950/30'
-                    : 'border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 bg-slate-50/40 dark:bg-slate-950/40'
+                    : 'border-slate-200 dark:border-white/[0.08] hover:border-slate-300 dark:hover:border-white/[0.18] bg-slate-50/40 dark:bg-white/[0.03]'
                 }`}
               >
                 <div className="min-w-0 space-y-1">
@@ -325,7 +403,7 @@ export const UiThemeCustomizerPanel: React.FC<{ highlighted?: boolean }> = ({
       </div>
 
       {/* Section 2: Custom Brand & Accent Color Pickers */}
-      <div className="pt-4 border-t border-slate-200/80 dark:border-slate-800 space-y-3">
+      <div className="pt-4 border-t border-slate-200/80 dark:border-white/[0.08] space-y-3">
         <div className="flex items-center justify-between gap-2">
           <h3 className="text-xs font-semibold text-slate-800 dark:text-slate-200">
             تنظیم دقیق رنگ‌های اصلی برند و Accentها
@@ -344,7 +422,7 @@ export const UiThemeCustomizerPanel: React.FC<{ highlighted?: boolean }> = ({
             return (
               <div
                 key={ctrl.key}
-                className="p-3.5 rounded-lg border border-slate-200/90 dark:border-slate-800 bg-slate-50/40 dark:bg-slate-950/40 space-y-3"
+                className="p-3.5 rounded-lg border border-slate-200/90 dark:border-white/[0.08] bg-slate-50/40 dark:bg-white/[0.03] space-y-3"
               >
                 <div className="flex items-start justify-between gap-3">
                   <div className="min-w-0">
@@ -367,7 +445,7 @@ export const UiThemeCustomizerPanel: React.FC<{ highlighted?: boolean }> = ({
                       value={currentHex}
                       onChange={(e) => handleColorPick(ctrl.key, e.target.value)}
                       aria-label={ctrl.label}
-                      className="w-9 h-9 rounded-lg border border-slate-300 dark:border-slate-700 bg-transparent p-0.5 cursor-pointer shrink-0"
+                      className="w-9 h-9 rounded-lg border border-slate-300 dark:border-white/[0.11] bg-transparent p-0.5 cursor-pointer shrink-0"
                     />
                     <input
                       type="text"
@@ -377,13 +455,13 @@ export const UiThemeCustomizerPanel: React.FC<{ highlighted?: boolean }> = ({
                       dir="ltr"
                       spellCheck={false}
                       aria-label={`کد هگز ${ctrl.label}`}
-                      className="w-[88px] px-2 py-1.5 text-xs font-code tabular-nums uppercase rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500/30"
+                      className="w-[88px] px-2 py-1.5 text-xs font-code tabular-nums uppercase rounded-lg border border-slate-200 dark:border-white/[0.11] bg-white/80 dark:bg-white/[0.04] text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500/30"
                     />
                   </div>
                 </div>
 
                 {/* Quick Swatches + Live WCAG Contrast Info */}
-                <div className="flex items-center justify-between gap-2 pt-2 border-t border-slate-200/60 dark:border-slate-800/80">
+                <div className="flex items-center justify-between gap-2 pt-2 border-t border-slate-200/60 dark:border-white/[0.08]">
                   <div className="flex items-center gap-1.5">
                     {ctrl.swatches.map((sw) => {
                       const isPicked = currentHex.toUpperCase() === sw.toUpperCase();
@@ -431,7 +509,7 @@ export const UiThemeCustomizerPanel: React.FC<{ highlighted?: boolean }> = ({
       </div>
 
       {/* Section 2.5: Global Financial Table Density & Volume Adaptation */}
-      <div className="pt-4 border-t border-slate-200/80 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div className="pt-4 border-t border-slate-200/80 dark:border-white/[0.08] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
           <h4 className="text-xs font-bold text-slate-800 dark:text-slate-100">
             تراکم نمایش جداول مالی (راحت / فشرده)
@@ -444,7 +522,7 @@ export const UiThemeCustomizerPanel: React.FC<{ highlighted?: boolean }> = ({
       </div>
 
       {/* Section 3: Live UI Preview Strip + Save Action */}
-      <div className="pt-4 border-t border-slate-200/80 dark:border-slate-800 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+      <div className="pt-4 border-t border-slate-200/80 dark:border-white/[0.08] flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div className="flex flex-wrap items-center gap-2.5">
           <span className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
             پیش‌نمایش زنده:

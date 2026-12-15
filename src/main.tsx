@@ -14,6 +14,7 @@ import { WorkspaceExtensionsProvider } from './context/WorkspaceExtensionsContex
 import { FinancialConfirmProvider } from './context/FinancialConfirmContext';
 import { setOfflineSwState, setOfflineSwUpdater } from './lib/offlineStatus';
 import { initUiThemeFromStorage } from './lib/uiThemeCustomizer';
+import './styles/spatialGlass.css';
 
 // Hydrate user-customized brand & accent colors from localStorage immediately on boot
 initUiThemeFromStorage();

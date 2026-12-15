@@ -35,8 +35,8 @@ export class ErrorBoundary extends React.Component<{ children: React.ReactNode }
     }
 
     return (
-      <div className="min-h-screen flex items-center justify-center bg-slate-50 dark:bg-slate-950 p-6">
-        <div className="max-w-lg w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-6 space-y-4">
+      <div className="min-h-screen flex items-center justify-center bg-slate-50 dark:bg-white/[0.035] p-6">
+        <div className="max-w-lg w-full apex-bento-glass rounded-xl p-6 space-y-4">
           <div className="flex items-center gap-3 text-rose-700 dark:text-rose-400">
             <AlertTriangle className="w-6 h-6 shrink-0" />
             <h2 className="text-lg font-bold">خطا در پردازش عملیات مالی</h2>
@@ -47,7 +47,7 @@ export class ErrorBoundary extends React.Component<{ children: React.ReactNode }
           <div className="flex items-center gap-3 pt-2">
             <button
               onClick={() => window.location.reload()}
-              className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-white bg-teal-700 hover:bg-teal-800 rounded-lg transition-colors whitespace-nowrap"
+              className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium apex-obsidian-cta rounded-lg transition-colors whitespace-nowrap"
             >
               <RefreshCw className="w-4 h-4" />
               بارگذاری مجدد سامانه

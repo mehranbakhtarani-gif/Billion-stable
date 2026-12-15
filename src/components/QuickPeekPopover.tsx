@@ -68,9 +68,9 @@ export const AccountQuickPeek: React.FC<AccountQuickPeekProps> = ({
             exit={{ opacity: 0, y: 3, scale: 0.98 }}
             transition={{ duration: 0.13 }}
             onClick={(e) => e.stopPropagation()}
-            className="absolute right-0 top-full mt-1.5 z-50 w-72 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 shadow-xl p-3 text-right font-sans font-normal text-slate-700 dark:text-slate-200"
+            className="apex-glass-popover absolute right-0 top-full mt-1.5 z-[70] w-72 rounded-2xl p-3 text-right font-sans font-normal text-slate-700 dark:text-slate-200"
           >
-            <div className="flex items-start justify-between gap-2 pb-2 border-b border-slate-100 dark:border-slate-800">
+            <div className="flex items-start justify-between gap-2 pb-2 border-b border-slate-100 dark:border-white/[0.08]">
               <div className="min-w-0">
                 <div className="text-[10.5px] font-code text-teal-700 dark:text-teal-400 font-bold">
                   کد حساب: {toPersianDigits(accountCode)}
@@ -95,7 +95,7 @@ export const AccountQuickPeek: React.FC<AccountQuickPeekProps> = ({
                   {formatMoney(info.tb?.totalCredit ?? 0, unit)}
                 </span>
               </div>
-              <div className="flex items-center justify-between pt-1.5 border-t border-slate-100 dark:border-slate-800">
+              <div className="flex items-center justify-between pt-1.5 border-t border-slate-100 dark:border-white/[0.08]">
                 <span className="text-slate-600 dark:text-slate-300 font-semibold">مانده جاری:</span>
                 <span
                   className={`font-code tabular-nums font-bold ${
@@ -121,7 +121,7 @@ export const AccountQuickPeek: React.FC<AccountQuickPeekProps> = ({
                   setOpen(false);
                   onOpenLedger(accountCode);
                 }}
-                className="w-full mt-1 pt-2 border-t border-slate-100 dark:border-slate-800 inline-flex items-center justify-center gap-1 text-[11px] font-semibold text-teal-700 dark:text-teal-400 hover:underline cursor-pointer"
+                className="w-full mt-1 pt-2 border-t border-slate-100 dark:border-white/[0.08] inline-flex items-center justify-center gap-1 text-[11px] font-semibold text-teal-700 dark:text-teal-400 hover:underline cursor-pointer"
               >
                 <span>مشاهده دفتر معین حساب</span>
                 <ExternalLink className="w-3 h-3" />
@@ -195,9 +195,9 @@ export const VoucherQuickPeek: React.FC<VoucherQuickPeekProps> = ({
             exit={{ opacity: 0, y: 3, scale: 0.98 }}
             transition={{ duration: 0.13 }}
             onClick={(e) => e.stopPropagation()}
-            className="absolute right-0 top-full mt-1.5 z-50 w-80 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 shadow-2xl p-3 text-right font-sans font-normal text-slate-700 dark:text-slate-200"
+            className="apex-glass-popover absolute right-0 top-full mt-1.5 z-[70] w-80 rounded-2xl p-3 text-right font-sans font-normal text-slate-700 dark:text-slate-200"
           >
-            <div className="flex items-start justify-between gap-2 pb-2 border-b border-slate-100 dark:border-slate-800">
+            <div className="flex items-start justify-between gap-2 pb-2 border-b border-slate-100 dark:border-white/[0.08]">
               <div className="min-w-0">
                 <div className="flex items-center gap-1.5 text-[11px] font-bold text-slate-900 dark:text-white">
                   <BookOpen className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400 shrink-0" />
@@ -250,7 +250,7 @@ export const VoucherQuickPeek: React.FC<VoucherQuickPeekProps> = ({
               )}
             </div>
 
-            <div className="pt-2 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-[11px]">
+            <div className="pt-2 border-t border-slate-100 dark:border-white/[0.08] flex items-center justify-between text-[11px]">
               <span className="text-slate-500">جمع گردش سند:</span>
               <strong className="font-code tabular-nums text-slate-900 dark:text-white">
                 {formatMoney(sumD, unit)}
@@ -265,7 +265,7 @@ export const VoucherQuickPeek: React.FC<VoucherQuickPeekProps> = ({
                   setOpen(false);
                   onOpenVoucher(voucher.id);
                 }}
-                className="w-full mt-2 pt-2 border-t border-slate-100 dark:border-slate-800 inline-flex items-center justify-center gap-1 text-[11px] font-semibold text-indigo-700 dark:text-indigo-400 hover:underline cursor-pointer"
+                className="w-full mt-2 pt-2 border-t border-slate-100 dark:border-white/[0.08] inline-flex items-center justify-center gap-1 text-[11px] font-semibold text-indigo-700 dark:text-indigo-400 hover:underline cursor-pointer"
               >
                 <span>مشاهده کامل در دفتر اسناد</span>
                 <ExternalLink className="w-3 h-3" />

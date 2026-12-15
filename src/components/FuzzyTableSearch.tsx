@@ -210,7 +210,7 @@ export const FuzzyTableSearch: React.FC<FuzzyTableSearchProps> = ({
   return (
     <div ref={containerRef} className={`relative min-w-0 ${className}`}>
       {/* Flex input wrapper prevents counter badge & clear button from overlapping Persian text on narrow RTL screens */}
-      <div className="flex items-center gap-2 min-h-[40px] rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 px-2.5 focus-within:ring-2 focus-within:ring-teal-600/30 focus-within:border-teal-600 transition-colors">
+      <div className="flex items-center gap-2 min-h-[40px] rounded-lg border border-slate-200 dark:border-white/[0.11] bg-white dark:bg-white/[0.035] px-2.5 focus-within:ring-2 focus-within:ring-teal-600/30 focus-within:border-teal-600 transition-colors">
         <Search className="w-4 h-4 text-teal-600 dark:text-teal-400 shrink-0 pointer-events-none" />
         <input
           ref={inputRef}
@@ -260,7 +260,7 @@ export const FuzzyTableSearch: React.FC<FuzzyTableSearchProps> = ({
             className={`p-1 rounded transition-colors cursor-pointer ${
               voiceSearch.isListening
                 ? 'bg-rose-600 text-white hover:bg-rose-700'
-                : 'text-slate-500 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-slate-100 dark:hover:bg-slate-800'
+                : 'text-slate-500 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-slate-100 dark:hover:bg-white/[0.07]'
             }`}
           >
             {voiceSearch.isListening ? (
@@ -283,7 +283,7 @@ export const FuzzyTableSearch: React.FC<FuzzyTableSearchProps> = ({
                   onQueryChange('');
                   inputRef.current?.focus();
                 }}
-                className="p-1 rounded text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
+                className="p-1 rounded text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/[0.07] cursor-pointer"
                 title="پاک کردن فیلتر"
                 aria-label="پاک کردن فیلتر"
               >
@@ -332,9 +332,9 @@ export const FuzzyTableSearch: React.FC<FuzzyTableSearchProps> = ({
             animate={SEARCH_DROPDOWN_ANIMATE}
             exit={prefersReducedMotion ? { opacity: 0 } : SEARCH_DROPDOWN_EXIT}
             transition={prefersReducedMotion ? { duration: 0.01 } : SEARCH_DROPDOWN_SPRING}
-            className="absolute right-0 left-0 mt-1.5 z-50 max-w-full rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 shadow-2xl overflow-hidden will-change-transform"
+            className="absolute right-0 left-0 mt-1.5 z-50 max-w-full rounded-xl bg-white dark:bg-[#0F1626]/80 border border-slate-200 dark:border-white/[0.11] shadow-2xl overflow-hidden will-change-transform"
           >
-          <div className="px-3.5 py-2 bg-slate-50 dark:bg-slate-950 border-b border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 text-[10.5px] text-slate-500">
+          <div className="px-3.5 py-2 bg-slate-50 dark:bg-white/[0.035] border-b border-slate-100 dark:border-white/[0.08] flex flex-wrap items-center justify-between gap-2 text-[10.5px] text-slate-500">
             <span className="flex items-center gap-1.5 font-medium min-w-0">
               <Sparkles className="w-3 h-3 text-teal-600 dark:text-teal-400 shrink-0" />
               <span className="truncate">
@@ -361,7 +361,7 @@ export const FuzzyTableSearch: React.FC<FuzzyTableSearchProps> = ({
             </div>
           ) : (
             <ul
-              className="max-h-72 overflow-y-auto divide-y divide-slate-100 dark:divide-slate-800"
+              className="max-h-72 overflow-y-auto divide-y divide-slate-100 dark:divide-white/[0.06]"
               role="listbox"
             >
               {suggestions.map(({ opt, isFuzzy, kind }, idx) => {
@@ -373,7 +373,7 @@ export const FuzzyTableSearch: React.FC<FuzzyTableSearchProps> = ({
                     className={`flex items-center justify-between gap-2 px-3.5 py-2.5 transition-colors ${
                       isActive
                         ? 'bg-teal-50/90 dark:bg-teal-950/60'
-                        : 'hover:bg-slate-50 dark:hover:bg-slate-800/40'
+                        : 'hover:bg-slate-50 dark:hover:bg-white/[0.05]'
                     }`}
                   >
                     <button
@@ -430,7 +430,7 @@ export const FuzzyTableSearch: React.FC<FuzzyTableSearchProps> = ({
                           e.stopPropagation();
                           handleFilterOnly(opt);
                         }}
-                        className="p-1.5 rounded-md border border-slate-200 dark:border-slate-700 text-slate-500 hover:text-teal-700 hover:border-teal-300 dark:hover:text-teal-400 dark:hover:border-teal-700 bg-white dark:bg-slate-900"
+                        className="p-1.5 rounded-md border border-slate-200 dark:border-white/[0.11] text-slate-500 hover:text-teal-700 hover:border-teal-300 dark:hover:text-teal-400 dark:hover:border-teal-700 bg-white dark:bg-[#0F1626]/80"
                         aria-label="فیلتر جدول روی این رکورد"
                       >
                         <Filter className="w-3 h-3" />
@@ -442,7 +442,7 @@ export const FuzzyTableSearch: React.FC<FuzzyTableSearchProps> = ({
             </ul>
           )}
 
-          <div className="px-3.5 py-1.5 bg-slate-50 dark:bg-slate-950 border-t border-slate-100 dark:border-slate-800 text-[10px] text-slate-500 dark:text-slate-400 flex flex-wrap items-center justify-between gap-2">
+          <div className="px-3.5 py-1.5 bg-slate-50 dark:bg-white/[0.035] border-t border-slate-100 dark:border-white/[0.08] text-[10px] text-slate-500 dark:text-slate-400 flex flex-wrap items-center justify-between gap-2">
             <span>جستجوی فازی فارسی و انگلیسی (پشتیبانی از نیم‌فاصله، اشتباه تایپی و چندکلمه‌ای)</span>
             <span className="font-code flex items-center gap-1.5">
               <span>↑↓ انتخاب</span>

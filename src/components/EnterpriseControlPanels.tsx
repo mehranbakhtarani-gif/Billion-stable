@@ -435,31 +435,31 @@ export const EnterpriseControlPanels: React.FC<{ activeTab: EnterpriseControlTab
         </div>
 
         <div className="grid grid-cols-2 lg:grid-cols-5 gap-3">
-          <div className="bg-white dark:bg-slate-900 border border-rose-200 dark:border-rose-900/50 rounded-xl p-3.5">
+          <div className="bg-white dark:bg-[#0F1626]/80 border border-rose-200 dark:border-rose-900/50 rounded-xl p-3.5">
             <div className="text-[11px] text-slate-500">خطاهای بحرانی</div>
             <div className="text-lg font-bold font-code text-rose-700 dark:text-rose-400 mt-1">
               {toPersianDigits(independentAudit.criticalErrors.length)}
             </div>
           </div>
-          <div className="bg-white dark:bg-slate-900 border border-amber-200 dark:border-amber-900/50 rounded-xl p-3.5">
+          <div className="bg-white dark:bg-[#0F1626]/80 border border-amber-200 dark:border-amber-900/50 rounded-xl p-3.5">
             <div className="text-[11px] text-slate-500">خطاهای مهم</div>
             <div className="text-lg font-bold font-code text-amber-700 dark:text-amber-400 mt-1">
               {toPersianDigits(independentAudit.majorErrors.length)}
             </div>
           </div>
-          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-3.5">
+          <div className="apex-bento-glass rounded-xl p-3.5">
             <div className="text-[11px] text-slate-500">هشدارها</div>
             <div className="text-lg font-bold font-code text-slate-800 dark:text-slate-200 mt-1">
               {toPersianDigits(independentAudit.warnings.length)}
             </div>
           </div>
-          <div className="bg-white dark:bg-slate-900 border border-emerald-200 dark:border-emerald-900/50 rounded-xl p-3.5">
+          <div className="bg-white dark:bg-[#0F1626]/80 border border-emerald-200 dark:border-emerald-900/50 rounded-xl p-3.5">
             <div className="text-[11px] text-slate-500">موارد تأییدشده</div>
             <div className="text-lg font-bold font-code text-emerald-700 dark:text-emerald-400 mt-1">
               {toPersianDigits(independentAudit.verifiedItems.length)} از ۱۴
             </div>
           </div>
-          <div className="bg-white dark:bg-slate-900 border border-indigo-200 dark:border-indigo-900/50 rounded-xl p-3.5">
+          <div className="bg-white dark:bg-[#0F1626]/80 border border-indigo-200 dark:border-indigo-900/50 rounded-xl p-3.5">
             <div className="text-[11px] text-slate-500">نیازمند بررسی انسانی</div>
             <div className="text-lg font-bold font-code text-indigo-700 dark:text-indigo-400 mt-1">
               {toPersianDigits(independentAudit.humanReviewItems.length)}
@@ -468,8 +468,8 @@ export const EnterpriseControlPanels: React.FC<{ activeTab: EnterpriseControlTab
         </div>
 
         {/* 9-Field Discrepancy Table */}
-        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden">
-          <div className="px-4 py-3 border-b border-slate-200 dark:border-slate-800 font-bold text-slate-900 dark:text-white">
+        <div className="apex-bento-glass rounded-xl overflow-hidden">
+          <div className="px-4 py-3 border-b border-slate-200 dark:border-white/[0.08] font-bold text-slate-900 dark:text-white">
             جدول یافته‌ها و مغایرت‌های حسابرسی مستقل (۹ شاخص استاندارد)
           </div>
           {independentAudit.allFindings.length === 0 ? (
@@ -480,7 +480,7 @@ export const EnterpriseControlPanels: React.FC<{ activeTab: EnterpriseControlTab
             <div className="overflow-x-auto">
               <table className="w-full text-right border-collapse text-[11px]">
                 <thead>
-                  <tr className="bg-slate-50 dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800 text-slate-500">
+                  <tr className="bg-slate-50 dark:bg-[#0D1526]/95 border-b border-slate-200 dark:border-white/[0.08] text-slate-500">
                     <th className="py-2.5 px-3">شناسه مغایرت</th>
                     <th className="py-2.5 px-3">نوع خطا</th>
                     <th className="py-2.5 px-3">شدت</th>
@@ -491,7 +491,7 @@ export const EnterpriseControlPanels: React.FC<{ activeTab: EnterpriseControlTab
                     <th className="py-2.5 px-3">نتیجه بررسی</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+                <tbody className="divide-y divide-slate-100 dark:divide-white/[0.06]">
                   {independentAudit.allFindings.map((f) => (
                     <tr key={f.discrepancyId} className="align-top">
                       <td className="py-2.5 px-3 font-code whitespace-nowrap font-semibold">
@@ -550,7 +550,7 @@ export const EnterpriseControlPanels: React.FC<{ activeTab: EnterpriseControlTab
                               },
                             }))
                           }
-                          className="px-2 py-1 rounded border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 text-[11px]"
+                          className="px-2 py-1 rounded border border-slate-200 dark:border-white/[0.11] bg-white dark:bg-white/[0.035] text-[11px]"
                         >
                           <option value="open">باز</option>
                           <option value="in_review">در دست رسیدگی</option>
@@ -570,7 +570,7 @@ export const EnterpriseControlPanels: React.FC<{ activeTab: EnterpriseControlTab
                               },
                             }))
                           }
-                          className="w-40 px-2 py-1 rounded border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 text-[11px]"
+                          className="w-40 px-2 py-1 rounded border border-slate-200 dark:border-white/[0.11] bg-white dark:bg-white/[0.035] text-[11px]"
                         />
                       </td>
                     </tr>
@@ -582,7 +582,7 @@ export const EnterpriseControlPanels: React.FC<{ activeTab: EnterpriseControlTab
         </div>
 
         {/* Verified Controls List */}
-        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 space-y-2">
+        <div className="apex-bento-glass rounded-xl p-4 space-y-2">
           <div className="font-bold text-slate-900 dark:text-white">
             کنترل‌های تأییدشده توسط موتور حسابرسی مستقل ({toPersianDigits(independentAudit.verifiedItems.length)} مورد)
           </div>
@@ -608,7 +608,7 @@ export const EnterpriseControlPanels: React.FC<{ activeTab: EnterpriseControlTab
   if (activeTab === 'lineage') {
     return (
       <div className="space-y-4 text-xs">
-        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div className="apex-bento-glass rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
             <h2 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
               <GitBranch className="w-4 h-4 text-teal-700 dark:text-teal-400" />
@@ -621,7 +621,7 @@ export const EnterpriseControlPanels: React.FC<{ activeTab: EnterpriseControlTab
           <select
             value={selectedLineageAccount}
             onChange={(e) => setSelectedLineageAccount(e.target.value)}
-            className="px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 font-medium"
+            className="px-3 py-2 rounded-lg border border-slate-200 dark:border-white/[0.11] bg-white dark:bg-[#0D1526] font-medium"
           >
             {postableAccounts.map((a) => (
               <option key={a.id} value={a.code}>
@@ -632,19 +632,19 @@ export const EnterpriseControlPanels: React.FC<{ activeTab: EnterpriseControlTab
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4">
+          <div className="apex-bento-glass rounded-xl p-4">
             <div className="text-slate-500">جمع گردش بدهکار</div>
             <div className="text-base font-bold font-code mt-1">
               {formatMoney(lineageChain.totalDebitIrr, unit)}
             </div>
           </div>
-          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4">
+          <div className="apex-bento-glass rounded-xl p-4">
             <div className="text-slate-500">جمع گردش بستانکار</div>
             <div className="text-base font-bold font-code mt-1">
               {formatMoney(lineageChain.totalCreditIrr, unit)}
             </div>
           </div>
-          <div className="bg-white dark:bg-slate-900 border border-teal-200 dark:border-teal-900 rounded-xl p-4">
+          <div className="bg-white dark:bg-[#0F1626]/80 border border-teal-200 dark:border-teal-900 rounded-xl p-4">
             <div className="text-slate-500">مانده خالص حساب {lineageChain.accountCode}</div>
             <div className="text-base font-bold font-code text-teal-700 dark:text-teal-400 mt-1">
               {formatMoney(Math.abs(lineageChain.netBalanceIrr), unit)}{' '}
@@ -655,11 +655,11 @@ export const EnterpriseControlPanels: React.FC<{ activeTab: EnterpriseControlTab
           </div>
         </div>
 
-        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden">
+        <div className="apex-bento-glass rounded-xl overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full text-right border-collapse text-[11px]">
               <thead>
-                <tr className="bg-slate-50 dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800 text-slate-500">
+                <tr className="bg-slate-50 dark:bg-[#0D1526]/95 border-b border-slate-200 dark:border-white/[0.08] text-slate-500">
                   <th className="py-2.5 px-3">سند و تاریخ</th>
                   <th className="py-2.5 px-3">شرح و تفصیلی</th>
                   <th className="py-2.5 px-3 text-left">بدهکار</th>
@@ -667,7 +667,7 @@ export const EnterpriseControlPanels: React.FC<{ activeTab: EnterpriseControlTab
                   <th className="py-2.5 px-3">عملیات تجاری منشأ (فاکتور / چک)</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+              <tbody className="divide-y divide-slate-100 dark:divide-white/[0.06]">
                 {lineageChain.entries.map((e, i) => (
                   <tr key={`${e.voucherId}_${i}`}>
                     <td className="py-2.5 px-3 font-code whitespace-nowrap">
@@ -718,7 +718,7 @@ export const EnterpriseControlPanels: React.FC<{ activeTab: EnterpriseControlTab
   if (activeTab === 'sandbox') {
     return (
       <div className="space-y-4 text-xs">
-        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5 space-y-3">
+        <div className="apex-bento-glass rounded-xl p-5 space-y-3">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
             <div>
               <h2 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
@@ -733,7 +733,7 @@ export const EnterpriseControlPanels: React.FC<{ activeTab: EnterpriseControlTab
               <button
                 type="button"
                 onClick={handleInitSandbox}
-                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 font-semibold hover:bg-slate-50 dark:hover:bg-slate-800"
+                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-slate-200 dark:border-white/[0.11] font-semibold hover:bg-slate-50 dark:hover:bg-white/[0.07]"
               >
                 <RefreshCw className="w-3.5 h-3.5" />
                 <span>بازسازی کپی ایزوله</span>
@@ -741,7 +741,7 @@ export const EnterpriseControlPanels: React.FC<{ activeTab: EnterpriseControlTab
               <button
                 type="button"
                 onClick={handleRunSandboxSaleTest}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white font-semibold"
+                className="spatial-cta-gradient inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl font-semibold cursor-pointer"
               >
                 <Play className="w-3.5 h-3.5" />
                 <span>اجرای تست فاکتور فروش + کسر انبار + کنترل ترازنامه</span>
@@ -757,7 +757,7 @@ export const EnterpriseControlPanels: React.FC<{ activeTab: EnterpriseControlTab
 
           {sandboxDiffBundle && (
             <div className="grid grid-cols-1 md:grid-cols-4 gap-3 pt-2">
-              <div className="p-3.5 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
+              <div className="p-3.5 rounded-lg bg-slate-50 dark:bg-white/[0.035] border border-slate-200 dark:border-white/[0.08]">
                 <div className="text-slate-500">تغییر جمع دارایی ترازنامه</div>
                 <div className="text-base font-bold font-code mt-1">
                   {formatMoney(sandboxDiffBundle.diff.deltaAssetsIrr, unit)}
@@ -766,19 +766,19 @@ export const EnterpriseControlPanels: React.FC<{ activeTab: EnterpriseControlTab
                   ترازنامه Sandbox: {sandboxDiffBundle.diff.sandboxBalanceSheetBalanced ? 'کاملاً متوازن' : 'نامتوازن'}
                 </div>
               </div>
-              <div className="p-3.5 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
+              <div className="p-3.5 rounded-lg bg-slate-50 dark:bg-white/[0.035] border border-slate-200 dark:border-white/[0.08]">
                 <div className="text-slate-500">تغییر سود خالص</div>
                 <div className="text-base font-bold font-code text-teal-700 dark:text-teal-400 mt-1">
                   {formatMoney(sandboxDiffBundle.diff.deltaNetProfitIrr, unit)}
                 </div>
               </div>
-              <div className="p-3.5 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
+              <div className="p-3.5 rounded-lg bg-slate-50 dark:bg-white/[0.035] border border-slate-200 dark:border-white/[0.08]">
                 <div className="text-slate-500">تغییر ارزش موجودی انبار</div>
                 <div className="text-base font-bold font-code text-amber-700 dark:text-amber-400 mt-1">
                   {formatMoney(sandboxDiffBundle.diff.deltaInventoryValueIrr, unit)}
                 </div>
               </div>
-              <div className="p-3.5 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
+              <div className="p-3.5 rounded-lg bg-slate-50 dark:bg-white/[0.035] border border-slate-200 dark:border-white/[0.08]">
                 <div className="text-slate-500">امتیاز حسابرسی Sandbox</div>
                 <div className="text-base font-bold font-code text-emerald-700 dark:text-emerald-400 mt-1">
                   {toPersianDigits(sandboxDiffBundle.diff.sandboxAuditScore)} / ۱۰۰
@@ -793,7 +793,7 @@ export const EnterpriseControlPanels: React.FC<{ activeTab: EnterpriseControlTab
               <div className="font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
                 گزارش عملیات انجام‌شده در Sandbox:
               </div>
-              <ul className="space-y-1 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-lg p-3 font-code text-[11px]">
+              <ul className="space-y-1 bg-slate-50 dark:bg-white/[0.035] border border-slate-200 dark:border-white/[0.08] rounded-lg p-3 font-code text-[11px]">
                 {sandbox.operationsLog.map((line, i) => (
                   <li key={i}>• {line}</li>
                 ))}
@@ -808,7 +808,7 @@ export const EnterpriseControlPanels: React.FC<{ activeTab: EnterpriseControlTab
   if (activeTab === 'closing_wizard') {
     return (
       <div className="space-y-4 text-xs">
-        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5 space-y-4">
+        <div className="apex-bento-glass rounded-xl p-5 space-y-4">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
             <div>
               <h2 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
@@ -824,7 +824,7 @@ export const EnterpriseControlPanels: React.FC<{ activeTab: EnterpriseControlTab
                 type="button"
                 disabled={!closingChecklist.canCloseNow}
                 onClick={() => void runYearEndClosing({ createNextYearOpening: true })}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-teal-700 hover:bg-teal-800 disabled:opacity-40 text-white font-semibold"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg apex-obsidian-cta disabled:opacity-40 text-white font-semibold"
               >
                 <Lock className="w-3.5 h-3.5" />
                 <span>بستن سال {toPersianDigits(closingChecklist.fiscalYear)} + صدور سند افتتاحیه سال بعد</span>
@@ -860,7 +860,7 @@ export const EnterpriseControlPanels: React.FC<{ activeTab: EnterpriseControlTab
           </div>
 
           {/* Audited Period Reopening Section */}
-          <div className="pt-4 border-t border-slate-200 dark:border-slate-800 space-y-3">
+          <div className="pt-4 border-t border-slate-200 dark:border-white/[0.08] space-y-3">
             <h3 className="text-xs font-bold text-slate-900 dark:text-white flex items-center gap-2">
               <Unlock className="w-4 h-4 text-amber-600" />
               <span>فرآیند رسمی بازگشایی دوره مالی بسته (با مجوز مدیر مالی و ثبت در Audit Trail)</span>
@@ -874,7 +874,7 @@ export const EnterpriseControlPanels: React.FC<{ activeTab: EnterpriseControlTab
                 <select
                   value={reopenTargetYear}
                   onChange={(e) => setReopenTargetYear(e.target.value)}
-                  className="px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950"
+                  className="px-3 py-2 rounded-lg border border-slate-200 dark:border-white/[0.11] bg-white dark:bg-[#0D1526]"
                 >
                   {profile.closedFiscalYears.map((y) => (
                     <option key={y} value={y}>
@@ -886,7 +886,7 @@ export const EnterpriseControlPanels: React.FC<{ activeTab: EnterpriseControlTab
                   value={reopenReason}
                   onChange={(e) => setReopenReason(e.target.value)}
                   placeholder="علت مستند بازگشایی دوره (الزامی — حداقل ۸ کاراکتر)..."
-                  className="flex-1 px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950"
+                  className="flex-1 px-3 py-2 rounded-lg border border-slate-200 dark:border-white/[0.11] bg-white dark:bg-white/[0.035]"
                 />
                 <button
                   type="button"
@@ -909,7 +909,7 @@ export const EnterpriseControlPanels: React.FC<{ activeTab: EnterpriseControlTab
   if (activeTab === 'migration') {
     return (
       <div className="space-y-4 text-xs">
-        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5 space-y-4">
+        <div className="apex-bento-glass rounded-xl p-5 space-y-4">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
             <div>
               <h2 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
@@ -920,7 +920,7 @@ export const EnterpriseControlPanels: React.FC<{ activeTab: EnterpriseControlTab
                 داده‌های مبدأ هرگز دستکاری نمی‌شوند؛ پیش از انتقال واقعی، اجرای آزمایشی (Dry-Run) و پشتیبان‌گیری خودکار انجام می‌گیرد.
               </p>
             </div>
-            <label className="cursor-pointer inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 font-semibold">
+            <label className="cursor-pointer inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-slate-200 dark:border-white/[0.11] hover:bg-slate-50 dark:hover:bg-white/[0.07] font-semibold">
               <FileUp className="w-3.5 h-3.5" />
               <span>بارگذاری JSON نسخه ۲.۰.۳</span>
               <input
@@ -943,7 +943,7 @@ export const EnterpriseControlPanels: React.FC<{ activeTab: EnterpriseControlTab
             dir="ltr"
             value={migrationJson}
             onChange={(e) => setMigrationJson(e.target.value)}
-            className="w-full p-3 font-code text-[11px] rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-left"
+            className="w-full p-3 font-code text-[11px] rounded-lg border border-slate-200 dark:border-white/[0.11] bg-slate-50 dark:bg-white/[0.035] text-left"
           />
 
           <div className="flex flex-wrap gap-2">
@@ -958,7 +958,7 @@ export const EnterpriseControlPanels: React.FC<{ activeTab: EnterpriseControlTab
               type="button"
               disabled={!migrationPreview || !migrationPreview.canCommit}
               onClick={() => void handleCommitMigration()}
-              className="px-4 py-2 rounded-lg bg-teal-700 hover:bg-teal-800 disabled:opacity-40 text-white font-semibold"
+              className="px-4 py-2 rounded-lg apex-obsidian-cta disabled:opacity-40 text-white font-semibold"
             >
               ۲. انتقال واقعی با پشتیبان خودکار پیش‌ازانتقال
             </button>
@@ -972,7 +972,7 @@ export const EnterpriseControlPanels: React.FC<{ activeTab: EnterpriseControlTab
 
           {migrationPreview && (
             <div className="space-y-3 pt-2">
-              <div className="p-3 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 grid grid-cols-2 md:grid-cols-4 gap-3">
+              <div className="p-3 rounded-lg bg-slate-50 dark:bg-white/[0.035] border border-slate-200 dark:border-white/[0.08] grid grid-cols-2 md:grid-cols-4 gap-3">
                 <div>
                   <div className="text-slate-500">ساختار شناسایی‌شده</div>
                   <div className="font-semibold mt-0.5">{migrationPreview.detectedSchema}</div>
@@ -1017,7 +1017,7 @@ export const EnterpriseControlPanels: React.FC<{ activeTab: EnterpriseControlTab
   if (activeTab === 'documents') {
     return (
       <div className="space-y-4 text-xs">
-        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5 space-y-4">
+        <div className="apex-bento-glass rounded-xl p-5 space-y-4">
           <div>
             <h2 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
               <Paperclip className="w-4 h-4 text-teal-700 dark:text-teal-400" />
@@ -1032,7 +1032,7 @@ export const EnterpriseControlPanels: React.FC<{ activeTab: EnterpriseControlTab
             <select
               value={docEntityType}
               onChange={(e) => setDocEntityType(e.target.value as AttachmentEntityType)}
-              className="px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950"
+              className="px-3 py-2 rounded-lg border border-slate-200 dark:border-white/[0.11] bg-white dark:bg-[#0D1526]"
             >
               <option value="voucher">سند حسابداری</option>
               <option value="invoice">فاکتور خرید/فروش</option>
@@ -1044,18 +1044,18 @@ export const EnterpriseControlPanels: React.FC<{ activeTab: EnterpriseControlTab
               value={docEntityId}
               onChange={(e) => setDocEntityId(e.target.value)}
               placeholder="شناسه سند / شماره فاکتور / چک..."
-              className="px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 font-code"
+              className="px-3 py-2 rounded-lg border border-slate-200 dark:border-white/[0.11] bg-white dark:bg-white/[0.035] font-code"
             />
             <select
               value={docSensitivity}
               onChange={(e) => setDocSensitivity(e.target.value as DocumentSensitivity)}
-              className="px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950"
+              className="px-3 py-2 rounded-lg border border-slate-200 dark:border-white/[0.11] bg-white dark:bg-[#0D1526]"
             >
               <option value="standard">سطح دسترسی: عادی</option>
               <option value="confidential">سطح دسترسی: محرمانه (حسابداری و خزانه)</option>
               <option value="restricted">سطح دسترسی: محدود (مدیر مالی و حسابرس)</option>
             </select>
-            <label className="cursor-pointer inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-teal-700 hover:bg-teal-800 text-white font-semibold">
+            <label className="cursor-pointer inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg apex-obsidian-cta font-semibold">
               <Upload className="w-3.5 h-3.5" />
               <span>پیوست فایل (PDF / تصویر)</span>
               <input
@@ -1079,7 +1079,7 @@ export const EnterpriseControlPanels: React.FC<{ activeTab: EnterpriseControlTab
           <div className="overflow-x-auto">
             <table className="w-full text-right border-collapse text-[11px]">
               <thead>
-                <tr className="bg-slate-50 dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800 text-slate-500">
+                <tr className="bg-slate-50 dark:bg-[#0D1526]/95 border-b border-slate-200 dark:border-white/[0.08] text-slate-500">
                   <th className="py-2 px-3">نام فایل</th>
                   <th className="py-2 px-3">مرتبط با</th>
                   <th className="py-2 px-3">محرمانگی</th>
@@ -1087,7 +1087,7 @@ export const EnterpriseControlPanels: React.FC<{ activeTab: EnterpriseControlTab
                   <th className="py-2 px-3 text-left">عملیات</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+              <tbody className="divide-y divide-slate-100 dark:divide-white/[0.06]">
                 {attachments.length === 0 ? (
                   <tr>
                     <td colSpan={5} className="py-6 text-center text-slate-500 dark:text-slate-400">
@@ -1154,7 +1154,7 @@ export const EnterpriseControlPanels: React.FC<{ activeTab: EnterpriseControlTab
         {forecast.horizons.map((h) => (
           <div
             key={h.horizonDays}
-            className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 space-y-2"
+            className="apex-bento-glass rounded-xl p-4 space-y-2"
           >
             <div className="flex items-center justify-between">
               <span className="font-bold text-slate-900 dark:text-white flex items-center gap-1.5">
@@ -1182,7 +1182,7 @@ export const EnterpriseControlPanels: React.FC<{ activeTab: EnterpriseControlTab
                   {formatMoney(h.scheduledChequeOutflowIrr, unit)}
                 </span>
               </div>
-              <div className="flex justify-between pt-1.5 border-t border-slate-100 dark:border-slate-800">
+              <div className="flex justify-between pt-1.5 border-t border-slate-100 dark:border-white/[0.08]">
                 <span className="font-semibold">مانده نقدینگی پیش‌بینی‌شده:</span>
                 <span className="font-code font-bold text-teal-700 dark:text-teal-400">
                   {formatMoney(h.projectedEndingCashIrr, unit)}
@@ -1195,7 +1195,7 @@ export const EnterpriseControlPanels: React.FC<{ activeTab: EnterpriseControlTab
 
       {/* Inventory Stagnant & Multi-Warehouse Summary */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 space-y-2">
+        <div className="apex-bento-glass rounded-xl p-4 space-y-2">
           <div className="font-bold text-slate-900 dark:text-white flex items-center gap-2">
             <FileCheck2 className="w-4 h-4 text-teal-700 dark:text-teal-400" />
             <span>وضعیت چندانباره (فیزیکی / رزروشده / قابل فروش / در راه)</span>
@@ -1203,7 +1203,7 @@ export const EnterpriseControlPanels: React.FC<{ activeTab: EnterpriseControlTab
           <div className="overflow-x-auto">
             <table className="w-full text-right text-[11px] border-collapse">
               <thead>
-                <tr className="border-b border-slate-200 dark:border-slate-800 text-slate-500">
+                <tr className="border-b border-slate-200 dark:border-white/[0.08] text-slate-500">
                   <th className="py-2 px-2">انبار</th>
                   <th className="py-2 px-2 text-left">فیزیکی</th>
                   <th className="py-2 px-2 text-left">رزرو</th>
@@ -1212,7 +1212,7 @@ export const EnterpriseControlPanels: React.FC<{ activeTab: EnterpriseControlTab
                   <th className="py-2 px-2 text-left">ارزش ریالی</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+              <tbody className="divide-y divide-slate-100 dark:divide-white/[0.06]">
                 {multiWarehouse.warehouseSummaries.map((w) => (
                   <tr key={w.warehouse}>
                     <td className="py-2 px-2 font-medium">{w.warehouse}</td>
@@ -1228,7 +1228,7 @@ export const EnterpriseControlPanels: React.FC<{ activeTab: EnterpriseControlTab
           </div>
         </div>
 
-        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 space-y-2">
+        <div className="apex-bento-glass rounded-xl p-4 space-y-2">
           <div className="font-bold text-slate-900 dark:text-white">
             کالاهای کم‌موجودی ({toPersianDigits(forecast.lowStockProducts.length)}) و راکد ({toPersianDigits(forecast.stagnantProducts.length)})
           </div>
@@ -1255,7 +1255,7 @@ export const EnterpriseControlPanels: React.FC<{ activeTab: EnterpriseControlTab
             {forecast.stagnantProducts.slice(0, 4).map((item) => (
               <div
                 key={`stag_${item.productId}`}
-                className="flex items-center justify-between p-2 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-[11px]"
+                className="flex items-center justify-between p-2 rounded-lg bg-slate-50 dark:bg-white/[0.035] border border-slate-200 dark:border-white/[0.08] text-[11px]"
               >
                 <span className="font-medium">{item.productName}</span>
                 <span className="text-amber-700 dark:text-amber-400 font-semibold">

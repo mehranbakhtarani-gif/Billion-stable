@@ -254,9 +254,9 @@ export const PeriodComparisonCard: React.FC<PeriodComparisonCardProps> = ({
   );
 
   return (
-    <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 space-y-4">
+    <div className="rounded-2xl apex-bento-glass p-4 space-y-4">
       {/* Header & Month Pickers */}
-      <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-100 dark:border-slate-800">
+      <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-100 dark:border-white/[0.08]">
         <div className="flex items-center gap-2">
           <BarChart3 className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
           <div>
@@ -279,7 +279,7 @@ export const PeriodComparisonCard: React.FC<PeriodComparisonCardProps> = ({
                 setCurrentMonth(next);
                 setCompareMonth(next > 1 ? next - 1 : 12);
               }}
-              className="rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-2.5 py-1 text-xs font-bold text-slate-900 dark:text-slate-100"
+              className="rounded-lg border border-slate-200 dark:border-white/[0.11] bg-slate-50 dark:bg-white/[0.06] px-2.5 py-1 text-xs font-bold text-slate-900 dark:text-slate-100"
             >
               {SHAMSI_MONTHS.map((m, idx) => (
                 <option key={m} value={idx + 1}>
@@ -295,7 +295,7 @@ export const PeriodComparisonCard: React.FC<PeriodComparisonCardProps> = ({
             <select
               value={compareMonth}
               onChange={(e) => setCompareMonth(Number(e.target.value))}
-              className="rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-2.5 py-1 text-xs font-bold text-slate-900 dark:text-slate-100"
+              className="rounded-lg border border-slate-200 dark:border-white/[0.11] bg-slate-50 dark:bg-white/[0.06] px-2.5 py-1 text-xs font-bold text-slate-900 dark:text-slate-100"
             >
               {SHAMSI_MONTHS.map((m, idx) => (
                 <option key={m} value={idx + 1}>
@@ -327,7 +327,7 @@ export const PeriodComparisonCard: React.FC<PeriodComparisonCardProps> = ({
           return (
             <div
               key={card.id}
-              className="p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/30 flex flex-col justify-between gap-2.5"
+              className="p-3.5 rounded-xl border border-slate-200 dark:border-white/[0.08] bg-slate-50/50 dark:bg-white/[0.05] flex flex-col justify-between gap-2.5"
             >
               <div className="flex items-start justify-between gap-2">
                 <div className="min-w-0">
@@ -341,7 +341,7 @@ export const PeriodComparisonCard: React.FC<PeriodComparisonCardProps> = ({
                 {renderSparkline(card.series, currentMonth - 1, compareMonth - 1, card.stroke)}
               </div>
 
-              <div className="flex items-center justify-between gap-2 pt-2 border-t border-slate-200/70 dark:border-slate-700/60 text-[11px]">
+              <div className="flex items-center justify-between gap-2 pt-2 border-t border-slate-200/70 dark:border-white/[0.11] text-[11px]">
                 <span className="text-slate-500 dark:text-slate-400 font-code tabular-nums truncate">
                   {prev.label}: {formatCompactMoney(card.before, unit)}
                 </span>
@@ -367,9 +367,9 @@ export const PeriodComparisonCard: React.FC<PeriodComparisonCardProps> = ({
 
       {/* Compact Active Months Breakdown Table */}
       {activeRows.length > 0 && (
-        <div className="border border-slate-200 dark:border-slate-800 rounded-xl overflow-x-auto">
+        <div className="border border-slate-200 dark:border-white/[0.08] rounded-xl overflow-x-auto">
           <table className="w-full text-xs text-right">
-            <thead className="bg-slate-50 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 border-b border-slate-200 dark:border-slate-700">
+            <thead className="bg-slate-50 dark:bg-white/[0.05] text-slate-600 dark:text-slate-300 border-b border-slate-200 dark:border-white/[0.11]">
               <tr>
                 <th className="py-2 px-3 font-bold">ماه</th>
                 <th className="py-2 px-3 font-bold text-left whitespace-nowrap">فروش خالص</th>
@@ -378,7 +378,7 @@ export const PeriodComparisonCard: React.FC<PeriodComparisonCardProps> = ({
                 <th className="py-2 px-3 font-bold text-left whitespace-nowrap">سود (زیان) خالص</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+            <tbody className="divide-y divide-slate-100 dark:divide-white/[0.06]">
               {activeRows.map((row) => {
                 const isSelected = row.month === currentMonth;
                 const isCompare = row.month === compareMonth;
@@ -390,8 +390,8 @@ export const PeriodComparisonCard: React.FC<PeriodComparisonCardProps> = ({
                       isSelected
                         ? 'bg-emerald-50/70 dark:bg-emerald-950/30 font-bold'
                         : isCompare
-                          ? 'bg-slate-50/90 dark:bg-slate-800/50'
-                          : 'hover:bg-slate-50/60 dark:hover:bg-slate-800/30'
+                          ? 'bg-slate-50/90 dark:bg-white/[0.05]'
+                          : 'hover:bg-slate-50/60 dark:hover:bg-white/[0.05]'
                     }`}
                   >
                     <td className="py-2 px-3 text-slate-800 dark:text-slate-200 whitespace-nowrap">

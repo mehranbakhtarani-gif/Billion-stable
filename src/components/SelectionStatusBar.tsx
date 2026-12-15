@@ -124,7 +124,7 @@ export const SelectionStatusBar: React.FC<SelectionStatusBarProps> = ({
       <button
         type="button"
         onClick={handleCopySum}
-        className="inline-flex items-center gap-1 px-2 py-1 rounded-md border border-indigo-200 dark:border-indigo-800 bg-white dark:bg-slate-900 text-[11px] font-medium text-indigo-700 dark:text-indigo-300 hover:bg-indigo-50 dark:hover:bg-indigo-950/60 transition-colors cursor-pointer whitespace-nowrap shrink-0"
+        className="inline-flex items-center gap-1 px-2 py-1 rounded-md border border-indigo-200 dark:border-indigo-800 bg-white dark:bg-[#0F1626]/80 text-[11px] font-medium text-indigo-700 dark:text-indigo-300 hover:bg-indigo-50 dark:hover:bg-indigo-950/60 transition-colors cursor-pointer whitespace-nowrap shrink-0"
       >
         {copied ? <Check className="w-3 h-3 text-emerald-600" /> : <Copy className="w-3 h-3" />}
         <span>{copied ? 'جمع کپی شد' : 'کپی جمع'}</span>

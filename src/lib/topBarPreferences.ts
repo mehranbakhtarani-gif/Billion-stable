@@ -41,24 +41,24 @@ export const TOPBAR_GLASS_OPTIONS: Array<{ id: TopBarGlassStyle; label: string }
   { id: 'classic', label: 'کلاسیک' },
 ];
 
-const STORAGE_KEY = 'apex_topbar_prefs_v1';
+const STORAGE_KEY = 'apex_topbar_prefs_v2';
 const CHANGE_EVENT = 'apex:topbar-prefs-change';
 
 export const DEFAULT_TOPBAR_PREFERENCES: TopBarPreferences = {
   showSearch: true,
-  showQuickCreate: true,
-  showCalculator: true,
+  showQuickCreate: false,
+  showCalculator: false,
   showAlerts: true,
   showCloudSync: true,
-  showAppearance: true,
+  showAppearance: false,
   showQuickTheme: true,
-  showQuickPrivacy: true,
+  showQuickPrivacy: false,
   showTableDensity: false,
   showActionPalette: false,
   showTabsBar: false,
   showBreadcrumbBar: false,
   stickyHeader: true,
-  compactBar: false,
+  compactBar: true,
   glassStyle: 'crystal',
 };
 

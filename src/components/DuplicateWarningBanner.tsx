@@ -67,7 +67,7 @@ export const DuplicateWarningBanner: React.FC<DuplicateWarningBannerProps> = ({
                     <button
                       type="button"
                       onClick={() => onInspect(m.id)}
-                      className="inline-flex items-center gap-1 px-2 py-1 rounded-md border border-amber-300 dark:border-amber-700 bg-white dark:bg-slate-900 text-amber-800 dark:text-amber-300 hover:bg-amber-100/70 dark:hover:bg-amber-900/40 font-semibold whitespace-nowrap cursor-pointer"
+                      className="inline-flex items-center gap-1 px-2 py-1 rounded-md border border-amber-300 dark:border-amber-700 bg-white dark:bg-[#0F1626]/80 text-amber-800 dark:text-amber-300 hover:bg-amber-100/70 dark:hover:bg-amber-900/40 font-semibold whitespace-nowrap cursor-pointer"
                     >
                       <Eye className="w-3 h-3" />
                       <span>بررسی</span>

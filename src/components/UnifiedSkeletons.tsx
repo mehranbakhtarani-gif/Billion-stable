@@ -37,7 +37,7 @@ export const ModuleSkeletonFallback: React.FC<ModuleSkeletonFallbackProps> = ({
             <div
               key={i}
               style={{ '--apex-shimmer-delay': getSkeletonRowShimmerDelayMs(i) } as React.CSSProperties}
-              className="bg-white/75 dark:bg-slate-900/70 border border-white/70 dark:border-white/[0.1] rounded-3xl p-4 space-y-3"
+              className="bg-white/75 dark:bg-white/[0.04] border border-white/70 dark:border-white/[0.1] rounded-3xl p-4 space-y-3"
             >
               <div className="flex items-center justify-between">
                 <div className="h-3.5 w-24 rounded-md apex-shimmer" />
@@ -51,14 +51,14 @@ export const ModuleSkeletonFallback: React.FC<ModuleSkeletonFallbackProps> = ({
 
         {/* Bento Charts & Activity Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
-          <div className="lg:col-span-2 bg-white/75 dark:bg-slate-900/70 border border-white/70 dark:border-white/[0.1] rounded-3xl p-5 space-y-4">
+          <div className="lg:col-span-2 bg-white/75 dark:bg-white/[0.04] border border-white/70 dark:border-white/[0.1] rounded-3xl p-5 space-y-4">
             <div className="flex items-center justify-between">
               <div className="h-4 w-44 rounded-md apex-shimmer" />
               <div className="h-7 w-32 rounded-full apex-shimmer" />
             </div>
             <div className="h-56 rounded-2xl apex-shimmer" />
           </div>
-          <div className="bg-white/75 dark:bg-slate-900/70 border border-white/70 dark:border-white/[0.1] rounded-3xl p-5 space-y-3.5">
+          <div className="bg-white/75 dark:bg-white/[0.04] border border-white/70 dark:border-white/[0.1] rounded-3xl p-5 space-y-3.5">
             <div className="h-4 w-36 rounded-md apex-shimmer" />
             {Array.from({ length: 5 }).map((_, i) => (
               <div
@@ -95,7 +95,7 @@ export const ModuleSkeletonFallback: React.FC<ModuleSkeletonFallbackProps> = ({
       </div>
 
       {/* Filter & Search Toolbar */}
-      <div className="bg-white/75 dark:bg-slate-900/70 border border-white/70 dark:border-white/[0.1] rounded-3xl p-3.5 flex flex-wrap items-center justify-between gap-3">
+      <div className="bg-white/75 dark:bg-white/[0.04] border border-white/70 dark:border-white/[0.1] rounded-3xl p-3.5 flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2">
           <div className="h-8 w-20 rounded-full apex-shimmer" />
           <div className="h-8 w-20 rounded-full apex-shimmer" />
@@ -105,15 +105,15 @@ export const ModuleSkeletonFallback: React.FC<ModuleSkeletonFallbackProps> = ({
       </div>
 
       {/* Structured Financial Data Table Skeleton */}
-      <div className="bg-white/80 dark:bg-slate-900/75 border border-white/75 dark:border-white/[0.11] rounded-3xl overflow-hidden">
-        <div className="px-4 py-3 border-b border-slate-200/70 dark:border-white/[0.08] bg-slate-50/60 dark:bg-slate-950/40 grid grid-cols-3 sm:grid-cols-6 gap-3 sm:gap-4">
+      <div className="bg-white/80 dark:bg-white/[0.04] border border-white/75 dark:border-white/[0.11] rounded-3xl overflow-hidden">
+        <div className="px-4 py-3 border-b border-slate-200/70 dark:border-white/[0.08] bg-slate-50/60 dark:bg-white/[0.03] grid grid-cols-3 sm:grid-cols-6 gap-3 sm:gap-4">
           <div className="h-3.5 w-14 sm:w-16 rounded-md apex-shimmer" />
           <div className="h-3.5 w-24 sm:w-28 rounded-md apex-shimmer sm:col-span-2" />
           <div className="hidden sm:block h-3.5 w-20 rounded-md apex-shimmer" />
           <div className="h-3.5 w-20 sm:w-24 rounded-md apex-shimmer mr-auto" />
           <div className="hidden sm:block h-3.5 w-16 rounded-md apex-shimmer mr-auto" />
         </div>
-        <div className="divide-y divide-slate-100 dark:divide-slate-800/80">
+        <div className="divide-y divide-slate-100 dark:divide-white/[0.06]">
           {Array.from({ length: 8 }).map((_, idx) => (
             <div
               key={idx}
@@ -138,7 +138,7 @@ export const ModuleSkeletonFallback: React.FC<ModuleSkeletonFallbackProps> = ({
 
 export const DrawerSkeletonFallback: React.FC = () => (
   <div
-    className="fixed inset-y-0 left-0 z-[80] w-full max-w-md bg-white/88 dark:bg-slate-900/85 border-r border-white/70 dark:border-white/[0.12] shadow-2xl p-5 space-y-4"
+    className="fixed inset-y-0 left-0 z-[80] w-full max-w-md bg-white/88 dark:bg-[#0F1626]/85 border-r border-white/70 dark:border-white/[0.12] shadow-2xl p-5 space-y-4"
     aria-busy="true"
   >
     <div className="flex items-center justify-between pb-3 border-b border-slate-200/70 dark:border-white/[0.08]">

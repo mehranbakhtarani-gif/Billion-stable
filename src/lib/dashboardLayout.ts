@@ -132,7 +132,7 @@ export const SUGGESTED_DASHBOARD_CARDS: readonly SuggestedCardMeta[] = [
     title: 'نرخ لحظه‌ای ارزهای تجاری',
     description: 'نمایش نرخ بازار ارزها با امکان افزودن/حذف واحدهای ارزی و منابع نرخ و اعمال مستقیم در سیستم',
     category: 'ارز و خزانه',
-    defaultSpan: 12,
+    defaultSpan: 4,
     defaultTone: 'default',
   },
   {
@@ -278,9 +278,9 @@ export function getEffectiveCanvasSpan(
 }
 
 export const DEFAULT_CANVAS_CARDS: readonly DashboardCanvasCardEntry[] = [
-  { id: 'live_fx', span: 12, tone: 'default' },
   { id: 'recent_invoices', span: 8, tone: 'default' },
-  { id: 'urgent_cheques', span: 4, tone: 'default' },
+  { id: 'live_fx', span: 4, tone: 'default' },
+  { id: 'urgent_cheques', span: 12, tone: 'default' },
 ] as const;
 
 export function createDefaultDashboardWorkspaceConfig(): DashboardWorkspaceConfig {

@@ -296,14 +296,14 @@ export const OfflineFirstControlPanel: React.FC<{
 
   return (
     <div
-      className={`bg-white dark:bg-slate-900 border rounded-xl p-5 space-y-5 transition-all ${
+      className={`bg-white dark:bg-[#0F1626]/80 border rounded-xl p-5 space-y-5 transition-all ${
         highlighted
           ? 'border-indigo-500 ring-2 ring-indigo-500/20'
-          : 'border-slate-200 dark:border-slate-800'
+          : 'border-slate-200 dark:border-white/[0.08]'
       }`}
     >
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-200 dark:border-slate-800">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-200 dark:border-white/[0.08]">
         <div className="flex items-start gap-3">
           <div className="p-2 rounded-lg bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 shrink-0">
             <HardDrive className="w-5 h-5" />
@@ -353,7 +353,7 @@ export const OfflineFirstControlPanel: React.FC<{
                 className={`text-right p-3.5 rounded-xl border transition-all ${
                   active
                     ? 'border-indigo-500 bg-indigo-50/70 dark:bg-indigo-950/40 ring-1 ring-indigo-500/30'
-                    : 'border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-950/40 hover:border-slate-300 dark:hover:border-slate-700'
+                    : 'border-slate-200 dark:border-white/[0.08] bg-slate-50/50 dark:bg-white/[0.03] hover:border-slate-300 dark:hover:border-white/[0.18]'
                 }`}
               >
                 <div className="flex items-center justify-between gap-2">
@@ -373,8 +373,8 @@ export const OfflineFirstControlPanel: React.FC<{
       </div>
 
       {/* 2. AES-256-GCM Encrypted Offline Backup & Restore */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 pt-3 border-t border-slate-200 dark:border-slate-800">
-        <div className="p-4 rounded-xl bg-slate-50/80 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 space-y-3">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 pt-3 border-t border-slate-200 dark:border-white/[0.08]">
+        <div className="p-4 rounded-xl bg-slate-50/80 dark:bg-white/[0.03] border border-slate-200 dark:border-white/[0.08] space-y-3">
           <div className="flex items-center gap-2 text-xs font-bold text-slate-900 dark:text-white">
             <ShieldCheck className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
             <span>۲. پشتیبان آفلاین رمزنگاری‌شده (AES-256-GCM + SHA-256)</span>
@@ -388,7 +388,7 @@ export const OfflineFirstControlPanel: React.FC<{
               value={backupPassphrase}
               onChange={(e) => setBackupPassphrase(e.target.value)}
               placeholder="رمز پشتیبان (حداقل ۶ کاراکتر)..."
-              className="flex-1 px-3 py-2 rounded-lg text-xs bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white"
+              className="flex-1 px-3 py-2 rounded-lg text-xs bg-white dark:bg-[#0F1626]/80 border border-slate-300 dark:border-white/[0.11] text-slate-900 dark:text-white"
             />
             <button
               type="button"
@@ -400,13 +400,13 @@ export const OfflineFirstControlPanel: React.FC<{
               <span>{isEncrypting ? 'در حال رمزنگاری...' : 'خروجی رمزنگاری‌شده'}</span>
             </button>
           </div>
-          <div className="flex flex-col sm:flex-row gap-2 pt-2 border-t border-slate-200/70 dark:border-slate-800">
+          <div className="flex flex-col sm:flex-row gap-2 pt-2 border-t border-slate-200/70 dark:border-white/[0.08]">
             <input
               type="password"
               value={restorePassphrase}
               onChange={(e) => setRestorePassphrase(e.target.value)}
               placeholder="رمز فایل برای بازیابی آفلاین..."
-              className="flex-1 px-3 py-2 rounded-lg text-xs bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white"
+              className="flex-1 px-3 py-2 rounded-lg text-xs bg-white dark:bg-[#0F1626]/80 border border-slate-300 dark:border-white/[0.11] text-slate-900 dark:text-white"
             />
             <input
               ref={encryptedFileRef}
@@ -419,7 +419,7 @@ export const OfflineFirstControlPanel: React.FC<{
               type="button"
               onClick={() => encryptedFileRef.current?.click()}
               disabled={isDecrypting}
-              className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800 disabled:opacity-50 whitespace-nowrap"
+              className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold border border-slate-300 dark:border-white/[0.11] bg-white dark:bg-[#0F1626]/80 text-slate-800 dark:text-slate-100 hover:bg-slate-100 dark:hover:bg-white/[0.07] disabled:opacity-50 whitespace-nowrap"
             >
               <Upload className="w-3.5 h-3.5" />
               <span>{isDecrypting ? 'در حال بررسی...' : 'بازیابی فایل رمزنگاری‌شده'}</span>
@@ -428,7 +428,7 @@ export const OfflineFirstControlPanel: React.FC<{
         </div>
 
         {/* 3. Offline Local Profile Auth & Separate Local / Cloud Logout */}
-        <div className="p-4 rounded-xl bg-slate-50/80 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 space-y-3">
+        <div className="p-4 rounded-xl bg-slate-50/80 dark:bg-white/[0.03] border border-slate-200 dark:border-white/[0.08] space-y-3">
           <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-2 text-xs font-bold text-slate-900 dark:text-white">
               <KeyRound className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
@@ -449,7 +449,7 @@ export const OfflineFirstControlPanel: React.FC<{
                 value={verifyPinInput}
                 onChange={(e) => setVerifyPinInput(e.target.value)}
                 placeholder="رمز محلی برای بازگشایی..."
-                className="flex-1 px-3 py-2 rounded-lg text-xs bg-white dark:bg-slate-900 border border-amber-400 text-slate-900 dark:text-white"
+                className="flex-1 px-3 py-2 rounded-lg text-xs bg-white dark:bg-[#0F1626]/80 border border-amber-400 text-slate-900 dark:text-white"
               />
               <button
                 type="button"
@@ -467,12 +467,12 @@ export const OfflineFirstControlPanel: React.FC<{
                 value={newLocalPin}
                 onChange={(e) => setNewLocalPin(e.target.value)}
                 placeholder={localCred ? 'تغییر رمز محلی (حداقل ۴ کاراکتر)...' : 'تنظیم رمز ورود آفلاین (حداقل ۴ کاراکتر)...'}
-                className="flex-1 px-3 py-2 rounded-lg text-xs bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white"
+                className="flex-1 px-3 py-2 rounded-lg text-xs bg-white dark:bg-[#0F1626]/80 border border-slate-300 dark:border-white/[0.11] text-slate-900 dark:text-white"
               />
               <button
                 type="button"
                 onClick={() => void handleSetLocalOfflinePin()}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold bg-indigo-600 hover:bg-indigo-700 text-white whitespace-nowrap"
+                className="spatial-cta-gradient inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold whitespace-nowrap cursor-pointer"
               >
                 <Lock className="w-3.5 h-3.5" />
                 <span>ثبت رمز محلی</span>
@@ -480,7 +480,7 @@ export const OfflineFirstControlPanel: React.FC<{
             </div>
           )}
 
-          <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-200/70 dark:border-slate-800 text-[11px]">
+          <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-200/70 dark:border-white/[0.08] text-[11px]">
             <span className="font-code text-slate-500 dark:text-slate-400 truncate max-w-[220px]" title={workspaceKey}>
               فضای ایزوله: {workspaceKey.slice(0, 26)}…
             </span>
@@ -489,7 +489,7 @@ export const OfflineFirstControlPanel: React.FC<{
                 <button
                   type="button"
                   onClick={() => setLocalSessionLocked(true)}
-                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 font-semibold"
+                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-slate-300 dark:border-white/[0.11] text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/[0.07] font-semibold"
                 >
                   <Lock className="w-3 h-3" />
                   <span>قفل نشست محلی</span>
@@ -501,7 +501,7 @@ export const OfflineFirstControlPanel: React.FC<{
       </div>
 
       {/* 4. Storage Quota, Eviction Guard & Safe PWA Update */}
-      <div className="p-4 rounded-xl bg-slate-50/80 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 space-y-3">
+      <div className="p-4 rounded-xl bg-slate-50/80 dark:bg-white/[0.03] border border-slate-200 dark:border-white/[0.08] space-y-3">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="space-y-1">
             <div className="flex items-center gap-2 text-xs font-bold text-slate-900 dark:text-white">
@@ -535,7 +535,7 @@ export const OfflineFirstControlPanel: React.FC<{
             <button
               type="button"
               onClick={() => void handleRequestPersistentStorage()}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-300 dark:border-white/[0.11] bg-white dark:bg-[#0F1626]/80 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/[0.07]"
             >
               <ShieldCheck className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
               <span>محافظت از پاکشدن حافظه</span>
@@ -546,8 +546,8 @@ export const OfflineFirstControlPanel: React.FC<{
               disabled={isUpdatingSw}
               className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-white disabled:opacity-50 ${
                 swState?.needRefresh
-                  ? 'bg-indigo-600 hover:bg-indigo-700'
-                  : 'bg-slate-700 hover:bg-slate-800'
+                  ? 'spatial-cta-gradient'
+                  : 'bg-slate-700 hover:bg-slate-800 dark:bg-white/[0.08] dark:hover:bg-white/[0.14]'
               }`}
             >
               <RefreshCw className={`w-3.5 h-3.5 ${isUpdatingSw ? 'animate-spin' : ''}`} />

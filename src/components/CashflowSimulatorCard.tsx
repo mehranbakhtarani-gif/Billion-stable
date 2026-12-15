@@ -105,8 +105,8 @@ export const CashflowSimulatorCard: React.FC = () => {
   };
 
   return (
-    <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden no-print">
-      <div className="px-4 py-3 flex flex-wrap items-center justify-between gap-3 bg-slate-50/70 dark:bg-slate-950/60 border-b border-slate-200/80 dark:border-slate-800/80">
+    <div className="apex-bento-glass rounded-xl overflow-hidden no-print">
+      <div className="px-4 py-3 flex flex-wrap items-center justify-between gap-3 bg-slate-50/70 dark:bg-white/[0.03] border-b border-slate-200/80 dark:border-white/[0.08]">
         <div className="flex items-center gap-2 min-w-0">
           <Sliders className="w-4 h-4 text-indigo-600 dark:text-indigo-400 shrink-0" />
           <span className="text-xs font-bold text-slate-900 dark:text-white leading-snug min-w-0">
@@ -134,7 +134,7 @@ export const CashflowSimulatorCard: React.FC = () => {
           <button
             type="button"
             onClick={() => setExpanded((v) => !v)}
-            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:border-indigo-400 font-semibold cursor-pointer whitespace-nowrap"
+            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-white/[0.11] bg-white dark:bg-[#0F1626]/80 text-slate-700 dark:text-slate-200 hover:border-indigo-400 font-semibold cursor-pointer whitespace-nowrap"
           >
             <span>{expanded ? 'بستن شبیه‌ساز' : 'تنظیم سناریو'}</span>
             {expanded ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
@@ -220,14 +220,14 @@ export const CashflowSimulatorCard: React.FC = () => {
           </div>
 
           {/* Horizon KPI Strip */}
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2 border-t border-slate-100 dark:border-slate-800">
-            <div className="p-3 rounded-lg bg-slate-50/70 dark:bg-slate-950/60 border border-slate-200/80 dark:border-slate-800">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2 border-t border-slate-100 dark:border-white/[0.08]">
+            <div className="p-3 rounded-lg bg-slate-50/70 dark:bg-white/[0.03] border border-slate-200/80 dark:border-white/[0.08]">
               <div className="text-[11px] text-slate-500">موجودی نقد و بانک امروز</div>
               <div className="text-sm font-bold font-code tabular-nums text-slate-900 dark:text-white mt-1">
                 {formatMoney(simulation.currentLiquidIrr, unit)}
               </div>
             </div>
-            <div className="p-3 rounded-lg bg-slate-50/70 dark:bg-slate-950/60 border border-slate-200/80 dark:border-slate-800">
+            <div className="p-3 rounded-lg bg-slate-50/70 dark:bg-white/[0.03] border border-slate-200/80 dark:border-white/[0.08]">
               <div className="text-[11px] text-slate-500">موجودی شبیه‌سازی‌شده ۳۰ روزه</div>
               <div
                 className={`text-sm font-bold font-code tabular-nums mt-1 ${
@@ -239,7 +239,7 @@ export const CashflowSimulatorCard: React.FC = () => {
                 {formatMoney(simulation.day30.projectedBalance, unit)}
               </div>
             </div>
-            <div className="p-3 rounded-lg bg-slate-50/70 dark:bg-slate-950/60 border border-slate-200/80 dark:border-slate-800">
+            <div className="p-3 rounded-lg bg-slate-50/70 dark:bg-white/[0.03] border border-slate-200/80 dark:border-white/[0.08]">
               <div className="text-[11px] text-slate-500">موجودی شبیه‌سازی‌شده ۶۰ روزه</div>
               <div
                 className={`text-sm font-bold font-code tabular-nums mt-1 ${
@@ -261,7 +261,7 @@ export const CashflowSimulatorCard: React.FC = () => {
               return (
                 <div key={pt.key} className="grid grid-cols-[90px_1fr_140px] items-center gap-3 text-[11px]">
                   <span className="font-semibold text-slate-600 dark:text-slate-300">{pt.label}</span>
-                  <div className="h-2.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+                  <div className="h-2.5 rounded-full bg-slate-100 dark:bg-white/[0.06] overflow-hidden">
                     <div
                       style={{ width: `${widthPct}%` }}
                       className={`h-full rounded-full transition-all duration-200 ${
@@ -282,7 +282,7 @@ export const CashflowSimulatorCard: React.FC = () => {
           </div>
 
           {/* Alert & Reset Footer */}
-          <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100 dark:border-slate-800 text-[11px]">
+          <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100 dark:border-white/[0.08] text-[11px]">
             <div className="flex items-center gap-1.5">
               {simulation.hasDeficit ? (
                 <>

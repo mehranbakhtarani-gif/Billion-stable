@@ -167,7 +167,7 @@ export const OfflineSmartGuideDrawer: React.FC<{
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={MODAL_BACKDROP_TRANSITION}
-          className="fixed inset-0 z-[80] flex justify-end overflow-hidden bg-slate-950/55 backdrop-blur-xs no-print"
+          className="fixed inset-0 z-[80] flex justify-end overflow-hidden bg-[#060911]/75 backdrop-blur-xs no-print"
           role="dialog"
           aria-modal="true"
           aria-label="منوی راهنمای هوشمند آفلاین"
@@ -187,10 +187,10 @@ export const OfflineSmartGuideDrawer: React.FC<{
                 onClose();
               }
             }}
-            className="relative z-10 w-full max-w-[min(48rem,100vw)] min-w-0 h-[100dvh] max-h-[100dvh] overflow-hidden bg-white dark:bg-slate-950 shadow-2xl border-r border-slate-200 dark:border-slate-800 flex flex-col text-right"
+            className="apex-glass-popover relative z-10 w-full max-w-[min(48rem,100vw)] min-w-0 h-[100dvh] max-h-[100dvh] overflow-hidden shadow-2xl border-r border-slate-200/80 dark:border-white/[0.1] flex flex-col text-right"
           >
         {/* Header */}
-        <div className="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-3 bg-gradient-to-l from-teal-700/8 via-transparent to-transparent">
+        <div className="px-5 py-4 border-b border-slate-200 dark:border-white/[0.08] flex items-center justify-between gap-3 bg-gradient-to-l from-teal-700/8 via-transparent to-transparent">
           <div className="flex items-center gap-3 min-w-0">
             <div className="w-10 h-10 rounded-xl bg-teal-600/12 dark:bg-teal-500/15 border border-teal-500/25 flex items-center justify-center shrink-0">
               <BookOpen className="w-5 h-5 text-teal-700 dark:text-teal-300" />
@@ -213,7 +213,7 @@ export const OfflineSmartGuideDrawer: React.FC<{
           <button
             type="button"
             onClick={onClose}
-            className="p-2 rounded-lg text-slate-500 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800"
+            className="p-2 rounded-lg text-slate-500 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/[0.07]"
             aria-label="بستن راهنما"
           >
             <X className="w-4 h-4" />
@@ -221,7 +221,7 @@ export const OfflineSmartGuideDrawer: React.FC<{
         </div>
 
         {/* Instant Offline Search + Navigation Tabs */}
-        <div className="px-5 py-3.5 border-b border-slate-200 dark:border-slate-800 space-y-3 bg-slate-50/70 dark:bg-slate-900/50">
+        <div className="px-5 py-3.5 border-b border-slate-200 dark:border-white/[0.08] space-y-3 bg-slate-50/70 dark:bg-white/[0.03]">
           <SearchField
             size="sm"
             value={query}
@@ -318,7 +318,7 @@ export const OfflineSmartGuideDrawer: React.FC<{
                   {searchResults.syncMethods.map((s) => (
                     <div
                       key={s.id}
-                      className="p-4 rounded-xl bg-slate-50/80 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-2"
+                      className="p-4 rounded-xl bg-slate-50/80 dark:bg-[#0F1626]/80 border border-slate-200 dark:border-white/[0.08] space-y-2"
                     >
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <div className="text-xs font-bold text-slate-900 dark:text-white">{s.title}</div>
@@ -355,7 +355,7 @@ export const OfflineSmartGuideDrawer: React.FC<{
                   {searchResults.modules.map((m) => (
                     <div
                       key={m.id}
-                      className="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-2"
+                      className="p-4 rounded-xl apex-bento-glass space-y-2"
                     >
                       <div className="flex items-center justify-between gap-2">
                         <div className="text-xs font-bold text-slate-900 dark:text-white">{m.title}</div>
@@ -364,7 +364,7 @@ export const OfflineSmartGuideDrawer: React.FC<{
                           onClick={() =>
                             jumpTo(m.primaryTarget.module, m.primaryTarget.intent, m.primaryTarget.subKey)
                           }
-                          className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-teal-700 hover:bg-teal-800 text-white text-[11px] font-semibold"
+                          className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg apex-obsidian-cta text-[11px] font-semibold"
                         >
                           <span>باز کردن بخش</span>
                           <ArrowUpLeft className="w-3 h-3" />
@@ -377,7 +377,7 @@ export const OfflineSmartGuideDrawer: React.FC<{
                             key={ql.label}
                             type="button"
                             onClick={() => jumpTo(ql.module, ql.intent, ql.subKey)}
-                            className="px-2.5 py-1 rounded-md border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-[11px] text-slate-700 dark:text-slate-200 hover:border-teal-500"
+                            className="px-2.5 py-1 rounded-md border border-slate-200 dark:border-white/[0.11] bg-slate-50 dark:bg-white/[0.06] text-[11px] text-slate-700 dark:text-slate-200 hover:border-teal-500"
                           >
                             {ql.label}
                           </button>
@@ -428,7 +428,7 @@ export const OfflineSmartGuideDrawer: React.FC<{
                     </span>
                   </div>
                   {currentModuleGuide.shortcut && (
-                    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-white dark:bg-slate-900 border border-teal-200 dark:border-teal-800 text-[10px] font-code text-teal-800 dark:text-teal-300">
+                    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-white dark:bg-[#0F1626]/80 border border-teal-200 dark:border-teal-800 text-[10px] font-code text-teal-800 dark:text-teal-300">
                       <Keyboard className="w-3 h-3" />
                       {currentModuleGuide.shortcut}
                     </span>
@@ -456,7 +456,7 @@ export const OfflineSmartGuideDrawer: React.FC<{
                       key={ql.label}
                       type="button"
                       onClick={() => jumpTo(ql.module, ql.intent, ql.subKey)}
-                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 border border-teal-200 dark:border-teal-800 text-[11px] font-semibold text-teal-800 dark:text-teal-300 hover:bg-teal-100/60"
+                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white dark:bg-[#0F1626]/80 border border-teal-200 dark:border-teal-800 text-[11px] font-semibold text-teal-800 dark:text-teal-300 hover:bg-teal-100/60"
                     >
                       <span>{ql.label}</span>
                       <ArrowUpLeft className="w-3 h-3" />
@@ -488,7 +488,7 @@ export const OfflineSmartGuideDrawer: React.FC<{
                         key={s.id}
                         type="button"
                         onClick={() => runSyncAction(s.actionId)}
-                        className="p-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-teal-400 dark:hover:border-teal-600 text-right transition-colors space-y-1.5"
+                        className="p-3 rounded-xl bg-white dark:bg-[#0F1626]/80 border border-slate-200 dark:border-white/[0.08] hover:border-teal-400 dark:hover:border-teal-600 text-right transition-colors space-y-1.5"
                       >
                         <div className="flex items-center justify-between gap-2">
                           <span className="text-xs font-bold text-slate-900 dark:text-white truncate">
@@ -498,7 +498,7 @@ export const OfflineSmartGuideDrawer: React.FC<{
                             className={`shrink-0 px-2 py-0.5 rounded-md text-[10px] font-bold ${
                               live?.active
                                 ? 'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300'
-                                : 'bg-slate-100 dark:bg-slate-800 text-slate-500'
+                                : 'bg-slate-100 dark:bg-white/[0.06] text-slate-500'
                             }`}
                           >
                             {live?.label}
@@ -514,7 +514,7 @@ export const OfflineSmartGuideDrawer: React.FC<{
               </div>
 
               {/* Essential Keyboard Shortcuts Strip */}
-              <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 space-y-2.5">
+              <div className="p-4 rounded-xl bg-slate-50 dark:bg-white/[0.04] border border-slate-200 dark:border-white/[0.08] space-y-2.5">
                 <div className="flex items-center gap-1.5 text-xs font-bold text-slate-900 dark:text-white">
                   <Keyboard className="w-4 h-4 text-indigo-600" />
                   <span>کلیدهای میانبر سریع Billion</span>
@@ -539,10 +539,10 @@ export const OfflineSmartGuideDrawer: React.FC<{
                   ].map((sc) => (
                     <div
                       key={sc.k}
-                      className="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800"
+                      className="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg bg-white dark:bg-white/[0.035] border border-slate-200 dark:border-white/[0.08]"
                     >
                       <span className="text-slate-600 dark:text-slate-300 truncate">{sc.v}</span>
-                      <kbd className="font-code text-[10px] font-bold px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 shrink-0">
+                      <kbd className="font-code text-[10px] font-bold px-1.5 py-0.5 rounded bg-slate-100 dark:bg-white/[0.06] text-slate-800 dark:text-slate-200 shrink-0">
                         {sc.k}
                       </kbd>
                     </div>
@@ -565,13 +565,13 @@ export const OfflineSmartGuideDrawer: React.FC<{
                     className={`rounded-xl border transition-colors overflow-hidden ${
                       isCurrent
                         ? 'border-teal-400 dark:border-teal-700 bg-teal-50/30 dark:bg-teal-950/20'
-                        : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900'
+                        : 'border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#0F1626]/80'
                     }`}
                   >
                     <button
                       type="button"
                       onClick={() => setExpandedMenuId(isOpen ? null : m.id)}
-                      className="w-full px-4 py-3.5 flex items-center justify-between gap-3 text-right hover:bg-slate-50/70 dark:hover:bg-slate-800/40"
+                      className="w-full px-4 py-3.5 flex items-center justify-between gap-3 text-right hover:bg-slate-50/70 dark:hover:bg-white/[0.05]"
                     >
                       <div className="min-w-0">
                         <div className="flex flex-wrap items-center gap-2">
@@ -584,7 +584,7 @@ export const OfflineSmartGuideDrawer: React.FC<{
                             </span>
                           )}
                           {m.shortcut && (
-                            <span className="font-code text-[10px] px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+                            <span className="font-code text-[10px] px-1.5 py-0.5 rounded bg-slate-100 dark:bg-white/[0.06] text-slate-600 dark:text-slate-300">
                               {m.shortcut}
                             </span>
                           )}
@@ -601,7 +601,7 @@ export const OfflineSmartGuideDrawer: React.FC<{
                     </button>
 
                     {isOpen && (
-                      <div className="px-4 pb-4 pt-2 border-t border-slate-100 dark:border-slate-800 space-y-3">
+                      <div className="px-4 pb-4 pt-2 border-t border-slate-100 dark:border-white/[0.08] space-y-3">
                         <div className="space-y-1.5">
                           <div className="text-[11px] font-bold text-teal-800 dark:text-teal-300">
                             گام‌های کار با این بخش:
@@ -614,7 +614,7 @@ export const OfflineSmartGuideDrawer: React.FC<{
                         </div>
 
                         {m.tips.length > 0 && (
-                          <div className="p-3 rounded-lg bg-slate-50 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800 space-y-1">
+                          <div className="p-3 rounded-lg bg-slate-50 dark:bg-white/[0.03] border border-slate-200 dark:border-white/[0.08] space-y-1">
                             <div className="text-[11px] font-bold text-slate-800 dark:text-slate-200">
                               نکات حرفه‌ای:
                             </div>
@@ -632,7 +632,7 @@ export const OfflineSmartGuideDrawer: React.FC<{
                               key={ql.label}
                               type="button"
                               onClick={() => jumpTo(ql.module, ql.intent, ql.subKey)}
-                              className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-teal-700 hover:bg-teal-800 text-white text-[11px] font-semibold"
+                              className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg apex-obsidian-cta text-[11px] font-semibold"
                             >
                               <span>{ql.label}</span>
                               <ArrowUpLeft className="w-3 h-3" />
@@ -675,7 +675,7 @@ export const OfflineSmartGuideDrawer: React.FC<{
                 return (
                   <div
                     key={sync.id}
-                    className="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-3"
+                    className="p-4 rounded-xl apex-bento-glass space-y-3"
                   >
                     <div className="flex flex-wrap items-start justify-between gap-2">
                       <div className="flex items-start gap-2.5">
@@ -692,7 +692,7 @@ export const OfflineSmartGuideDrawer: React.FC<{
                         </div>
                       </div>
                       <div className="flex flex-wrap items-center gap-1.5">
-                        <span className="px-2 py-0.5 rounded-md text-[10px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
+                        <span className="px-2 py-0.5 rounded-md text-[10px] font-semibold bg-slate-100 dark:bg-white/[0.06] text-slate-700 dark:text-slate-300">
                           {sync.offlineCapable}
                         </span>
                         {live && (
@@ -720,7 +720,7 @@ export const OfflineSmartGuideDrawer: React.FC<{
                       ))}
                     </ol>
 
-                    <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100 dark:border-slate-800">
+                    <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100 dark:border-white/[0.08]">
                       <div className="text-[11px] text-slate-500 dark:text-slate-400">
                         <strong className="text-slate-700 dark:text-slate-200">حل تعارض:</strong>{' '}
                         {sync.conflictPolicy}
@@ -728,7 +728,7 @@ export const OfflineSmartGuideDrawer: React.FC<{
                       <button
                         type="button"
                         onClick={() => runSyncAction(sync.actionId)}
-                        className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-teal-700 hover:bg-teal-800 text-white text-[11px] font-semibold shrink-0"
+                        className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg apex-obsidian-cta text-[11px] font-semibold shrink-0"
                       >
                         <span>{sync.actionLabel}</span>
                         <ArrowUpLeft className="w-3.5 h-3.5" />
@@ -749,12 +749,12 @@ export const OfflineSmartGuideDrawer: React.FC<{
                 return (
                   <div
                     key={sc.id}
-                    className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden"
+                    className="rounded-xl apex-bento-glass overflow-hidden"
                   >
                     <button
                       type="button"
                       onClick={() => setExpandedFaqId(isOpen ? null : sc.id)}
-                      className="w-full px-4 py-3.5 flex items-center justify-between gap-3 text-right hover:bg-slate-50/70 dark:hover:bg-slate-800/40"
+                      className="w-full px-4 py-3.5 flex items-center justify-between gap-3 text-right hover:bg-slate-50/70 dark:hover:bg-white/[0.05]"
                     >
                       <div className="flex flex-wrap items-center gap-2">
                         <span className="px-2 py-0.5 rounded-md text-[10px] font-bold bg-teal-50 dark:bg-teal-950/60 text-teal-800 dark:text-teal-300">
@@ -772,7 +772,7 @@ export const OfflineSmartGuideDrawer: React.FC<{
                     </button>
 
                     {isOpen && (
-                      <div className="px-4 pb-4 pt-2 border-t border-slate-100 dark:border-slate-800 space-y-2.5">
+                      <div className="px-4 pb-4 pt-2 border-t border-slate-100 dark:border-white/[0.08] space-y-2.5">
                         <p className="text-xs text-slate-700 dark:text-slate-200 leading-5">
                           {sc.answer}
                         </p>
@@ -786,7 +786,7 @@ export const OfflineSmartGuideDrawer: React.FC<{
                             <button
                               type="button"
                               onClick={() => runSyncAction(sc.actionId!)}
-                              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-teal-700 hover:bg-teal-800 text-white text-[11px] font-semibold"
+                              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg apex-obsidian-cta text-[11px] font-semibold"
                             >
                               <CheckCircle2 className="w-3.5 h-3.5" />
                               <span>{sc.actionLabel}</span>

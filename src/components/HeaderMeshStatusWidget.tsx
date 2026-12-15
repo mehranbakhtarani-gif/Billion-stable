@@ -253,12 +253,17 @@ export const HeaderMeshStatusWidget: React.FC<HeaderMeshStatusWidgetProps> = Rea
 
     const buttonToneClass =
       syncState === 'syncing'
-        ? 'text-sky-700 dark:text-sky-300 bg-sky-500/10 border-sky-500/25 hover:bg-sky-500/15'
-        : syncState === 'connected'
-          ? 'text-emerald-700 dark:text-emerald-300 bg-emerald-500/10 border-emerald-500/25 hover:bg-emerald-500/15'
-          : !isOnline
-            ? 'text-amber-700 dark:text-amber-300 bg-amber-500/10 border-amber-500/25 hover:bg-amber-500/15'
-            : 'text-slate-600 dark:text-slate-300 bg-white/55 dark:bg-white/[0.06] border-slate-200/80 dark:border-white/12 hover:bg-white/80 dark:hover:bg-white/[0.1]';
+        ? 'apex-chip-active shadow-sm'
+        : !isOnline
+          ? 'text-amber-700 dark:text-amber-300 bg-amber-500/12 border-amber-400/35 hover:bg-amber-500/18'
+          : 'text-emerald-700 dark:text-[#6EE7B7] bg-emerald-500/12 dark:bg-emerald-500/[0.14] border-emerald-500/30 dark:border-emerald-400/35 hover:bg-emerald-500/18 shadow-[0_0_18px_-6px_rgba(52,211,153,0.52)]';
+
+    const compactPillLabel =
+      syncState === 'syncing'
+        ? 'در حال همگام‌سازی...'
+        : !isOnline
+          ? 'حالت آفلاین'
+          : 'همگام‌سازی P2P فعال';
 
     const getDeviceDotClass = (state: DeviceLiveVisualState) => {
       switch (state) {
@@ -271,7 +276,7 @@ export const HeaderMeshStatusWidget: React.FC<HeaderMeshStatusWidgetProps> = Rea
         case 'self-offline':
           return !isOnline ? 'bg-amber-500' : 'bg-slate-400 dark:bg-slate-500';
         default:
-          return 'bg-slate-300 dark:bg-slate-600';
+          return 'bg-slate-300 dark:bg-white/[0.14]';
       }
     };
 
@@ -292,7 +297,7 @@ export const HeaderMeshStatusWidget: React.FC<HeaderMeshStatusWidgetProps> = Rea
 
     return (
       <div className="relative shrink-0">
-        {/* Compact Header Trigger: Live 3-Device Mini Strip + Status Count */}
+        {/* Spatial Obsidian Glowing Emerald P2P Status Capsule (Desktop + Mobile) */}
         <button
           type="button"
           data-p2p-sync-status={syncState}
@@ -300,44 +305,25 @@ export const HeaderMeshStatusWidget: React.FC<HeaderMeshStatusWidgetProps> = Rea
           title={statusTooltip}
           aria-label={`وضعیت زنده ۳ دستگاه: ${statusLabel}`}
           aria-expanded={open}
-          className={`relative h-9 px-2.5 sm:px-3 inline-flex items-center justify-center gap-2 rounded-full border text-[11.5px] font-semibold transition-colors cursor-pointer shrink-0 whitespace-nowrap ${buttonToneClass}`}
+          className={`relative h-7 sm:h-8 px-2 sm:px-3 inline-flex items-center justify-center gap-1 sm:gap-1.5 rounded-full border text-[10px] sm:text-[11px] font-bold transition-all cursor-pointer shrink-0 whitespace-nowrap ${buttonToneClass}`}
         >
-          {/* Subtle 3-Device Live Indicator Strip (Laptop · Mehran · Ehsan) */}
-          <span
-            className="inline-flex items-center gap-1.5"
-            aria-hidden="true"
-          >
+          <span className="inline-flex items-center shrink-0" aria-hidden="true">
             {syncState === 'syncing' ? (
-              <RefreshCw className="w-3.5 h-3.5 animate-spin text-sky-600 dark:text-sky-400 shrink-0" />
+              <RefreshCw className="apex-icon-accent w-3.5 h-3.5 animate-spin" />
             ) : !isOnline ? (
-              <WifiOff className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400 shrink-0" />
+              <WifiOff className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400" />
             ) : (
-              roster.map((item) => {
-                const Icon = item.device.deviceType === 'laptop' ? Laptop : Smartphone;
-                return (
-                  <span
-                    key={item.device.peerId}
-                    className="relative inline-flex items-center justify-center"
-                  >
-                    <Icon className={`w-3.5 h-3.5 ${getDeviceIconClass(item.state)}`} />
-                    <span
-                      className={`absolute -bottom-0.5 -left-0.5 w-1.5 h-1.5 rounded-full ring-1 ring-white dark:ring-[#161B26] ${getDeviceDotClass(item.state)}`}
-                    />
-                  </span>
-                );
-              })
+              <RefreshCw className="w-3 h-3 text-emerald-600 dark:text-emerald-400" />
             )}
           </span>
 
-          {/* Concise Status + Optional Last Sync Clock on wider screens */}
-          <span className="hidden md:inline-flex items-center gap-1.5 leading-none">
-            <span className="tabular-nums">{statusLabel}</span>
-            {latestClockShort && syncState !== 'syncing' && (
-              <span className="hidden xl:inline text-[10px] font-code tabular-nums opacity-70">
-                · {latestClockShort}
-              </span>
-            )}
-          </span>
+          <span className="leading-none">{compactPillLabel}</span>
+
+          {latestClockShort && syncState !== 'syncing' && (
+            <span className="hidden 2xl:inline text-[10px] font-code tabular-nums opacity-75">
+              · {latestClockShort}
+            </span>
+          )}
 
           {/* Pending Offline Queue Badge */}
           {combinedPendingQueueCount > 0 && (
@@ -359,7 +345,7 @@ export const HeaderMeshStatusWidget: React.FC<HeaderMeshStatusWidgetProps> = Rea
               className={`fixed inset-x-3 top-20 sm:absolute sm:inset-x-auto sm:left-0 sm:top-full sm:mt-2 sm:w-[376px] max-h-[calc(100dvh-10.5rem)] sm:max-h-[82dvh] overflow-y-auto overscroll-y-contain ${Z_LAYER.popoverSurface} apex-glass-popover rounded-2xl text-right`}
             >
               {/* Header */}
-              <div className="px-4 py-3 border-b border-slate-200/80 dark:border-slate-800 flex items-center justify-between gap-2">
+              <div className="px-4 py-3 border-b border-slate-200/80 dark:border-white/[0.08] flex items-center justify-between gap-2">
                 <div className="flex items-center gap-2.5 min-w-0">
                   <span
                     className={`w-8 h-8 rounded-xl flex items-center justify-center shrink-0 ${
@@ -393,7 +379,7 @@ export const HeaderMeshStatusWidget: React.FC<HeaderMeshStatusWidgetProps> = Rea
                 <button
                   type="button"
                   onClick={onClose}
-                  className="p-2 min-w-[36px] min-h-[36px] inline-flex items-center justify-center rounded-lg text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100/80 dark:hover:bg-slate-800/70 transition-colors cursor-pointer shrink-0"
+                  className="p-2 min-w-[36px] min-h-[36px] inline-flex items-center justify-center rounded-lg text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100/80 dark:hover:bg-white/[0.05] transition-colors cursor-pointer shrink-0"
                   aria-label="بستن"
                 >
                   <X className="w-4 h-4" />
@@ -401,7 +387,7 @@ export const HeaderMeshStatusWidget: React.FC<HeaderMeshStatusWidgetProps> = Rea
               </div>
 
               {/* 3-Device Live Roster */}
-              <div className="divide-y divide-slate-200/70 dark:divide-slate-800/80">
+              <div className="divide-y divide-slate-200/70 dark:divide-white/[0.06]">
                 {roster.map((item) => {
                   const Icon = item.device.deviceType === 'laptop' ? Laptop : Smartphone;
                   const timeLabel = item.isSelf
@@ -424,7 +410,7 @@ export const HeaderMeshStatusWidget: React.FC<HeaderMeshStatusWidgetProps> = Rea
                       }`}
                     >
                       <div className="flex items-center gap-2.5 min-w-0">
-                        <span className="relative w-8 h-8 rounded-lg bg-slate-100/90 dark:bg-slate-800/80 flex items-center justify-center shrink-0">
+                        <span className="relative w-8 h-8 rounded-lg bg-slate-100/90 dark:bg-white/[0.05] flex items-center justify-center shrink-0">
                           <Icon className={`w-4 h-4 ${getDeviceIconClass(item.state)}`} />
                           <span
                             className={`absolute -bottom-0.5 -left-0.5 w-2 h-2 rounded-full ring-2 ring-white dark:ring-slate-900 ${getDeviceDotClass(item.state)}`}
@@ -468,14 +454,14 @@ export const HeaderMeshStatusWidget: React.FC<HeaderMeshStatusWidgetProps> = Rea
               </div>
 
               {/* Quick Sync Actions + Settings */}
-              <div className="p-3.5 border-t border-slate-200/80 dark:border-slate-800 space-y-3 text-xs">
+              <div className="p-3.5 border-t border-slate-200/80 dark:border-white/[0.08] space-y-3 text-xs">
                 {selectedPeerId ? (
                   <div className="flex items-center gap-1.5">
                     <button
                       type="button"
                       onClick={() => void localMesh.triggerP2PSyncNow()}
                       disabled={!isOnline || isP2PSyncing}
-                      className="flex-1 inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-lg bg-teal-700 hover:bg-teal-800 text-white text-[11.5px] font-semibold disabled:opacity-50 transition-colors cursor-pointer"
+                      className="flex-1 inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-lg apex-obsidian-cta text-[11.5px] font-semibold disabled:opacity-50 transition-colors cursor-pointer"
                     >
                       <RefreshCw className={`w-3.5 h-3.5 ${isP2PSyncing ? 'animate-spin' : ''}`} />
                       <span>{isP2PSyncing ? 'در حال تبادل...' : 'همگام‌سازی فوری P2P'}</span>
@@ -486,7 +472,7 @@ export const HeaderMeshStatusWidget: React.FC<HeaderMeshStatusWidgetProps> = Rea
                         onClose();
                         onOpenP2PSettings();
                       }}
-                      className="px-2.5 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-[11px] font-semibold text-slate-700 dark:text-slate-200 transition-colors cursor-pointer"
+                      className="px-2.5 py-2 rounded-lg border border-slate-200 dark:border-white/[0.11] bg-white dark:bg-white/[0.05] hover:bg-slate-100 dark:hover:bg-white/[0.09] text-[11px] font-semibold text-slate-700 dark:text-slate-200 transition-colors cursor-pointer"
                     >
                       تنظیمات P2P
                     </button>
@@ -502,7 +488,7 @@ export const HeaderMeshStatusWidget: React.FC<HeaderMeshStatusWidgetProps> = Rea
                         onClose();
                         localMesh.setNeedsInitialSetup(true);
                       }}
-                      className="w-full py-2 px-3 rounded-lg bg-teal-700 hover:bg-teal-800 text-white text-[11.5px] font-bold transition-colors cursor-pointer"
+                      className="w-full py-2 px-3 rounded-lg apex-obsidian-cta text-[11.5px] font-bold transition-colors cursor-pointer"
                     >
                       انتخاب دستگاه (مهران / احسان / لپ‌تاپ مغازه)
                     </button>
@@ -510,7 +496,7 @@ export const HeaderMeshStatusWidget: React.FC<HeaderMeshStatusWidgetProps> = Rea
                 )}
 
                 {/* Offline Queue & Conflict Policy */}
-                <div className="pt-2.5 border-t border-slate-200/70 dark:border-slate-800 space-y-2">
+                <div className="pt-2.5 border-t border-slate-200/70 dark:border-white/[0.08] space-y-2">
                   <div className="flex items-center justify-between gap-2">
                     <span className="inline-flex items-center gap-1.5 font-semibold text-slate-700 dark:text-slate-200">
                       <GitCompareArrows className="w-3.5 h-3.5 text-teal-600 dark:text-teal-400" />
@@ -545,7 +531,7 @@ export const HeaderMeshStatusWidget: React.FC<HeaderMeshStatusWidgetProps> = Rea
                       className={`px-2 py-1.5 rounded-md border text-[10.5px] font-semibold transition-colors text-center cursor-pointer ${
                         conflictDefaultMode === 'ask'
                           ? 'border-teal-600 bg-teal-50 dark:bg-teal-950/60 text-teal-900 dark:text-teal-200'
-                          : 'border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800/60'
+                          : 'border-slate-200 dark:border-white/[0.08] text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-white/[0.05]'
                       }`}
                     >
                       پرسش از من
@@ -556,7 +542,7 @@ export const HeaderMeshStatusWidget: React.FC<HeaderMeshStatusWidgetProps> = Rea
                       className={`px-2 py-1.5 rounded-md border text-[10.5px] font-semibold transition-colors text-center cursor-pointer ${
                         conflictDefaultMode === 'keep_local'
                           ? 'border-teal-600 bg-teal-50 dark:bg-teal-950/60 text-teal-900 dark:text-teal-200'
-                          : 'border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800/60'
+                          : 'border-slate-200 dark:border-white/[0.08] text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-white/[0.05]'
                       }`}
                     >
                       حفظ محلی
@@ -567,7 +553,7 @@ export const HeaderMeshStatusWidget: React.FC<HeaderMeshStatusWidgetProps> = Rea
                       className={`px-2 py-1.5 rounded-md border text-[10.5px] font-semibold transition-colors text-center cursor-pointer ${
                         conflictDefaultMode === 'restore_remote'
                           ? 'border-sky-600 bg-sky-50 dark:bg-sky-950/60 text-sky-900 dark:text-sky-200'
-                          : 'border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800/60'
+                          : 'border-slate-200 dark:border-white/[0.08] text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-white/[0.05]'
                       }`}
                     >
                       نسخه همتا (LWW)
@@ -576,7 +562,7 @@ export const HeaderMeshStatusWidget: React.FC<HeaderMeshStatusWidgetProps> = Rea
                 </div>
 
                 {/* Local Device Backup Strip */}
-                <div className="pt-2.5 border-t border-slate-200/70 dark:border-slate-800 space-y-2">
+                <div className="pt-2.5 border-t border-slate-200/70 dark:border-white/[0.08] space-y-2">
                   <div className="flex items-center justify-between gap-2 text-[11px]">
                     <span className="text-slate-500 dark:text-slate-400">آخرین پشتیبان دستگاه:</span>
                     <span className="font-code tabular-nums font-semibold text-slate-700 dark:text-slate-200">
@@ -600,7 +586,7 @@ export const HeaderMeshStatusWidget: React.FC<HeaderMeshStatusWidgetProps> = Rea
               </div>
 
               {/* Footer Links */}
-              <div className="px-4 py-2.5 bg-slate-50/90 dark:bg-slate-950/60 border-t border-slate-200/80 dark:border-slate-800 flex items-center justify-between gap-2 text-[11px]">
+              <div className="px-4 py-2.5 bg-slate-50/90 dark:bg-white/[0.03] border-t border-slate-200/80 dark:border-white/[0.08] flex items-center justify-between gap-2 text-[11px]">
                 <button
                   type="button"
                   onClick={() => {

@@ -96,7 +96,7 @@ export const ParetoQuickLaunchStrip: React.FC<ParetoQuickLaunchStripProps> = ({
               فرم ۱۵ ثانیه‌ای صندوق و بانک
             </div>
           </div>
-          <span className="w-10 h-10 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 inline-flex items-center justify-center shrink-0">
+          <span className="w-10 h-10 rounded-xl bg-slate-100 dark:bg-white/[0.06] text-slate-700 dark:text-slate-200 inline-flex items-center justify-center shrink-0">
             <Wallet className="w-5 h-5" />
           </span>
         </button>
@@ -116,7 +116,7 @@ export const ParetoQuickLaunchStrip: React.FC<ParetoQuickLaunchStripProps> = ({
                 : 'همه چک‌ها تسویه شده‌اند'}
             </div>
           </div>
-          <span className="w-10 h-10 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 inline-flex items-center justify-center shrink-0">
+          <span className="w-10 h-10 rounded-xl bg-slate-100 dark:bg-white/[0.06] text-slate-700 dark:text-slate-200 inline-flex items-center justify-center shrink-0">
             <Landmark className="w-5 h-5" />
           </span>
         </button>
@@ -134,7 +134,7 @@ export const ParetoQuickLaunchStrip: React.FC<ParetoQuickLaunchStripProps> = ({
               کنترل موجودی، انتقال و شمارش
             </div>
           </div>
-          <span className="w-10 h-10 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 inline-flex items-center justify-center shrink-0">
+          <span className="w-10 h-10 rounded-xl bg-slate-100 dark:bg-white/[0.06] text-slate-700 dark:text-slate-200 inline-flex items-center justify-center shrink-0">
             <Package className="w-5 h-5" />
           </span>
         </button>
@@ -194,7 +194,7 @@ export const DailyAccountingProgressCard: React.FC<DailyAccountingProgressCardPr
         </div>
 
         {/* Clean slim progress bar */}
-        <div className="h-1.5 w-full rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+        <div className="h-1.5 w-full rounded-full bg-slate-100 dark:bg-white/[0.06] overflow-hidden">
           <motion.div
             initial={{ width: 0 }}
             animate={{ width: `${progressPct}%` }}
@@ -203,13 +203,13 @@ export const DailyAccountingProgressCard: React.FC<DailyAccountingProgressCardPr
           />
         </div>
 
-        <ul className="divide-y divide-slate-100 dark:divide-slate-800/80">
+        <ul className="divide-y divide-slate-100 dark:divide-white/[0.06]">
           {items.map((item) => (
             <li key={item.id}>
               <button
                 type="button"
                 onClick={() => onNavigate(item.targetModule, item.intent)}
-                className="w-full min-h-[44px] py-2 px-1.5 rounded-lg flex items-center justify-between gap-3 text-right hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors cursor-pointer group"
+                className="w-full min-h-[44px] py-2 px-1.5 rounded-lg flex items-center justify-between gap-3 text-right hover:bg-slate-50 dark:hover:bg-white/[0.05] transition-colors cursor-pointer group"
               >
                 <span className="inline-flex items-center gap-2.5 min-w-0">
                   {item.completed ? (
@@ -267,7 +267,7 @@ export const DailyAccountingProgressCard: React.FC<DailyAccountingProgressCardPr
                     ? 'bg-[#2563EB] text-white shadow-xs'
                     : isNext
                       ? 'border-2 border-dashed border-[#2563EB] bg-blue-50/70 dark:bg-blue-950/40 text-[#2563EB] dark:text-blue-400'
-                      : 'border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/50 text-slate-300 dark:text-slate-600'
+                      : 'border border-slate-200 dark:border-white/[0.11] bg-slate-50 dark:bg-white/[0.05] text-slate-300 dark:text-slate-600'
                 }`}
                 aria-label={`مرحله ${toPersianDigits(idx + 1)}`}
               >
@@ -599,7 +599,7 @@ export const ConnectedStatusStepper: React.FC<{
                       ? 'bg-[#2563EB] text-white ring-4 ring-blue-500/20'
                       : step.state === 'danger'
                         ? 'bg-rose-600 text-white ring-4 ring-rose-500/20'
-                        : 'bg-slate-200 dark:bg-slate-700 text-slate-400'
+                        : 'bg-slate-200 dark:bg-white/[0.1] text-slate-400'
                 }`}
               >
                 {step.state === 'done' || step.state === 'active' ? (
@@ -626,7 +626,7 @@ export const ConnectedStatusStepper: React.FC<{
               <div
                 aria-hidden="true"
                 className={`flex-1 h-[2.5px] rounded-full -mt-4 transition-colors ${
-                  lineDone ? 'bg-[#2563EB]' : 'bg-slate-200 dark:bg-slate-700'
+                  lineDone ? 'bg-[#2563EB]' : 'bg-slate-200 dark:bg-white/[0.1]'
                 }`}
               />
             )}
@@ -693,7 +693,7 @@ export const TeslerAutoDefaultsStrip: React.FC<{
   items: Array<{ label: string; value: string }>;
 }> = ({ items }) => {
   return (
-    <div className="rounded-xl border border-slate-200/85 dark:border-slate-800 bg-slate-50/75 dark:bg-slate-900/60 p-3 space-y-2">
+    <div className="rounded-xl border border-slate-200/85 dark:border-white/[0.08] bg-slate-50/75 dark:bg-white/[0.04] p-3 space-y-2">
       <div className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">
         تنظیم خودکار توسط سامانه (بدون نیاز به انتخاب دستی)
       </div>
@@ -701,7 +701,7 @@ export const TeslerAutoDefaultsStrip: React.FC<{
         {items.map((item, idx) => (
           <div
             key={idx}
-            className="rounded-lg bg-white dark:bg-slate-950/70 border border-slate-200/80 dark:border-slate-800 px-2.5 py-2 flex items-center justify-between gap-2"
+            className="rounded-lg bg-white dark:bg-white/[0.03] border border-slate-200/80 dark:border-white/[0.08] px-2.5 py-2 flex items-center justify-between gap-2"
           >
             <div className="min-w-0">
               <div className="text-[10px] text-slate-400">{item.label}</div>
@@ -817,7 +817,7 @@ export const PeakEndCompletionCard: React.FC<{
           <button
             type="button"
             onClick={onCreateAnother}
-            className="flex-1 min-h-[44px] rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 text-xs font-bold transition-colors cursor-pointer inline-flex items-center justify-center gap-1"
+            className="flex-1 min-h-[44px] rounded-xl border border-slate-200 dark:border-white/[0.11] bg-white dark:bg-white/[0.05] text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-white/[0.09] text-xs font-bold transition-colors cursor-pointer inline-flex items-center justify-center gap-1"
           >
             <Sparkles className="w-3.5 h-3.5" />
             <span>ثبت مورد بعدی</span>

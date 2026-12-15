@@ -9,7 +9,7 @@ function readProjectFile(relPath: string): string {
 const primitivesSrc = readProjectFile('src/components/ui/DesignLawsPrimitives.tsx');
 const cssSrc = readProjectFile('src/index.css');
 const searchSrc = readProjectFile('src/components/SmartGlobalSearch.tsx');
-const appSrc = readProjectFile('src/App.tsx');
+const appSrc = `${readProjectFile('src/App.tsx')}\n${readProjectFile('src/components/layout/SpatialShell.tsx')}`;
 const dashboardSrc = readProjectFile('src/components/DashboardView.tsx');
 const quickEntrySrc = readProjectFile('src/components/MobileQuickEntrySheet.tsx');
 const invoicesSrc = readProjectFile('src/components/InvoicesView.tsx');

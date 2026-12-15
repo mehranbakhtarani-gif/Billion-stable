@@ -454,7 +454,7 @@ export const OfflineSyncHealthDashboard: React.FC<OfflineSyncHealthDashboardProp
       className="space-y-4"
     >
       {/* Top Header Strip */}
-      <div className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4 shadow-[0_2px_10px_-4px_rgba(15,23,42,0.04)]">
+      <div className="apex-bento-glass rounded-2xl p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4 shadow-[0_2px_10px_-4px_rgba(15,23,42,0.04)]">
         <div className="flex items-start gap-3.5 min-w-0">
           <div
             className={`w-11 h-11 rounded-xl flex items-center justify-center shrink-0 ${
@@ -523,7 +523,7 @@ export const OfflineSyncHealthDashboard: React.FC<OfflineSyncHealthDashboardProp
             transition={snappySpring}
             onClick={() => void probeIndexedDb()}
             disabled={probingIdb}
-            className="h-11 sm:h-10 px-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 disabled:opacity-60 text-white text-xs font-semibold inline-flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer"
+            className="spatial-cta-gradient h-11 sm:h-10 px-3.5 rounded-xl disabled:opacity-60 text-xs font-semibold inline-flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer"
           >
             <RefreshCw className={`w-3.5 h-3.5 ${probingIdb ? 'animate-spin' : ''}`} />
             <span>{probingIdb ? 'در حال پایش...' : 'بروزرسانی زنده'}</span>
@@ -535,7 +535,7 @@ export const OfflineSyncHealthDashboard: React.FC<OfflineSyncHealthDashboardProp
               whileTap={{ scale: 0.96 }}
               transition={snappySpring}
               onClick={onOpenQueueMonitor}
-              className="h-11 sm:h-10 px-3.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-medium inline-flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer"
+              className="h-11 sm:h-10 px-3.5 rounded-xl bg-white dark:bg-white/[0.05] border border-slate-200 dark:border-white/[0.11] hover:bg-slate-50 dark:hover:bg-white/[0.09] text-slate-700 dark:text-slate-200 text-xs font-medium inline-flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer"
             >
               <Activity className="w-3.5 h-3.5" />
               <span>
@@ -550,7 +550,7 @@ export const OfflineSyncHealthDashboard: React.FC<OfflineSyncHealthDashboardProp
               whileTap={{ scale: 0.96 }}
               transition={snappySpring}
               onClick={onOpenAuditSyncTab}
-              className="h-11 sm:h-10 px-3.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-medium inline-flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer"
+              className="h-11 sm:h-10 px-3.5 rounded-xl bg-slate-100 dark:bg-white/[0.06] hover:bg-slate-200 dark:hover:bg-white/[0.1] text-slate-700 dark:text-slate-200 text-xs font-medium inline-flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer"
             >
               <GitCompareArrows className="w-3.5 h-3.5" />
               <span>نمای کامل</span>
@@ -563,7 +563,7 @@ export const OfflineSyncHealthDashboard: React.FC<OfflineSyncHealthDashboardProp
               whileTap={{ scale: 0.96 }}
               transition={snappySpring}
               onClick={onOpenSystemHealth}
-              className="h-11 sm:h-10 px-3.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-medium inline-flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer"
+              className="h-11 sm:h-10 px-3.5 rounded-xl bg-white dark:bg-white/[0.05] border border-slate-200 dark:border-white/[0.11] hover:bg-slate-50 dark:hover:bg-white/[0.09] text-slate-700 dark:text-slate-200 text-xs font-medium inline-flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer"
             >
               <ShieldCheck className="w-3.5 h-3.5" />
               <span>اسکن کل سیستم</span>
@@ -618,7 +618,7 @@ export const OfflineSyncHealthDashboard: React.FC<OfflineSyncHealthDashboardProp
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ ...snappySpring, delay: 0.06 }}
-          className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 flex flex-col justify-between"
+          className="p-5 rounded-2xl apex-bento-glass flex flex-col justify-between"
         >
           <div className="flex items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
             <span className="font-medium">وضعیت پایگاه داده IndexedDB</span>
@@ -657,7 +657,7 @@ export const OfflineSyncHealthDashboard: React.FC<OfflineSyncHealthDashboardProp
                     : 'سقف نامشخص'}
                 </span>
               </div>
-              <div className="h-1.5 w-full rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+              <div className="h-1.5 w-full rounded-full bg-slate-100 dark:bg-white/[0.06] overflow-hidden">
                 <div
                   className="h-full rounded-full bg-indigo-600 dark:bg-indigo-400 transition-transform"
                   style={{ width: `${Math.max(2, Math.min(100, quotaPct))}%` }}
@@ -666,7 +666,7 @@ export const OfflineSyncHealthDashboard: React.FC<OfflineSyncHealthDashboardProp
             </div>
           </div>
 
-          <div className="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2 text-xs">
+          <div className="pt-3 border-t border-slate-100 dark:border-white/[0.08] flex items-center justify-between gap-2 text-xs">
             <span className="inline-flex items-center gap-1.5 text-slate-600 dark:text-slate-300">
               <Lock className="w-3.5 h-3.5 shrink-0 text-indigo-600 dark:text-indigo-400" />
               <span>
@@ -700,7 +700,7 @@ export const OfflineSyncHealthDashboard: React.FC<OfflineSyncHealthDashboardProp
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ ...snappySpring, delay: 0.1 }}
-          className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 flex flex-col justify-between"
+          className="p-5 rounded-2xl apex-bento-glass flex flex-col justify-between"
         >
           <div className="flex items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
             <span className="font-medium">وضعیت پرچم‌های ConflictResolution</span>
@@ -724,7 +724,7 @@ export const OfflineSyncHealthDashboard: React.FC<OfflineSyncHealthDashboardProp
             </div>
           </div>
 
-          <div className="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2 text-xs">
+          <div className="pt-3 border-t border-slate-100 dark:border-white/[0.08] flex items-center justify-between gap-2 text-xs">
             <span
               className={`font-semibold ${
                 hasPendingMeshConflict || totalOutboxConflicts > 0
@@ -750,8 +750,8 @@ export const OfflineSyncHealthDashboard: React.FC<OfflineSyncHealthDashboardProp
         {/* 7-Col: Last Sync Matrix + IndexedDB Object Stores Inspector */}
         <div className="xl:col-span-7 space-y-4 flex flex-col">
           {/* Sync Timestamps Matrix */}
-          <div className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl overflow-hidden">
-            <div className="px-5 py-4 border-b border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
+          <div className="apex-bento-glass rounded-2xl overflow-hidden">
+            <div className="px-5 py-4 border-b border-slate-100 dark:border-white/[0.08] flex flex-wrap items-center justify-between gap-2">
               <div>
                 <h3 className="text-sm font-bold text-slate-900 dark:text-white">
                   جدول زمانی آخرین همگام‌سازی لایه‌ها
@@ -768,7 +768,7 @@ export const OfflineSyncHealthDashboard: React.FC<OfflineSyncHealthDashboardProp
                     transition={snappySpring}
                     onClick={() => void localMesh.triggerP2PSyncNow()}
                     disabled={localMesh.isP2PSyncing}
-                    className="h-9 px-3 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-medium whitespace-nowrap cursor-pointer disabled:opacity-50"
+                    className="h-9 px-3 rounded-lg bg-slate-100 dark:bg-white/[0.06] hover:bg-slate-200 dark:hover:bg-white/[0.1] text-slate-700 dark:text-slate-200 text-xs font-medium whitespace-nowrap cursor-pointer disabled:opacity-50"
                   >
                     {localMesh.isP2PSyncing ? 'در حال سینک P2P...' : 'سینک P2P'}
                   </motion.button>
@@ -780,20 +780,20 @@ export const OfflineSyncHealthDashboard: React.FC<OfflineSyncHealthDashboardProp
             <div className="hidden sm:block overflow-x-auto">
               <table className="w-full text-right border-collapse">
                 <thead>
-                  <tr className="bg-slate-50/70 dark:bg-slate-950/40 text-xs text-slate-500 dark:text-slate-400 border-b border-slate-100 dark:border-slate-800">
+                  <tr className="bg-slate-50/70 dark:bg-white/[0.04] text-xs text-slate-500 dark:text-slate-400 border-b border-slate-100 dark:border-white/[0.08]">
                     <th className="py-3 px-4 font-medium">لایه همگام‌سازی</th>
                     <th className="py-3 px-4 font-medium whitespace-nowrap">آخرین زمان سینک</th>
                     <th className="py-3 px-4 font-medium whitespace-nowrap">نسخه / جزئیات</th>
                     <th className="py-3 px-4 font-medium whitespace-nowrap">وضعیت</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100 dark:divide-slate-800 text-xs">
+                <tbody className="divide-y divide-slate-100 dark:divide-white/[0.06] text-xs">
                   {syncChannels.map((ch) => {
                     const Icon = ch.icon;
                     return (
                       <tr
                         key={ch.id}
-                        className="hover:bg-slate-50/70 dark:hover:bg-slate-800/30 transition-colors"
+                        className="hover:bg-slate-50/70 dark:hover:bg-white/[0.05] transition-colors"
                       >
                         <td className="py-3 px-4">
                           <div className="flex items-center gap-2.5 min-w-0">
@@ -838,7 +838,7 @@ export const OfflineSyncHealthDashboard: React.FC<OfflineSyncHealthDashboardProp
             </div>
 
             {/* Mobile Cards */}
-            <div className="sm:hidden divide-y divide-slate-100 dark:divide-slate-800">
+            <div className="sm:hidden divide-y divide-slate-100 dark:divide-white/[0.06]">
               {syncChannels.map((ch) => {
                 const Icon = ch.icon;
                 return (
@@ -871,7 +871,7 @@ export const OfflineSyncHealthDashboard: React.FC<OfflineSyncHealthDashboardProp
           </div>
 
           {/* IndexedDB Per-Store Live Telemetry */}
-          <div className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-5 flex-1">
+          <div className="apex-bento-glass rounded-2xl p-5 flex-1">
             <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
               <div>
                 <h3 className="text-sm font-bold text-slate-900 dark:text-white">
@@ -906,7 +906,7 @@ export const OfflineSyncHealthDashboard: React.FC<OfflineSyncHealthDashboardProp
                 {[1, 2, 3, 4, 5, 6].map((n) => (
                   <div
                     key={n}
-                    className="h-12 rounded-xl bg-slate-100 dark:bg-slate-800/70"
+                    className="h-12 rounded-xl bg-slate-100 dark:bg-white/[0.05]"
                   />
                 ))}
               </div>
@@ -916,7 +916,7 @@ export const OfflineSyncHealthDashboard: React.FC<OfflineSyncHealthDashboardProp
                   {visibleStores.map((st) => (
                     <div
                       key={st.store}
-                      className="px-3 py-2.5 rounded-xl bg-slate-50/80 dark:bg-slate-950/50 border border-slate-200/70 dark:border-slate-800 flex items-center justify-between gap-2 text-xs"
+                      className="px-3 py-2.5 rounded-xl bg-slate-50/80 dark:bg-white/[0.03] border border-slate-200/70 dark:border-white/[0.08] flex items-center justify-between gap-2 text-xs"
                     >
                       <span
                         className="text-slate-700 dark:text-slate-300 truncate"
@@ -932,7 +932,7 @@ export const OfflineSyncHealthDashboard: React.FC<OfflineSyncHealthDashboardProp
                 </div>
 
                 {/* Outbox Health Footer */}
-                <div className="mt-4 pt-3.5 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600 dark:text-slate-300">
+                <div className="mt-4 pt-3.5 border-t border-slate-100 dark:border-white/[0.08] flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600 dark:text-slate-300">
                   <div className="flex flex-wrap items-center gap-3 font-code tabular-nums">
                     <span>
                       در انتظار:{' '}
@@ -981,7 +981,7 @@ export const OfflineSyncHealthDashboard: React.FC<OfflineSyncHealthDashboardProp
         </div>
 
         {/* 5-Col: ConflictResolution Flags Inspector & Policy Switcher */}
-        <div className="xl:col-span-5 bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-5 flex flex-col justify-between gap-4">
+        <div className="xl:col-span-5 apex-bento-glass rounded-2xl p-5 flex flex-col justify-between gap-4">
           <div className="space-y-4">
             <div>
               <h3 className="text-sm font-bold text-slate-900 dark:text-white">
@@ -995,7 +995,7 @@ export const OfflineSyncHealthDashboard: React.FC<OfflineSyncHealthDashboardProp
 
             {/* Interactive Segmented Control with Framer Motion layoutId */}
             <div
-              className="p-1.5 rounded-xl bg-slate-100/90 dark:bg-slate-950/70 border border-slate-200/70 dark:border-slate-800 grid grid-cols-1 sm:grid-cols-3 gap-1"
+              className="p-1.5 rounded-xl bg-slate-100/90 dark:bg-white/[0.03] border border-slate-200/70 dark:border-white/[0.08] grid grid-cols-1 sm:grid-cols-3 gap-1"
               role="radiogroup"
               aria-label="انتخاب سیاست پیش‌فرض حل تداخل"
             >
@@ -1018,7 +1018,7 @@ export const OfflineSyncHealthDashboard: React.FC<OfflineSyncHealthDashboardProp
                       <motion.div
                         layoutId={`conflictModeIndicator_${instanceId}`}
                         transition={snappySpring}
-                        className="absolute inset-0 rounded-lg bg-white dark:bg-slate-800 shadow-xs border border-indigo-200/80 dark:border-indigo-700/70"
+                        className="absolute inset-0 rounded-lg bg-white dark:bg-white/[0.06] shadow-xs border border-indigo-200/80 dark:border-indigo-700/70"
                       />
                     )}
                     <span className="relative z-10 block text-[11px] leading-tight">
@@ -1030,7 +1030,7 @@ export const OfflineSyncHealthDashboard: React.FC<OfflineSyncHealthDashboardProp
             </div>
 
             {/* Detailed Flags List */}
-            <div className="divide-y divide-slate-100 dark:divide-slate-800 border-t border-b border-slate-100 dark:border-slate-800">
+            <div className="divide-y divide-slate-100 dark:divide-white/[0.06] border-t border-b border-slate-100 dark:border-white/[0.08]">
               {conflictFlags.map((flag) => (
                 <div key={flag.flagKey} className="py-2.5 flex items-start justify-between gap-3">
                   <div className="min-w-0">
@@ -1070,7 +1070,7 @@ export const OfflineSyncHealthDashboard: React.FC<OfflineSyncHealthDashboardProp
           </div>
 
           {/* Safe Footer */}
-          <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-950/50 border border-slate-200/70 dark:border-slate-800 text-xs text-slate-600 dark:text-slate-300 flex items-center justify-between gap-2">
+          <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-white/[0.03] border border-slate-200/70 dark:border-white/[0.08] text-xs text-slate-600 dark:text-slate-300 flex items-center justify-between gap-2">
             <span className="inline-flex items-center gap-1.5">
               <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
               <span>ادغام قطعی LWW و محافظت Revision فعال است.</span>

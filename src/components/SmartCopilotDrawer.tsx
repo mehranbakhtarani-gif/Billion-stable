@@ -788,7 +788,7 @@ export const SmartCopilotDrawer: React.FC<{
           className="fixed inset-0 z-[80] flex justify-end overflow-hidden no-print"
         >
           <div
-            className="flex-1 bg-slate-950/40 backdrop-blur-[1px]"
+            className="flex-1 bg-[#060911]/65 backdrop-blur-sm"
             onClick={onClose}
             aria-hidden="true"
           />
@@ -809,13 +809,13 @@ export const SmartCopilotDrawer: React.FC<{
             role="dialog"
             aria-modal="true"
             aria-label="دستیار هوشمند"
-            className="relative z-10 w-full max-w-lg min-w-0 max-h-[100dvh] h-[100dvh] overflow-hidden bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 flex flex-col shadow-2xl"
+            className="apex-glass-popover relative z-10 w-full max-w-lg min-w-0 max-h-[100dvh] h-[100dvh] overflow-hidden border-r border-slate-200/80 dark:border-white/[0.1] flex flex-col shadow-2xl"
           >
         {/* Header + Hybrid Mode Switcher */}
-        <div className="px-5 py-3.5 border-b border-slate-200 dark:border-slate-800 space-y-3">
+        <div className="px-5 py-3.5 border-b border-slate-200/80 dark:border-white/[0.08] space-y-3">
           <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-2.5 min-w-0">
-              <div className="w-9 h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center shrink-0">
+              <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-cyan-500 to-violet-600 text-white flex items-center justify-center shrink-0 shadow-[0_0_16px_rgba(34,211,238,0.28)]">
                 <Sparkles className="w-4 h-4" />
               </div>
               <div className="min-w-0">
@@ -824,7 +824,7 @@ export const SmartCopilotDrawer: React.FC<{
                     دستیار هوشمند محلی Billion.co
                   </h2>
                   {activeModuleLabel && (
-                    <span className="hidden sm:inline-flex items-center px-1.5 py-0.5 rounded-md bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 text-[10px] font-semibold shrink-0">
+                    <span className="apex-obsidian-badge-cyan hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold shrink-0">
                       {activeModuleLabel}
                     </span>
                   )}
@@ -841,7 +841,7 @@ export const SmartCopilotDrawer: React.FC<{
                   onClick={() => setMessages([])}
                   title="پاک کردن گفتگو و نمایش دستورات سریع"
                   aria-label="پاک کردن گفتگو"
-                  className="p-1.5 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
+                  className="p-1.5 rounded-xl text-slate-500 hover:bg-slate-100 dark:hover:bg-white/[0.06] cursor-pointer transition-colors"
                 >
                   <Trash2 className="w-4 h-4" />
                 </button>
@@ -849,7 +849,7 @@ export const SmartCopilotDrawer: React.FC<{
               <button
                 type="button"
                 onClick={onClose}
-                className="p-2 min-w-[36px] min-h-[36px] inline-flex items-center justify-center rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
+                className="p-2 min-w-[36px] min-h-[36px] inline-flex items-center justify-center rounded-xl text-slate-500 hover:bg-slate-100 dark:hover:bg-white/[0.06] cursor-pointer transition-colors"
                 aria-label="بستن دستیار هوشمند"
               >
                 <X className="w-4 h-4" />
@@ -887,7 +887,7 @@ export const SmartCopilotDrawer: React.FC<{
         </div>
 
         {/* Live Deterministic Executive Radar Strip */}
-        <div className="px-4 py-3 bg-slate-50 dark:bg-slate-950/70 border-b border-slate-200 dark:border-slate-800 space-y-2 text-xs">
+        <div className="px-4 py-3 bg-slate-50 dark:bg-white/[0.03] border-b border-slate-200 dark:border-white/[0.08] space-y-2 text-xs">
           <div className="flex items-center justify-between text-[11px] font-semibold text-slate-600 dark:text-slate-400">
             <span>پایش لحظه‌ای ۱۶ بخش مالی و کارتابل</span>
             <span className="font-code text-teal-700 dark:text-teal-400">
@@ -904,7 +904,7 @@ export const SmartCopilotDrawer: React.FC<{
               className={`p-2 rounded-lg border text-right transition-colors cursor-pointer ${
                 radar.earliestDeficitDate
                   ? 'border-rose-300 dark:border-rose-800 bg-rose-50/70 dark:bg-rose-950/40'
-                  : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900'
+                  : 'border-slate-200 dark:border-white/[0.08] bg-white dark:bg-white/[0.04]'
               }`}
             >
               <div className="text-[10.5px] text-slate-500">نقدینگی ۳۰ روزه</div>
@@ -924,7 +924,7 @@ export const SmartCopilotDrawer: React.FC<{
                 onClose();
                 onNavigate('inventory', 'kardex', 'inv-kardex');
               }}
-              className="p-2 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-right hover:border-teal-400 transition-colors cursor-pointer"
+              className="p-2 rounded-lg border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-white/[0.04] text-right hover:border-teal-400 transition-colors cursor-pointer"
             >
               <div className="text-[10.5px] text-slate-500">کالای زیر نقطه سفارش</div>
               <div className="font-code tabular-nums font-bold mt-0.5 text-amber-700 dark:text-amber-400">
@@ -937,7 +937,7 @@ export const SmartCopilotDrawer: React.FC<{
                 onClose();
                 onNavigate('vouchers', 'cartable', 'voucher-cartable');
               }}
-              className="p-2 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-right hover:border-teal-400 transition-colors cursor-pointer"
+              className="p-2 rounded-lg border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-white/[0.04] text-right hover:border-teal-400 transition-colors cursor-pointer"
             >
               <div className="text-[10.5px] text-slate-500">سند موقت سالم</div>
               <div className="font-code tabular-nums font-bold mt-0.5 text-indigo-700 dark:text-indigo-400">
@@ -958,7 +958,7 @@ export const SmartCopilotDrawer: React.FC<{
 
           {/* Autonomous Offline AI Self-Evaluation Card */}
           {engineMode === 'offline_local' && aiOptResult && (
-            <div className="mt-1.5 rounded-lg border border-indigo-200/80 dark:border-indigo-900/70 bg-white dark:bg-slate-900 overflow-hidden">
+            <div className="mt-1.5 rounded-lg border border-indigo-200/80 dark:border-indigo-900/70 bg-white dark:bg-white/[0.04] overflow-hidden">
               <button
                 type="button"
                 onClick={() => setShowAiOptPanel((p) => !p)}
@@ -984,27 +984,27 @@ export const SmartCopilotDrawer: React.FC<{
               </button>
 
               {showAiOptPanel && (
-                <div className="px-3 pb-3 pt-2 border-t border-slate-100 dark:border-slate-800 space-y-2 text-[11px]">
+                <div className="px-3 pb-3 pt-2 border-t border-slate-100 dark:border-white/[0.08] space-y-2 text-[11px]">
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5 text-[10px]">
-                    <div className="p-1.5 rounded bg-slate-50 dark:bg-slate-800/70">
+                    <div className="p-1.5 rounded bg-slate-50 dark:bg-white/[0.05]">
                       <div className="text-slate-500">صدور سند</div>
                       <div className="font-code font-bold text-slate-900 dark:text-white">
                         {toPersianDigits(aiOptResult.after.voucherIntentAccuracyPct)}٪
                       </div>
                     </div>
-                    <div className="p-1.5 rounded bg-slate-50 dark:bg-slate-800/70">
+                    <div className="p-1.5 rounded bg-slate-50 dark:bg-white/[0.05]">
                       <div className="text-slate-500">توازن دوبل</div>
                       <div className="font-code font-bold text-emerald-700 dark:text-emerald-400">
                         {toPersianDigits(aiOptResult.after.doubleEntryBalanceRatePct)}٪
                       </div>
                     </div>
-                    <div className="p-1.5 rounded bg-slate-50 dark:bg-slate-800/70">
+                    <div className="p-1.5 rounded bg-slate-50 dark:bg-white/[0.05]">
                       <div className="text-slate-500">استخراج مبلغ</div>
                       <div className="font-code font-bold text-slate-900 dark:text-white">
                         {toPersianDigits(aiOptResult.after.amountExtractionAccuracyPct)}٪
                       </div>
                     </div>
-                    <div className="p-1.5 rounded bg-slate-50 dark:bg-slate-800/70">
+                    <div className="p-1.5 rounded bg-slate-50 dark:bg-white/[0.05]">
                       <div className="text-slate-500">پوشش ۱۶ بخش</div>
                       <div className="font-code font-bold text-indigo-700 dark:text-indigo-400">
                         {toPersianDigits(aiOptResult.after.copilotIntentF1Pct)}٪
@@ -1063,7 +1063,7 @@ export const SmartCopilotDrawer: React.FC<{
                 <button
                   type="button"
                   onClick={() => void sendQuestion(FULL_SYSTEM_CHECKUP_PROMPT)}
-                  className={`p-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-right text-xs font-bold flex items-center justify-between gap-2 transition-colors cursor-pointer ${
+                  className={`spatial-cta-gradient p-2.5 rounded-xl text-right text-xs font-bold flex items-center justify-between gap-2 transition-all cursor-pointer ${
                     !currentSectionPrompt ? 'sm:col-span-2' : ''
                   }`}
                 >
@@ -1081,7 +1081,7 @@ export const SmartCopilotDrawer: React.FC<{
                     key={q}
                     type="button"
                     onClick={() => void sendQuestion(q)}
-                    className="w-full text-right p-2.5 rounded-lg border border-slate-200 dark:border-slate-800 hover:border-indigo-400 dark:hover:border-indigo-700 hover:bg-slate-50 dark:hover:bg-slate-800/60 text-xs text-slate-700 dark:text-slate-200 flex items-center justify-between gap-2 transition-colors cursor-pointer"
+                    className="w-full text-right p-2.5 rounded-lg border border-slate-200 dark:border-white/[0.08] hover:border-indigo-400 dark:hover:border-indigo-700 hover:bg-slate-50 dark:hover:bg-white/[0.05] text-xs text-slate-700 dark:text-slate-200 flex items-center justify-between gap-2 transition-colors cursor-pointer"
                   >
                     <span>{q}</span>
                     <ArrowUpLeft className="w-3.5 h-3.5 text-indigo-600 shrink-0" />
@@ -1098,10 +1098,10 @@ export const SmartCopilotDrawer: React.FC<{
                 <div
                   className={`max-w-[94%] rounded-xl px-3.5 py-2.5 text-xs leading-6 whitespace-pre-wrap ${
                     msg.role === 'user'
-                      ? 'bg-indigo-600 text-white'
+                      ? 'spatial-cta-gradient font-medium'
                       : msg.isError
                         ? 'bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800 text-rose-800 dark:text-rose-200'
-                        : 'bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-100 border border-slate-200/80 dark:border-slate-700'
+                        : 'bg-slate-100/90 dark:bg-white/[0.05] text-slate-800 dark:text-slate-100 border border-slate-200/80 dark:border-white/[0.1]'
                   }`}
                 >
                   {msg.engineLabel && (
@@ -1182,7 +1182,7 @@ export const SmartCopilotDrawer: React.FC<{
                     {msg.debtorReminders.map((rem) => (
                       <div
                         key={rem.partyId}
-                        className="rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-3 space-y-2 text-xs"
+                        className="rounded-xl border border-slate-200 dark:border-white/[0.11] bg-white dark:bg-white/[0.04] p-3 space-y-2 text-xs"
                       >
                         <div className="flex items-center justify-between gap-2">
                           <span className="font-bold text-slate-900 dark:text-white truncate">
@@ -1257,13 +1257,13 @@ export const SmartCopilotDrawer: React.FC<{
             e.preventDefault();
             void sendQuestion(input);
           }}
-          className="p-3.5 border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 flex items-center gap-2"
+          className="p-3.5 border-t border-slate-200 dark:border-white/[0.08] bg-white dark:bg-white/[0.03] flex items-center gap-2"
         >
           <input
             value={input}
             onChange={(e) => setInput(e.target.value)}
             placeholder="سؤال درباره هر بخش، نام مشتری/کالا یا دستور اجرایی..."
-            className="flex-1 px-3 py-2 text-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 focus:outline-none focus:border-indigo-600"
+            className="flex-1 px-3 py-2 text-xs rounded-lg border border-slate-200 dark:border-white/[0.11] bg-slate-50 dark:bg-white/[0.035] focus:outline-none focus:border-indigo-600"
           />
           <GlisseButton
             type="submit"

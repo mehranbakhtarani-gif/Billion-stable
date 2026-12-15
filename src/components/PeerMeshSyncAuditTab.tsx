@@ -111,7 +111,7 @@ export const PeerMeshSyncAuditTab: React.FC<{
     <div className="space-y-5">
       {/* KPI Strip */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4">
+        <div className="apex-bento-glass rounded-xl p-4">
           <div className="flex items-center justify-between text-xs text-slate-500">
             <span>کل رویدادهای PeerJS Mesh</span>
             <Network className="w-4 h-4 text-teal-600" />
@@ -124,7 +124,7 @@ export const PeerMeshSyncAuditTab: React.FC<{
           </div>
         </div>
 
-        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4">
+        <div className="apex-bento-glass rounded-xl p-4">
           <div className="flex items-center justify-between text-xs text-slate-500">
             <span>همگام‌سازی‌های موفق</span>
             <CheckCircle2 className="w-4 h-4 text-emerald-600" />
@@ -135,7 +135,7 @@ export const PeerMeshSyncAuditTab: React.FC<{
           <div className="mt-1 text-[11px] text-slate-500">تاییدشده با بردار نسخه و ACK</div>
         </div>
 
-        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4">
+        <div className="apex-bento-glass rounded-xl p-4">
           <div className="flex items-center justify-between text-xs text-slate-500">
             <span>رویدادهای ناموفق / خطا</span>
             <XCircle className="w-4 h-4 text-rose-600" />
@@ -146,7 +146,7 @@ export const PeerMeshSyncAuditTab: React.FC<{
           <div className="mt-1 text-[11px] text-slate-500">آفلاین بودن همتا یا خطای کلید</div>
         </div>
 
-        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4">
+        <div className="apex-bento-glass rounded-xl p-4">
           <div className="flex items-center justify-between text-xs text-slate-500">
             <span>همتاهای متصل اکنون</span>
             <ShieldAlert className="w-4 h-4 text-indigo-600" />
@@ -163,7 +163,7 @@ export const PeerMeshSyncAuditTab: React.FC<{
       </div>
 
       {/* Controls & Filters */}
-      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 flex flex-col md:flex-row md:items-center justify-between gap-3">
+      <div className="apex-bento-glass rounded-xl p-4 flex flex-col md:flex-row md:items-center justify-between gap-3">
         <div className="flex flex-wrap items-center gap-2">
           <div className="flex items-center gap-1">
             {(
@@ -181,7 +181,7 @@ export const PeerMeshSyncAuditTab: React.FC<{
                 className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ${
                   statusFilter === f.id
                     ? 'bg-teal-700 text-white'
-                    : 'bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:bg-slate-100'
+                    : 'bg-slate-50 dark:bg-white/[0.06] text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-white/[0.11] hover:bg-slate-100'
                 }`}
               >
                 {f.label}
@@ -193,7 +193,7 @@ export const PeerMeshSyncAuditTab: React.FC<{
             value={peerFilter}
             onChange={(e) => setPeerFilter(e.target.value)}
             aria-label="فیلتر بر اساس دستگاه"
-            className="px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 text-xs text-slate-700 dark:text-slate-200"
+            className="px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-white/[0.11] bg-white dark:bg-[#0D1526] text-xs text-slate-700 dark:text-slate-200"
           >
             <option value="all">همه دستگاه‌ها</option>
             {MESH_DEVICES.map((d) => (
@@ -227,7 +227,7 @@ export const PeerMeshSyncAuditTab: React.FC<{
             type="button"
             onClick={() => void handleRefresh()}
             disabled={isRefreshing}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:bg-slate-50 text-xs font-medium"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-white/[0.11] bg-white dark:bg-[#0F1626]/80 text-slate-700 dark:text-slate-200 hover:bg-slate-50 text-xs font-medium"
           >
             <RefreshCw className={`w-3.5 h-3.5 ${isRefreshing ? 'animate-spin' : ''}`} />
             <span>بروزرسانی</span>
@@ -246,8 +246,8 @@ export const PeerMeshSyncAuditTab: React.FC<{
       </div>
 
       {/* Readable Event Log Feed */}
-      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden">
-        <div className="px-5 py-3.5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+      <div className="apex-bento-glass rounded-xl overflow-hidden">
+        <div className="px-5 py-3.5 border-b border-slate-200 dark:border-white/[0.08] flex items-center justify-between">
           <h3 className="text-sm font-bold text-slate-900 dark:text-white">
             گزارش خوانای رویدادهای تبادل بردار نسخه و همگام‌سازی PeerJS Mesh
           </h3>
@@ -267,14 +267,14 @@ export const PeerMeshSyncAuditTab: React.FC<{
             </p>
           </div>
         ) : (
-          <div className="divide-y divide-slate-100 dark:divide-slate-800">
+          <div className="divide-y divide-slate-100 dark:divide-white/[0.06]">
             {filteredLogs.map((evt) => {
               const isSuccess = evt.status === 'success';
               const isFailed = evt.status === 'failed';
               return (
                 <div
                   key={evt.eventId}
-                  className="p-4 hover:bg-slate-50/70 dark:hover:bg-slate-800/30 transition-colors space-y-2"
+                  className="p-4 hover:bg-slate-50/70 dark:hover:bg-white/[0.05] transition-colors space-y-2"
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div className="flex flex-wrap items-center gap-2">
@@ -289,7 +289,7 @@ export const PeerMeshSyncAuditTab: React.FC<{
                           ناموفق
                         </span>
                       ) : (
-                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700">
+                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-bold bg-slate-100 dark:bg-white/[0.06] text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-white/[0.11]">
                           <Info className="w-3 h-3" />
                           اطلاعات
                         </span>

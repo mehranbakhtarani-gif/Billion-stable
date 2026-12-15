@@ -84,7 +84,7 @@ export const UndoHistoryToast: React.FC<{ onAfterUndo?: (msg: string) => void }>
                 <X className="w-3.5 h-3.5" />
               </button>
             </div>
-            <div className="max-h-60 overflow-y-auto overscroll-y-contain divide-y divide-slate-200/70 dark:divide-slate-800/80">
+            <div className="max-h-60 overflow-y-auto overscroll-y-contain divide-y divide-slate-200/70 dark:divide-white/[0.06]">
               {entries.map((entry) => (
                 <div
                   key={entry.id}

@@ -257,7 +257,7 @@ export const SystemHealthDrawer: React.FC<SystemHealthDrawerProps> = ({
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={MODAL_BACKDROP_TRANSITION}
-          className="fixed inset-0 z-[80] flex justify-start overflow-hidden bg-slate-950/60 dark:backdrop-blur-xs no-print"
+          className="fixed inset-0 z-[80] flex justify-start overflow-hidden bg-[#060911]/75 dark:backdrop-blur-xs no-print"
           role="dialog"
           aria-modal="true"
           aria-label="مرکز هوشمند پایش سلامت سیستم"
@@ -280,10 +280,10 @@ export const SystemHealthDrawer: React.FC<SystemHealthDrawerProps> = ({
                 onClose();
               }
             }}
-            className="w-full max-w-[min(48rem,100vw)] min-w-0 h-[100dvh] max-h-[100dvh] bg-white dark:bg-slate-900/95 dark:backdrop-blur-xl border-r border-slate-200 dark:border-white/10 shadow-2xl flex flex-col overflow-hidden text-right"
+            className="apex-glass-popover w-full max-w-[min(48rem,100vw)] min-w-0 h-[100dvh] max-h-[100dvh] border-r border-slate-200/80 dark:border-white/[0.1] shadow-2xl flex flex-col overflow-hidden text-right"
           >
         {/* Top Drawer Header */}
-        <div className="px-5 py-4 border-b border-slate-200 dark:border-white/10 flex flex-wrap items-center justify-between gap-3">
+        <div className="px-5 py-4 border-b border-slate-200/80 dark:border-white/[0.08] flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-3 min-w-0">
             <div
               className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${
@@ -373,7 +373,7 @@ export const SystemHealthDrawer: React.FC<SystemHealthDrawerProps> = ({
               <button
                 type="button"
                 onClick={() => void applyPendingSwRefresh()}
-                className="px-3 py-1.5 rounded-lg bg-teal-700 hover:bg-teal-800 text-white font-semibold whitespace-nowrap"
+                className="px-3 py-1.5 rounded-lg apex-obsidian-cta font-semibold whitespace-nowrap"
               >
                 به‌روزرسانی و بارگذاری مجدد
               </button>

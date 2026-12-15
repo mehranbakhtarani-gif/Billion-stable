@@ -94,9 +94,9 @@ const DailyTrendTooltip: React.FC<CustomTooltipProps> = ({
   return (
     <div
       dir="rtl"
-      className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg shadow-lg p-3 min-w-[220px] text-right text-xs"
+      className="apex-glass-popover rounded-lg shadow-lg p-3 min-w-[220px] text-right text-xs"
     >
-      <div className="flex items-center justify-between gap-4 pb-2 mb-2 border-b border-slate-100 dark:border-slate-800">
+      <div className="flex items-center justify-between gap-4 pb-2 mb-2 border-b border-slate-100 dark:border-white/[0.08]">
         <span className="font-bold text-slate-900 dark:text-white font-code tabular-nums">
           {toPersianDigits(point.date)}
         </span>
@@ -126,7 +126,7 @@ const DailyTrendTooltip: React.FC<CustomTooltipProps> = ({
           </span>
         </div>
 
-        <div className="pt-1.5 mt-1.5 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-4">
+        <div className="pt-1.5 mt-1.5 border-t border-slate-100 dark:border-white/[0.08] flex items-center justify-between gap-4">
           <span className="text-slate-500 dark:text-slate-400 font-medium">تراز روزانه</span>
           <span
             className={`font-code tabular-nums font-bold ${
@@ -141,7 +141,7 @@ const DailyTrendTooltip: React.FC<CustomTooltipProps> = ({
         </div>
       </div>
 
-      <div className="mt-2 pt-1.5 border-t border-slate-100 dark:border-slate-800 text-[10.5px] text-slate-500 dark:text-slate-500">
+      <div className="mt-2 pt-1.5 border-t border-slate-100 dark:border-white/[0.08] text-[10.5px] text-slate-500 dark:text-slate-500">
         مقیاس محور نمودار: {unitLabel}
       </div>
     </div>
@@ -526,7 +526,7 @@ export const DashboardWidget: React.FC<DashboardWidgetProps> = ({ onNavigate }) 
       </div>
 
       {/* Flat Hairline KPI Summary Strip (No Nested Cards) */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x lg:divide-x-reverse divide-slate-100 dark:divide-slate-800 border-b border-slate-100 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-950/30">
+      <div className="grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x lg:divide-x-reverse divide-slate-100 dark:divide-white/[0.06] border-b border-slate-100 dark:border-white/[0.08] bg-slate-50/50 dark:bg-white/[0.03]">
         <div className="px-5 py-3.5">
           <div className="text-[11px] text-slate-500 dark:text-slate-400">
             مجموع درآمد بازه انتخابی
@@ -646,7 +646,7 @@ export const DashboardWidget: React.FC<DashboardWidgetProps> = ({ onNavigate }) 
           </div>
         </div>
       ) : (
-        <div className="grid grid-cols-1 xl:grid-cols-12 divide-y xl:divide-y-0 xl:divide-x xl:divide-x-reverse divide-slate-100 dark:divide-slate-800">
+        <div className="grid grid-cols-1 xl:grid-cols-12 divide-y xl:divide-y-0 xl:divide-x xl:divide-x-reverse divide-slate-100 dark:divide-white/[0.06]">
           {/* Left/Primary 8 Columns: Recharts Composed Trend Visualization */}
           <div className="xl:col-span-8 p-5 flex flex-col justify-between">
             <div className="flex flex-wrap items-center justify-between gap-2 mb-3 text-xs">
@@ -688,8 +688,13 @@ export const DashboardWidget: React.FC<DashboardWidgetProps> = ({ onNavigate }) 
               </button>
             </div>
 
-            <div className={expandedView ? 'h-96 sm:h-[430px] w-full' : 'h-72 w-full'} dir="ltr">
-              <ResponsiveContainer width="100%" height="100%">
+            <div className={expandedView ? 'h-96 sm:h-[430px] w-full min-w-0' : 'h-72 w-full min-w-0'} dir="ltr">
+              {visibleData.length === 0 ? (
+                <div className="h-full w-full flex items-center justify-center text-xs text-slate-500 dark:text-slate-400" dir="rtl">
+                  داده‌ای برای نمایش در بازه انتخاب‌شده وجود ندارد.
+                </div>
+              ) : (
+              <ResponsiveContainer width="100%" height="100%" minWidth={0}>
                 <ComposedChart
                   data={visibleData}
                   margin={{ top: 12, right: 16, left: 4, bottom: 4 }}
@@ -771,13 +776,14 @@ export const DashboardWidget: React.FC<DashboardWidgetProps> = ({ onNavigate }) 
                   )}
                 </ComposedChart>
               </ResponsiveContainer>
+              )}
             </div>
           </div>
 
           {/* Right/Secondary 4 Columns: Recent Expenses Feed */}
           <div className="xl:col-span-4 p-5 flex flex-col justify-between">
             <div>
-              <div className="flex items-center justify-between gap-2 pb-3 border-b border-slate-100 dark:border-slate-800">
+              <div className="flex items-center justify-between gap-2 pb-3 border-b border-slate-100 dark:border-white/[0.08]">
                 <div>
                   <h3 className="text-xs font-bold text-slate-900 dark:text-white">
                     آخرین اقلام هزینه ثبت‌شده
@@ -800,7 +806,7 @@ export const DashboardWidget: React.FC<DashboardWidgetProps> = ({ onNavigate }) 
                   در این بازه قلم هزینه‌ای ثبت نشده است.
                 </div>
               ) : (
-                <div className="divide-y divide-slate-100 dark:divide-slate-800">
+                <div className="divide-y divide-slate-100 dark:divide-white/[0.06]">
                   {recentExpenses.map((exp) => (
                     <button
                       key={exp.id}
@@ -810,7 +816,7 @@ export const DashboardWidget: React.FC<DashboardWidgetProps> = ({ onNavigate }) 
                           ? onNavigate('finance-ops', 'petty-cash', 'fin-petty')
                           : onNavigate('vouchers')
                       }
-                      className="w-full py-2.5 text-right flex items-start justify-between gap-3 hover:bg-slate-50 dark:hover:bg-slate-800/40 transition-colors rounded-md px-1 -mx-1"
+                      className="w-full py-2.5 text-right flex items-start justify-between gap-3 hover:bg-slate-50 dark:hover:bg-white/[0.05] transition-colors rounded-md px-1 -mx-1"
                     >
                       <div className="min-w-0 flex-1">
                         <div className="text-xs font-medium text-slate-900 dark:text-slate-100 truncate">
@@ -843,7 +849,7 @@ export const DashboardWidget: React.FC<DashboardWidgetProps> = ({ onNavigate }) 
               )}
             </div>
 
-            <div className="pt-3 mt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
+            <div className="pt-3 mt-3 border-t border-slate-100 dark:border-white/[0.08] flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
               <span>تعداد اقلام نمایش‌داده‌شده: {toPersianDigits(recentExpenses.length)}</span>
               <button
                 type="button"
@@ -863,7 +869,7 @@ export const DashboardWidget: React.FC<DashboardWidgetProps> = ({ onNavigate }) 
     <>
       <section
         aria-label="گزارش روند درآمد روزانه و هزینه‌های اخیر"
-        className="bg-white/84 dark:bg-slate-900/78 border border-white/75 dark:border-white/[0.11] shadow-[0_18px_42px_-20px_rgba(15,23,42,0.16)] dark:shadow-[0_24px_56px_-20px_rgba(0,0,0,0.68)] rounded-3xl overflow-hidden"
+        className="apex-bento-glass rounded-3xl overflow-hidden"
       >
         {widgetContent(false)}
       </section>

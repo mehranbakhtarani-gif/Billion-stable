@@ -79,7 +79,7 @@ export const AgingDrilldownBar: React.FC<AgingDrilldownBarProps> = ({
   if (totalCount === 0) return null;
 
   return (
-    <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-3.5 space-y-2.5 no-print">
+    <div className="apex-bento-glass rounded-xl p-3.5 space-y-2.5 no-print">
       <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
         <div className="flex items-center gap-2 min-w-0">
           <Clock className="w-4 h-4 text-indigo-600 dark:text-indigo-400 shrink-0" />
@@ -121,7 +121,7 @@ export const AgingDrilldownBar: React.FC<AgingDrilldownBarProps> = ({
       </div>
 
       {/* Stacked Proportional Bar */}
-      <div className="h-2 w-full rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden flex">
+      <div className="h-2 w-full rounded-full bg-slate-100 dark:bg-white/[0.06] overflow-hidden flex">
         {buckets.map((b) => {
           const pct = totalAmount > 0 ? (b.amount / totalAmount) * 100 : 0;
           if (pct <= 0) return null;
@@ -155,7 +155,7 @@ export const AgingDrilldownBar: React.FC<AgingDrilldownBarProps> = ({
               className={`text-right px-3 py-2 rounded-lg border transition-colors cursor-pointer ${
                 active
                   ? style.activeBorder
-                  : 'border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-950/40 hover:border-slate-300 dark:hover:border-slate-700'
+                  : 'border-slate-200 dark:border-white/[0.08] bg-slate-50/50 dark:bg-white/[0.03] hover:border-slate-300 dark:hover:border-white/[0.18]'
               }`}
             >
               <div className="flex items-center justify-between gap-1.5 text-[11px]">

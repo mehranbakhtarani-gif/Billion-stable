@@ -280,9 +280,9 @@ export const AuditView: React.FC<{
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 no-print">
-        <div>
-          <h1 className="text-xl font-bold text-slate-900 dark:text-white">
+      <div className="apex-bento-glass rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 no-print">
+        <div className="min-w-0">
+          <h1 className="text-lg sm:text-xl font-bold text-slate-900 dark:text-white tracking-tight">
             مرکز حسابرسی هوشمند و کنترل یکپارچگی دفاتر
           </h1>
           <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
@@ -294,22 +294,24 @@ export const AuditView: React.FC<{
             <button
               type="button"
               onClick={onOpenSystemHealth}
-              className="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-semibold rounded-lg border border-teal-200 dark:border-teal-800 bg-teal-50 dark:bg-teal-950/50 text-teal-800 dark:text-teal-300 hover:bg-teal-100 dark:hover:bg-teal-950 whitespace-nowrap"
+              className="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-semibold rounded-xl border border-cyan-500/30 dark:border-cyan-400/30 bg-cyan-50/80 dark:bg-cyan-500/12 text-cyan-800 dark:text-cyan-200 hover:bg-cyan-100/80 dark:hover:bg-cyan-500/20 transition-colors whitespace-nowrap cursor-pointer"
             >
               <Activity className="w-4 h-4" />
               <span>پایش کامل سلامت سیستم و آفلاین</span>
             </button>
           )}
           <button
+            type="button"
             onClick={() => renumberVouchersChronologically()}
-            className="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-medium rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 whitespace-nowrap"
+            className="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-medium rounded-xl border border-slate-200/85 dark:border-white/[0.1] bg-white/80 dark:bg-white/[0.04] text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-white/[0.08] transition-colors whitespace-nowrap cursor-pointer"
           >
-            <ListOrdered className="w-4 h-4 text-teal-700 dark:text-teal-400" />
+            <ListOrdered className="w-4 h-4 text-cyan-600 dark:text-cyan-400" />
             <span>مرتب‌سازی و شماره‌گذاری مجدد اسناد</span>
           </button>
           <button
+            type="button"
             onClick={() => window.print()}
-            className="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold text-white bg-teal-700 hover:bg-teal-800 rounded-lg whitespace-nowrap"
+            className="apex-obsidian-cta inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold text-white rounded-xl whitespace-nowrap cursor-pointer"
           >
             <Printer className="w-4 h-4" />
             <span>چاپ گزارش حسابرسی</span>
@@ -318,9 +320,9 @@ export const AuditView: React.FC<{
       </div>
 
       {/* Enterprise Audit & Control Sub-Navigation (Horizontal Scrollable + Sliding Active Pill) */}
-      <div className="border-b border-slate-200 dark:border-slate-800 pb-2 no-print space-y-2">
+      <div className="apex-strip-shell rounded-2xl p-1.5 no-print">
         <LayoutGroup id="audit-main-tabs">
-          <div className="apex-hscroll-strip flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5">
+          <div className="apex-hscroll-strip flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5 px-0.5">
             {AUDIT_TABS.map((t) => {
               const isActive = activeTab === t.id;
               return (
@@ -328,10 +330,10 @@ export const AuditView: React.FC<{
                   key={t.id}
                   type="button"
                   onClick={() => setActiveTab(t.id)}
-                  className={`relative px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                  className={`relative px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                     isActive
-                      ? 'text-white'
-                      : 'bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800'
+                      ? 'text-cyan-700 dark:text-cyan-200'
+                      : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-white/60 dark:hover:bg-white/[0.04]'
                   }`}
                 >
                   {isActive && (
@@ -339,7 +341,7 @@ export const AuditView: React.FC<{
                       layoutId="audit-active-tab-pill"
                       transition={FILTER_PILL_SPRING}
                       aria-hidden="true"
-                      className="absolute inset-0 rounded-lg bg-teal-700 shadow-2xs"
+                      className="absolute inset-0 rounded-xl bg-white/95 dark:bg-gradient-to-r dark:from-cyan-500/20 dark:to-violet-500/20 border border-cyan-500/30 dark:border-cyan-400/40 shadow-[0_2px_10px_-2px_rgba(8,145,178,0.2)] dark:shadow-[0_0_16px_-2px_rgba(34,211,238,0.28)]"
                     />
                   )}
                   <span className="relative z-10">{t.label}</span>
@@ -374,98 +376,106 @@ export const AuditView: React.FC<{
       ) : (
         <>
       {/* Audit Summary KPI Strip */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 print-container">
-        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-medium text-slate-500">امتیاز سلامت حسابداری</span>
-            <ShieldCheck className="w-4 h-4 text-teal-700 dark:text-teal-400" />
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 print-container">
+        <div className="apex-bento-glass rounded-2xl p-4 sm:p-5">
+          <div className="flex items-center justify-between gap-2">
+            <span className="text-xs font-medium text-slate-500 dark:text-slate-400">امتیاز سلامت حسابداری</span>
+            <span className="w-8 h-8 rounded-xl bg-cyan-500/10 dark:bg-cyan-400/12 border border-cyan-500/25 flex items-center justify-center">
+              <ShieldCheck className="w-4 h-4 text-cyan-600 dark:text-cyan-300" />
+            </span>
           </div>
-          <div className="mt-2.5 text-2xl font-bold font-code tabular-nums text-slate-900 dark:text-white">
+          <div className="mt-2.5 text-xl sm:text-2xl font-bold font-code tabular-nums text-slate-900 dark:text-white">
             {toPersianDigits(auditReport.score)}٪
           </div>
-          <div className="mt-1 text-xs text-slate-500">
+          <div className="mt-1 text-[11px] text-slate-500 dark:text-slate-400">
             بررسی‌شده روی {toPersianDigits(vouchers.length)} سند حسابداری
           </div>
         </div>
 
-        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-medium text-slate-500">کنترل‌های تأییدشده</span>
-            <CheckCircle2 className="w-4 h-4 text-emerald-600" />
+        <div className="apex-bento-glass rounded-2xl p-4 sm:p-5">
+          <div className="flex items-center justify-between gap-2">
+            <span className="text-xs font-medium text-slate-500 dark:text-slate-400">کنترل‌های تأییدشده</span>
+            <span className="w-8 h-8 rounded-xl bg-emerald-500/10 dark:bg-emerald-400/12 border border-emerald-500/25 flex items-center justify-center">
+              <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+            </span>
           </div>
-          <div className="mt-2.5 text-2xl font-bold font-code tabular-nums text-emerald-700 dark:text-emerald-400">
+          <div className="mt-2.5 text-xl sm:text-2xl font-bold font-code tabular-nums text-emerald-700 dark:text-emerald-400">
             {toPersianDigits(auditReport.passedCount)} از {toPersianDigits(auditReport.checks.length)}
           </div>
-          <div className="mt-1 text-xs text-slate-500">تطابق کامل ریاضی و قانونی</div>
+          <div className="mt-1 text-[11px] text-slate-500 dark:text-slate-400">تطابق کامل ریاضی و قانونی</div>
         </div>
 
-        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-medium text-slate-500">هشدارهای عملیاتی</span>
-            <AlertTriangle className="w-4 h-4 text-amber-600" />
+        <div className="apex-bento-glass rounded-2xl p-4 sm:p-5">
+          <div className="flex items-center justify-between gap-2">
+            <span className="text-xs font-medium text-slate-500 dark:text-slate-400">هشدارهای عملیاتی</span>
+            <span className="w-8 h-8 rounded-xl bg-amber-500/10 dark:bg-amber-400/12 border border-amber-500/25 flex items-center justify-center">
+              <AlertTriangle className="w-4 h-4 text-amber-600 dark:text-amber-400" />
+            </span>
           </div>
-          <div className="mt-2.5 text-2xl font-bold font-code tabular-nums text-amber-700 dark:text-amber-400">
+          <div className="mt-2.5 text-xl sm:text-2xl font-bold font-code tabular-nums text-amber-700 dark:text-amber-400">
             {toPersianDigits(auditReport.warningCount)} مورد
           </div>
-          <div className="mt-1 text-xs text-slate-500">نیازمند پیگیری حسابدار</div>
+          <div className="mt-1 text-[11px] text-slate-500 dark:text-slate-400">نیازمند پیگیری حسابدار</div>
         </div>
 
-        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-medium text-slate-500">خطاهای بحرانی تراز</span>
-            <XCircle className="w-4 h-4 text-rose-600" />
+        <div className="apex-bento-glass rounded-2xl p-4 sm:p-5">
+          <div className="flex items-center justify-between gap-2">
+            <span className="text-xs font-medium text-slate-500 dark:text-slate-400">خطاهای بحرانی تراز</span>
+            <span className="w-8 h-8 rounded-xl bg-rose-500/10 dark:bg-rose-400/12 border border-rose-500/25 flex items-center justify-center">
+              <XCircle className="w-4 h-4 text-rose-600 dark:text-rose-400" />
+            </span>
           </div>
-          <div className="mt-2.5 text-2xl font-bold font-code tabular-nums text-rose-700 dark:text-rose-400">
+          <div className="mt-2.5 text-xl sm:text-2xl font-bold font-code tabular-nums text-rose-700 dark:text-rose-400">
             {toPersianDigits(auditReport.errorCount)} خطا
           </div>
-          <div className="mt-1 text-xs text-slate-500">
+          <div className="mt-1 text-[11px] text-slate-500 dark:text-slate-400">
             {auditReport.errorCount === 0 ? 'بدون خطای ریاضی در دفاتر' : 'نیازمند اصلاح فوری'}
           </div>
         </div>
       </div>
 
       {/* GL-to-Subsidiary & Tax Reconciliation Matrix */}
-      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden print-container">
-        <div className="px-5 py-4 border-b border-slate-200 dark:border-slate-800">
+      <div className="apex-bento-glass rounded-2xl overflow-hidden print-container">
+        <div className="px-5 py-4 border-b border-slate-200/80 dark:border-white/[0.08]">
           <h2 className="text-sm font-bold text-slate-900 dark:text-white">
             ماتریس تطبیق دفتر کل و معین با تفصیلی و سامانه مودیان
           </h2>
         </div>
         <div className="overflow-x-auto">
           <table className="w-full text-right text-xs border-collapse">
-            <thead>
-              <tr className="border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60 text-slate-500">
-                <th className="py-3 px-4 font-medium">محور تطبیق حسابرسی</th>
-                <th className="py-3 px-4 font-medium text-left">مانده دفتر معین</th>
-                <th className="py-3 px-4 font-medium text-left">مجموع تفصیلی / فاکتورها</th>
-                <th className="py-3 px-4 font-medium text-left">اختلاف</th>
-                <th className="py-3 px-4 font-medium">وضعیت تطبیق</th>
+            <thead className="sticky top-0 z-10 bg-slate-50/95 dark:bg-[#0D1526]/95 backdrop-blur-md">
+              <tr className="border-b border-slate-200/80 dark:border-white/[0.08] text-slate-500 dark:text-slate-400">
+                <th className="py-3 px-4 font-semibold">محور تطبیق حسابرسی</th>
+                <th className="py-3 px-4 font-semibold text-left">مانده دفتر معین</th>
+                <th className="py-3 px-4 font-semibold text-left">مجموع تفصیلی / فاکتورها</th>
+                <th className="py-3 px-4 font-semibold text-left">اختلاف</th>
+                <th className="py-3 px-4 font-semibold">وضعیت تطبیق</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+            <tbody className="divide-y divide-slate-100/80 dark:divide-white/[0.06]">
               {reconciliationRows.map((row) => {
                 const diff = row.a - row.b;
                 const ok = Math.abs(diff) < 1;
                 return (
-                  <tr key={row.label}>
+                  <tr key={row.label} className="hover:bg-slate-50/70 dark:hover:bg-white/[0.03] transition-colors">
                     <td className="py-3 px-4 font-medium text-slate-900 dark:text-slate-100">
                       {row.label}
                     </td>
-                    <td className="py-3 px-4 text-left font-code tabular-nums">
+                    <td className="py-3 px-4 text-left font-code tabular-nums" data-sensitive-money="true">
                       {formatMoney(row.a, unit)}
                     </td>
-                    <td className="py-3 px-4 text-left font-code tabular-nums">
+                    <td className="py-3 px-4 text-left font-code tabular-nums" data-sensitive-money="true">
                       {formatMoney(row.b, unit)}
                     </td>
-                    <td className="py-3 px-4 text-left font-code tabular-nums font-semibold">
+                    <td className="py-3 px-4 text-left font-code tabular-nums font-semibold" data-sensitive-money="true">
                       {ok ? '۰' : formatMoney(Math.abs(diff), unit)}
                     </td>
                     <td className="py-3 px-4 whitespace-nowrap">
                       <span
                         className={
                           ok
-                            ? 'text-emerald-700 dark:text-emerald-400 font-semibold'
-                            : 'text-amber-700 dark:text-amber-400 font-semibold'
+                            ? 'apex-obsidian-badge-emerald px-2.5 py-0.5 rounded-full text-[11px] font-semibold'
+                            : 'apex-obsidian-badge-amber px-2.5 py-0.5 rounded-full text-[11px] font-semibold'
                         }
                       >
                         {ok ? 'تطبیق ۱۰۰٪ دقیق' : 'نیازمند بررسی اختلاف'}
@@ -480,25 +490,25 @@ export const AuditView: React.FC<{
       </div>
 
       {/* Detailed Audit Checklist */}
-      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden print-container">
-        <div className="px-5 py-4 border-b border-slate-200 dark:border-slate-800">
+      <div className="apex-bento-glass rounded-2xl overflow-hidden print-container">
+        <div className="px-5 py-4 border-b border-slate-200/80 dark:border-white/[0.08]">
           <h2 className="text-sm font-bold text-slate-900 dark:text-white">
             چک‌لیست کنترل‌های حسابرسی استاندارد شرکتی
           </h2>
         </div>
-        <div className="divide-y divide-slate-100 dark:divide-slate-800">
+        <div className="divide-y divide-slate-100/80 dark:divide-white/[0.06]">
           {auditReport.checks.map((chk) => (
             <div
               key={chk.id}
-              className="p-4 flex flex-col md:flex-row md:items-start justify-between gap-4"
+              className="p-4 flex flex-col md:flex-row md:items-start justify-between gap-4 hover:bg-slate-50/50 dark:hover:bg-white/[0.02] transition-colors"
             >
               <div className="flex items-start gap-3 min-w-0">
                 {chk.status === 'pass' ? (
-                  <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
+                  <CheckCircle2 className="w-5 h-5 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />
                 ) : chk.status === 'warning' ? (
-                  <AlertTriangle className="w-5 h-5 text-amber-600 shrink-0 mt-0.5" />
+                  <AlertTriangle className="w-5 h-5 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" />
                 ) : (
-                  <XCircle className="w-5 h-5 text-rose-600 shrink-0 mt-0.5" />
+                  <XCircle className="w-5 h-5 text-rose-600 dark:text-rose-400 shrink-0 mt-0.5" />
                 )}
                 <div className="space-y-1 min-w-0">
                   <div className="flex flex-wrap items-center gap-2">
@@ -507,15 +517,14 @@ export const AuditView: React.FC<{
                     </span>
                     <span className="text-[11px] text-slate-500 dark:text-slate-400">· {chk.category}</span>
                     <span
-                      className={`text-[11px] font-semibold ${
+                      className={`px-2 py-0.5 rounded-full text-[10.5px] font-semibold ${
                         chk.status === 'pass'
-                          ? 'text-emerald-700 dark:text-emerald-400'
+                          ? 'apex-obsidian-badge-emerald'
                           : chk.status === 'warning'
-                            ? 'text-amber-700 dark:text-amber-400'
-                            : 'text-rose-700 dark:text-rose-400'
+                            ? 'apex-obsidian-badge-amber'
+                            : 'apex-obsidian-badge-rose'
                       }`}
                     >
-                      ·{' '}
                       {chk.status === 'pass'
                         ? 'تأیید‌شده'
                         : chk.status === 'warning'
@@ -525,7 +534,7 @@ export const AuditView: React.FC<{
                   </div>
                   <p className="text-xs text-slate-600 dark:text-slate-400">{chk.summary}</p>
                   {chk.status !== 'pass' && (chk.probableCause || chk.suggestedFix || (chk.discrepancyAmount && chk.discrepancyAmount > 0)) && (
-                    <div className="mt-2 grid grid-cols-1 md:grid-cols-2 gap-2 text-[11px] bg-amber-50/60 dark:bg-amber-950/20 border border-amber-200/70 dark:border-amber-900/50 rounded-lg p-2.5">
+                    <div className="mt-2 grid grid-cols-1 md:grid-cols-2 gap-2 text-[11px] bg-amber-50/70 dark:bg-amber-500/[0.08] border border-amber-200/70 dark:border-amber-400/25 rounded-xl p-2.5">
                       {chk.probableCause && (
                         <div>
                           <span className="font-semibold text-slate-700 dark:text-slate-200">علت احتمالی: </span>
@@ -534,19 +543,19 @@ export const AuditView: React.FC<{
                       )}
                       {chk.suggestedFix && (
                         <div>
-                          <span className="font-semibold text-teal-700 dark:text-teal-400">راهکار پیشنهادی: </span>
+                          <span className="font-semibold text-cyan-700 dark:text-cyan-300">راهکار پیشنهادی: </span>
                           <span className="text-slate-600 dark:text-slate-300">{chk.suggestedFix}</span>
                         </div>
                       )}
                       {typeof chk.discrepancyAmount === 'number' && chk.discrepancyAmount > 0 && (
-                        <div className="md:col-span-2 font-code text-rose-700 dark:text-rose-400 font-semibold">
+                        <div className="md:col-span-2 font-code text-rose-700 dark:text-rose-400 font-semibold" data-sensitive-money="true">
                           مبلغ مغایرت شناسایی‌شده: {formatMoney(chk.discrepancyAmount, unit)}
                         </div>
                       )}
                     </div>
                   )}
                   {chk.details.length > 0 && (
-                    <ul className="mt-2 space-y-1 text-[11px] text-slate-600 dark:text-slate-300 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-lg p-2.5">
+                    <ul className="mt-2 space-y-1 text-[11px] text-slate-600 dark:text-slate-300 bg-slate-50/80 dark:bg-white/[0.03] border border-slate-200/80 dark:border-white/[0.08] rounded-xl p-2.5">
                       {chk.details.map((d, idx) => (
                         <li key={idx} className="font-code">
                           • {d}
@@ -560,15 +569,17 @@ export const AuditView: React.FC<{
               <div className="shrink-0 flex items-center gap-2 no-print">
                 {chk.id === 'voucher-sequence' && chk.status !== 'pass' && (
                   <button
+                    type="button"
                     onClick={() => renumberVouchersChronologically()}
-                    className="px-3 py-1.5 text-xs font-semibold text-white bg-amber-600 hover:bg-amber-700 rounded-lg whitespace-nowrap"
+                    className="px-3 py-1.5 text-xs font-semibold text-white bg-amber-600 hover:bg-amber-700 rounded-xl whitespace-nowrap cursor-pointer"
                   >
                     مرتب‌سازی خودکار
                   </button>
                 )}
                 <button
+                  type="button"
                   onClick={() => onNavigate(chk.targetModule)}
-                  className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-medium text-teal-700 dark:text-teal-400 border border-slate-200 dark:border-slate-700 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800 whitespace-nowrap"
+                  className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-medium text-cyan-700 dark:text-cyan-300 border border-slate-200/85 dark:border-white/[0.1] bg-white/80 dark:bg-white/[0.04] rounded-xl hover:bg-slate-50 dark:hover:bg-white/[0.08] transition-colors whitespace-nowrap cursor-pointer"
                 >
                   <span>بررسی در ماژول</span>
                   <ArrowLeft className="w-3.5 h-3.5" />
@@ -581,12 +592,12 @@ export const AuditView: React.FC<{
 
       {/* Feature #5: Visual Before / After Diff Inspector (مقایسه بصری تغییرات قبل و بعد اسناد) */}
       <Glass
-        className="bg-white/90 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 rounded-2xl overflow-hidden print-container"
+        className="apex-bento-glass rounded-2xl overflow-hidden print-container"
       >
-        <div className="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
+        <div className="px-5 py-4 border-b border-slate-200/80 dark:border-white/[0.08] flex flex-wrap items-center justify-between gap-3">
           <div className="min-w-0">
             <h2 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
-              <GitCompareArrows className="w-4 h-4 text-teal-600 shrink-0" />
+              <GitCompareArrows className="w-4 h-4 text-cyan-600 dark:text-cyan-400 shrink-0" />
               <span className="truncate">بازرس مقایسه بصری تغییرات قبل و بعد اسناد (Visual Before/After Diff Inspector)</span>
             </h2>
             <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
@@ -624,27 +635,27 @@ export const AuditView: React.FC<{
           ).map((entry) => (
             <div
               key={entry.id}
-              className="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-950/50 p-3.5 space-y-3"
+              className="rounded-xl border border-slate-200/80 dark:border-white/[0.08] bg-slate-50/60 dark:bg-white/[0.025] p-3.5 space-y-3"
             >
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-2 min-w-0">
-                  <span className="px-2 py-0.5 rounded-md bg-slate-900 dark:bg-slate-800 text-white font-code text-xs font-bold shrink-0">
+                  <span className="px-2 py-0.5 rounded-md bg-slate-900 dark:bg-cyan-500/15 border border-transparent dark:border-cyan-400/30 text-white dark:text-cyan-200 font-code text-xs font-bold shrink-0">
                     {entry.code}
                   </span>
                   <span className="text-xs font-bold text-slate-900 dark:text-white truncate">
                     {entry.title}
                   </span>
-                  <span className="text-[11px] font-code text-slate-500 shrink-0">
+                  <span className="text-[11px] font-code text-slate-500 dark:text-slate-400 shrink-0">
                     ({toPersianDigits(entry.date)})
                   </span>
                 </div>
                 <span
                   className={`px-2.5 py-0.5 rounded-full text-[11px] font-semibold ${
                     entry.tone === 'rose'
-                      ? 'bg-rose-100 text-rose-800 dark:bg-rose-950/60 dark:text-rose-300'
+                      ? 'apex-obsidian-badge-rose'
                       : entry.tone === 'amber'
-                        ? 'bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300'
-                        : 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300'
+                        ? 'apex-obsidian-badge-amber'
+                        : 'apex-obsidian-badge-emerald'
                   }`}
                 >
                   {entry.badge}
@@ -653,7 +664,7 @@ export const AuditView: React.FC<{
 
               {/* Side-by-Side Red (Before) vs Green (After) Summary Cards */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-xs">
-                <div className="p-2.5 rounded-lg bg-rose-50/80 dark:bg-rose-950/25 border border-rose-200/80 dark:border-rose-900/50 flex items-center justify-between gap-2">
+                <div className="p-2.5 rounded-xl bg-rose-50/80 dark:bg-rose-500/[0.08] border border-rose-200/80 dark:border-rose-400/25 flex items-center justify-between gap-2">
                   <div className="min-w-0">
                     <div className="text-[10.5px] font-bold text-rose-700 dark:text-rose-400">
                       − وضعیت قبل (نسخه پایه / اولیه)
@@ -662,12 +673,12 @@ export const AuditView: React.FC<{
                       {entry.beforeLabel}
                     </div>
                   </div>
-                  <span className="font-code tabular-nums font-bold text-rose-700 dark:text-rose-300 shrink-0">
+                  <span className="font-code tabular-nums font-bold text-rose-700 dark:text-rose-300 shrink-0" data-sensitive-money="true">
                     {formatMoney(entry.beforeAmount, unit)}
                   </span>
                 </div>
 
-                <div className="p-2.5 rounded-lg bg-emerald-50/80 dark:bg-emerald-950/25 border border-emerald-200/80 dark:border-emerald-900/50 flex items-center justify-between gap-2">
+                <div className="p-2.5 rounded-xl bg-emerald-50/80 dark:bg-emerald-500/[0.08] border border-emerald-200/80 dark:border-emerald-400/25 flex items-center justify-between gap-2">
                   <div className="min-w-0">
                     <div className="text-[10.5px] font-bold text-emerald-700 dark:text-emerald-400">
                       + وضعیت بعد (نسخه جاری در دفاتر)
@@ -676,32 +687,32 @@ export const AuditView: React.FC<{
                       {entry.afterLabel}
                     </div>
                   </div>
-                  <span className="font-code tabular-nums font-bold text-emerald-700 dark:text-emerald-300 shrink-0">
+                  <span className="font-code tabular-nums font-bold text-emerald-700 dark:text-emerald-300 shrink-0" data-sensitive-money="true">
                     {formatMoney(entry.afterAmount, unit)}
                   </span>
                 </div>
               </div>
 
               {/* Field-by-Field Diff Table */}
-              <div className="overflow-x-auto rounded-lg border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900">
+              <div className="overflow-x-auto rounded-xl border border-slate-200/80 dark:border-white/[0.08] bg-white/85 dark:bg-[#0B1220]/70">
                 <table className="w-full text-right text-[11px] border-collapse">
-                  <thead>
-                    <tr className="bg-slate-100/80 dark:bg-slate-950 text-slate-500 border-b border-slate-200 dark:border-slate-800">
+                  <thead className="sticky top-0 z-10 bg-slate-100/90 dark:bg-[#0D1526]/95 backdrop-blur-md">
+                    <tr className="text-slate-500 dark:text-slate-400 border-b border-slate-200/80 dark:border-white/[0.08]">
                       <th className="py-1.5 px-3 font-semibold">فیلد / سرفصل حسابرسی</th>
                       <th className="py-1.5 px-3 font-semibold text-rose-700 dark:text-rose-400">مقدار قبل (−)</th>
                       <th className="py-1.5 px-3 font-semibold text-emerald-700 dark:text-emerald-400">مقدار بعد (+)</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+                  <tbody className="divide-y divide-slate-100/80 dark:divide-white/[0.06]">
                     {entry.fieldDiffs.map((fd, i) => (
                       <tr key={i}>
                         <td className="py-1.5 px-3 font-semibold text-slate-700 dark:text-slate-200 whitespace-nowrap">
                           {fd.field}
                         </td>
-                        <td className="py-1.5 px-3 font-code text-rose-700 dark:text-rose-300 bg-rose-50/40 dark:bg-rose-950/15">
+                        <td className="py-1.5 px-3 font-code text-rose-700 dark:text-rose-300 bg-rose-50/40 dark:bg-rose-500/[0.06]">
                           − {fd.before}
                         </td>
-                        <td className="py-1.5 px-3 font-code text-emerald-700 dark:text-emerald-300 bg-emerald-50/40 dark:bg-emerald-950/15 font-semibold">
+                        <td className="py-1.5 px-3 font-code text-emerald-700 dark:text-emerald-300 bg-emerald-50/40 dark:bg-emerald-500/[0.06] font-semibold">
                           + {fd.after}
                         </td>
                       </tr>

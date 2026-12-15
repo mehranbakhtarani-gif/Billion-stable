@@ -44,7 +44,7 @@ export const SafetyBackupManagerPanel: React.FC = () => {
   return (
     <section
       aria-labelledby="safety-backup-manager-title"
-      className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 sm:p-5 space-y-3"
+      className="rounded-xl apex-bento-glass p-4 sm:p-5 space-y-3"
     >
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
         <div className="flex items-start gap-2.5">
@@ -64,7 +64,7 @@ export const SafetyBackupManagerPanel: React.FC = () => {
           type="button"
           onClick={() => void refresh()}
           disabled={loading}
-          className="inline-flex min-h-10 items-center justify-center gap-1.5 px-3 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 disabled:opacity-50 text-xs font-semibold"
+          className="inline-flex min-h-10 items-center justify-center gap-1.5 px-3 rounded-lg border border-slate-200 dark:border-white/[0.11] text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-white/[0.07] disabled:opacity-50 text-xs font-semibold"
         >
           <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
           تازه‌سازی فهرست
@@ -77,11 +77,11 @@ export const SafetyBackupManagerPanel: React.FC = () => {
       </div>
 
       {loading ? (
-        <div role="status" className="rounded-lg bg-slate-50 dark:bg-slate-950/50 px-3 py-4 text-center text-xs text-slate-500">
+        <div role="status" className="rounded-lg bg-slate-50 dark:bg-white/[0.03] px-3 py-4 text-center text-xs text-slate-500">
           در حال خواندن پشتیبان‌های ثبت‌شده روی این دستگاه...
         </div>
       ) : backups.length === 0 ? (
-        <div className="rounded-lg border border-dashed border-slate-200 dark:border-slate-700 px-3 py-4 text-center text-xs text-slate-500 dark:text-slate-400">
+        <div className="rounded-lg border border-dashed border-slate-200 dark:border-white/[0.11] px-3 py-4 text-center text-xs text-slate-500 dark:text-slate-400">
           هیچ پشتیبان ایمنی در حافظه این دستگاه ثبت نشده است.
         </div>
       ) : (
@@ -89,7 +89,7 @@ export const SafetyBackupManagerPanel: React.FC = () => {
           {backups.map((backup) => (
             <li
               key={backup.id}
-              className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 rounded-lg border border-slate-200 dark:border-slate-800 px-3 py-2.5"
+              className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 rounded-lg border border-slate-200 dark:border-white/[0.08] px-3 py-2.5"
             >
               <div className="min-w-0">
                 <div className="text-xs font-semibold text-slate-800 dark:text-slate-100">

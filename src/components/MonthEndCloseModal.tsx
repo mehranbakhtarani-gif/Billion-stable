@@ -280,7 +280,7 @@ export const MonthEndCloseModal: React.FC<MonthEndCloseModalProps> = ({
           </p>
 
           {/* Readiness Progress Strip */}
-          <div className="p-3.5 rounded-xl border border-slate-200/80 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/50 space-y-2">
+          <div className="p-3.5 rounded-xl border border-slate-200/80 dark:border-white/[0.08] bg-slate-50/70 dark:bg-white/[0.03] space-y-2">
             <div className="flex items-center justify-between text-xs">
               <span className="font-semibold text-slate-700 dark:text-slate-200 inline-flex items-center gap-1.5">
                 <ShieldCheck className="w-4 h-4 text-teal-700 dark:text-teal-400" />
@@ -302,11 +302,11 @@ export const MonthEndCloseModal: React.FC<MonthEndCloseModalProps> = ({
             <h3 className="text-xs font-bold text-slate-600 dark:text-slate-400">
               کنترل‌های سیستمی خودکار (زنده)
             </h3>
-            <div className="divide-y divide-slate-100 dark:divide-slate-800 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden">
+            <div className="divide-y divide-slate-100 dark:divide-white/[0.06] border border-slate-200 dark:border-white/[0.08] rounded-xl overflow-hidden">
               {checkpoints.map((cp) => (
                 <div
                   key={cp.id}
-                  className="p-3.5 bg-white dark:bg-slate-900 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+                  className="p-3.5 bg-white dark:bg-[#0F1626]/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
                 >
                   <div className="flex items-start gap-2.5 min-w-0">
                     {cp.passed ? (
@@ -354,7 +354,7 @@ export const MonthEndCloseModal: React.FC<MonthEndCloseModalProps> = ({
             <h3 className="text-xs font-bold text-slate-600 dark:text-slate-400">
               تأییدیه‌های کنترل داخلی حسابدار (قابل تیک‌زدن)
             </h3>
-            <div className="divide-y divide-slate-100 dark:divide-slate-800 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden">
+            <div className="divide-y divide-slate-100 dark:divide-white/[0.06] border border-slate-200 dark:border-white/[0.08] rounded-xl overflow-hidden">
               {MANUAL_STEPS.map((step) => {
                 const checked = Boolean(manualChecked[step.id]);
                 return (
@@ -362,7 +362,7 @@ export const MonthEndCloseModal: React.FC<MonthEndCloseModalProps> = ({
                     key={step.id}
                     type="button"
                     onClick={() => toggleManualStep(step.id)}
-                    className="w-full p-3.5 text-right bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800/40 flex items-start gap-2.5 transition-colors cursor-pointer"
+                    className="w-full p-3.5 text-right bg-white dark:bg-[#0F1626]/80 hover:bg-slate-50 dark:hover:bg-white/[0.05] flex items-start gap-2.5 transition-colors cursor-pointer"
                   >
                     {checked ? (
                       <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />

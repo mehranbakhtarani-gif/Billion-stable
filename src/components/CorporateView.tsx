@@ -185,9 +185,9 @@ export const CorporateView: React.FC<CorporateViewProps> = ({ initialIntent, cle
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 no-print">
+      <div className="apex-bento-glass rounded-2xl p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4 no-print">
         <div>
-          <h1 className="text-xl font-bold text-slate-900 dark:text-white">
+          <h1 className="text-xl font-bold text-slate-900 dark:text-white tracking-tight">
             ماژول‌های شرکتی Billion (F8)
           </h1>
           <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
@@ -220,36 +220,38 @@ export const CorporateView: React.FC<CorporateViewProps> = ({ initialIntent, cle
       {/* Payroll Tab */}
       {tab === 'payroll' && (
         <div className="space-y-5">
-          <div className="flex flex-wrap items-center justify-between gap-3 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 no-print">
+          <div className="apex-bento-glass flex flex-wrap items-center justify-between gap-3 rounded-2xl p-4 no-print">
             <div className="flex flex-wrap items-center gap-3 text-xs">
-              <Users className="w-4 h-4 text-teal-700 dark:text-teal-400" />
+              <span className="w-8 h-8 rounded-xl bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center">
+                <Users className="w-4 h-4 text-cyan-600 dark:text-cyan-400" />
+              </span>
               <span className="font-semibold text-slate-900 dark:text-white">
                 دوره لیست حقوق ماهانه:
               </span>
               <input
                 value={payrollMonth}
                 onChange={(e) => setPayrollMonth(e.target.value)}
-                className="w-36 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950"
+                className="w-36 px-3 py-1.5 rounded-xl border border-slate-200/90 dark:border-white/[0.1] bg-white/80 dark:bg-white/[0.04] focus:outline-none focus:border-cyan-400/60 focus:ring-2 focus:ring-cyan-400/20"
               />
             </div>
             <div className="flex flex-wrap items-center gap-2">
               <button
                 onClick={() => postMonthlyPayrollVoucher(payrollMonth)}
-                className="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold text-white bg-teal-700 hover:bg-teal-800 rounded-lg whitespace-nowrap"
+                className="apex-obsidian-cta inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold rounded-xl whitespace-nowrap"
               >
                 <CheckCircle2 className="w-4 h-4" />
                 <span>صدور سند حقوق {payrollMonth}</span>
               </button>
               <button
                 onClick={() => setShowStatutoryEditor((v) => !v)}
-                className="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-medium border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-lg whitespace-nowrap"
+                className="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-medium border border-slate-200/90 dark:border-white/[0.1] bg-white/75 dark:bg-white/[0.04] text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-white/[0.08] rounded-xl whitespace-nowrap transition-colors"
               >
-                <Wrench className="w-3.5 h-3.5" />
+                <Wrench className="w-3.5 h-3.5 text-violet-600 dark:text-violet-400" />
                 <span>تنظیم پارامترهای قانونی سال {toPersianDigits(profile.fiscalYear)}</span>
               </button>
               <button
                 onClick={() => setShowPaySalaryModal(true)}
-                className="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold border border-teal-700 text-teal-700 dark:text-teal-400 hover:bg-teal-50 dark:hover:bg-teal-950/40 rounded-lg whitespace-nowrap"
+                className="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold border border-cyan-500/40 bg-cyan-500/10 text-cyan-700 dark:text-cyan-300 hover:bg-cyan-500/20 rounded-xl whitespace-nowrap transition-colors"
               >
                 <Banknote className="w-4 h-4" />
                 <span>پرداخت حقوق از بانک</span>
@@ -293,7 +295,7 @@ export const CorporateView: React.FC<CorporateViewProps> = ({ initialIntent, cle
                 await updateCompanyProfile({ statutoryParamsByYear: nextMap });
                 setShowStatutoryEditor(false);
               }}
-              className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 space-y-3 text-xs no-print"
+              className="apex-bento-glass rounded-xl p-4 space-y-3 text-xs no-print"
             >
               <div className="flex items-center justify-between">
                 <h3 className="font-bold text-slate-900 dark:text-white">
@@ -320,7 +322,7 @@ export const CorporateView: React.FC<CorporateViewProps> = ({ initialIntent, cle
                     }
                     placeholder="سقف معافیت ماهانه به ریال"
                     unitLabel="ریال"
-                    className="py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950"
+                    className="py-1.5 rounded-lg border border-slate-200 dark:border-white/[0.11] bg-slate-50 dark:bg-white/[0.035]"
                   />
                 </div>
                 <div className="space-y-1">
@@ -335,7 +337,7 @@ export const CorporateView: React.FC<CorporateViewProps> = ({ initialIntent, cle
                     }
                     placeholder="سقف دستمزد بیمه به ریال"
                     unitLabel="ریال"
-                    className="py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950"
+                    className="py-1.5 rounded-lg border border-slate-200 dark:border-white/[0.11] bg-slate-50 dark:bg-white/[0.035]"
                   />
                 </div>
                 <div className="space-y-1">
@@ -350,7 +352,7 @@ export const CorporateView: React.FC<CorporateViewProps> = ({ initialIntent, cle
                     }
                     placeholder="مبلغ حق اولاد به ریال"
                     unitLabel="ریال"
-                    className="py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950"
+                    className="py-1.5 rounded-lg border border-slate-200 dark:border-white/[0.11] bg-slate-50 dark:bg-white/[0.035]"
                   />
                 </div>
                 <div className="space-y-1">
@@ -366,7 +368,7 @@ export const CorporateView: React.FC<CorporateViewProps> = ({ initialIntent, cle
                     }
                     placeholder="درصد مالیات ارزش افزوده"
                     unitLabel="٪"
-                    className="py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950"
+                    className="py-1.5 rounded-lg border border-slate-200 dark:border-white/[0.11] bg-slate-50 dark:bg-white/[0.035]"
                   />
                 </div>
                 <div className="space-y-1">
@@ -382,7 +384,7 @@ export const CorporateView: React.FC<CorporateViewProps> = ({ initialIntent, cle
                     }
                     placeholder="درصد سهم کارگر"
                     unitLabel="٪"
-                    className="py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950"
+                    className="py-1.5 rounded-lg border border-slate-200 dark:border-white/[0.11] bg-slate-50 dark:bg-white/[0.035]"
                   />
                 </div>
                 <div className="space-y-1">
@@ -398,14 +400,14 @@ export const CorporateView: React.FC<CorporateViewProps> = ({ initialIntent, cle
                     }
                     placeholder="درصد سهم کارفرما"
                     unitLabel="٪"
-                    className="py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950"
+                    className="py-1.5 rounded-lg border border-slate-200 dark:border-white/[0.11] bg-slate-50 dark:bg-white/[0.035]"
                   />
                 </div>
               </div>
               <div className="flex items-center justify-end gap-2 pt-2">
                 <button
                   type="submit"
-                  className="px-4 py-2 text-xs font-semibold text-white bg-teal-700 hover:bg-teal-800 rounded-lg"
+                  className="px-4 py-2 text-xs font-semibold apex-obsidian-cta rounded-lg"
                 >
                   تأیید و ذخیره پارامترهای سال {toPersianDigits(statutoryDraft.fiscalYear)}
                 </button>
@@ -413,11 +415,11 @@ export const CorporateView: React.FC<CorporateViewProps> = ({ initialIntent, cle
             </form>
           )}
 
-          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden">
+          <div className="apex-bento-glass rounded-xl overflow-hidden">
             <div className="overflow-x-auto">
               <table className="w-full text-right text-xs border-collapse">
                 <thead>
-                  <tr className="border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60 text-slate-500">
+                  <tr className="border-b border-slate-200 dark:border-white/[0.08] bg-slate-50/70 dark:bg-[#0D1526]/95 text-slate-500">
                     <th className="py-3 px-4">کد پرسنلی</th>
                     <th className="py-3 px-4">نام و واحد</th>
                     <th className="py-3 px-4 text-left">ناخالص حقوق و مزایا</th>
@@ -428,9 +430,9 @@ export const CorporateView: React.FC<CorporateViewProps> = ({ initialIntent, cle
                     <th className="py-3 px-4 text-center no-print">عملیات</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+                <tbody className="divide-y divide-slate-100 dark:divide-white/[0.06]">
                   {payrollCalcs.map((c) => (
-                    <tr key={c.employee.id} className="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+                    <tr key={c.employee.id} className="hover:bg-slate-50 dark:hover:bg-white/[0.05]">
                       <td className="py-3 px-4 font-code font-semibold text-teal-800 dark:text-teal-400">
                         {c.employee.personnelCode}
                       </td>
@@ -465,14 +467,14 @@ export const CorporateView: React.FC<CorporateViewProps> = ({ initialIntent, cle
                           <button
                             onClick={() => setPayslipEmployeeId(c.employee.id)}
                             title="مشاهده و چاپ فیش حقوقی"
-                            className="p-1.5 rounded-lg text-slate-500 hover:text-teal-700 hover:bg-slate-100 dark:hover:bg-slate-800"
+                            className="p-1.5 rounded-lg text-slate-500 hover:text-teal-700 hover:bg-slate-100 dark:hover:bg-white/[0.07]"
                           >
                             <FileText className="w-3.5 h-3.5" />
                           </button>
                           <button
                             onClick={() => setEditingEmp({ ...c.employee })}
                             title="ویرایش مشخصات و حقوق پرسنل"
-                            className="p-1.5 rounded-lg text-slate-500 hover:text-teal-700 hover:bg-slate-100 dark:hover:bg-slate-800"
+                            className="p-1.5 rounded-lg text-slate-500 hover:text-teal-700 hover:bg-slate-100 dark:hover:bg-white/[0.07]"
                           >
                             <Edit3 className="w-3.5 h-3.5" />
                           </button>
@@ -489,7 +491,7 @@ export const CorporateView: React.FC<CorporateViewProps> = ({ initialIntent, cle
                   ))}
                 </tbody>
                 <tfoot>
-                  <tr className="border-t-2 border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 font-bold">
+                  <tr className="border-t-2 border-slate-200 dark:border-white/[0.11] bg-slate-50 dark:bg-[#0D1526]/95 font-bold">
                     <td colSpan={2} className="py-3 px-4">
                       جمع کل لیست حقوق ({toPersianDigits(payrollCalcs.length)} نفر)
                     </td>
@@ -533,7 +535,7 @@ export const CorporateView: React.FC<CorporateViewProps> = ({ initialIntent, cle
               });
               setEmpName('');
             }}
-            className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 flex flex-wrap items-end gap-3 text-xs no-print"
+            className="apex-bento-glass rounded-xl p-4 flex flex-wrap items-end gap-3 text-xs no-print"
           >
             <div className="flex-1 min-w-[180px]">
               <label className="block text-slate-500 mb-1">افزودن پرسنل جدید</label>
@@ -541,7 +543,7 @@ export const CorporateView: React.FC<CorporateViewProps> = ({ initialIntent, cle
                 value={empName}
                 onChange={(e) => setEmpName(e.target.value)}
                 placeholder="ورود نام و نام خانوادگی پرسنل"
-                className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950"
+                className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-white/[0.11] bg-white dark:bg-white/[0.035]"
               />
             </div>
             <div className="w-44">
@@ -550,7 +552,7 @@ export const CorporateView: React.FC<CorporateViewProps> = ({ initialIntent, cle
                 value={empDept}
                 onChange={(e) => setEmpDept(e.target.value)}
                 placeholder="نام واحد سازمانی"
-                className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950"
+                className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-white/[0.11] bg-white dark:bg-white/[0.035]"
               />
             </div>
             <div className="w-48">
@@ -560,7 +562,7 @@ export const CorporateView: React.FC<CorporateViewProps> = ({ initialIntent, cle
                 onValueChange={(n) => setEmpBase(n)}
                 placeholder="مبلغ حقوق پایه به ریال"
                 unitLabel="ریال"
-                className="py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950"
+                className="py-2 rounded-lg border border-slate-200 dark:border-white/[0.11] bg-white dark:bg-white/[0.035]"
               />
             </div>
             <div className="w-44">
@@ -568,7 +570,7 @@ export const CorporateView: React.FC<CorporateViewProps> = ({ initialIntent, cle
               <select
                 value={empCostCenter}
                 onChange={(e) => setEmpCostCenter(e.target.value)}
-                className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950"
+                className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-white/[0.11] bg-white dark:bg-[#0D1526]"
               >
                 {costCenters.map((cc) => (
                   <option key={cc.id} value={cc.id}>
@@ -579,7 +581,7 @@ export const CorporateView: React.FC<CorporateViewProps> = ({ initialIntent, cle
             </div>
             <button
               type="submit"
-              className="inline-flex items-center gap-1.5 px-4 py-2 font-semibold text-white bg-teal-700 hover:bg-teal-800 rounded-lg"
+              className="inline-flex items-center gap-1.5 px-4 py-2 font-semibold apex-obsidian-cta rounded-lg"
             >
               <Plus className="w-4 h-4" />
               <span>افزودن پرسنل</span>
@@ -591,7 +593,7 @@ export const CorporateView: React.FC<CorporateViewProps> = ({ initialIntent, cle
       {/* Fixed Assets Tab */}
       {tab === 'assets' && (
         <div className="space-y-5">
-          <div className="flex flex-wrap items-center justify-between gap-3 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4">
+          <div className="flex flex-wrap items-center justify-between gap-3 apex-bento-glass rounded-xl p-4">
             <div className="flex items-center gap-3 text-xs">
               <Wrench className="w-4 h-4 text-teal-700 dark:text-teal-400" />
               <span className="font-semibold text-slate-900 dark:text-white">
@@ -600,22 +602,22 @@ export const CorporateView: React.FC<CorporateViewProps> = ({ initialIntent, cle
               <input
                 value={depPeriod}
                 onChange={(e) => setDepPeriod(e.target.value)}
-                className="w-36 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950"
+                className="w-36 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-white/[0.11] bg-slate-50 dark:bg-white/[0.035]"
               />
             </div>
             <button
               onClick={() => postDepreciationVoucher(depPeriod)}
-              className="px-4 py-2 text-xs font-semibold text-white bg-teal-700 hover:bg-teal-800 rounded-lg"
+              className="px-4 py-2 text-xs font-semibold apex-obsidian-cta rounded-lg"
             >
               صدور سند استهلاک ماهانه
             </button>
           </div>
 
-          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden">
+          <div className="apex-bento-glass rounded-xl overflow-hidden">
             <div className="overflow-x-auto">
               <table className="w-full text-right text-xs border-collapse">
                 <thead>
-                  <tr className="border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60 text-slate-500">
+                  <tr className="border-b border-slate-200 dark:border-white/[0.08] bg-slate-50/70 dark:bg-[#0D1526]/95 text-slate-500">
                     <th className="py-3 px-4">پلاک اموال</th>
                     <th className="py-3 px-4">شرح دارایی</th>
                     <th className="py-3 px-4 text-left">بهای تمام‌شده</th>
@@ -626,12 +628,12 @@ export const CorporateView: React.FC<CorporateViewProps> = ({ initialIntent, cle
                     <th className="py-3 px-4 text-center">عملیات</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+                <tbody className="divide-y divide-slate-100 dark:divide-white/[0.06]">
                   {assets.map((a) => {
                     const monthly = calculateMonthlyDepreciation(a);
                     const bookVal = Math.max(0, a.purchaseCost - a.accumulatedDepreciation);
                     return (
-                      <tr key={a.id} className="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+                      <tr key={a.id} className="hover:bg-slate-50 dark:hover:bg-white/[0.05]">
                         <td className="py-3 px-4 font-code font-semibold text-teal-800 dark:text-teal-400">
                           {a.assetCode}
                         </td>
@@ -661,7 +663,7 @@ export const CorporateView: React.FC<CorporateViewProps> = ({ initialIntent, cle
                             <button
                               onClick={() => setEditingAsset({ ...a })}
                               title="ویرایش دارایی ثابت"
-                              className="p-1.5 rounded-lg text-slate-500 hover:text-teal-700 hover:bg-slate-100 dark:hover:bg-slate-800"
+                              className="p-1.5 rounded-lg text-slate-500 hover:text-teal-700 hover:bg-slate-100 dark:hover:bg-white/[0.07]"
                             >
                               <Edit3 className="w-3.5 h-3.5" />
                             </button>
@@ -703,7 +705,7 @@ export const CorporateView: React.FC<CorporateViewProps> = ({ initialIntent, cle
               setAssetCost(0);
               setAssetLife(0);
             }}
-            className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 flex flex-wrap items-end gap-3 text-xs"
+            className="apex-bento-glass rounded-xl p-4 flex flex-wrap items-end gap-3 text-xs"
           >
             <div className="flex-1 min-w-0 w-full sm:min-w-[200px]">
               <label className="block text-slate-500 mb-1">ثبت دارایی ثابت جدید</label>
@@ -711,7 +713,7 @@ export const CorporateView: React.FC<CorporateViewProps> = ({ initialIntent, cle
                 value={assetTitle}
                 onChange={(e) => setAssetTitle(e.target.value)}
                 placeholder="شرح دارایی، ماشین‌آلات یا تجهیزات"
-                className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950"
+                className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-white/[0.11] bg-white dark:bg-white/[0.035]"
               />
             </div>
             <div className="w-full sm:w-52">
@@ -721,7 +723,7 @@ export const CorporateView: React.FC<CorporateViewProps> = ({ initialIntent, cle
                 onValueChange={(n) => setAssetCost(n)}
                 placeholder="ورود بهای تمام‌شده خرید"
                 unitLabel="ریال"
-                className="py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950"
+                className="py-2 rounded-lg border border-slate-200 dark:border-white/[0.11] bg-white dark:bg-white/[0.035]"
               />
             </div>
             <div className="w-full sm:w-32">
@@ -731,12 +733,12 @@ export const CorporateView: React.FC<CorporateViewProps> = ({ initialIntent, cle
                 onValueChange={(n) => setAssetLife(Math.max(0, Math.min(50, Math.round(n))))}
                 placeholder="تعداد سال"
                 unitLabel="سال"
-                className="py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950"
+                className="py-2 rounded-lg border border-slate-200 dark:border-white/[0.11] bg-white dark:bg-white/[0.035]"
               />
             </div>
             <button
               type="submit"
-              className="px-4 py-2 font-semibold text-white bg-teal-700 hover:bg-teal-800 rounded-lg"
+              className="px-4 py-2 font-semibold apex-obsidian-cta rounded-lg"
             >
               ثبت اموال
             </button>
@@ -755,7 +757,7 @@ export const CorporateView: React.FC<CorporateViewProps> = ({ initialIntent, cle
               return (
                 <div
                   key={cc.id}
-                  className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5 space-y-3"
+                  className="apex-bento-glass rounded-xl p-5 space-y-3"
                 >
                   <div className="flex items-center justify-between">
                     <span className="font-code text-xs font-bold text-teal-700 dark:text-teal-400">
@@ -798,7 +800,7 @@ export const CorporateView: React.FC<CorporateViewProps> = ({ initialIntent, cle
                       <span className="text-slate-500">هزینه‌های عملیاتی:</span>
                       <span className="font-code tabular-nums">{formatMoney(row.expenses, unit)}</span>
                     </div>
-                    <div className="flex justify-between pt-1.5 border-t border-slate-100 dark:border-slate-800 font-bold">
+                    <div className="flex justify-between pt-1.5 border-t border-slate-100 dark:border-white/[0.08] font-bold">
                       <span className="text-slate-700 dark:text-slate-200">نتیجه خالص پروژه:</span>
                       <span
                         className={`font-code tabular-nums ${
@@ -814,7 +816,7 @@ export const CorporateView: React.FC<CorporateViewProps> = ({ initialIntent, cle
                       <span className="text-slate-500">بودجه مصوب:</span>
                       <span className="font-code tabular-nums">{formatMoney(cc.budget, unit)}</span>
                     </div>
-                    <div className="relative w-full h-2 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden mt-1">
+                    <div className="relative w-full h-2 rounded-full bg-slate-100 dark:bg-white/[0.06] overflow-hidden mt-1">
                       <div
                         className={`h-full rounded-full transition-all ${
                           row.budgetUsagePct > 100
@@ -867,7 +869,7 @@ export const CorporateView: React.FC<CorporateViewProps> = ({ initialIntent, cle
               });
               setCcName('');
             }}
-            className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 flex flex-wrap items-end gap-3 text-xs"
+            className="apex-bento-glass rounded-xl p-4 flex flex-wrap items-end gap-3 text-xs"
           >
             <div className="flex-1 min-w-0 w-full sm:min-w-[200px]">
               <label className="block text-slate-500 mb-1">عنوان مرکز هزینه یا پروژه جدید</label>
@@ -875,7 +877,7 @@ export const CorporateView: React.FC<CorporateViewProps> = ({ initialIntent, cle
                 value={ccName}
                 onChange={(e) => setCcName(e.target.value)}
                 placeholder="ورود نام مرکز هزینه یا پروژه"
-                className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950"
+                className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-white/[0.11] bg-white dark:bg-white/[0.035]"
               />
             </div>
             <div className="w-full sm:w-52">
@@ -885,12 +887,12 @@ export const CorporateView: React.FC<CorporateViewProps> = ({ initialIntent, cle
                 onValueChange={(n) => setCcBudget(n)}
                 placeholder="ورود بودجه سالانه به ریال"
                 unitLabel="ریال"
-                className="py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950"
+                className="py-2 rounded-lg border border-slate-200 dark:border-white/[0.11] bg-white dark:bg-white/[0.035]"
               />
             </div>
             <button
               type="submit"
-              className="px-4 py-2 font-semibold text-white bg-teal-700 hover:bg-teal-800 rounded-lg"
+              className="px-4 py-2 font-semibold apex-obsidian-cta rounded-lg"
             >
               ایجاد مرکز هزینه
             </button>
@@ -900,7 +902,7 @@ export const CorporateView: React.FC<CorporateViewProps> = ({ initialIntent, cle
 
       {/* Year-End Closing Tab */}
       {tab === 'closing' && (
-        <div className="max-w-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-6 space-y-5">
+        <div className="max-w-2xl apex-bento-glass rounded-xl p-6 space-y-5">
           <div className="flex items-center gap-3">
             <Lock className="w-5 h-5 text-teal-700 dark:text-teal-400" />
             <div>
@@ -913,7 +915,7 @@ export const CorporateView: React.FC<CorporateViewProps> = ({ initialIntent, cle
             </div>
           </div>
 
-          <div className="bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-lg p-4 space-y-2 text-xs">
+          <div className="bg-slate-50 dark:bg-white/[0.035] border border-slate-200 dark:border-white/[0.08] rounded-lg p-4 space-y-2 text-xs">
             <div className="flex justify-between">
               <span className="text-slate-500">خالص فروش دوره:</span>
               <span className="font-code tabular-nums font-semibold">
@@ -934,7 +936,7 @@ export const CorporateView: React.FC<CorporateViewProps> = ({ initialIntent, cle
                 {formatMoney(incomeStatement.cogs + incomeStatement.operatingExpenses, unit)}
               </span>
             </div>
-            <div className="flex justify-between pt-2 border-t border-slate-200 dark:border-slate-800 text-sm font-bold">
+            <div className="flex justify-between pt-2 border-t border-slate-200 dark:border-white/[0.08] text-sm font-bold">
               <span>سود (زیان) خالص قابل انتقال به انباشته (۵۰۲۰۱):</span>
               <span
                 className={`font-code tabular-nums ${
@@ -956,14 +958,14 @@ export const CorporateView: React.FC<CorporateViewProps> = ({ initialIntent, cle
             <div className="flex flex-wrap items-center gap-2.5">
               <button
                 onClick={() => runYearEndClosing({ createNextYearOpening: false })}
-                className="inline-flex items-center gap-2 px-4 py-2.5 text-xs font-semibold text-white bg-slate-900 dark:bg-slate-700 hover:bg-slate-800 rounded-lg"
+                className="inline-flex items-center gap-2 px-4 py-2.5 text-xs font-semibold text-white bg-slate-900 dark:bg-white/[0.1] hover:bg-slate-800 rounded-lg"
               >
                 <Lock className="w-4 h-4" />
                 <span>بستن حساب‌های موقت و قفل سال {toPersianDigits(profile.fiscalYear)}</span>
               </button>
               <button
                 onClick={() => runYearEndClosing({ createNextYearOpening: true })}
-                className="inline-flex items-center gap-2 px-4 py-2.5 text-xs font-semibold text-white bg-teal-700 hover:bg-teal-800 rounded-lg"
+                className="inline-flex items-center gap-2 px-4 py-2.5 text-xs font-semibold apex-obsidian-cta rounded-lg"
               >
                 <CheckCircle2 className="w-4 h-4" />
                 <span>
@@ -1041,7 +1043,7 @@ export const CorporateView: React.FC<CorporateViewProps> = ({ initialIntent, cle
               className="w-full"
             />
           </div>
-          <div className="p-3 rounded-lg bg-slate-50 dark:bg-slate-950 flex justify-between font-bold">
+          <div className="p-3 rounded-lg bg-slate-50 dark:bg-white/[0.035] flex justify-between font-bold">
             <span>مبلغ خالص قابل پرداخت:</span>
             <span className="font-code tabular-nums text-emerald-700 dark:text-emerald-400">
               {formatMoney(payrollTotals.net, unit)}
@@ -1062,7 +1064,7 @@ export const CorporateView: React.FC<CorporateViewProps> = ({ initialIntent, cle
             role="dialog"
             aria-modal="true"
             aria-label="فیش حقوقی رسمی"
-            className="fixed inset-0 z-[80] flex items-center justify-center bg-slate-950/60 p-3 sm:p-4 overflow-y-auto"
+            className="fixed inset-0 z-[80] flex items-center justify-center bg-[#060911]/75 p-3 sm:p-4 overflow-y-auto"
           >
             <motion.div
               initial={MODAL_DIALOG_INITIAL}
@@ -1070,9 +1072,9 @@ export const CorporateView: React.FC<CorporateViewProps> = ({ initialIntent, cle
               exit={MODAL_DIALOG_EXIT}
               transition={MODAL_SPRING_TRANSITION}
               onClick={(e) => e.stopPropagation()}
-              className="w-full max-w-lg max-h-[90dvh] overflow-y-auto rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 sm:p-6 space-y-4 print-container text-xs"
+              className="w-full max-w-lg max-h-[90dvh] overflow-y-auto rounded-xl apex-bento-glass p-5 sm:p-6 space-y-4 print-container text-xs"
             >
-            <div className="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-3">
+            <div className="flex items-center justify-between border-b border-slate-200 dark:border-white/[0.08] pb-3">
               <div>
                 <h3 className="text-sm font-bold text-slate-900 dark:text-white">
                   فیش حقوقی رسمی — {payrollMonth}
@@ -1083,7 +1085,7 @@ export const CorporateView: React.FC<CorporateViewProps> = ({ initialIntent, cle
                 <button
                   type="button"
                   onClick={() => window.print()}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 font-semibold text-white bg-teal-700 hover:bg-teal-800 rounded-lg cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 font-semibold apex-obsidian-cta rounded-lg cursor-pointer"
                 >
                   <Printer className="w-3.5 h-3.5" />
                   <span>چاپ فیش</span>
@@ -1092,14 +1094,14 @@ export const CorporateView: React.FC<CorporateViewProps> = ({ initialIntent, cle
                   type="button"
                   aria-label="بستن فیش حقوقی"
                   onClick={() => setPayslipEmployeeId(null)}
-                  className="p-1.5 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
+                  className="p-1.5 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-white/[0.07] cursor-pointer"
                 >
                   <X className="w-4 h-4" />
                 </button>
               </div>
             </div>
 
-            <div className="grid grid-cols-2 gap-2 p-3 rounded-lg bg-slate-50 dark:bg-slate-950">
+            <div className="grid grid-cols-2 gap-2 p-3 rounded-lg bg-slate-50 dark:bg-white/[0.035]">
               <div>نام پرسنل: <strong>{selectedPayslip.employee.fullName}</strong></div>
               <div>کد پرسنلی: <strong className="font-code">{selectedPayslip.employee.personnelCode}</strong></div>
               <div>واحد سازمانی: {selectedPayslip.employee.department}</div>
@@ -1107,8 +1109,8 @@ export const CorporateView: React.FC<CorporateViewProps> = ({ initialIntent, cle
             </div>
 
             <div className="grid grid-cols-2 gap-4">
-              <div className="space-y-2 border border-slate-200 dark:border-slate-800 rounded-lg p-3">
-                <div className="font-bold text-emerald-700 dark:text-emerald-400 border-b border-slate-100 dark:border-slate-800 pb-1.5">
+              <div className="space-y-2 border border-slate-200 dark:border-white/[0.08] rounded-lg p-3">
+                <div className="font-bold text-emerald-700 dark:text-emerald-400 border-b border-slate-100 dark:border-white/[0.08] pb-1.5">
                   مزایا و کارکرد
                 </div>
                 <div className="flex justify-between">
@@ -1145,7 +1147,7 @@ export const CorporateView: React.FC<CorporateViewProps> = ({ initialIntent, cle
                     )}
                   </span>
                 </div>
-                <div className="flex justify-between pt-1.5 border-t border-slate-100 dark:border-slate-800 font-bold">
+                <div className="flex justify-between pt-1.5 border-t border-slate-100 dark:border-white/[0.08] font-bold">
                   <span>جمع ناخالص:</span>
                   <span className="font-code tabular-nums">
                     {formatMoney(selectedPayslip.grossPay, unit, false)}
@@ -1153,8 +1155,8 @@ export const CorporateView: React.FC<CorporateViewProps> = ({ initialIntent, cle
                 </div>
               </div>
 
-              <div className="space-y-2 border border-slate-200 dark:border-slate-800 rounded-lg p-3">
-                <div className="font-bold text-rose-700 dark:text-rose-400 border-b border-slate-100 dark:border-slate-800 pb-1.5">
+              <div className="space-y-2 border border-slate-200 dark:border-white/[0.08] rounded-lg p-3">
+                <div className="font-bold text-rose-700 dark:text-rose-400 border-b border-slate-100 dark:border-white/[0.08] pb-1.5">
                   کسورات قانونی
                 </div>
                 <div className="flex justify-between">
@@ -1175,7 +1177,7 @@ export const CorporateView: React.FC<CorporateViewProps> = ({ initialIntent, cle
                     {formatMoney(selectedPayslip.employerInsurance, unit, false)}
                   </span>
                 </div>
-                <div className="flex justify-between pt-1.5 border-t border-slate-100 dark:border-slate-800 font-bold">
+                <div className="flex justify-between pt-1.5 border-t border-slate-100 dark:border-white/[0.08] font-bold">
                   <span>جمع کسورات:</span>
                   <span className="font-code tabular-nums">
                     {formatMoney(
@@ -1263,7 +1265,7 @@ export const CorporateView: React.FC<CorporateViewProps> = ({ initialIntent, cle
               <input
                 value={editingEmp.fullName}
                 onChange={(e) => setEditingEmp({ ...editingEmp, fullName: e.target.value })}
-                className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950"
+                className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-white/[0.11] bg-white dark:bg-white/[0.035]"
               />
             </div>
             <div>
@@ -1271,7 +1273,7 @@ export const CorporateView: React.FC<CorporateViewProps> = ({ initialIntent, cle
               <input
                 value={editingEmp.department}
                 onChange={(e) => setEditingEmp({ ...editingEmp, department: e.target.value })}
-                className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950"
+                className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-white/[0.11] bg-white dark:bg-white/[0.035]"
               />
             </div>
             <div>
@@ -1281,7 +1283,7 @@ export const CorporateView: React.FC<CorporateViewProps> = ({ initialIntent, cle
                 onValueChange={(n) => setEditingEmp({ ...editingEmp, baseSalary: n })}
                 placeholder="حقوق پایه ماهانه"
                 unitLabel="ریال"
-                className="py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950"
+                className="py-2 rounded-lg border border-slate-200 dark:border-white/[0.11] bg-white dark:bg-white/[0.035]"
               />
             </div>
             <div>
@@ -1291,7 +1293,7 @@ export const CorporateView: React.FC<CorporateViewProps> = ({ initialIntent, cle
                 onValueChange={(n) => setEditingEmp({ ...editingEmp, housingAllowance: n })}
                 placeholder="مبلغ حق مسکن"
                 unitLabel="ریال"
-                className="py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950"
+                className="py-2 rounded-lg border border-slate-200 dark:border-white/[0.11] bg-white dark:bg-white/[0.035]"
               />
             </div>
             <div>
@@ -1301,12 +1303,12 @@ export const CorporateView: React.FC<CorporateViewProps> = ({ initialIntent, cle
                 onValueChange={(n) => setEditingEmp({ ...editingEmp, foodAllowance: n })}
                 placeholder="مبلغ بن خواربار"
                 unitLabel="ریال"
-                className="py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950"
+                className="py-2 rounded-lg border border-slate-200 dark:border-white/[0.11] bg-white dark:bg-white/[0.035]"
               />
             </div>
             <div>
               <label className="block text-slate-500 mb-1">تعداد فرزندان</label>
-              <div className="flex items-center justify-between gap-2 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950">
+              <div className="flex items-center justify-between gap-2 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-white/[0.11] bg-white dark:bg-white/[0.035]">
                 <span className="font-code font-bold text-slate-800 dark:text-slate-100">
                   {toPersianDigits(editingEmp.childrenCount)} نفر
                 </span>
@@ -1330,7 +1332,7 @@ export const CorporateView: React.FC<CorporateViewProps> = ({ initialIntent, cle
                 onValueChange={(n) => setEditingEmp({ ...editingEmp, overtimeHours: Math.max(0, n) })}
                 placeholder="ساعت اضافه‌کار ماهانه"
                 unitLabel="ساعت"
-                className="py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950"
+                className="py-2 rounded-lg border border-slate-200 dark:border-white/[0.11] bg-white dark:bg-white/[0.035]"
               />
             </div>
             <div>
@@ -1409,7 +1411,7 @@ export const CorporateView: React.FC<CorporateViewProps> = ({ initialIntent, cle
               <input
                 value={editingAsset.title}
                 onChange={(e) => setEditingAsset({ ...editingAsset, title: e.target.value })}
-                className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950"
+                className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-white/[0.11] bg-white dark:bg-white/[0.035]"
               />
             </div>
             <div>
@@ -1417,12 +1419,12 @@ export const CorporateView: React.FC<CorporateViewProps> = ({ initialIntent, cle
               <input
                 value={editingAsset.purchaseDate}
                 onChange={(e) => setEditingAsset({ ...editingAsset, purchaseDate: e.target.value })}
-                className="w-full px-3 py-2 font-code rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950"
+                className="w-full px-3 py-2 font-code rounded-lg border border-slate-200 dark:border-white/[0.11] bg-white dark:bg-white/[0.035]"
               />
             </div>
             <div>
               <label className="block text-slate-500 mb-1">عمر مفید (سال)</label>
-              <div className="flex items-center justify-between gap-2 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950">
+              <div className="flex items-center justify-between gap-2 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-white/[0.11] bg-white dark:bg-white/[0.035]">
                 <span className="font-code font-bold text-slate-800 dark:text-slate-100">
                   {toPersianDigits(editingAsset.usefulLifeYears)} سال
                 </span>
@@ -1448,7 +1450,7 @@ export const CorporateView: React.FC<CorporateViewProps> = ({ initialIntent, cle
                 onValueChange={(n) => setEditingAsset({ ...editingAsset, purchaseCost: n })}
                 placeholder="مبلغ بهای تمام‌شده"
                 unitLabel="ریال"
-                className="py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950"
+                className="py-2 rounded-lg border border-slate-200 dark:border-white/[0.11] bg-white dark:bg-white/[0.035]"
               />
             </div>
             <div>
@@ -1458,7 +1460,7 @@ export const CorporateView: React.FC<CorporateViewProps> = ({ initialIntent, cle
                 onValueChange={(n) => setEditingAsset({ ...editingAsset, salvageValue: n })}
                 placeholder="مبلغ ارزش اسقاط"
                 unitLabel="ریال"
-                className="py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950"
+                className="py-2 rounded-lg border border-slate-200 dark:border-white/[0.11] bg-white dark:bg-white/[0.035]"
               />
             </div>
             <div className="sm:col-span-2">
@@ -1470,7 +1472,7 @@ export const CorporateView: React.FC<CorporateViewProps> = ({ initialIntent, cle
                 }
                 placeholder="مبلغ استهلاک انباشته تا امروز"
                 unitLabel="ریال"
-                className="py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950"
+                className="py-2 rounded-lg border border-slate-200 dark:border-white/[0.11] bg-white dark:bg-white/[0.035]"
               />
             </div>
           </form>
@@ -1536,7 +1538,7 @@ export const CorporateView: React.FC<CorporateViewProps> = ({ initialIntent, cle
               <input
                 value={editingCC.name}
                 onChange={(e) => setEditingCC({ ...editingCC, name: e.target.value })}
-                className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950"
+                className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-white/[0.11] bg-white dark:bg-white/[0.035]"
               />
             </div>
             <div>
@@ -1544,7 +1546,7 @@ export const CorporateView: React.FC<CorporateViewProps> = ({ initialIntent, cle
               <input
                 value={editingCC.manager ?? ''}
                 onChange={(e) => setEditingCC({ ...editingCC, manager: e.target.value })}
-                className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950"
+                className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-white/[0.11] bg-white dark:bg-white/[0.035]"
               />
             </div>
             <div>
@@ -1554,7 +1556,7 @@ export const CorporateView: React.FC<CorporateViewProps> = ({ initialIntent, cle
                 onValueChange={(n) => setEditingCC({ ...editingCC, budget: n })}
                 placeholder="مبلغ بودجه سالانه به ریال"
                 unitLabel="ریال"
-                className="py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950"
+                className="py-2 rounded-lg border border-slate-200 dark:border-white/[0.11] bg-white dark:bg-white/[0.035]"
               />
             </div>
           </form>

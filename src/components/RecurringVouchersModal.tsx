@@ -279,7 +279,7 @@ export const RecurringVouchersModal: React.FC<RecurringVouchersModalProps> = ({
               {showAddForm && (
                 <form
                   onSubmit={handleCreateRule}
-                  className="p-4 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 space-y-3"
+                  className="p-4 rounded-xl bg-slate-50 dark:bg-white/[0.03] border border-slate-200 dark:border-white/[0.08] space-y-3"
                 >
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                     <div className="sm:col-span-2">
@@ -304,7 +304,7 @@ export const RecurringVouchersModal: React.FC<RecurringVouchersModalProps> = ({
                       <select
                         value={frequency}
                         onChange={(e) => setFrequency(e.target.value as RecurrenceFrequency)}
-                        className="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100"
+                        className="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 dark:border-white/[0.11] bg-white dark:bg-[#0D1526] text-slate-900 dark:text-slate-100"
                       >
                         <option value="weekly">هفتگی (۷ روزه)</option>
                         <option value="monthly">ماهانه (۳۰ روزه)</option>
@@ -321,7 +321,7 @@ export const RecurringVouchersModal: React.FC<RecurringVouchersModalProps> = ({
                       <select
                         value={debitCode}
                         onChange={(e) => setDebitCode(e.target.value)}
-                        className="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100"
+                        className="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 dark:border-white/[0.11] bg-white dark:bg-[#0D1526] text-slate-900 dark:text-slate-100"
                       >
                         {leafAccounts.map((acc) => (
                           <option key={acc.id} value={acc.code}>
@@ -337,7 +337,7 @@ export const RecurringVouchersModal: React.FC<RecurringVouchersModalProps> = ({
                       <select
                         value={creditCode}
                         onChange={(e) => setCreditCode(e.target.value)}
-                        className="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100"
+                        className="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 dark:border-white/[0.11] bg-white dark:bg-[#0D1526] text-slate-900 dark:text-slate-100"
                       >
                         {leafAccounts.map((acc) => (
                           <option key={acc.id} value={acc.code}>
@@ -357,7 +357,7 @@ export const RecurringVouchersModal: React.FC<RecurringVouchersModalProps> = ({
                         value={amount}
                         onValueChange={setAmount}
                         placeholder="مثلاً: 150000000"
-                        className="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 font-code tabular-nums"
+                        className="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 dark:border-white/[0.11] bg-white dark:bg-[#0F1626]/80 text-slate-900 dark:text-slate-100 font-code tabular-nums"
                       />
                     </div>
                     <div>
@@ -425,7 +425,7 @@ export const RecurringVouchersModal: React.FC<RecurringVouchersModalProps> = ({
                   هنوز الگوی سند تکرارشونده‌ای ثبت نشده است. با دکمه «الگوی جدید» اولین زمان‌بندی خود را بسازید.
                 </div>
               ) : (
-                <div className="divide-y divide-slate-200/80 dark:divide-slate-800 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden">
+                <div className="divide-y divide-slate-200/80 dark:divide-white/[0.06] border border-slate-200 dark:border-white/[0.08] rounded-xl overflow-hidden">
                   {rules.map((rule) => {
                     const dueDiff = shamsiToDayIndex(rule.nextDueDate) - todayIdx;
                     const isDue = dueDiff <= 0;
@@ -438,7 +438,7 @@ export const RecurringVouchersModal: React.FC<RecurringVouchersModalProps> = ({
                         className={`p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 transition-colors ${
                           isDue
                             ? 'bg-amber-50/45 dark:bg-amber-950/15'
-                            : 'bg-white dark:bg-slate-900'
+                            : 'bg-white dark:bg-[#0F1626]/80'
                         }`}
                       >
                         <div className="min-w-0 space-y-1">
@@ -513,7 +513,7 @@ export const RecurringVouchersModal: React.FC<RecurringVouchersModalProps> = ({
                             className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-50 ${
                               isDue
                                 ? 'bg-amber-600 hover:bg-amber-700 text-white'
-                                : 'bg-slate-900 hover:bg-slate-800 dark:bg-indigo-600 dark:hover:bg-indigo-700 text-white'
+                                : 'spatial-cta-gradient'
                             }`}
                           >
                             {postingId === rule.id ? 'در حال ثبت...' : 'ثبت سند دوره'}

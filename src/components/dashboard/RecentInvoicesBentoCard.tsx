@@ -1,6 +1,6 @@
 import React from 'react';
 import { Button as GlisseButton } from 'glisse';
-import { AlertTriangle, CheckCircle2, ChevronLeft, Clock, FileText, Plus } from 'lucide-react';
+import { AlertTriangle, CheckCircle2, Clock, FileText, Plus } from 'lucide-react';
 import type { ActiveModule, CurrencyUnit, Invoice } from '../../types/accounting';
 import { formatMoney, toPersianDigits } from '../../shared/format';
 import { HighlightedText } from '../FuzzyTableSearch';
@@ -8,8 +8,8 @@ import { HighlightedText } from '../FuzzyTableSearch';
 interface RecentInvoicesBentoCardProps {
   invoices: Invoice[];
   totalInvoicesCount: number;
-  quickSearch: string;
-  onClearSearch: () => void;
+  quickSearch?: string;
+  onClearSearch?: () => void;
   unit: CurrencyUnit;
   currencyWord: string;
   onNavigate: (mod: ActiveModule, intent?: string, subKey?: string) => void;
@@ -20,8 +20,8 @@ interface RecentInvoicesBentoCardProps {
 
 export const RecentInvoicesBentoCard: React.FC<RecentInvoicesBentoCardProps> = ({
   invoices,
-  totalInvoicesCount,
-  quickSearch,
+  totalInvoicesCount: _totalInvoicesCount,
+  quickSearch = '',
   onClearSearch,
   unit,
   currencyWord,
@@ -32,48 +32,49 @@ export const RecentInvoicesBentoCard: React.FC<RecentInvoicesBentoCardProps> = (
 }) => {
   return (
     <div
-      className="h-full glisse-panel rounded-[26px] overflow-hidden flex flex-col"
+      className="bg-[#0B121E]/60 backdrop-blur-xl border border-white/10 rounded-xl p-3 relative h-full overflow-hidden flex flex-col"
     >
-      <div className="p-5 border-b border-white/40 dark:border-white/[0.08] flex items-center justify-between gap-3">
-        <div className="flex items-start gap-2 min-w-0">
+      <div
+        aria-hidden="true"
+        className="apex-kpi-specular-secondary pointer-events-none absolute inset-x-8 top-0 h-[1.5px] bg-gradient-to-r from-transparent via-violet-400/70 to-transparent"
+      />
+      <div
+        aria-hidden="true"
+        className="apex-kpi-specular-secondary pointer-events-none absolute inset-x-16 -top-2 h-4 bg-gradient-to-r from-transparent via-violet-400/45 to-transparent blur-md opacity-40 dark:opacity-55"
+      />
+      <div className="px-3 sm:px-4 py-2.5 border-b border-slate-200/70 dark:border-white/[0.07] flex items-center justify-between gap-3">
+        <div className="flex items-center gap-2 min-w-0">
           {dragControls}
-          <div className="min-w-0">
-            <h2 className="font-bold text-base text-slate-900 dark:text-white leading-snug">
-              {customTitle || 'آخرین اسناد و فاکتورها'}
-            </h2>
-            <p className="text-xs text-slate-600 dark:text-slate-300 mt-0.5 tabular-nums">
-              {quickSearch.trim()
-                ? `${toPersianDigits(invoices.length)} نتیجه مطابق با «${quickSearch.trim()}»`
-                : `نمایش ${toPersianDigits(invoices.length)} فاکتور اخیر از مجموع ${toPersianDigits(totalInvoicesCount)} فاکتور ثبت‌شده`}
-            </p>
-          </div>
+          <h2 className="font-bold text-sm sm:text-[15px] text-slate-900 dark:text-white leading-snug truncate">
+            {customTitle || 'آخرین فاکتورهای صادر شده'}
+          </h2>
         </div>
-        <GlisseButton
-          size="sm"
-          variant="glass"
+        <button
+          type="button"
           onClick={() => onNavigate('invoices')}
-          icon={<ChevronLeft />}
+          className="px-2.5 py-1 text-[11px] rounded-lg bg-white/5 hover:bg-white/10 dark:bg-white/[0.04] dark:hover:bg-white/[0.08] border border-slate-200/80 dark:border-white/10 text-slate-700 dark:text-slate-200 flex items-center gap-1 transition-colors cursor-pointer shrink-0"
         >
-          مشاهده همه
-        </GlisseButton>
+          <span>آخرین فاکتورها</span>
+          <span className="text-[9px] opacity-70">⌵</span>
+        </button>
       </div>
 
       {invoices.length === 0 ? (
         <div className="p-8 text-center flex-1 flex flex-col items-center justify-center gap-3">
-          <div className="w-11 h-11 rounded-2xl bg-white/45 dark:bg-white/[0.08] border border-white/55 dark:border-white/[0.12] text-slate-500 dark:text-slate-300 flex items-center justify-center">
+          <div className="apex-icon-accent w-11 h-11 rounded-2xl bg-slate-100/80 dark:bg-white/[0.05] border border-slate-200/80 dark:border-white/[0.09] flex items-center justify-center">
             <FileText className="w-5 h-5" />
           </div>
           <div className="space-y-1">
             <p className="text-sm font-semibold text-slate-800 dark:text-slate-200">
               {quickSearch.trim() ? 'فاکتوری مطابق با جستجو یافت نشد' : 'هنوز فاکتوری ثبت نشده است'}
             </p>
-            <p className="text-xs text-slate-600 dark:text-slate-300">
+            <p className="text-xs text-slate-500 dark:text-slate-400">
               {quickSearch.trim()
                 ? 'عبارت جستجو را تغییر دهید یا پاک کنید تا لیست کامل فاکتورها نمایش داده شود.'
                 : 'اولین فاکتور فروش یا پیش‌فاکتور را صادر کنید تا در این بخش نمایش داده شود.'}
             </p>
           </div>
-          {quickSearch.trim() ? (
+          {quickSearch.trim() && onClearSearch ? (
             <GlisseButton
               size="md"
               variant="glass"
@@ -94,19 +95,19 @@ export const RecentInvoicesBentoCard: React.FC<RecentInvoicesBentoCardProps> = (
         </div>
       ) : (
         <>
-          {/* Desktop Swiss Minimalist Table */}
-          <div className="hidden sm:block overflow-x-auto flex-1">
-            <table className="w-full text-right border-collapse">
+          {/* Desktop Spatial Obsidian Borderless Translucent Table */}
+          <div className="hidden sm:block overflow-x-auto flex-1 px-3 pb-3 pt-2">
+            <table className="w-full text-right border-collapse bg-transparent">
               <thead>
-                <tr className="bg-white/26 dark:bg-white/[0.04] text-slate-600 dark:text-slate-300 text-xs border-b border-white/35 dark:border-white/[0.08]">
-                  <th className="py-3.5 px-5 font-medium whitespace-nowrap">شماره فاکتور</th>
-                  <th className="py-3.5 px-5 font-medium">طرف حساب</th>
-                  <th className="py-3.5 px-5 font-medium whitespace-nowrap">تاریخ</th>
-                  <th className="py-3.5 px-5 font-medium whitespace-nowrap">مبلغ ({currencyWord})</th>
-                  <th className="py-3.5 px-5 font-medium whitespace-nowrap">وضعیت</th>
+                <tr className="bg-slate-100/60 dark:bg-white/[0.035] text-slate-600 dark:text-slate-300/90 text-[11px]">
+                  <th className="py-2.5 px-3 font-semibold whitespace-nowrap rounded-r-xl">شماره فاکتور</th>
+                  <th className="py-2.5 px-3 font-semibold">طرف حساب</th>
+                  <th className="py-2.5 px-3 font-semibold whitespace-nowrap">تاریخ شمسی</th>
+                  <th className="py-2.5 px-3 font-semibold whitespace-nowrap">مبلغ کل ({currencyWord})</th>
+                  <th className="py-2.5 px-3 font-semibold whitespace-nowrap rounded-l-xl">وضعیت</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-white/30 dark:divide-white/[0.07] text-sm">
+              <tbody className="divide-y divide-slate-900/[0.08] dark:divide-white/[0.05] text-xs sm:text-[12.5px]">
                 {invoices.map((inv) => {
                   const isProforma = inv.invoiceType === 'proforma';
                   const isOfficialTax =
@@ -117,18 +118,18 @@ export const RecentInvoicesBentoCard: React.FC<RecentInvoicesBentoCardProps> = (
                     <tr
                       key={inv.id}
                       onClick={() => onNavigate('invoices')}
-                      className="hover:bg-white/42 dark:hover:bg-white/[0.07] transition-colors cursor-pointer"
+                      className="hover:bg-slate-100/60 dark:hover:bg-white/[0.045] transition-colors cursor-pointer"
                     >
-                      <td className="py-3.5 px-5 font-code font-semibold text-slate-700 dark:text-slate-200 tabular-nums whitespace-nowrap">
+                      <td className="py-2.5 px-3 font-code font-semibold text-slate-800 dark:text-slate-100 tabular-nums whitespace-nowrap">
                         <div>
                           <HighlightedText text={toPersianDigits(inv.invoiceNumber)} query={quickSearch} />
                         </div>
                         <div
-                          className={`text-[11px] font-sans font-medium mt-0.5 ${
+                          className={`text-[10px] font-sans font-medium mt-0.5 ${
                             isProforma
-                              ? 'text-amber-700 dark:text-amber-400'
+                              ? 'text-amber-700 dark:text-amber-300'
                               : isOfficialTax
-                                ? 'text-emerald-700 dark:text-emerald-400'
+                                ? 'apex-cal-accent-text'
                                 : 'text-slate-500 dark:text-slate-400'
                           }`}
                         >
@@ -143,40 +144,43 @@ export const RecentInvoicesBentoCard: React.FC<RecentInvoicesBentoCardProps> = (
                                   : 'رسمی / مودیان'}
                         </div>
                       </td>
-                      <td className="py-3.5 px-5 font-medium text-slate-900 dark:text-slate-100 max-w-[240px] leading-snug">
+                      <td className="py-2.5 px-3 font-medium text-slate-900 dark:text-slate-100 max-w-[220px] truncate leading-snug">
                         <HighlightedText text={inv.partyName} query={quickSearch} />
                       </td>
-                      <td className="py-3.5 px-5 text-slate-500 dark:text-slate-400 text-xs font-code tabular-nums whitespace-nowrap">
+                      <td className="py-2.5 px-3 text-slate-500 dark:text-slate-400 text-[11.5px] font-code tabular-nums whitespace-nowrap">
                         <HighlightedText text={toPersianDigits(inv.date)} query={quickSearch} />
                       </td>
-                      <td className="py-3.5 px-5 font-bold font-code text-slate-900 dark:text-white tabular-nums whitespace-nowrap">
+                      <td
+                        data-sensitive-money="true"
+                        className="py-2.5 px-3 font-bold font-code text-slate-900 dark:text-white tabular-nums whitespace-nowrap"
+                      >
                         {formatMoney(inv.grandTotal, unit, false)}
                       </td>
-                      <td className="py-3.5 px-5 whitespace-nowrap">
+                      <td className="py-2.5 px-3 whitespace-nowrap">
                         <span
-                          className={`inline-flex items-center gap-1.5 text-xs font-semibold ${
+                          className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold border ${
                             isSettled
-                              ? 'text-emerald-700 dark:text-emerald-400'
+                              ? 'apex-obsidian-badge-emerald bg-emerald-500/14 text-emerald-700 dark:text-emerald-300 border-emerald-400/35 shadow-[0_0_12px_rgba(16,185,129,0.14)]'
                               : isCancelled
-                                ? 'text-rose-700 dark:text-rose-400'
-                                : 'text-amber-700 dark:text-amber-400'
+                                ? 'apex-obsidian-badge-rose bg-rose-500/14 text-rose-700 dark:text-rose-300 border-rose-400/35'
+                                : 'apex-obsidian-badge-amber bg-amber-500/14 text-amber-800 dark:text-amber-300 border-amber-400/35 shadow-[0_0_12px_rgba(245,158,11,0.14)]'
                           }`}
                         >
                           {isSettled ? (
-                            <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
+                            <CheckCircle2 className="w-3 h-3 shrink-0" />
                           ) : isCancelled ? (
-                            <AlertTriangle className="w-3.5 h-3.5 shrink-0" />
+                            <AlertTriangle className="w-3 h-3 shrink-0" />
                           ) : (
-                            <Clock className="w-3.5 h-3.5 shrink-0" />
+                            <Clock className="w-3 h-3 shrink-0" />
                           )}
                           <span>
                             {isSettled
-                              ? 'تسویه‌شده'
+                              ? 'تسویه شده'
                               : isCancelled
                                 ? 'ابطال‌شده'
                                 : isProforma
                                   ? 'در انتظار تبدیل'
-                                  : 'در انتظار وصول'}
+                                  : 'در انتظار سررسید'}
                           </span>
                         </span>
                       </td>
@@ -188,7 +192,7 @@ export const RecentInvoicesBentoCard: React.FC<RecentInvoicesBentoCardProps> = (
           </div>
 
           {/* Mobile Structured Cards */}
-          <div className="sm:hidden divide-y divide-slate-100 dark:divide-slate-800/80">
+          <div className="sm:hidden divide-y divide-slate-200/60 dark:divide-white/[0.06]">
             {invoices.map((inv) => {
               const isProforma = inv.invoiceType === 'proforma';
               const isSettled = inv.status === 'settled';
@@ -198,7 +202,7 @@ export const RecentInvoicesBentoCard: React.FC<RecentInvoicesBentoCardProps> = (
                   key={inv.id}
                   type="button"
                   onClick={() => onNavigate('invoices')}
-                  className="w-full p-4 text-right space-y-2 hover:bg-slate-50/80 dark:hover:bg-slate-800/40 transition-colors cursor-pointer"
+                  className="w-full p-4 text-right space-y-2 hover:bg-slate-100/60 dark:hover:bg-white/[0.04] transition-colors cursor-pointer"
                 >
                   <div className="flex items-start justify-between gap-2">
                     <div className="min-w-0">
@@ -216,30 +220,33 @@ export const RecentInvoicesBentoCard: React.FC<RecentInvoicesBentoCardProps> = (
                       </div>
                     </div>
                     <span
-                      className={`text-xs font-semibold shrink-0 ${
+                      className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold border shrink-0 ${
                         isSettled
-                          ? 'text-emerald-700 dark:text-emerald-400'
+                          ? 'apex-obsidian-badge-emerald bg-emerald-500/14 text-emerald-700 dark:text-emerald-300 border-emerald-400/35'
                           : isCancelled
-                            ? 'text-rose-700 dark:text-rose-400'
-                            : 'text-amber-700 dark:text-amber-400'
+                            ? 'apex-obsidian-badge-rose bg-rose-500/14 text-rose-700 dark:text-rose-300 border-rose-400/35'
+                            : 'apex-obsidian-badge-amber bg-amber-500/14 text-amber-800 dark:text-amber-300 border-amber-400/35'
                       }`}
                     >
-                      {isSettled ? 'تسویه‌شده' : isCancelled ? 'ابطال‌شده' : 'در انتظار'}
+                      {isSettled ? 'تسویه شده' : isCancelled ? 'ابطال‌شده' : 'در انتظار سررسید'}
                     </span>
                   </div>
                   <div className="flex items-center justify-between pt-1">
                     <span
                       className={`text-xs font-medium ${
                         isProforma
-                          ? 'text-amber-700 dark:text-amber-400'
-                          : 'text-emerald-700 dark:text-emerald-400'
+                          ? 'text-amber-700 dark:text-amber-300'
+                          : 'apex-cal-accent-text'
                       }`}
                     >
                       {isProforma ? 'پیش‌فاکتور' : 'فاکتور رسمی / مودیان'}
                     </span>
-                    <span className="font-bold font-code text-sm text-slate-900 dark:text-white tabular-nums">
+                    <span
+                      data-sensitive-money="true"
+                      className="font-bold font-code text-sm text-slate-900 dark:text-white tabular-nums"
+                    >
                       {formatMoney(inv.grandTotal, unit, false)}{' '}
-                      <span className="text-[11px] font-sans font-normal text-slate-500">
+                      <span className="text-[11px] font-sans font-normal text-slate-500 dark:text-slate-400">
                         {currencyWord}
                       </span>
                     </span>

@@ -127,7 +127,7 @@ export const OfflineQueueMonitorDrawer: React.FC<{
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={MODAL_BACKDROP_TRANSITION}
-          className="fixed inset-0 z-[80] flex justify-end overflow-hidden bg-slate-950/55 backdrop-blur-xs no-print"
+          className="fixed inset-0 z-[80] flex justify-end overflow-hidden bg-[#060911]/75 backdrop-blur-xs no-print"
           role="dialog"
           aria-modal="true"
           aria-label="مانیتور صف آفلاین و همگام‌سازی سه‌دستگاهی"
@@ -147,10 +147,10 @@ export const OfflineQueueMonitorDrawer: React.FC<{
                 onClose();
               }
             }}
-            className="relative z-10 w-full max-w-[min(42rem,100vw)] min-w-0 h-[100dvh] max-h-[100dvh] overflow-hidden bg-white dark:bg-slate-950 shadow-2xl border-r border-slate-200 dark:border-slate-800 flex flex-col"
+            className="apex-glass-popover relative z-10 w-full max-w-[min(42rem,100vw)] min-w-0 h-[100dvh] max-h-[100dvh] overflow-hidden shadow-2xl border-r border-slate-200/80 dark:border-white/[0.1] flex flex-col"
           >
         {/* Header */}
-        <div className="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-3">
+        <div className="px-5 py-4 border-b border-slate-200 dark:border-white/[0.08] flex items-center justify-between gap-3">
           <div className="flex items-center gap-2.5 min-w-0">
             <div className="w-9 h-9 rounded-xl bg-teal-600/12 dark:bg-teal-500/15 border border-teal-500/25 flex items-center justify-center shrink-0">
               <Database className="w-4 h-4 text-teal-700 dark:text-teal-300" />
@@ -167,7 +167,7 @@ export const OfflineQueueMonitorDrawer: React.FC<{
           <button
             type="button"
             onClick={onClose}
-            className="p-2 rounded-lg text-slate-500 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800"
+            className="p-2 rounded-lg text-slate-500 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/[0.07]"
             aria-label="بستن مانیتور صف"
           >
             <X className="w-4 h-4" />
@@ -175,9 +175,9 @@ export const OfflineQueueMonitorDrawer: React.FC<{
         </div>
 
         {/* Summary KPI Strip + Storage Persistence Banner */}
-        <div className="p-4 border-b border-slate-200 dark:border-slate-800 space-y-3 bg-slate-50/70 dark:bg-slate-900/50">
+        <div className="p-4 border-b border-slate-200 dark:border-white/[0.08] space-y-3 bg-slate-50/70 dark:bg-white/[0.03]">
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-            <div className="p-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+            <div className="p-3 rounded-xl apex-bento-glass">
               <div className="flex items-center justify-between text-[11px] text-slate-500">
                 <span>صف رله P2P</span>
                 <Network className="w-3.5 h-3.5 text-teal-600" />
@@ -186,7 +186,7 @@ export const OfflineQueueMonitorDrawer: React.FC<{
                 {toPersianDigits(counts.pendingP2P)}
               </div>
             </div>
-            <div className="p-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+            <div className="p-3 rounded-xl apex-bento-glass">
               <div className="flex items-center justify-between text-[11px] text-slate-500">
                 <span>صف پوشه محلی</span>
                 <FolderOpen className="w-3.5 h-3.5 text-amber-600" />
@@ -195,7 +195,7 @@ export const OfflineQueueMonitorDrawer: React.FC<{
                 {toPersianDigits(counts.pendingFolder)}
               </div>
             </div>
-            <div className="p-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+            <div className="p-3 rounded-xl apex-bento-glass">
               <div className="flex items-center justify-between text-[11px] text-slate-500">
                 <span>تحویل کامل</span>
                 <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
@@ -207,7 +207,7 @@ export const OfflineQueueMonitorDrawer: React.FC<{
           </div>
 
           {/* Persistent Storage & Active Path Indicator */}
-          <div className="flex flex-wrap items-center justify-between gap-2 px-3 py-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-[11px]">
+          <div className="flex flex-wrap items-center justify-between gap-2 px-3 py-2 rounded-lg apex-bento-glass text-[11px]">
             <div className="flex items-center gap-2 text-slate-700 dark:text-slate-200">
               <HardDrive className="w-3.5 h-3.5 text-teal-600 shrink-0" />
               <span>
@@ -290,7 +290,7 @@ export const OfflineQueueMonitorDrawer: React.FC<{
                 type="button"
                 onClick={() => void localMesh.clearSyncedOutbox()}
                 title="پاکسازی آیتم‌های تحویل‌شده"
-                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 text-[11px] font-medium"
+                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-white/[0.11] bg-white dark:bg-[#0F1626]/80 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/[0.07] text-[11px] font-medium"
               >
                 <RotateCcw className="w-3.5 h-3.5" />
                 <span>پاکسازی ارسال‌شده‌ها</span>
@@ -329,12 +329,12 @@ export const OfflineQueueMonitorDrawer: React.FC<{
               return (
                 <div
                   key={item.operationId}
-                  className="p-3.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-2.5"
+                  className="p-3.5 rounded-xl apex-bento-glass space-y-2.5"
                 >
                   <div className="flex items-start justify-between gap-2">
                     <div className="min-w-0">
                       <div className="flex flex-wrap items-center gap-1.5">
-                        <span className="px-2 py-0.5 rounded-md text-[10px] font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">
+                        <span className="px-2 py-0.5 rounded-md text-[10px] font-bold bg-slate-100 dark:bg-white/[0.06] text-slate-700 dark:text-slate-200">
                           {targetLabel(item.target)}
                         </span>
                         <span
@@ -377,7 +377,7 @@ export const OfflineQueueMonitorDrawer: React.FC<{
 
                   {/* Per-Peer Delivery Indicators for 3-Device Mesh */}
                   {item.target === 'p2p_mesh' && item.requiredPeers.length > 0 && (
-                    <div className="flex flex-wrap items-center gap-1.5 pt-2 border-t border-slate-100 dark:border-slate-800">
+                    <div className="flex flex-wrap items-center gap-1.5 pt-2 border-t border-slate-100 dark:border-white/[0.08]">
                       <span className="text-[10px] text-slate-500 ml-1">وضعیت تحویل به دستگاه‌ها:</span>
                       {item.requiredPeers.map((peerId) => {
                         const dev = MESH_DEVICES.find((d) => d.peerId === peerId);
@@ -388,7 +388,7 @@ export const OfflineQueueMonitorDrawer: React.FC<{
                             className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-semibold border ${
                               delivered
                                 ? 'bg-emerald-50 dark:bg-emerald-950/40 border-emerald-200 dark:border-emerald-800 text-emerald-700 dark:text-emerald-300'
-                                : 'bg-slate-50 dark:bg-slate-800/70 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300'
+                                : 'bg-slate-50 dark:bg-white/[0.05] border-slate-200 dark:border-white/[0.11] text-slate-600 dark:text-slate-300'
                             }`}
                           >
                             {dev?.deviceType === 'laptop' ? (

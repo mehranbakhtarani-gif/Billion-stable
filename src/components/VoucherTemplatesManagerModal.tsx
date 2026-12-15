@@ -429,13 +429,13 @@ export const VoucherTemplatesManagerModal: React.FC<VoucherTemplatesManagerModal
     >
       <div
         dir="rtl"
-        className="w-full bg-white/90 dark:bg-slate-900/90 border border-slate-200/80 dark:border-slate-800 rounded-xl flex flex-col overflow-hidden"
+        className="w-full bg-white/90 dark:bg-[#0F1626]/90 border border-slate-200/80 dark:border-white/[0.08] rounded-xl flex flex-col overflow-hidden"
       >
         {/* Main 2-Pane Split Workspace */}
         <div className="flex-1 min-h-0 grid grid-cols-1 lg:grid-cols-12 overflow-hidden">
           {/* Right Sidebar (RTL): Template Catalog List */}
-          <div className="lg:col-span-4 border-b lg:border-b-0 lg:border-l border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-950/40 flex flex-col min-h-0 max-h-[34vh] lg:max-h-none">
-            <div className="p-3.5 space-y-2.5 border-b border-slate-200 dark:border-slate-800">
+          <div className="lg:col-span-4 border-b lg:border-b-0 lg:border-l border-slate-200 dark:border-white/[0.08] bg-slate-50/50 dark:bg-white/[0.03] flex flex-col min-h-0 max-h-[34vh] lg:max-h-none">
+            <div className="p-3.5 space-y-2.5 border-b border-slate-200 dark:border-white/[0.08]">
               <SearchField
                 size="sm"
                 aria-label="جستجوی نام الگو یا کد حساب"
@@ -445,7 +445,7 @@ export const VoucherTemplatesManagerModal: React.FC<VoucherTemplatesManagerModal
                 className="w-full"
               />
 
-              <div className="grid grid-cols-3 gap-1 p-1 bg-slate-200/60 dark:bg-slate-900 rounded-lg text-[11px]">
+              <div className="grid grid-cols-3 gap-1 p-1 bg-slate-200/60 dark:bg-[#0F1626]/80 rounded-lg text-[11px]">
                 {(
                   [
                     { id: 'all', label: `همه (${toPersianDigits(allTemplates.length)})` },
@@ -459,7 +459,7 @@ export const VoucherTemplatesManagerModal: React.FC<VoucherTemplatesManagerModal
                     onClick={() => setListFilter(tab.id)}
                     className={`py-1.5 px-2 rounded-md transition-colors whitespace-nowrap ${
                       listFilter === tab.id
-                        ? 'bg-white dark:bg-slate-800 text-slate-900 dark:text-white font-semibold shadow-xs'
+                        ? 'bg-white dark:bg-white/[0.06] text-slate-900 dark:text-white font-semibold shadow-xs'
                         : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
                     }`}
                   >
@@ -469,7 +469,7 @@ export const VoucherTemplatesManagerModal: React.FC<VoucherTemplatesManagerModal
               </div>
             </div>
 
-            <div className="flex-1 min-h-0 overflow-y-auto overscroll-y-contain divide-y divide-slate-200/70 dark:divide-slate-800/70">
+            <div className="flex-1 min-h-0 overflow-y-auto overscroll-y-contain divide-y divide-slate-200/70 dark:divide-white/[0.06]">
               {filteredTemplates.length === 0 ? (
                 <div className="p-6 text-center text-xs text-slate-500 dark:text-slate-400">
                   {listFilter === 'custom'
@@ -487,7 +487,7 @@ export const VoucherTemplatesManagerModal: React.FC<VoucherTemplatesManagerModal
                       className={`px-3.5 py-2.5 cursor-pointer transition-colors flex items-start justify-between gap-2 ${
                         isActive
                           ? 'bg-teal-50/90 dark:bg-teal-950/40'
-                          : 'hover:bg-slate-100/80 dark:hover:bg-slate-800/50'
+                          : 'hover:bg-slate-100/80 dark:hover:bg-white/[0.05]'
                       }`}
                     >
                       <div className="min-w-0 space-y-0.5">
@@ -525,7 +525,7 @@ export const VoucherTemplatesManagerModal: React.FC<VoucherTemplatesManagerModal
                               loadTemplateIntoEditor(tpl);
                             }}
                             title="ویرایش الگو"
-                            className="p-1.5 rounded-md text-slate-500 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200/70 dark:hover:bg-slate-800"
+                            className="p-1.5 rounded-md text-slate-500 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200/70 dark:hover:bg-white/[0.07]"
                             aria-label={`ویرایش الگوی ${tpl.name}`}
                           >
                             <Edit3 className="w-3.5 h-3.5" />
@@ -538,7 +538,7 @@ export const VoucherTemplatesManagerModal: React.FC<VoucherTemplatesManagerModal
                               handleDuplicateTemplate(tpl);
                             }}
                             title="کپی برای شخصی‌سازی"
-                            className="p-1.5 rounded-md text-slate-500 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200/70 dark:hover:bg-slate-800"
+                            className="p-1.5 rounded-md text-slate-500 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200/70 dark:hover:bg-white/[0.07]"
                             aria-label={`کپی الگوی ${tpl.name}`}
                           >
                             <Copy className="w-3.5 h-3.5" />
@@ -553,10 +553,10 @@ export const VoucherTemplatesManagerModal: React.FC<VoucherTemplatesManagerModal
           </div>
 
           {/* Left Workspace (RTL): Editor or System Preview */}
-          <div className="lg:col-span-8 flex flex-col min-h-0 overflow-hidden bg-white dark:bg-slate-900">
+          <div className="lg:col-span-8 flex flex-col min-h-0 overflow-hidden bg-white dark:bg-[#0F1626]/80">
             {editorMode === 'view_system' && viewedSystemTemplate ? (
               <div className="flex-1 min-h-0 overflow-y-auto overscroll-y-contain p-5 space-y-5">
-                <div className="flex flex-wrap items-start justify-between gap-3 pb-4 border-b border-slate-200 dark:border-slate-800">
+                <div className="flex flex-wrap items-start justify-between gap-3 pb-4 border-b border-slate-200 dark:border-white/[0.08]">
                   <div className="space-y-1">
                     <div className="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
                       <Lock className="w-3.5 h-3.5" />
@@ -578,7 +578,7 @@ export const VoucherTemplatesManagerModal: React.FC<VoucherTemplatesManagerModal
                     <button
                       type="button"
                       onClick={() => handleDuplicateTemplate(viewedSystemTemplate)}
-                      className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-slate-700 dark:text-slate-200 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 rounded-lg whitespace-nowrap"
+                      className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-slate-700 dark:text-slate-200 bg-slate-100 dark:bg-white/[0.06] hover:bg-slate-200 dark:hover:bg-white/[0.1] rounded-lg whitespace-nowrap"
                     >
                       <Copy className="w-3.5 h-3.5" />
                       <span>کپی و شخصی‌سازی</span>
@@ -586,7 +586,7 @@ export const VoucherTemplatesManagerModal: React.FC<VoucherTemplatesManagerModal
                     <button
                       type="button"
                       onClick={() => handleOneClickUse(viewedSystemTemplate)}
-                      className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-white bg-teal-700 hover:bg-teal-800 rounded-lg whitespace-nowrap"
+                      className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold apex-obsidian-cta rounded-lg whitespace-nowrap"
                     >
                       <FilePlus2 className="w-3.5 h-3.5" />
                       <span>بارگذاری در سند جدید</span>
@@ -596,14 +596,14 @@ export const VoucherTemplatesManagerModal: React.FC<VoucherTemplatesManagerModal
 
                 <div className="space-y-2 text-xs">
                   <div className="text-[11px] font-semibold text-slate-500">شرح پیش‌فرض سند</div>
-                  <div className="px-3 py-2 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-200">
+                  <div className="px-3 py-2 rounded-lg bg-slate-50 dark:bg-white/[0.035] border border-slate-200 dark:border-white/[0.08] text-slate-800 dark:text-slate-200">
                     {viewedSystemTemplate.descriptionTemplate}
                   </div>
                 </div>
 
-                <div className="border border-slate-200 dark:border-slate-800 rounded-lg overflow-x-auto">
+                <div className="border border-slate-200 dark:border-white/[0.08] rounded-lg overflow-x-auto">
                   <table className="w-full text-xs text-right">
-                    <thead className="bg-slate-50 dark:bg-slate-950 text-[11px] text-slate-500 dark:text-slate-400 border-b border-slate-200 dark:border-slate-800">
+                    <thead className="bg-slate-50 dark:bg-[#0D1526]/95 text-[11px] text-slate-500 dark:text-slate-400 border-b border-slate-200 dark:border-white/[0.08]">
                       <tr>
                         <th className="py-2 px-3 font-semibold">ردیف</th>
                         <th className="py-2 px-3 font-semibold">سرفصل حساب معین</th>
@@ -612,9 +612,9 @@ export const VoucherTemplatesManagerModal: React.FC<VoucherTemplatesManagerModal
                         <th className="py-2 px-3 font-semibold">شرح پیش‌فرض آرتیکل</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
+                    <tbody className="divide-y divide-slate-200 dark:divide-white/[0.06]">
                       {viewedSystemTemplate.lines.map((line, i) => (
-                        <tr key={i} className="bg-white dark:bg-slate-900">
+                        <tr key={i} className="bg-white dark:bg-[#0D1526]/95">
                           <td className="py-2.5 px-3 font-code tabular-nums text-slate-500">
                             {toPersianDigits(i + 1)}
                           </td>
@@ -691,7 +691,7 @@ export const VoucherTemplatesManagerModal: React.FC<VoucherTemplatesManagerModal
                         value={draftName}
                         onChange={(e) => setDraftName(e.target.value)}
                         placeholder="مثلاً: اجاره ماهانه انبار شادآباد (ثابت ۵۰ میلیون)"
-                        className="w-full px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 text-slate-900 dark:text-white"
+                        className="w-full px-3 py-1.5 rounded-lg border border-slate-200 dark:border-white/[0.11] bg-white dark:bg-white/[0.035] text-slate-900 dark:text-white"
                       />
                     </div>
                     <div className="lg:col-span-4">
@@ -699,7 +699,7 @@ export const VoucherTemplatesManagerModal: React.FC<VoucherTemplatesManagerModal
                       <select
                         value={draftCategory}
                         onChange={(e) => setDraftCategory(e.target.value as VoucherTemplateCategory)}
-                        className="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 text-slate-900 dark:text-white"
+                        className="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-white/[0.11] bg-white dark:bg-[#0D1526] text-slate-900 dark:text-white"
                       >
                         {Object.entries(VOUCHER_TEMPLATE_CATEGORY_LABELS).map(([k, label]) => (
                           <option key={k} value={k}>
@@ -713,7 +713,7 @@ export const VoucherTemplatesManagerModal: React.FC<VoucherTemplatesManagerModal
                       <select
                         value={draftVoucherType}
                         onChange={(e) => setDraftVoucherType(e.target.value as VoucherType)}
-                        className="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 text-slate-900 dark:text-white"
+                        className="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-white/[0.11] bg-white dark:bg-[#0D1526] text-slate-900 dark:text-white"
                       >
                         {Object.entries(VOUCHER_TYPE_LABELS).map(([k, label]) => (
                           <option key={k} value={k}>
@@ -730,14 +730,14 @@ export const VoucherTemplatesManagerModal: React.FC<VoucherTemplatesManagerModal
                         value={draftDescription}
                         onChange={(e) => setDraftDescription(e.target.value)}
                         placeholder="مثلاً: پرداخت هزینه اجاره و شارژ انبار دوره {month}"
-                        className="w-full px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 text-slate-900 dark:text-white"
+                        className="w-full px-3 py-1.5 rounded-lg border border-slate-200 dark:border-white/[0.11] bg-white dark:bg-white/[0.035] text-slate-900 dark:text-white"
                       />
                     </div>
                   </div>
 
                   {/* Lines Editor Table */}
-                  <div className="border border-slate-200 dark:border-slate-800 rounded-lg overflow-visible">
-                    <div className="px-3.5 py-2 bg-slate-50 dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 text-xs">
+                  <div className="border border-slate-200 dark:border-white/[0.08] rounded-lg overflow-visible">
+                    <div className="px-3.5 py-2 bg-slate-50 dark:bg-white/[0.035] border-b border-slate-200 dark:border-white/[0.08] flex flex-wrap items-center justify-between gap-2 text-xs">
                       <span className="font-semibold text-slate-700 dark:text-slate-200">
                         آرتیکل‌های پیش‌فرض و مقادیر اولیه ({toPersianDigits(draftLines.length)} ردیف)
                       </span>
@@ -761,9 +761,9 @@ export const VoucherTemplatesManagerModal: React.FC<VoucherTemplatesManagerModal
                       </button>
                     </div>
 
-                    <div className="divide-y divide-slate-200 dark:divide-slate-800">
+                    <div className="divide-y divide-slate-200 dark:divide-white/[0.06]">
                       {draftLines.map((line, idx) => (
-                        <div key={idx} className="p-3 space-y-2.5 bg-white dark:bg-slate-900 text-xs">
+                        <div key={idx} className="p-3 space-y-2.5 bg-white dark:bg-[#0F1626]/80 text-xs">
                           <div className="grid grid-cols-1 md:grid-cols-12 gap-2.5 items-start">
                             {/* Account Picker */}
                             <div className="md:col-span-5">
@@ -807,7 +807,7 @@ export const VoucherTemplatesManagerModal: React.FC<VoucherTemplatesManagerModal
                                     )
                                   )
                                 }
-                                className="w-full px-2 py-1.5 rounded-md border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 font-semibold"
+                                className="w-full px-2 py-1.5 rounded-md border border-slate-200 dark:border-white/[0.11] bg-white dark:bg-white/[0.035] font-semibold"
                               >
                                 <option value="debit">بدهکار</option>
                                 <option value="credit">بستانکار</option>
@@ -838,7 +838,7 @@ export const VoucherTemplatesManagerModal: React.FC<VoucherTemplatesManagerModal
                                     )
                                   );
                                 }}
-                                className="w-full px-2 py-1.5 rounded-md border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950"
+                                className="w-full px-2 py-1.5 rounded-md border border-slate-200 dark:border-white/[0.11] bg-white dark:bg-white/[0.035]"
                               >
                                 {FORMULA_OPTIONS.map((opt) => (
                                   <option key={opt.value} value={opt.value}>
@@ -870,7 +870,7 @@ export const VoucherTemplatesManagerModal: React.FC<VoucherTemplatesManagerModal
                                   ])
                                 }
                                 title="کپی این ردیف"
-                                className="p-1.5 rounded-md text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800"
+                                className="p-1.5 rounded-md text-slate-500 hover:bg-slate-100 dark:hover:bg-white/[0.07]"
                               >
                                 <Copy className="w-3.5 h-3.5" />
                               </button>
@@ -907,7 +907,7 @@ export const VoucherTemplatesManagerModal: React.FC<VoucherTemplatesManagerModal
                                   }
                                   placeholder="۰ (اختیاری)"
                                   unitLabel="ریال"
-                                  className="py-1.5 rounded-md border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950"
+                                  className="py-1.5 rounded-md border border-slate-200 dark:border-white/[0.11] bg-slate-50 dark:bg-white/[0.035]"
                                 />
                               </div>
                             ) : line.formula === 'percentage' ? (
@@ -935,7 +935,7 @@ export const VoucherTemplatesManagerModal: React.FC<VoucherTemplatesManagerModal
                                       )
                                     )
                                   }
-                                  className="w-full px-2.5 py-1.5 font-code tabular-nums rounded-md border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950"
+                                  className="w-full px-2.5 py-1.5 font-code tabular-nums rounded-md border border-slate-200 dark:border-white/[0.11] bg-slate-50 dark:bg-white/[0.035]"
                                 />
                               </div>
                             ) : (
@@ -943,7 +943,7 @@ export const VoucherTemplatesManagerModal: React.FC<VoucherTemplatesManagerModal
                                 <label className="block text-[10.5px] text-slate-500 mb-1">
                                   مقداردهی هوشمند
                                 </label>
-                                <div className="px-2.5 py-1.5 rounded-md border border-slate-200/70 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 text-[11px] text-slate-500">
+                                <div className="px-2.5 py-1.5 rounded-md border border-slate-200/70 dark:border-white/[0.08] bg-slate-50 dark:bg-white/[0.035] text-[11px] text-slate-500">
                                   محاسبه خودکار از مبلغ پایه
                                 </div>
                               </div>
@@ -996,7 +996,7 @@ export const VoucherTemplatesManagerModal: React.FC<VoucherTemplatesManagerModal
                                     )
                                   )
                                 }
-                                className="w-full px-2 py-1.5 rounded-md border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-[11px]"
+                                className="w-full px-2 py-1.5 rounded-md border border-slate-200 dark:border-white/[0.11] bg-slate-50 dark:bg-white/[0.035] text-[11px]"
                               >
                                 <option value="">بدون مرکز هزینه</option>
                                 {costCenters.map((cc) => (
@@ -1021,7 +1021,7 @@ export const VoucherTemplatesManagerModal: React.FC<VoucherTemplatesManagerModal
                                   )
                                 }
                                 placeholder="شرح ردیف..."
-                                className="w-full px-2.5 py-1.5 rounded-md border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950"
+                                className="w-full px-2.5 py-1.5 rounded-md border border-slate-200 dark:border-white/[0.11] bg-slate-50 dark:bg-white/[0.035]"
                               />
                             </div>
                           </div>
@@ -1031,7 +1031,7 @@ export const VoucherTemplatesManagerModal: React.FC<VoucherTemplatesManagerModal
 
                     {/* Initial Values Balance Summary Bar */}
                     {allLinesFixed && (fixedDebitTotal > 0 || fixedCreditTotal > 0) && (
-                      <div className="px-3.5 py-2.5 bg-slate-50 dark:bg-slate-950 border-t border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3 text-xs">
+                      <div className="px-3.5 py-2.5 bg-slate-50 dark:bg-white/[0.035] border-t border-slate-200 dark:border-white/[0.08] flex flex-wrap items-center justify-between gap-3 text-xs">
                         <div className="flex flex-wrap items-center gap-4 font-code tabular-nums">
                           <span>
                             جمع بدهکار اولیه:{' '}
@@ -1073,7 +1073,7 @@ export const VoucherTemplatesManagerModal: React.FC<VoucherTemplatesManagerModal
                 </div>
 
                 {/* Sticky Footer Actions */}
-                <div className="px-5 py-3 bg-slate-50 dark:bg-slate-950 border-t border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
+                <div className="px-5 py-3 bg-slate-50 dark:bg-white/[0.035] border-t border-slate-200 dark:border-white/[0.08] flex flex-wrap items-center justify-between gap-3">
                   <div>
                     {editorMode === 'edit' && selectedId && (
                       <GlisseButton

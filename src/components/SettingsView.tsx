@@ -91,6 +91,8 @@ export const SettingsView: React.FC<{
   urgentChequeCount?: number;
   onNavigate?: (mod: ActiveModule, intent?: string, subKey?: string) => void;
   onOpenQueueMonitor?: () => void;
+  themeMode?: 'dark' | 'light' | 'aura';
+  onSelectThemeMode?: (mode: 'dark' | 'light' | 'aura') => void;
 }> = ({
   initialIntent,
   clearIntent,
@@ -99,6 +101,8 @@ export const SettingsView: React.FC<{
   urgentChequeCount = 0,
   onNavigate,
   onOpenQueueMonitor,
+  themeMode,
+  onSelectThemeMode,
 }) => {
   const {
     profile,
@@ -584,8 +588,8 @@ export const SettingsView: React.FC<{
 
   return (
     <div className="space-y-6 max-w-5xl">
-      <div>
-        <h1 className="text-xl font-bold text-slate-900 dark:text-white">
+      <div className="apex-bento-glass rounded-2xl p-4 sm:p-5">
+        <h1 className="text-xl font-bold text-slate-900 dark:text-white tracking-tight">
           تنظیمات شرکتی، طراحی قالب فاکتور، پشتیبان‌گیری و نصب اپلیکیشن
         </h1>
         <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
@@ -594,16 +598,16 @@ export const SettingsView: React.FC<{
       </div>
 
       {/* Holoo Apex 9.6 Smart Settings Search Bar */}
-      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 space-y-3">
+      <div className="apex-bento-glass rounded-2xl p-4 space-y-3">
         <div className="flex flex-col sm:flex-row sm:items-center gap-2.5">
           <div className="relative flex-1">
-            <Search className="w-4 h-4 text-slate-400 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <Search className="apex-cal-accent-text w-4 h-4 text-cyan-600 dark:text-cyan-400 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
               type="text"
               value={settingsQuery}
               onChange={(e) => setSettingsQuery(e.target.value)}
               placeholder="جستجوی هوشمند تنظیمات Billion (مثلاً: نرخ رندر، اسکرول مجازی، چاپ فاکتور، پشتیبان، RBAC، ریال، P2P)..."
-              className="w-full pr-9 pl-8 py-2 text-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-950 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#3B66F5]/30 focus:border-[#3B66F5]"
+              className="w-full pr-9 pl-8 py-2 text-xs rounded-xl border border-slate-200/90 dark:border-white/[0.1] bg-white/80 dark:bg-white/[0.04] text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-cyan-400/25 focus:border-cyan-400/60"
             />
             {settingsQuery && (
               <button
@@ -632,10 +636,10 @@ export const SettingsView: React.FC<{
                 key={sec.id}
                 type="button"
                 onClick={() => jumpToSettingsSection(sec.id)}
-                className={`px-2.5 py-1 rounded-md text-[11px] font-medium border transition-colors whitespace-nowrap cursor-pointer ${
+                className={`px-2.5 py-1 rounded-lg text-[11px] font-medium border transition-all whitespace-nowrap cursor-pointer ${
                   highlightedSection === sec.id
-                    ? 'bg-[#3B66F5] text-white border-[#3B66F5]'
-                    : 'bg-slate-50 dark:bg-slate-800/70 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700 hover:border-[#3B66F5]/60 dark:hover:border-[#6087FF]/60'
+                    ? 'apex-nav-active-pill apex-nav-active-text bg-gradient-to-r from-cyan-500/20 to-violet-500/20 text-cyan-800 dark:text-cyan-200 border-cyan-500/50 shadow-[0_0_12px_rgba(34,211,238,0.18)]'
+                    : 'bg-slate-50/80 dark:bg-white/[0.04] text-slate-700 dark:text-slate-200 border-slate-200/80 dark:border-white/[0.08] hover:border-cyan-400/50 dark:hover:border-cyan-400/40'
                 }`}
               >
                 {sec.title}
@@ -648,16 +652,18 @@ export const SettingsView: React.FC<{
       {/* Device Render Rate & Virtual Scrolling Control Panel (Persisted in localStorage) */}
       <div
         ref={renderRateRef}
-        className={`bg-white dark:bg-[#10182E] border rounded-2xl p-5 space-y-4 transition-colors ${
+        className={`apex-bento-glass rounded-2xl p-5 space-y-4 transition-all ${
           highlightedSection === 'render-rate'
-            ? 'border-[#3B66F5] ring-2 ring-[#3B66F5]/25'
-            : 'border-slate-200 dark:border-slate-800/90'
+            ? 'ring-2 ring-cyan-400/40 border-cyan-400/60'
+            : ''
         }`}
       >
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div className="space-y-1">
             <div className="flex items-center gap-2">
-              <Gauge className="w-4 h-4 text-[#3B66F5] dark:text-[#6087FF] shrink-0" />
+              <span className="w-7 h-7 rounded-lg bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center shrink-0">
+                <Gauge className="w-4 h-4 text-cyan-600 dark:text-cyan-400" />
+              </span>
               <h2 className="text-sm font-bold text-slate-900 dark:text-white">
                 تنظیم نرخ رندر و اسکرول مجازی دستگاه
               </h2>
@@ -696,7 +702,7 @@ export const SettingsView: React.FC<{
                 title: 'کیفیت حداکثری',
                 subtitle: 'مناسب سیستم‌های قدرتمند و نمایشگرهای پرسرعت',
                 icon: Sparkles,
-                accent: 'text-[#3B66F5] dark:text-[#6087FF]',
+                accent: 'text-cyan-600 dark:text-cyan-400',
                 points: [
                   'انیمیشن‌های ۱۲۰Hz فوق‌روان، گذارهای نرم و عمق بصری کامل',
                   'بافر پیش‌بارگذاری گسترده در اسکرول مجازی برای پیمایش بدون چشمک',
@@ -719,10 +725,10 @@ export const SettingsView: React.FC<{
                       : 'حالت «کیفیت حداکثری» روی این دستگاه فعال و ذخیره شد.'
                   );
                 }}
-                className={`p-4 rounded-xl border text-right transition-colors cursor-pointer flex flex-col justify-between gap-3 ${
+                className={`p-4 rounded-xl border text-right transition-all cursor-pointer flex flex-col justify-between gap-3 ${
                   active
-                    ? 'border-[#3B66F5] bg-[#3B66F5]/[0.07] dark:bg-[#3B66F5]/[0.14]'
-                    : 'border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-[#0C1327]/70 hover:border-slate-300 dark:hover:border-slate-700'
+                    ? 'apex-nav-active-pill border-cyan-500/60 bg-gradient-to-br from-cyan-500/[0.08] to-violet-500/[0.08] dark:from-cyan-500/[0.14] dark:to-violet-500/[0.12] shadow-[0_0_20px_rgba(34,211,238,0.12)]'
+                    : 'border-slate-200/80 dark:border-white/[0.08] bg-slate-50/60 dark:bg-white/[0.03] hover:border-cyan-400/40 dark:hover:border-white/[0.16]'
                 }`}
               >
                 <div className="space-y-2">
@@ -734,7 +740,7 @@ export const SettingsView: React.FC<{
                       </span>
                     </div>
                     {active && (
-                      <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#3B66F5] dark:text-[#6087FF]">
+                      <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-cyan-700 dark:text-cyan-300">
                         <CheckCircle2 className="w-3.5 h-3.5" />
                         <span>فعال</span>
                       </span>
@@ -755,7 +761,7 @@ export const SettingsView: React.FC<{
           })}
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100 dark:border-slate-800/80 text-[11px] text-slate-500 dark:text-slate-400">
+        <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-200/70 dark:border-white/[0.08] text-[11px] text-slate-500 dark:text-slate-400">
           <div className="flex items-center gap-2">
             <Cpu className="w-3.5 h-3.5 text-slate-400 shrink-0" />
             <span>
@@ -793,11 +799,15 @@ export const SettingsView: React.FC<{
 
       {/* UI Theme Customizer (Brand Primary & Semantic Accents persisted in localStorage) */}
       <div ref={uiThemeRef}>
-        <UiThemeCustomizerPanel highlighted={highlightedSection === 'ui-theme'} />
+        <UiThemeCustomizerPanel
+          highlighted={highlightedSection === 'ui-theme'}
+          themeMode={themeMode}
+          onSelectThemeMode={onSelectThemeMode}
+        />
       </div>
 
       {/* Offline Web Audio API Sound Feedback Controls */}
-      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="apex-bento-glass rounded-xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="flex items-start gap-3">
           {audioEnabled ? (
             <Volume2 className="w-5 h-5 text-teal-600 dark:text-teal-400 shrink-0 mt-0.5" />
@@ -833,8 +843,8 @@ export const SettingsView: React.FC<{
             onClick={() => setAudioEnabled(!audioEnabled)}
             className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-semibold rounded-lg transition-colors ${
               audioEnabled
-                ? 'bg-teal-700 hover:bg-teal-800 text-white'
-                : 'bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-300 dark:hover:bg-slate-700'
+                ? 'apex-obsidian-cta'
+                : 'bg-slate-200 dark:bg-white/[0.06] text-slate-700 dark:text-slate-300 hover:bg-slate-300 dark:hover:bg-white/[0.1]'
             }`}
           >
             {audioEnabled ? <Volume2 className="w-3.5 h-3.5" /> : <VolumeX className="w-3.5 h-3.5" />}
@@ -847,22 +857,22 @@ export const SettingsView: React.FC<{
       <form
         ref={companyRef}
         onSubmit={handleSave}
-        className={`bg-white dark:bg-slate-900 border rounded-xl p-6 space-y-5 text-xs scroll-mt-20 transition-all ${
+        className={`spatial-card apex-bento-glass border rounded-2xl p-6 space-y-5 text-xs scroll-mt-20 transition-all ${
           highlightedSection === 'company'
             ? 'border-teal-500 ring-2 ring-teal-500/20'
-            : 'border-slate-200 dark:border-slate-800'
+            : 'border-slate-200 dark:border-white/[0.08]'
         }`}
       >
-        <h2 className="text-sm font-bold text-slate-900 dark:text-white border-b border-slate-200 dark:border-slate-800 pb-3">
+        <h2 className="text-sm font-bold text-slate-900 dark:text-white border-b border-slate-200 dark:border-white/[0.08] pb-3">
           مشخصات حقوقی شرکت و تنظیمات پایه
         </h2>
-        <div className="flex flex-wrap items-center justify-between gap-3 p-3.5 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800">
+        <div className="flex flex-wrap items-center justify-between gap-3 p-3.5 rounded-xl bg-slate-50 dark:bg-white/[0.03] border border-slate-200 dark:border-white/[0.08]">
           <div className="flex items-center gap-3">
             {profile.profilePhotoData ? (
               <img
                 src={profile.profilePhotoData}
                 alt={displayName || 'پروفایل کاربر'}
-                className="w-12 h-12 rounded-full object-cover border border-slate-200 dark:border-slate-700 shrink-0"
+                className="w-12 h-12 rounded-full object-cover border border-slate-200 dark:border-white/[0.11] shrink-0"
               />
             ) : (
               <div className="w-12 h-12 rounded-full bg-teal-700/10 text-teal-700 dark:text-teal-400 flex items-center justify-center font-bold text-sm shrink-0">
@@ -888,7 +898,7 @@ export const SettingsView: React.FC<{
               type="button"
               disabled={profilePhotoBusy}
               onClick={() => profilePhotoInputRef.current?.click()}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 font-semibold disabled:opacity-50"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-white/[0.11] bg-white/75 dark:bg-white/[0.04] text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/[0.07] font-semibold disabled:opacity-50"
             >
               <Camera className="w-3.5 h-3.5" />
               <span>{profilePhotoBusy ? 'در حال ذخیره...' : 'انتخاب تصویر'}</span>
@@ -913,7 +923,7 @@ export const SettingsView: React.FC<{
               value={companyName}
               onChange={(e) => setCompanyName(e.target.value)}
               placeholder="ورود نام ثبتی و رسمی شرکت"
-              className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950"
+              className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-white/[0.11] bg-white dark:bg-white/[0.035]"
             />
           </div>
           <div>
@@ -922,7 +932,7 @@ export const SettingsView: React.FC<{
               value={displayName}
               onChange={(e) => setDisplayName(e.target.value)}
               placeholder="نام و نام خانوادگی مدیر مالی یا کاربر اصلی"
-              className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950"
+              className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-white/[0.11] bg-white dark:bg-white/[0.035]"
             />
           </div>
           <div>
@@ -931,7 +941,7 @@ export const SettingsView: React.FC<{
               value={nationalId}
               onChange={(e) => setNationalId(e.target.value)}
               placeholder="ورود شناسه ملی ۱۱ رقمی شرکت"
-              className="w-full px-3 py-2 font-code rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950"
+              className="w-full px-3 py-2 font-code rounded-lg border border-slate-200 dark:border-white/[0.11] bg-white dark:bg-white/[0.035]"
             />
           </div>
           <div>
@@ -940,7 +950,7 @@ export const SettingsView: React.FC<{
               value={economicCode}
               onChange={(e) => setEconomicCode(e.target.value)}
               placeholder="ورود کد اقتصادی ۱۲ رقمی سامانه مودیان"
-              className="w-full px-3 py-2 font-code rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950"
+              className="w-full px-3 py-2 font-code rounded-lg border border-slate-200 dark:border-white/[0.11] bg-white dark:bg-white/[0.035]"
             />
           </div>
           <div>
@@ -974,7 +984,7 @@ export const SettingsView: React.FC<{
         <div className="flex justify-end">
           <button
             type="submit"
-            className="inline-flex items-center gap-2 px-5 py-2 text-xs font-semibold text-white bg-teal-700 hover:bg-teal-800 rounded-lg"
+            className="inline-flex items-center gap-2 px-5 py-2 text-xs font-semibold apex-obsidian-cta rounded-lg"
           >
             <Save className="w-4 h-4" />
             <span>ذخیره تنظیمات</span>
@@ -985,10 +995,10 @@ export const SettingsView: React.FC<{
       {/* Holoo Invoice Designer & Customization Studio */}
       <div
         ref={designerRef}
-        className={`bg-white dark:bg-slate-900 border rounded-xl p-6 space-y-5 text-xs scroll-mt-20 transition-all ${
+        className={`spatial-card apex-bento-glass border rounded-2xl p-6 space-y-5 text-xs scroll-mt-20 transition-all ${
           highlightedSection === 'designer'
             ? 'border-teal-500 ring-2 ring-teal-500/20'
-            : 'border-slate-200 dark:border-slate-800'
+            : 'border-slate-200 dark:border-white/[0.08]'
         }`}
       >
         <InvoiceTemplateDesigner
@@ -1005,13 +1015,13 @@ export const SettingsView: React.FC<{
       {/* Multi-User RBAC Roles & Operator Switcher */}
       <div
         ref={rbacRef}
-        className={`bg-white dark:bg-slate-900 border rounded-xl p-6 space-y-5 text-xs scroll-mt-20 transition-all ${
+        className={`spatial-card apex-bento-glass border rounded-2xl p-6 space-y-5 text-xs scroll-mt-20 transition-all ${
           highlightedSection === 'rbac'
             ? 'border-teal-500 ring-2 ring-teal-500/20'
-            : 'border-slate-200 dark:border-slate-800'
+            : 'border-slate-200 dark:border-white/[0.08]'
         }`}
       >
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-200 dark:border-slate-800 pb-3">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-200 dark:border-white/[0.08] pb-3">
           <div className="flex items-center gap-2">
             <Users className="w-4 h-4 text-teal-700 dark:text-teal-400" />
             <div>
@@ -1057,7 +1067,7 @@ export const SettingsView: React.FC<{
               placeholder="پین امنیتی مدیر"
               dir="ltr"
               autoFocus
-              className="px-3 py-1.5 rounded-lg border border-amber-300 dark:border-amber-700 bg-white dark:bg-slate-900 font-code w-40"
+              className="px-3 py-1.5 rounded-lg border border-amber-300 dark:border-amber-700 bg-white/80 dark:bg-white/[0.04] font-code w-40"
             />
             <button
               type="submit"
@@ -1072,7 +1082,7 @@ export const SettingsView: React.FC<{
                 setSwitchPinInput('');
                 setSwitchPinError(null);
               }}
-              className="px-2.5 py-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-200/60 dark:hover:bg-slate-800"
+              className="px-2.5 py-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-200/60 dark:hover:bg-white/[0.07]"
             >
               انصراف
             </button>
@@ -1085,7 +1095,7 @@ export const SettingsView: React.FC<{
         )}
 
         {/* Privileged Role PIN Gate Configuration */}
-        <div className="p-3.5 rounded-lg bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2.5">
+        <div className="p-3.5 rounded-lg bg-slate-50 dark:bg-white/[0.03] border border-slate-200 dark:border-white/[0.08] flex flex-wrap items-center justify-between gap-2.5">
           <div className="space-y-0.5">
             <div className="font-bold text-slate-800 dark:text-slate-100">
               قفل پین امنیتی تغییر نقش مدیریتی (RBAC PIN Gate) —{' '}
@@ -1106,7 +1116,7 @@ export const SettingsView: React.FC<{
                   onChange={(e) => setRbacCurrentPin(e.target.value)}
                   placeholder="پین فعلی"
                   dir="ltr"
-                  className="px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 font-code w-28"
+                  className="px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-white/[0.11] bg-white/80 dark:bg-white/[0.04] font-code w-28"
                 />
               )}
               <input
@@ -1115,7 +1125,7 @@ export const SettingsView: React.FC<{
                 onChange={(e) => setRbacNewPin(e.target.value)}
                 placeholder="پین جدید (۴ تا ۲۴)"
                 dir="ltr"
-                className="px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 font-code w-36"
+                className="px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-white/[0.11] bg-white/80 dark:bg-white/[0.04] font-code w-36"
               />
               <button
                 type="button"
@@ -1156,7 +1166,7 @@ export const SettingsView: React.FC<{
         </div>
 
         {/* Session Idle Lock Timer & Quick Operator Lock PIN */}
-        <div className="p-3.5 rounded-lg bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 space-y-3">
+        <div className="p-3.5 rounded-lg bg-slate-50 dark:bg-white/[0.03] border border-slate-200 dark:border-white/[0.08] space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2.5">
             <div className="space-y-0.5">
               <div className="font-bold text-slate-800 dark:text-slate-100 inline-flex items-center gap-1.5">
@@ -1190,7 +1200,7 @@ export const SettingsView: React.FC<{
             </GlisseButton>
           </div>
 
-          <div className="flex flex-wrap items-center justify-between gap-2.5 pt-1 border-t border-slate-200/70 dark:border-slate-800 min-w-0">
+          <div className="flex flex-wrap items-center justify-between gap-2.5 pt-1 border-t border-slate-200/70 dark:border-white/[0.08] min-w-0">
             <div className="flex flex-wrap items-center gap-2 min-w-0 max-w-full">
               <span className="text-[11px] font-semibold text-slate-600 dark:text-slate-300">
                 تایمر قفل خودکار:
@@ -1224,7 +1234,7 @@ export const SettingsView: React.FC<{
                   onChange={(e) => setSessionCurrentPin(e.target.value)}
                   placeholder="پین قفل فعلی"
                   dir="ltr"
-                  className="px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 font-code w-28"
+                  className="px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-white/[0.11] bg-white/80 dark:bg-white/[0.04] font-code w-28"
                 />
               )}
               <input
@@ -1233,7 +1243,7 @@ export const SettingsView: React.FC<{
                 onChange={(e) => setSessionNewPin(e.target.value)}
                 placeholder="پین قفل جدید (۴ تا ۲۴)"
                 dir="ltr"
-                className="px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 font-code w-36"
+                className="px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-white/[0.11] bg-white/80 dark:bg-white/[0.04] font-code w-36"
               />
               <button
                 type="button"
@@ -1248,7 +1258,7 @@ export const SettingsView: React.FC<{
                     showToast(res.error, 'error');
                   }
                 }}
-                className="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white font-semibold cursor-pointer"
+                className="spatial-cta-gradient px-3.5 py-1.5 rounded-xl font-semibold cursor-pointer"
               >
                 {hasConfiguredSessionPin(sessionLockCfg) ? 'تغییر پین قفل' : 'تنظیم پین قفل'}
               </button>
@@ -1278,7 +1288,7 @@ export const SettingsView: React.FC<{
         {/* Add New Operator Form */}
         <form
           onSubmit={handleAddOperator}
-          className="grid grid-cols-1 md:grid-cols-12 gap-3 p-3.5 rounded-lg bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800"
+          className="grid grid-cols-1 md:grid-cols-12 gap-3 p-3.5 rounded-lg bg-slate-50 dark:bg-white/[0.03] border border-slate-200 dark:border-white/[0.08]"
         >
           <div className="md:col-span-4">
             <label className="block text-[11px] text-slate-500 mb-1">نام کامل کاربر جدید</label>
@@ -1286,7 +1296,7 @@ export const SettingsView: React.FC<{
               value={newOpName}
               onChange={(e) => setNewOpName(e.target.value)}
               placeholder="نام و نام خانوادگی اپراتور جدید"
-              className="w-full px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900"
+              className="w-full px-3 py-1.5 rounded-lg border border-slate-200 dark:border-white/[0.11] bg-white/80 dark:bg-white/[0.04]"
             />
           </div>
           <div className="md:col-span-3">
@@ -1296,7 +1306,7 @@ export const SettingsView: React.FC<{
               onChange={(e) => setNewOpEmail(e.target.value)}
               placeholder="ایمیل یا نام کاربری ورود اپراتور"
               dir="ltr"
-              className="w-full px-3 py-1.5 font-code rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900"
+              className="w-full px-3 py-1.5 font-code rounded-lg border border-slate-200 dark:border-white/[0.11] bg-white/80 dark:bg-white/[0.04]"
             />
           </div>
           <div className="md:col-span-3">
@@ -1304,7 +1314,7 @@ export const SettingsView: React.FC<{
             <select
               value={newOpRole}
               onChange={(e) => setNewOpRole(e.target.value as RbacRoleKey)}
-              className="w-full px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900"
+              className="w-full px-3 py-1.5 rounded-lg border border-slate-200 dark:border-white/[0.11] bg-white/80 dark:bg-[#14171d]/95"
             >
               {(Object.keys(RBAC_ROLE_LABELS) as RbacRoleKey[]).map((rk) => (
                 <option key={rk} value={rk}>
@@ -1316,7 +1326,7 @@ export const SettingsView: React.FC<{
           <div className="md:col-span-2 flex items-end">
             <button
               type="submit"
-              className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-1.5 font-semibold text-white bg-teal-700 hover:bg-teal-800 rounded-lg whitespace-nowrap"
+              className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-1.5 font-semibold apex-obsidian-cta rounded-lg whitespace-nowrap"
             >
               <UserPlus className="w-3.5 h-3.5" />
               <span>افزودن کاربر</span>
@@ -1334,7 +1344,7 @@ export const SettingsView: React.FC<{
                 className={`p-4 rounded-lg border transition-colors space-y-3 ${
                   isActiveUser
                     ? 'border-teal-500/70 bg-teal-50/30 dark:bg-teal-950/25'
-                    : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950/40'
+                    : 'border-slate-200 dark:border-white/[0.08] bg-white/75 dark:bg-white/[0.03]'
                 }`}
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
@@ -1366,7 +1376,7 @@ export const SettingsView: React.FC<{
                           permissions: { ...RBAC_ROLE_PRESETS[nextRole] },
                         });
                       }}
-                      className="px-2 py-1 text-[11px] rounded border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900"
+                      className="px-2 py-1 text-[11px] rounded border border-slate-200 dark:border-white/[0.11] bg-white/80 dark:bg-[#14171d]/95"
                     >
                       {(Object.keys(RBAC_ROLE_LABELS) as RbacRoleKey[]).map((rk) => (
                         <option key={rk} value={rk}>
@@ -1395,7 +1405,7 @@ export const SettingsView: React.FC<{
                     )}
                   </div>
                 </div>
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-2 border-t border-slate-100 dark:border-slate-800/80">
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-2 border-t border-slate-100 dark:border-white/[0.08]">
                   {PERMISSION_LABELS.map(({ key, label }) => (
                     <label
                       key={key}
@@ -1425,13 +1435,13 @@ export const SettingsView: React.FC<{
       {/* Live Audit Activity Log (گزارش ممیزی و تاریخچه عملیات کاربران) */}
       <div
         ref={auditLogRef}
-        className={`bg-white dark:bg-slate-900 border rounded-xl p-6 space-y-4 text-xs scroll-mt-20 transition-all ${
+        className={`spatial-card apex-bento-glass border rounded-2xl p-6 space-y-4 text-xs scroll-mt-20 transition-all ${
           highlightedSection === 'audit-log'
             ? 'border-teal-500 ring-2 ring-teal-500/20'
-            : 'border-slate-200 dark:border-slate-800'
+            : 'border-slate-200 dark:border-white/[0.08]'
         }`}
       >
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-200 dark:border-slate-800 pb-3">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-200 dark:border-white/[0.08] pb-3">
           <div className="flex items-center gap-2">
             <ClipboardList className="w-4 h-4 text-teal-700 dark:text-teal-400" />
             <div>
@@ -1468,7 +1478,7 @@ export const SettingsView: React.FC<{
                   ])
                 )
               }
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 whitespace-nowrap"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-white/[0.11] text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-white/[0.07] whitespace-nowrap"
             >
               <Download className="w-3.5 h-3.5" />
               <span>خروجی CSV</span>
@@ -1476,9 +1486,9 @@ export const SettingsView: React.FC<{
           </div>
         </div>
 
-        <div className="overflow-x-auto max-h-80 overflow-y-auto border border-slate-200 dark:border-slate-800 rounded-lg">
+        <div className="overflow-x-auto max-h-80 overflow-y-auto border border-slate-200 dark:border-white/[0.08] rounded-lg">
           <table className="w-full text-right text-xs border-collapse">
-            <thead className="sticky top-0 bg-slate-50 dark:bg-slate-950 text-slate-500 border-b border-slate-200 dark:border-slate-800">
+            <thead className="sticky top-0 bg-slate-50/90 dark:bg-[#14171d]/95 backdrop-blur-md text-slate-500 border-b border-slate-200 dark:border-white/[0.08]">
               <tr>
                 <th className="py-2.5 px-3">زمان ثبت</th>
                 <th className="py-2.5 px-3">اپراتور</th>
@@ -1487,7 +1497,7 @@ export const SettingsView: React.FC<{
                 <th className="py-2.5 px-3">شرح ممیزی</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+            <tbody className="divide-y divide-slate-100 dark:divide-white/[0.06]">
               {filteredAuditLogs.length === 0 ? (
                 <tr>
                   <td colSpan={5} className="py-6 text-center text-slate-500">
@@ -1496,7 +1506,7 @@ export const SettingsView: React.FC<{
                 </tr>
               ) : (
                 filteredAuditLogs.map((log) => (
-                  <tr key={log.id} className="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+                  <tr key={log.id} className="hover:bg-slate-50 dark:hover:bg-white/[0.05]">
                     <td className="py-2 px-3 font-code text-slate-500 whitespace-nowrap">
                       {toPersianDigits(log.timestamp)}
                     </td>
@@ -1539,7 +1549,7 @@ export const SettingsView: React.FC<{
       )}
 
       {/* P2P Mesh & Local Backup Sync Conflict Resolution Default Preference */}
-      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5 space-y-3">
+      <div className="apex-bento-glass rounded-xl p-5 space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">
             <ShieldCheck className="w-4 h-4 text-teal-600 dark:text-teal-400" />
@@ -1548,7 +1558,7 @@ export const SettingsView: React.FC<{
             </span>
           </div>
           {operationalDbStats && (
-            <span className="font-code text-[11px] px-2.5 py-0.5 rounded-md bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300">
+            <span className="font-code text-[11px] px-2.5 py-0.5 rounded-md bg-slate-50 dark:bg-white/[0.035] border border-slate-200 dark:border-white/[0.08] text-slate-600 dark:text-slate-300">
               IndexedDB عملیاتی: {toPersianDigits(operationalDbStats.totalRecords)} رکورد · نسخه #
               {toPersianDigits(operationalDbStats.localRevision)}
             </span>
@@ -1564,59 +1574,59 @@ export const SettingsView: React.FC<{
             type="button"
             onClick={() => updateConflictDefaultMode('ask')}
             className={`p-3 rounded-lg border text-right transition-colors space-y-1 cursor-pointer ${
-              conflictDefaultMode === 'ask'
-                ? 'border-teal-600 bg-teal-50/80 dark:bg-teal-950/50 text-teal-950 dark:text-teal-100'
-                : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 hover:border-teal-400'
-            }`}
-          >
-            <div className="font-bold text-xs">همیشه از من بپرس (پیشنهادی)</div>
-            <div className="text-[10.5px] text-slate-500 dark:text-slate-400 leading-4">
-              نمایش مقایسه اسناد متداخل و ادغام امن دستی به تفکیک رکورد
-            </div>
-          </button>
+                conflictDefaultMode === 'ask'
+                  ? 'border-teal-600 bg-teal-50/80 dark:bg-teal-950/50 text-teal-950 dark:text-teal-100'
+                  : 'border-slate-200 dark:border-white/[0.08] bg-white/60 dark:bg-white/[0.04] text-slate-700 dark:text-slate-300 hover:border-teal-400'
+              }`}
+            >
+              <div className="font-bold text-xs">همیشه از من بپرس (پیشنهادی)</div>
+              <div className="text-[10.5px] text-slate-500 dark:text-slate-400 leading-4">
+                نمایش مقایسه اسناد متداخل و ادغام امن دستی به تفکیک رکورد
+              </div>
+            </button>
 
-          <button
-            type="button"
-            onClick={() => updateConflictDefaultMode('keep_local')}
-            className={`p-3 rounded-lg border text-right transition-colors space-y-1 cursor-pointer ${
-              conflictDefaultMode === 'keep_local'
-                ? 'border-emerald-600 bg-emerald-50/80 dark:bg-emerald-950/50 text-emerald-950 dark:text-emerald-100'
-                : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 hover:border-emerald-400'
-            }`}
-          >
-            <div className="font-bold text-xs">خودکار: حفظ آخرین تغییر محلی</div>
-            <div className="text-[10.5px] text-slate-500 dark:text-slate-400 leading-4">
-              در تداخلات آینده، تغییرات این دستگاه اولویت دارد و به همتایان ارسال می‌شود
-            </div>
-          </button>
+            <button
+              type="button"
+              onClick={() => updateConflictDefaultMode('keep_local')}
+              className={`p-3 rounded-lg border text-right transition-colors space-y-1 cursor-pointer ${
+                conflictDefaultMode === 'keep_local'
+                  ? 'border-emerald-600 bg-emerald-50/80 dark:bg-emerald-950/50 text-emerald-950 dark:text-emerald-100'
+                  : 'border-slate-200 dark:border-white/[0.08] bg-white/60 dark:bg-white/[0.04] text-slate-700 dark:text-slate-300 hover:border-emerald-400'
+              }`}
+            >
+              <div className="font-bold text-xs">خودکار: حفظ آخرین تغییر محلی</div>
+              <div className="text-[10.5px] text-slate-500 dark:text-slate-400 leading-4">
+                در تداخلات آینده، تغییرات این دستگاه اولویت دارد و به همتایان ارسال می‌شود
+              </div>
+            </button>
 
-          <button
-            type="button"
-            onClick={() => updateConflictDefaultMode('restore_remote')}
-            className={`p-3 rounded-lg border text-right transition-colors space-y-1 cursor-pointer ${
-              conflictDefaultMode === 'restore_remote'
-                ? 'border-sky-600 bg-sky-50/80 dark:bg-sky-950/50 text-sky-950 dark:text-sky-100'
-                : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 hover:border-sky-400'
-            }`}
-          >
-            <div className="font-bold text-xs">خودکار: اعمال نسخه جدید همتا (LWW)</div>
-            <div className="text-[10.5px] text-slate-500 dark:text-slate-400 leading-4">
-              در تداخلات آینده، آخرین تغییر ثبت‌شده در دستگاه همتا اعمال می‌گردد
-            </div>
-          </button>
+            <button
+              type="button"
+              onClick={() => updateConflictDefaultMode('restore_remote')}
+              className={`p-3 rounded-lg border text-right transition-colors space-y-1 cursor-pointer ${
+                conflictDefaultMode === 'restore_remote'
+                  ? 'border-sky-600 bg-sky-50/80 dark:bg-sky-950/50 text-sky-950 dark:text-sky-100'
+                  : 'border-slate-200 dark:border-white/[0.08] bg-white/60 dark:bg-white/[0.04] text-slate-700 dark:text-slate-300 hover:border-sky-400'
+              }`}
+            >
+              <div className="font-bold text-xs">خودکار: اعمال نسخه جدید همتا (LWW)</div>
+              <div className="text-[10.5px] text-slate-500 dark:text-slate-400 leading-4">
+                در تداخلات آینده، آخرین تغییر ثبت‌شده در دستگاه همتا اعمال می‌گردد
+              </div>
+            </button>
+          </div>
         </div>
-      </div>
 
-      {/* Multi-Device Concurrency (3 Simultaneous Devices) & Automatic Local Internal Storage Backup */}
-      <div
-        ref={localBackupRef}
-        className={`bg-white dark:bg-slate-900 border rounded-xl p-6 space-y-5 text-xs scroll-mt-20 transition-all ${
-          highlightedSection === 'local-backup'
-            ? 'border-teal-500 ring-2 ring-teal-500/20'
-            : 'border-slate-200 dark:border-slate-800'
-        }`}
-      >
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 border-b border-slate-200 dark:border-slate-800 pb-3.5">
+        {/* Multi-Device Concurrency (3 Simultaneous Devices) & Automatic Local Internal Storage Backup */}
+        <div
+          ref={localBackupRef}
+          className={`spatial-card apex-bento-glass border rounded-2xl p-6 space-y-5 text-xs scroll-mt-20 transition-all ${
+            highlightedSection === 'local-backup'
+              ? 'border-teal-500 ring-2 ring-teal-500/20'
+              : 'border-slate-200 dark:border-white/[0.08]'
+          }`}
+        >
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 border-b border-slate-200 dark:border-white/[0.08] pb-3.5">
           <div className="flex items-start gap-2.5">
             <span className="w-9 h-9 rounded-lg bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 flex items-center justify-center shrink-0">
               <Smartphone className="w-4 h-4" />
@@ -1634,7 +1644,7 @@ export const SettingsView: React.FC<{
             <button
               type="button"
               onClick={() => void triggerLocalBackupNow(false)}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 font-semibold text-white bg-indigo-600 hover:bg-indigo-700 rounded-lg whitespace-nowrap"
+              className="spatial-cta-gradient inline-flex items-center gap-1.5 px-3.5 py-2 font-semibold rounded-xl whitespace-nowrap cursor-pointer"
             >
               <HardDrive className="w-3.5 h-3.5" />
               <span>پشتیبان فوری روی حافظه دستگاه</span>
@@ -1642,7 +1652,7 @@ export const SettingsView: React.FC<{
             <button
               type="button"
               onClick={() => void triggerLocalBackupNow(true)}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 font-medium rounded-lg border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 whitespace-nowrap"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 font-medium rounded-lg border border-slate-200 dark:border-white/[0.11] text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-white/[0.07] whitespace-nowrap"
             >
               <Download className="w-3.5 h-3.5" />
               <span>ذخیره + دانلود فایل JSON</span>
@@ -1652,7 +1662,7 @@ export const SettingsView: React.FC<{
 
         {/* Device Identity & Auto-Backup Toggle */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-          <div className="p-3.5 rounded-lg bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 space-y-2.5">
+          <div className="p-3.5 rounded-lg bg-slate-50 dark:bg-white/[0.03] border border-slate-200 dark:border-white/[0.08] space-y-2.5">
             <div className="flex items-center justify-between">
               <span className="font-bold text-slate-800 dark:text-slate-200 flex items-center gap-1.5">
                 <Laptop className="w-3.5 h-3.5 text-teal-700 dark:text-teal-400" />
@@ -1667,12 +1677,12 @@ export const SettingsView: React.FC<{
                 value={deviceNameInput}
                 onChange={(e) => setDeviceNameInput(e.target.value)}
                 placeholder="مثلاً: کامپیوتر دفتر، تبلت انبار، گوشی مدیر..."
-                className="flex-1 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900"
+                className="flex-1 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-white/[0.11] bg-white/80 dark:bg-white/[0.04]"
               />
               <button
                 type="button"
                 onClick={() => setDeviceLabel(deviceNameInput)}
-                className="px-3 py-1.5 font-semibold text-white bg-teal-700 hover:bg-teal-800 rounded-lg whitespace-nowrap"
+                className="px-3 py-1.5 font-semibold apex-obsidian-cta rounded-lg whitespace-nowrap"
               >
                 ثبت نام دستگاه
               </button>
@@ -1682,7 +1692,7 @@ export const SettingsView: React.FC<{
             </p>
           </div>
 
-          <div className="p-3.5 rounded-lg bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 flex flex-col justify-between gap-2.5">
+          <div className="p-3.5 rounded-lg bg-slate-50 dark:bg-white/[0.03] border border-slate-200 dark:border-white/[0.08] flex flex-col justify-between gap-2.5">
             <div className="flex items-start gap-2.5">
               <Switch
                 checked={autoBackupOnClose}
@@ -1698,7 +1708,7 @@ export const SettingsView: React.FC<{
                 </div>
               </div>
             </div>
-            <div className="flex items-center justify-between text-[11px] pt-2 border-t border-slate-200/70 dark:border-slate-800 text-slate-600 dark:text-slate-400">
+            <div className="flex items-center justify-between text-[11px] pt-2 border-t border-slate-200/70 dark:border-white/[0.08] text-slate-600 dark:text-slate-400">
               <span>تعداد نسخه‌های ذخیره‌شده روی این دستگاه:</span>
               <span className="font-code font-bold text-indigo-700 dark:text-indigo-400">
                 {toPersianDigits(localSnapshots.length)} نسخه ·{' '}
@@ -1709,9 +1719,9 @@ export const SettingsView: React.FC<{
         </div>
 
         {/* Local Device Snapshots Table */}
-        <div className="overflow-x-auto border border-slate-200 dark:border-slate-800 rounded-lg">
+        <div className="overflow-x-auto border border-slate-200 dark:border-white/[0.08] rounded-lg">
           <table className="w-full text-right text-xs border-collapse">
-            <thead className="bg-slate-50 dark:bg-slate-950 text-slate-500 border-b border-slate-200 dark:border-slate-800">
+            <thead className="bg-slate-50/90 dark:bg-[#14171d]/95 backdrop-blur-md text-slate-500 border-b border-slate-200 dark:border-white/[0.08]">
               <tr>
                 <th className="py-2.5 px-3">تاریخ و ساعت ذخیره</th>
                 <th className="py-2.5 px-3">نحوه ثبت</th>
@@ -1721,7 +1731,7 @@ export const SettingsView: React.FC<{
                 <th className="py-2.5 px-3 text-left">عملیات</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+            <tbody className="divide-y divide-slate-100 dark:divide-white/[0.06]">
               {localSnapshots.length === 0 ? (
                 <tr>
                   <td colSpan={6} className="py-5 text-center text-slate-500">
@@ -1730,7 +1740,7 @@ export const SettingsView: React.FC<{
                 </tr>
               ) : (
                 localSnapshots.map((snap) => (
-                  <tr key={snap.id} className="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+                  <tr key={snap.id} className="hover:bg-slate-50 dark:hover:bg-white/[0.05]">
                     <td className="py-2.5 px-3 font-code font-semibold text-slate-900 dark:text-white whitespace-nowrap">
                       {toPersianDigits(snap.savedAtShamsi)}
                     </td>
@@ -1795,10 +1805,10 @@ export const SettingsView: React.FC<{
       {/* Backup & Restore Center */}
       <div
         ref={jsonBackupRef}
-        className={`bg-white dark:bg-slate-900 border rounded-xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 scroll-mt-20 transition-all ${
+        className={`spatial-card apex-bento-glass border rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 scroll-mt-20 transition-all ${
           highlightedSection === 'json-backup'
             ? 'border-teal-500 ring-2 ring-teal-500/20'
-            : 'border-slate-200 dark:border-slate-800'
+            : 'border-slate-200 dark:border-white/[0.08]'
         }`}
       >
         <div className="flex items-start gap-3">
@@ -1816,7 +1826,7 @@ export const SettingsView: React.FC<{
           <button
             type="button"
             onClick={handleDownloadBackup}
-            className="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-semibold text-white bg-teal-700 hover:bg-teal-800 rounded-lg whitespace-nowrap"
+            className="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-semibold apex-obsidian-cta rounded-lg whitespace-nowrap"
           >
             <Download className="w-4 h-4" />
             <span>دریافت پشتیبان</span>
@@ -1824,7 +1834,7 @@ export const SettingsView: React.FC<{
           <button
             type="button"
             onClick={() => fileInputRef.current?.click()}
-            className="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-medium rounded-lg border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 whitespace-nowrap"
+            className="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-medium rounded-lg border border-slate-200 dark:border-white/[0.11] text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-white/[0.07] whitespace-nowrap"
           >
             <Upload className="w-4 h-4" />
             <span>بازیابی فایل</span>
@@ -1854,7 +1864,7 @@ export const SettingsView: React.FC<{
       )}
 
       {/* Manual application update */}
-      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5 space-y-3">
+      <div className="apex-bento-glass rounded-xl p-5 space-y-3">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="flex items-start gap-3">
             <RefreshCw className="w-5 h-5 text-teal-700 dark:text-teal-400 shrink-0 mt-0.5" />
@@ -1886,10 +1896,10 @@ export const SettingsView: React.FC<{
       {/* PWA & Desktop App Installation Center */}
       <div
         ref={pwaRef}
-        className={`bg-white dark:bg-slate-900 border rounded-xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 scroll-mt-20 transition-all ${
+        className={`spatial-card apex-bento-glass border rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 scroll-mt-20 transition-all ${
           highlightedSection === 'pwa'
             ? 'border-teal-500 ring-2 ring-teal-500/20'
-            : 'border-slate-200 dark:border-slate-800'
+            : 'border-slate-200 dark:border-white/[0.08]'
         }`}
       >
         <div className="space-y-1">
@@ -1910,7 +1920,7 @@ export const SettingsView: React.FC<{
       />
 
       {/* Security Reminder */}
-      <div className="p-4 rounded-xl bg-slate-100/70 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 flex items-start gap-3 text-xs text-slate-600 dark:text-slate-400">
+      <div className="p-4 rounded-xl bg-slate-100/70 dark:bg-white/[0.04] border border-slate-200 dark:border-white/[0.08] flex items-start gap-3 text-xs text-slate-600 dark:text-slate-400">
         <ShieldCheck className="w-4 h-4 text-teal-700 dark:text-teal-400 shrink-0 mt-0.5" />
         <span>
           ذخیره‌سازی کاملاً محلی در IndexedDB با پشتیبانی از پشتیبان رمزنگاری‌شده AES-256-GCM، همگام‌سازی مستقیم P2P بین ۳ دستگاه، کنترل تراز دوبل اسناد و قفل اسناد دائم پیاده‌سازی شده‌اند.

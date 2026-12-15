@@ -89,10 +89,12 @@ export const ChequeMaturityTimeline: React.FC<ChequeMaturityTimelineProps> = ({
   if (totalOpenCount === 0) return null;
 
   return (
-    <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 space-y-3 no-print">
+    <div className="apex-bento-glass rounded-2xl p-4 space-y-3 no-print">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="flex items-center gap-2">
-          <CalendarClock className="w-4 h-4 text-teal-600 dark:text-teal-400 shrink-0" />
+        <div className="flex items-center gap-2.5">
+          <div className="w-7 h-7 rounded-lg bg-cyan-500/10 dark:bg-cyan-400/12 border border-cyan-500/20 flex items-center justify-center shrink-0">
+            <CalendarClock className="w-4 h-4 text-cyan-600 dark:text-cyan-300 shrink-0" />
+          </div>
           <div>
             <h3 className="text-xs font-bold text-slate-900 dark:text-white">
               محور زمانی سررسید چک‌های باز (دریافتی در برابر پرداختی)
@@ -104,19 +106,19 @@ export const ChequeMaturityTimeline: React.FC<ChequeMaturityTimelineProps> = ({
         </div>
 
         <div className="flex items-center gap-3 text-[11px]">
-          <span className="inline-flex items-center gap-1 text-emerald-700 dark:text-emerald-400">
-            <span className="w-2.5 h-2.5 rounded-xs bg-emerald-500" />
+          <span className="inline-flex items-center gap-1 text-emerald-700 dark:text-emerald-300">
+            <span className="w-2.5 h-2.5 rounded-xs bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.6)]" />
             <span>دریافتی</span>
           </span>
-          <span className="inline-flex items-center gap-1 text-rose-700 dark:text-rose-400">
-            <span className="w-2.5 h-2.5 rounded-xs bg-rose-500" />
+          <span className="inline-flex items-center gap-1 text-rose-700 dark:text-rose-300">
+            <span className="w-2.5 h-2.5 rounded-xs bg-rose-400 shadow-[0_0_8px_rgba(251,113,133,0.6)]" />
             <span>پرداختی</span>
           </span>
           {activeBucket !== 'all' && (
             <button
               type="button"
               onClick={() => onSelectBucket('all')}
-              className="inline-flex items-center gap-1 text-indigo-700 dark:text-indigo-300 font-semibold hover:underline cursor-pointer"
+              className="inline-flex items-center gap-1 text-cyan-700 dark:text-cyan-300 font-semibold hover:underline cursor-pointer"
             >
               <RotateCcw className="w-3 h-3" />
               <span>نمایش همه</span>
@@ -125,7 +127,7 @@ export const ChequeMaturityTimeline: React.FC<ChequeMaturityTimelineProps> = ({
         </div>
       </div>
 
-      <div className="grid grid-cols-2 sm:grid-cols-5 gap-2">
+      <div className="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
         {buckets.map((b) => {
           const isActive = activeBucket === b.key;
           return (
@@ -133,10 +135,10 @@ export const ChequeMaturityTimeline: React.FC<ChequeMaturityTimelineProps> = ({
               key={b.key}
               type="button"
               onClick={() => onSelectBucket(isActive ? 'all' : b.key)}
-              className={`p-2.5 rounded-xl border text-right transition-all cursor-pointer min-w-0 overflow-hidden ${
+              className={`p-3 rounded-xl border text-right transition-all cursor-pointer min-w-0 overflow-hidden ${
                 isActive
-                  ? 'border-indigo-500 bg-indigo-50/70 dark:bg-indigo-950/40 ring-1 ring-indigo-500/40'
-                  : 'border-slate-200/90 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-950/50 hover:border-slate-300 dark:hover:border-slate-700'
+                  ? 'border-cyan-400/70 dark:border-cyan-400/45 bg-cyan-50/80 dark:bg-cyan-400/[0.12] ring-1 ring-cyan-400/35 shadow-[0_0_24px_-8px_rgba(34,211,238,0.4)]'
+                  : 'border-slate-200/85 dark:border-white/[0.08] bg-white/75 dark:bg-white/[0.025] hover:border-cyan-400/45 dark:hover:bg-white/[0.05]'
               }`}
             >
               <div className="flex flex-wrap items-center justify-between gap-x-1.5 gap-y-0.5 text-[11px] min-w-0">
@@ -145,11 +147,14 @@ export const ChequeMaturityTimeline: React.FC<ChequeMaturityTimelineProps> = ({
                   {toPersianDigits(b.count)} فقره
                 </span>
               </div>
-              <div className="font-code tabular-nums text-xs font-extrabold text-slate-900 dark:text-white mt-1 truncate">
+              <div
+                data-sensitive-money="true"
+                className="font-code tabular-nums text-xs font-extrabold text-slate-900 dark:text-white mt-1 truncate"
+              >
                 {b.total > 0 ? formatCompactMoney(b.total, unit) : '—'}
               </div>
               {/* Proportion Bar */}
-              <div className="w-full h-1.5 rounded-full bg-slate-200/80 dark:bg-slate-800 overflow-hidden mt-2">
+              <div className="w-full h-1.5 rounded-full bg-slate-200/80 dark:bg-white/[0.08] overflow-hidden mt-2">
                 {b.total > 0 && (
                   <div
                     className="h-full flex overflow-hidden rounded-full"
@@ -157,13 +162,13 @@ export const ChequeMaturityTimeline: React.FC<ChequeMaturityTimelineProps> = ({
                   >
                     {b.receivable > 0 && (
                       <div
-                        className="h-full bg-emerald-500"
+                        className="h-full bg-emerald-400"
                         style={{ width: `${b.recPct}%` }}
                       />
                     )}
                     {b.payable > 0 && (
                       <div
-                        className="h-full bg-rose-500"
+                        className="h-full bg-rose-400"
                         style={{ width: `${100 - b.recPct}%` }}
                       />
                     )}
@@ -171,10 +176,10 @@ export const ChequeMaturityTimeline: React.FC<ChequeMaturityTimelineProps> = ({
                 )}
               </div>
               <div className="mt-1.5 flex items-center justify-between text-[10px] font-code tabular-nums text-slate-500 dark:text-slate-400">
-                <span className="text-emerald-700 dark:text-emerald-400">
+                <span data-sensitive-money="true" className="text-emerald-700 dark:text-emerald-300">
                   +{b.receivable > 0 ? formatCompactMoney(b.receivable, unit) : '۰'}
                 </span>
-                <span className="text-rose-700 dark:text-rose-400">
+                <span data-sensitive-money="true" className="text-rose-700 dark:text-rose-300">
                   -{b.payable > 0 ? formatCompactMoney(b.payable, unit) : '۰'}
                 </span>
               </div>

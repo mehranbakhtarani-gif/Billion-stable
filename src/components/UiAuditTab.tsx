@@ -182,7 +182,7 @@ export const UiAuditTab: React.FC = () => {
   return (
     <div data-ui-audit-ignore="true" className="space-y-5">
       {/* Executive Header & Score Ring */}
-      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 sm:p-6">
+      <div className="apex-bento-glass rounded-2xl p-5 sm:p-6">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
           <div className="flex items-center gap-4 min-w-0">
             {/* Radial Score Gauge */}
@@ -230,7 +230,7 @@ export const UiAuditTab: React.FC = () => {
                   ممیزی زنده رابط کاربری (UI/UX Audit)
                 </h2>
                 {report && (
-                  <span className="text-[11px] font-code tabular-nums px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+                  <span className="text-[11px] font-code tabular-nums px-2 py-0.5 rounded-md bg-slate-100 dark:bg-white/[0.06] text-slate-600 dark:text-slate-300">
                     آخرین اسکن: {report.generatedAtTime}
                   </span>
                 )}
@@ -264,7 +264,7 @@ export const UiAuditTab: React.FC = () => {
               type="button"
               disabled={isScanning}
               onClick={() => void executeScan(true)}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-teal-700 hover:bg-teal-800 disabled:opacity-60 text-white text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl apex-obsidian-cta disabled:opacity-60 text-white text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap"
             >
               <RefreshCw className={`w-3.5 h-3.5 ${isScanning ? 'animate-spin' : ''}`} />
               <span>{isScanning ? 'در حال ممیزی زنده...' : 'اجرای مجدد ممیزی'}</span>
@@ -273,7 +273,7 @@ export const UiAuditTab: React.FC = () => {
               type="button"
               disabled={!report}
               onClick={() => void handleCopySummary()}
-              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 disabled:opacity-50 text-slate-700 dark:text-slate-200 text-xs font-medium transition-colors cursor-pointer whitespace-nowrap"
+              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-slate-200 dark:border-white/[0.11] bg-white dark:bg-[#0F1626]/80 hover:bg-slate-50 dark:hover:bg-white/[0.07] disabled:opacity-50 text-slate-700 dark:text-slate-200 text-xs font-medium transition-colors cursor-pointer whitespace-nowrap"
             >
               <Copy className="w-3.5 h-3.5" />
               <span>کپی خلاصه</span>
@@ -282,7 +282,7 @@ export const UiAuditTab: React.FC = () => {
               type="button"
               disabled={!report}
               onClick={handleDownloadJson}
-              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 disabled:opacity-50 text-slate-700 dark:text-slate-200 text-xs font-medium transition-colors cursor-pointer whitespace-nowrap"
+              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-slate-200 dark:border-white/[0.11] bg-white dark:bg-[#0F1626]/80 hover:bg-slate-50 dark:hover:bg-white/[0.07] disabled:opacity-50 text-slate-700 dark:text-slate-200 text-xs font-medium transition-colors cursor-pointer whitespace-nowrap"
             >
               <Download className="w-3.5 h-3.5" />
               <span>خروجی JSON</span>
@@ -292,14 +292,14 @@ export const UiAuditTab: React.FC = () => {
 
         {/* Live Environment Telemetry Strip */}
         {report && (
-          <div className="mt-5 pt-4 border-t border-slate-100 dark:border-slate-800 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 text-[11px]">
-            <div className="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200/70 dark:border-slate-800">
+          <div className="mt-5 pt-4 border-t border-slate-100 dark:border-white/[0.08] grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 text-[11px]">
+            <div className="p-2.5 rounded-xl bg-slate-50 dark:bg-white/[0.03] border border-slate-200/70 dark:border-white/[0.08]">
               <div className="text-slate-500 dark:text-slate-400">ابعاد نمایشگر</div>
               <div className="mt-0.5 font-bold font-code tabular-nums text-slate-900 dark:text-white">
                 {toPersianDigits(report.environment.viewportWidth)}×{toPersianDigits(report.environment.viewportHeight)}
               </div>
             </div>
-            <div className="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200/70 dark:border-slate-800">
+            <div className="p-2.5 rounded-xl bg-slate-50 dark:bg-white/[0.03] border border-slate-200/70 dark:border-white/[0.08]">
               <div className="text-slate-500 dark:text-slate-400">تراکم پیکسل (DPR)</div>
               <div className="mt-0.5 font-bold font-code tabular-nums text-slate-900 dark:text-white">
                 {toPersianDigits(report.environment.devicePixelRatio)}x ·{' '}
@@ -310,7 +310,7 @@ export const UiAuditTab: React.FC = () => {
                     : 'دسکتاپ'}
               </div>
             </div>
-            <div className="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200/70 dark:border-slate-800">
+            <div className="p-2.5 rounded-xl bg-slate-50 dark:bg-white/[0.03] border border-slate-200/70 dark:border-white/[0.08]">
               <div className="text-slate-500 dark:text-slate-400">نرخ فریم زنده</div>
               <div className="mt-0.5 font-bold font-code tabular-nums text-slate-900 dark:text-white">
                 {report.environment.measuredFps !== null
@@ -318,20 +318,20 @@ export const UiAuditTab: React.FC = () => {
                   : '—'}
               </div>
             </div>
-            <div className="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200/70 dark:border-slate-800">
+            <div className="p-2.5 rounded-xl bg-slate-50 dark:bg-white/[0.03] border border-slate-200/70 dark:border-white/[0.08]">
               <div className="text-slate-500 dark:text-slate-400">گره‌های DOM</div>
               <div className="mt-0.5 font-bold font-code tabular-nums text-slate-900 dark:text-white">
                 {toPersianDigits(report.environment.domNodeCount)} (عمق {toPersianDigits(report.environment.maxDomDepth)})
               </div>
             </div>
-            <div className="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200/70 dark:border-slate-800">
+            <div className="p-2.5 rounded-xl bg-slate-50 dark:bg-white/[0.03] border border-slate-200/70 dark:border-white/[0.08]">
               <div className="text-slate-500 dark:text-slate-400">تم و فونت</div>
               <div className="mt-0.5 font-bold text-slate-900 dark:text-white truncate">
                 {report.environment.colorScheme === 'dark' ? 'تیره' : 'روشن'} ·{' '}
                 {toPersianDigits(report.environment.loadedPersianFonts)} وزن فونت
               </div>
             </div>
-            <div className="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200/70 dark:border-slate-800">
+            <div className="p-2.5 rounded-xl bg-slate-50 dark:bg-white/[0.03] border border-slate-200/70 dark:border-white/[0.08]">
               <div className="text-slate-500 dark:text-slate-400">حالت نمایش PWA</div>
               <div className="mt-0.5 font-bold text-slate-900 dark:text-white">
                 {report.environment.displayMode === 'standalone' ? 'اپلیکیشن مستقل' : 'تب مرورگر'}
@@ -358,7 +358,7 @@ export const UiAuditTab: React.FC = () => {
                 className={`text-right p-4 rounded-xl border transition-all cursor-pointer ${
                   isSelected
                     ? 'border-teal-600 dark:border-teal-500 bg-teal-50/40 dark:bg-teal-950/25 ring-1 ring-teal-500/30'
-                    : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-slate-300 dark:hover:border-slate-700'
+                    : 'border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#0F1626]/80 hover:border-slate-300 dark:hover:border-white/[0.18]'
                 }`}
               >
                 <div className="flex items-center justify-between gap-2">
@@ -384,7 +384,7 @@ export const UiAuditTab: React.FC = () => {
                 </div>
 
                 {/* Progress Bar */}
-                <div className="mt-3 h-1.5 w-full rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+                <div className="mt-3 h-1.5 w-full rounded-full bg-slate-100 dark:bg-white/[0.06] overflow-hidden">
                   <div
                     className={`h-full rounded-full transition-all duration-300 ${
                       cat.score >= 88
@@ -414,8 +414,8 @@ export const UiAuditTab: React.FC = () => {
       )}
 
       {/* Filter Bar + Detailed Checks List */}
-      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl overflow-hidden">
-        <div className="px-4 py-3 border-b border-slate-200 dark:border-slate-800 flex flex-col md:flex-row md:items-center justify-between gap-3">
+      <div className="apex-bento-glass rounded-2xl overflow-hidden">
+        <div className="px-4 py-3 border-b border-slate-200 dark:border-white/[0.08] flex flex-col md:flex-row md:items-center justify-between gap-3">
           <LayoutGroup id="ui-audit-status-filter">
             <div className="flex flex-wrap items-center gap-1.5 text-xs">
               {(
@@ -435,7 +435,7 @@ export const UiAuditTab: React.FC = () => {
                     className={`relative px-2.5 py-1 rounded-lg font-medium transition-colors cursor-pointer ${
                       isActive
                         ? 'text-teal-800 dark:text-teal-200 font-semibold'
-                        : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800'
+                        : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-white/[0.07]'
                     }`}
                   >
                     {isActive && (
@@ -472,7 +472,7 @@ export const UiAuditTab: React.FC = () => {
         </div>
 
         {/* Checks Accordion Rows */}
-        <div className="divide-y divide-slate-100 dark:divide-slate-800">
+        <div className="divide-y divide-slate-100 dark:divide-white/[0.06]">
           {filteredChecks.length === 0 ? (
             <div className="p-8 text-center text-xs text-slate-500 dark:text-slate-400">
               {isScanning
@@ -485,7 +485,7 @@ export const UiAuditTab: React.FC = () => {
               const StatusIcon = badge.icon;
               const isExpanded = expandedCheckId === check.id;
               return (
-                <div key={check.id} className="transition-colors hover:bg-slate-50/60 dark:hover:bg-slate-800/20">
+                <div key={check.id} className="transition-colors hover:bg-slate-50/60 dark:hover:bg-white/[0.07]/20">
                   <button
                     type="button"
                     aria-expanded={isExpanded}
@@ -510,7 +510,7 @@ export const UiAuditTab: React.FC = () => {
                     </div>
 
                     <div className="flex items-center gap-2.5 shrink-0">
-                      <span className="hidden sm:inline-block text-[11px] font-code tabular-nums px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
+                      <span className="hidden sm:inline-block text-[11px] font-code tabular-nums px-2 py-0.5 rounded-md bg-slate-100 dark:bg-white/[0.06] text-slate-700 dark:text-slate-300">
                         {check.metricValue}
                       </span>
                       <motion.span
@@ -526,10 +526,10 @@ export const UiAuditTab: React.FC = () => {
                   <AnimatedFilterPanel open={isExpanded} alwaysOpenAbove={false}>
                     <div className="px-4 pb-4 pt-1 pr-10 space-y-2.5 text-xs">
                       <div className="flex flex-wrap items-center gap-2 text-[11px] text-slate-500 dark:text-slate-400">
-                        <span className="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800">
+                        <span className="px-2 py-0.5 rounded bg-slate-100 dark:bg-white/[0.06]">
                           دسته: {UI_AUDIT_CATEGORY_LABELS[check.category]}
                         </span>
-                        <span className="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 font-code tabular-nums">
+                        <span className="px-2 py-0.5 rounded bg-slate-100 dark:bg-white/[0.06] font-code tabular-nums">
                           نتیجه: {check.metricValue}
                         </span>
                       </div>
@@ -549,7 +549,7 @@ export const UiAuditTab: React.FC = () => {
                             {check.samples.map((sample, idx) => (
                               <div
                                 key={`${check.id}-sample-${idx}`}
-                                className="flex flex-wrap items-center justify-between gap-2 p-2 rounded-lg bg-slate-50 dark:bg-slate-950/70 border border-slate-200/70 dark:border-slate-800 text-[11px]"
+                                className="flex flex-wrap items-center justify-between gap-2 p-2 rounded-lg bg-slate-50 dark:bg-white/[0.03] border border-slate-200/70 dark:border-white/[0.08] text-[11px]"
                               >
                                 <div className="min-w-0">
                                   <span className="font-bold text-slate-800 dark:text-slate-100">

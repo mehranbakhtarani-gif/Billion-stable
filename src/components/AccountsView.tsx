@@ -254,10 +254,11 @@ export const AccountsView: React.FC<{ initialIntent?: string; clearIntent?: () =
   };
 
   return (
-    <div className="space-y-6">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+    <div className="space-y-5">
+      {/* Unified Spatial Obsidian Module Header */}
+      <div className="apex-bento-glass rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-xl font-bold text-slate-900 dark:text-white">
+          <h1 className="text-lg sm:text-xl font-extrabold tracking-tight text-slate-900 dark:text-white">
             سرفصل‌های حسابداری، کدینگ، صندوق و بانک‌ها
           </h1>
           <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
@@ -266,11 +267,63 @@ export const AccountsView: React.FC<{ initialIntent?: string; clearIntent?: () =
         </div>
         <button
           onClick={openCreate}
-          className="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold text-white bg-teal-700 hover:bg-teal-800 rounded-lg whitespace-nowrap"
+          className="apex-obsidian-cta inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold text-white rounded-xl whitespace-nowrap cursor-pointer"
         >
           <Plus className="w-4 h-4" />
           <span>تعریف حساب / بانک جدید</span>
         </button>
+      </div>
+
+      {/* 4-Card Spatial Obsidian KPI Strip for 4-Level Iranian Chart of Accounts */}
+      <div className="grid grid-cols-2 xl:grid-cols-4 gap-3.5">
+        <div className="apex-bento-glass rounded-2xl p-4">
+          <div className="flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400">
+            <span>کل سرفصل‌های کدینگ</span>
+            <span className="apex-obsidian-badge-cyan text-[10px]">۴ سطحی</span>
+          </div>
+          <div className="mt-2 text-lg sm:text-xl font-extrabold font-code tabular-nums text-slate-900 dark:text-white">
+            {toPersianDigits(accounts.length)} <span className="text-xs font-normal text-slate-500 dark:text-slate-400">حساب</span>
+          </div>
+          <div className="mt-1 text-[10.5px] text-slate-500 dark:text-slate-400">
+            استاندارد حسابداری ایران
+          </div>
+        </div>
+        <div className="apex-bento-glass rounded-2xl p-4">
+          <div className="flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400">
+            <span>سرفصل‌های گروه و کل</span>
+            <span className="text-[10.5px] font-semibold text-violet-600 dark:text-violet-300">گروه / کل</span>
+          </div>
+          <div className="mt-2 text-lg sm:text-xl font-extrabold font-code tabular-nums text-slate-900 dark:text-white">
+            {toPersianDigits(accounts.filter((a) => a.level === 'group' || a.level === 'kol').length)}
+          </div>
+          <div className="mt-1 text-[10.5px] text-slate-500 dark:text-slate-400">
+            {toPersianDigits(accounts.filter((a) => a.level === 'group').length)} گروه · {toPersianDigits(accounts.filter((a) => a.level === 'kol').length)} کل
+          </div>
+        </div>
+        <div className="apex-bento-glass rounded-2xl p-4">
+          <div className="flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400">
+            <span>حساب‌های معین و تفصیلی</span>
+            <span className="text-[10.5px] font-semibold text-cyan-600 dark:text-cyan-300">عملیاتی</span>
+          </div>
+          <div className="mt-2 text-lg sm:text-xl font-extrabold font-code tabular-nums text-slate-900 dark:text-white">
+            {toPersianDigits(accounts.filter((a) => a.level === 'moein' || a.level === 'tafsili').length)}
+          </div>
+          <div className="mt-1 text-[10.5px] text-slate-500 dark:text-slate-400">
+            {toPersianDigits(accounts.filter((a) => a.level === 'moein').length)} معین · {toPersianDigits(accounts.filter((a) => a.level === 'tafsili').length)} تفصیلی
+          </div>
+        </div>
+        <div className="apex-bento-glass rounded-2xl p-4">
+          <div className="flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400">
+            <span>حساب‌های دارای گردش</span>
+            <span className="apex-obsidian-badge-emerald text-[10px]">تراز آزمایشی</span>
+          </div>
+          <div className="mt-2 text-lg sm:text-xl font-extrabold font-code tabular-nums text-emerald-700 dark:text-emerald-300">
+            {toPersianDigits(trialBalance.length)}
+          </div>
+          <div className="mt-1 text-[10.5px] text-slate-500 dark:text-slate-400">
+            در {toPersianDigits(vouchers.length)} سند حسابداری
+          </div>
+        </div>
       </div>
 
       {/* Category Quick Tabs */}
@@ -295,9 +348,9 @@ export const AccountsView: React.FC<{ initialIntent?: string; clearIntent?: () =
       {showForm && (
         <form
           onSubmit={handleSubmit}
-          className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5 space-y-4"
+          className="apex-bento-glass border-cyan-500/30 dark:border-cyan-400/30 rounded-2xl p-5 space-y-4"
         >
-          <div className="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-3">
+          <div className="flex items-center justify-between border-b border-slate-200/80 dark:border-white/[0.08] pb-3">
             <h2 className="text-sm font-bold text-slate-900 dark:text-white">
               {editingAccount
                 ? `ویرایش سرفصل کد ${editingAccount.code}`
@@ -309,40 +362,40 @@ export const AccountsView: React.FC<{ initialIntent?: string; clearIntent?: () =
                 setShowForm(false);
                 setEditingAccount(null);
               }}
-              className="p-1 text-slate-500"
+              className="p-1 text-slate-500 hover:bg-slate-100 dark:hover:bg-white/[0.08] rounded-lg cursor-pointer"
             >
               <X className="w-4 h-4" />
             </button>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-6 gap-3 text-xs">
             <div>
-              <label className="block text-slate-500 mb-1">کد حساب (فقط عدد)</label>
+              <label className="block text-slate-500 dark:text-slate-400 mb-1">کد حساب (فقط عدد)</label>
               <input
                 value={code}
                 disabled={!!editingAccount}
                 onChange={(e) => setCode(e.target.value)}
                 placeholder="ورود کد عددی سرفصل"
-                className="w-full px-3 py-2 font-code rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 disabled:opacity-60"
+                className="w-full px-3 py-2 font-code rounded-xl border border-slate-200/90 dark:border-white/[0.09] bg-white/80 dark:bg-white/[0.03] text-slate-900 dark:text-white focus:outline-none focus:border-cyan-400/60 focus:ring-2 focus:ring-cyan-400/20 disabled:opacity-60"
               />
               <div className="mt-1 text-[10px] text-slate-500 dark:text-slate-400">کد یکتا در درخت کدینگ</div>
             </div>
             <div className="md:col-span-2">
-              <label className="block text-slate-500 mb-1">عنوان حساب</label>
+              <label className="block text-slate-500 dark:text-slate-400 mb-1">عنوان حساب</label>
               <input
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
                 placeholder="ورود نام حساب یا بانک"
-                className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950"
+                className="w-full px-3 py-2 rounded-xl border border-slate-200/90 dark:border-white/[0.09] bg-white/80 dark:bg-white/[0.03] text-slate-900 dark:text-white focus:outline-none focus:border-cyan-400/60 focus:ring-2 focus:ring-cyan-400/20"
               />
               <div className="mt-1 text-[10px] text-slate-500 dark:text-slate-400">عنوان نمایشی در اسناد و دفاتر</div>
             </div>
             <div>
-              <label className="block text-slate-500 mb-1">سطح</label>
+              <label className="block text-slate-500 dark:text-slate-400 mb-1">سطح</label>
               <select
                 value={level}
                 disabled={!!editingAccount}
                 onChange={(e) => setLevel(e.target.value as AccountLevel)}
-                className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 disabled:opacity-60"
+                className="w-full px-3 py-2 rounded-xl border border-slate-200/90 dark:border-white/[0.09] bg-white/80 dark:bg-[#0D1526] text-slate-900 dark:text-white focus:outline-none focus:border-cyan-400/60 focus:ring-2 focus:ring-cyan-400/20 disabled:opacity-60"
               >
                 {Object.entries(LEVEL_LABELS).map(([k, v]) => (
                   <option key={k} value={k}>
@@ -352,11 +405,11 @@ export const AccountsView: React.FC<{ initialIntent?: string; clearIntent?: () =
               </select>
             </div>
             <div>
-              <label className="block text-slate-500 mb-1">گروه مالی</label>
+              <label className="block text-slate-500 dark:text-slate-400 mb-1">گروه مالی</label>
               <select
                 value={category}
                 onChange={(e) => setCategory(e.target.value as AccountCategory)}
-                className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950"
+                className="w-full px-3 py-2 rounded-xl border border-slate-200/90 dark:border-white/[0.09] bg-white/80 dark:bg-[#0D1526] text-slate-900 dark:text-white focus:outline-none focus:border-cyan-400/60 focus:ring-2 focus:ring-cyan-400/20"
               >
                 {Object.entries(CATEGORY_LABELS).map(([k, v]) => (
                   <option key={k} value={k}>
@@ -366,11 +419,11 @@ export const AccountsView: React.FC<{ initialIntent?: string; clearIntent?: () =
               </select>
             </div>
             <div>
-              <label className="block text-slate-500 mb-1">ماهیت</label>
+              <label className="block text-slate-500 dark:text-slate-400 mb-1">ماهیت</label>
               <select
                 value={nature}
                 onChange={(e) => setNature(e.target.value as AccountNature)}
-                className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950"
+                className="w-full px-3 py-2 rounded-xl border border-slate-200/90 dark:border-white/[0.09] bg-white/80 dark:bg-[#0D1526] text-slate-900 dark:text-white focus:outline-none focus:border-cyan-400/60 focus:ring-2 focus:ring-cyan-400/20"
               >
                 <option value="debit">بدهکار</option>
                 <option value="credit">بستانکار</option>
@@ -378,15 +431,15 @@ export const AccountsView: React.FC<{ initialIntent?: string; clearIntent?: () =
               </select>
             </div>
           </div>
-          <div className="flex items-center justify-between pt-2">
+          <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-slate-200/80 dark:border-white/[0.08]">
             <div className="flex items-center gap-2 text-xs">
-              <label className="text-slate-500" htmlFor="account-parent-code">حساب والد:</label>
+              <label className="text-slate-500 dark:text-slate-400" htmlFor="account-parent-code">حساب والد:</label>
               <select
                 id="account-parent-code"
                 value={parentCode}
                 disabled={!requiredParentLevel}
                 onChange={(e) => setParentCode(e.target.value)}
-                className="w-52 max-w-full px-2.5 py-1.5 font-code rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 disabled:opacity-60"
+                className="w-56 max-w-full px-2.5 py-1.5 font-code rounded-xl border border-slate-200/90 dark:border-white/[0.09] bg-white/80 dark:bg-[#0D1526] text-slate-900 dark:text-white focus:outline-none focus:border-cyan-400/60 disabled:opacity-60"
               >
                 <option value="">{requiredParentLevel ? 'انتخاب حساب والد' : 'بدون والد (حساب گروه)'}</option>
                 {parentOptions.map((parent) => (
@@ -396,7 +449,7 @@ export const AccountsView: React.FC<{ initialIntent?: string; clearIntent?: () =
             </div>
             <button
               type="submit"
-              className="px-5 py-2 text-xs font-semibold text-white bg-teal-700 hover:bg-teal-800 rounded-lg"
+              className="apex-obsidian-cta px-5 py-2 text-xs font-semibold text-white rounded-xl cursor-pointer"
             >
               {editingAccount ? 'ذخیره تغییرات' : 'ذخیره در کدینگ'}
             </button>
@@ -404,10 +457,10 @@ export const AccountsView: React.FC<{ initialIntent?: string; clearIntent?: () =
         </form>
       )}
 
-      <div className="grid grid-cols-1 xl:grid-cols-12 gap-6">
+      <div className="grid grid-cols-1 xl:grid-cols-12 gap-5">
         {/* Accounts Tree Table */}
-        <div className="xl:col-span-7 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl">
-          <div className="p-3.5 border-b border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center gap-2.5">
+        <div className="xl:col-span-7 apex-bento-glass rounded-2xl overflow-hidden">
+          <div className="p-3.5 border-b border-slate-200/80 dark:border-white/[0.08] flex flex-col sm:flex-row sm:items-center gap-2.5">
             <div className="flex-1 min-w-0">
               <FuzzyTableSearch
                 options={accountSearchOptions}
@@ -424,7 +477,7 @@ export const AccountsView: React.FC<{ initialIntent?: string; clearIntent?: () =
             <TableDensityToggle variant="segmented" rowCount={filtered.length} />
           </div>
           {/* Subtle Category Color Strip Legend */}
-          <div className="px-3.5 py-2 border-b border-slate-100 dark:border-slate-800/80 bg-slate-50/50 dark:bg-slate-950/40 flex flex-wrap items-center gap-x-3 gap-y-1 text-[10.5px] text-slate-500 dark:text-slate-400">
+          <div className="px-3.5 py-2 border-b border-slate-100/80 dark:border-white/[0.06] bg-slate-50/50 dark:bg-white/[0.02] flex flex-wrap items-center gap-x-3 gap-y-1 text-[10.5px] text-slate-500 dark:text-slate-400">
             {(Object.keys(CATEGORY_STRIP) as AccountCategory[]).map((cat) => (
               <span key={cat} className="inline-flex items-center gap-1 whitespace-nowrap">
                 <span className={`w-2 h-2 rounded-xs ${CATEGORY_STRIP[cat].dot}`} />
@@ -434,7 +487,7 @@ export const AccountsView: React.FC<{ initialIntent?: string; clearIntent?: () =
           </div>
           <div ref={accountsVirtualList.containerRef} className="max-h-[560px] overflow-auto">
             <table className="w-full min-w-[520px] text-right text-xs border-collapse">
-              <thead className="sticky top-0 bg-slate-50 dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800 text-slate-500 z-10">
+              <thead className="sticky top-0 bg-slate-50/95 dark:bg-[#0D1526]/95 backdrop-blur-md border-b border-slate-200/90 dark:border-white/[0.08] text-slate-500 dark:text-slate-400 z-10">
                 <tr>
                   <th className="py-2.5 px-4">کد</th>
                   <th className="py-2.5 px-4">عنوان حساب</th>
@@ -443,7 +496,7 @@ export const AccountsView: React.FC<{ initialIntent?: string; clearIntent?: () =
                   <th className="py-2.5 px-3">عملیات</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+              <tbody className="divide-y divide-slate-100/80 dark:divide-white/[0.06]">
                 {accountsVirtualList.topPadding > 0 && (
                   <tr aria-hidden="true">
                     <td colSpan={5} style={{ height: `${accountsVirtualList.topPadding}px`, padding: 0, border: 0 }} />
@@ -456,20 +509,28 @@ export const AccountsView: React.FC<{ initialIntent?: string; clearIntent?: () =
                   const strip = CATEGORY_STRIP[a.category];
                   const depth =
                     a.level === 'group' ? 0 : a.level === 'kol' ? 1 : a.level === 'moein' ? 2 : 3;
+                  const levelPillClass =
+                    a.level === 'group'
+                      ? 'bg-violet-500/12 text-violet-700 dark:text-violet-300 border-violet-400/25'
+                      : a.level === 'kol'
+                        ? 'bg-cyan-500/12 text-cyan-700 dark:text-cyan-300 border-cyan-400/25'
+                        : a.level === 'moein'
+                          ? 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border-emerald-400/20'
+                          : 'bg-amber-500/10 text-amber-700 dark:text-amber-300 border-amber-400/20';
                   return (
                     <tr
                       key={a.id}
                       onClick={() => setSelectedCode(a.code)}
                       className={`cursor-pointer transition-colors ${
                         selectedCode === a.code
-                          ? 'bg-teal-50/70 dark:bg-teal-950/30'
+                          ? 'bg-cyan-50/75 dark:bg-cyan-400/[0.1]'
                           : a.level === 'group'
-                            ? 'bg-slate-50/70 dark:bg-slate-950/60 hover:bg-slate-100/70 dark:hover:bg-slate-900/70'
-                            : 'hover:bg-slate-50 dark:hover:bg-slate-800/40'
+                            ? 'bg-slate-50/70 dark:bg-white/[0.03] hover:bg-slate-100/70 dark:hover:bg-cyan-400/[0.06]'
+                            : 'hover:bg-slate-50/90 dark:hover:bg-cyan-400/[0.05]'
                       }`}
                     >
                       <td
-                        className={`py-2.5 px-4 font-code text-teal-800 dark:text-teal-400 font-semibold ${strip.border}`}
+                        className={`py-2.5 px-4 font-code text-cyan-700 dark:text-cyan-300 font-semibold ${strip.border}`}
                         title={CATEGORY_LABELS[a.category]}
                       >
                         {a.code}
@@ -488,17 +549,24 @@ export const AccountsView: React.FC<{ initialIntent?: string; clearIntent?: () =
                           {depth > 0 && (
                             <span
                               aria-hidden="true"
-                              className="inline-flex items-center text-slate-300 dark:text-slate-700 select-none shrink-0"
+                              className="inline-flex items-center text-slate-300 dark:text-white/20 select-none shrink-0"
                             >
-                              <span className="inline-block w-2.5 h-3.5 border-r border-b border-slate-300 dark:border-slate-700 rounded-br-[3px] -mt-2" />
+                              <span className="inline-block w-2.5 h-3.5 border-r border-b border-slate-300 dark:border-white/20 rounded-br-[3px] -mt-2" />
                             </span>
                           )}
                           <span className={`w-1.5 h-1.5 rounded-full shrink-0 ${strip.dot}`} />
                           <span>{a.title}</span>
                         </div>
                       </td>
-                      <td className="py-2.5 px-4 text-slate-500">{LEVEL_LABELS[a.level]}</td>
-                      <td className="py-2.5 px-4 text-left font-code tabular-nums">
+                      <td className="py-2.5 px-4">
+                        <span className={`inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold border ${levelPillClass}`}>
+                          {LEVEL_LABELS[a.level]}
+                        </span>
+                      </td>
+                      <td
+                        data-sensitive-money="true"
+                        className="py-2.5 px-4 text-left font-code tabular-nums"
+                      >
                         {bal === 0 ? (
                           <span className="text-slate-500 dark:text-slate-400">—</span>
                         ) : (
@@ -521,7 +589,7 @@ export const AccountsView: React.FC<{ initialIntent?: string; clearIntent?: () =
                           <button
                             onClick={() => openEdit(a)}
                             title="ویرایش عنوان و مشخصات"
-                            className="p-1 rounded text-slate-500 hover:text-teal-700 hover:bg-teal-50 dark:hover:bg-teal-950/40"
+                            className="p-1 rounded-lg text-slate-500 hover:text-cyan-700 dark:hover:text-cyan-300 hover:bg-cyan-50 dark:hover:bg-cyan-400/[0.1] cursor-pointer"
                           >
                             <Edit3 className="w-3.5 h-3.5" />
                           </button>
@@ -542,7 +610,7 @@ export const AccountsView: React.FC<{ initialIntent?: string; clearIntent?: () =
                                 });
                               }}
                               title="حذف حساب"
-                              className="p-1 rounded text-slate-500 hover:text-rose-700 hover:bg-rose-50 dark:hover:bg-rose-950/40"
+                              className="p-1 rounded-lg text-slate-500 hover:text-rose-700 dark:hover:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-500/[0.12] cursor-pointer"
                             >
                               <Trash2 className="w-3.5 h-3.5" />
                             </button>
@@ -563,23 +631,23 @@ export const AccountsView: React.FC<{ initialIntent?: string; clearIntent?: () =
         </div>
 
         {/* Selected Account Quick Ledger */}
-        <div className="xl:col-span-5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden">
-          <div className="px-5 py-4 border-b border-slate-200 dark:border-slate-800">
+        <div className="xl:col-span-5 apex-bento-glass rounded-2xl overflow-hidden">
+          <div className="px-5 py-4 border-b border-slate-200/80 dark:border-white/[0.08] bg-slate-50/60 dark:bg-white/[0.02]">
             <h2 className="text-sm font-bold text-slate-900 dark:text-white">
               مرور گردش حساب: {selectedAccount?.title ?? selectedCode}
             </h2>
-            <p className="text-xs text-slate-500 mt-0.5 font-code">
-              کد {selectedCode} · {selectedAccount ? CATEGORY_LABELS[selectedAccount.category] : ''}
+            <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5 font-code">
+              کد <span className="text-cyan-700 dark:text-cyan-300 font-semibold">{selectedCode}</span> · {selectedAccount ? CATEGORY_LABELS[selectedAccount.category] : ''}
             </p>
           </div>
           <div ref={quickLedgerVirtualList.containerRef} className="max-h-[500px] overflow-auto">
             {ledger.length === 0 ? (
-              <div className="p-8 text-center text-xs text-slate-500">
+              <div className="p-8 text-center text-xs text-slate-500 dark:text-slate-400">
                 گردشی در اسناد برای این کد حساب ثبت نشده است.
               </div>
             ) : (
               <table className="w-full min-w-[380px] text-right text-xs border-collapse">
-                <thead className="sticky top-0 z-10 bg-slate-50 dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800 text-slate-500">
+                <thead className="sticky top-0 z-10 bg-slate-50/95 dark:bg-[#0D1526]/95 backdrop-blur-md border-b border-slate-200/90 dark:border-white/[0.08] text-slate-500 dark:text-slate-400">
                   <tr>
                     <th className="py-2 px-3">سند</th>
                     <th className="py-2 px-3">شرح</th>
@@ -587,7 +655,7 @@ export const AccountsView: React.FC<{ initialIntent?: string; clearIntent?: () =
                     <th className="py-2 px-3 text-left">بستانکار</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+                <tbody className="divide-y divide-slate-100/80 dark:divide-white/[0.06]">
                   {quickLedgerVirtualList.topPadding > 0 && (
                     <tr aria-hidden="true">
                       <td colSpan={4} style={{ height: `${quickLedgerVirtualList.topPadding}px`, padding: 0, border: 0 }} />
@@ -598,7 +666,7 @@ export const AccountsView: React.FC<{ initialIntent?: string; clearIntent?: () =
                     .map((row, relIdx) => {
                       const idx = quickLedgerVirtualList.visibleStart + relIdx;
                       return (
-                        <tr key={`${row.voucherNumber}-${idx}`}>
+                        <tr key={`${row.voucherNumber}-${idx}`} className="hover:bg-slate-50/80 dark:hover:bg-cyan-400/[0.04] transition-colors">
                           <td className="py-2.5 px-3 font-code text-slate-600 dark:text-slate-300">
                             #{toPersianDigits(row.voucherNumber)}
                             <div className="text-[10px] text-slate-500 dark:text-slate-400">
@@ -608,10 +676,16 @@ export const AccountsView: React.FC<{ initialIntent?: string; clearIntent?: () =
                           <td className="py-2.5 px-3 text-slate-800 dark:text-slate-200 max-w-[160px] truncate">
                             {row.description}
                           </td>
-                          <td className="py-2.5 px-3 text-left font-code tabular-nums">
+                          <td
+                            data-sensitive-money="true"
+                            className="py-2.5 px-3 text-left font-code tabular-nums"
+                          >
                             {row.debit > 0 ? formatMoney(row.debit, unit, false) : '—'}
                           </td>
-                          <td className="py-2.5 px-3 text-left font-code tabular-nums">
+                          <td
+                            data-sensitive-money="true"
+                            className="py-2.5 px-3 text-left font-code tabular-nums"
+                          >
                             {row.credit > 0 ? formatMoney(row.credit, unit, false) : '—'}
                           </td>
                         </tr>

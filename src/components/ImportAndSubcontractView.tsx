@@ -335,7 +335,7 @@ export const ImportAndSubcontractView: React.FC<{
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+      <div className="apex-bento-glass rounded-2xl p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div>
           <h1 className="text-xl font-bold text-slate-900 dark:text-white tracking-tight">
             بازرگانی واردات نخ، حواله باسکول و پیمانکاری رنگرزی
@@ -349,7 +349,7 @@ export const ImportAndSubcontractView: React.FC<{
             <button
               type="button"
               onClick={() => setShowImportModal(true)}
-              className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-white bg-teal-700 hover:bg-teal-800 rounded-lg transition-colors whitespace-nowrap"
+              className="apex-obsidian-cta inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold rounded-xl transition-all whitespace-nowrap"
             >
               <Plus className="w-4 h-4" />
               <span>پرونده واردات جدید</span>
@@ -359,7 +359,7 @@ export const ImportAndSubcontractView: React.FC<{
             <button
               type="button"
               onClick={() => setShowOrderModal(true)}
-              className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-white bg-teal-700 hover:bg-teal-800 rounded-lg transition-colors whitespace-nowrap"
+              className="apex-obsidian-cta inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold rounded-xl transition-all whitespace-nowrap"
             >
               <Plus className="w-4 h-4" />
               <span>ثبت سفارش مشتری جدید</span>
@@ -369,7 +369,7 @@ export const ImportAndSubcontractView: React.FC<{
             <button
               type="button"
               onClick={() => setShowSubModal(true)}
-              className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-white bg-teal-700 hover:bg-teal-800 rounded-lg transition-colors whitespace-nowrap"
+              className="apex-obsidian-cta inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold rounded-xl transition-all whitespace-nowrap"
             >
               <Plus className="w-4 h-4" />
               <span>ارسال نخ به رنگرزی/بافندگی</span>
@@ -428,9 +428,9 @@ export const ImportAndSubcontractView: React.FC<{
           {importDossiers.map((dos) => (
             <div
               key={dos.id}
-              className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden"
+              className="apex-bento-glass rounded-xl overflow-hidden"
             >
-              <div className="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+              <div className="px-5 py-4 border-b border-slate-200 dark:border-white/[0.08] flex flex-col lg:flex-row lg:items-center justify-between gap-3">
                 <div>
                   <div className="flex flex-wrap items-center gap-2 text-sm font-bold text-slate-900 dark:text-white">
                     <span className="font-code">{dos.dossierNumber}</span>
@@ -472,7 +472,7 @@ export const ImportAndSubcontractView: React.FC<{
                     <button
                       type="button"
                       onClick={() => clearImportDossier(dos.id)}
-                      className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-white bg-teal-700 hover:bg-teal-800 rounded-lg transition-colors whitespace-nowrap"
+                      className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold apex-obsidian-cta rounded-lg transition-colors whitespace-nowrap"
                     >
                       <CheckCircle2 className="w-4 h-4" />
                       <span>ترخیص، ورود به انبار و صدور سند بهای تمام‌شده</span>
@@ -489,7 +489,7 @@ export const ImportAndSubcontractView: React.FC<{
                   </div>
                   <table className="w-full text-right text-xs border-collapse">
                     <thead>
-                      <tr className="border-b border-slate-200 dark:border-slate-800 text-slate-500">
+                      <tr className="border-b border-slate-200 dark:border-white/[0.08] text-slate-500">
                         <th className="py-2 px-2">شرح نخ و لات</th>
                         <th className="py-2 px-2">وزن / کارتن</th>
                         <th className="py-2 px-2">نرخ ارزی ({dos.currencyCode})</th>
@@ -497,7 +497,7 @@ export const ImportAndSubcontractView: React.FC<{
                         <th className="py-2 px-2 text-left">بهای تمام‌شده هر کیلو</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+                    <tbody className="divide-y divide-slate-100 dark:divide-white/[0.06]">
                       {dos.items.map((it, idx) => (
                         <tr key={idx}>
                           <td className="py-2.5 px-2">
@@ -525,11 +525,11 @@ export const ImportAndSubcontractView: React.FC<{
                 </div>
 
                 {/* Landed Cost Breakdown */}
-                <div className="xl:col-span-4 border-t xl:border-t-0 xl:border-r border-slate-100 dark:border-slate-800 pt-4 xl:pt-0 xl:pr-5 space-y-2 text-xs">
+                <div className="xl:col-span-4 border-t xl:border-t-0 xl:border-r border-slate-100 dark:border-white/[0.08] pt-4 xl:pt-0 xl:pr-5 space-y-2 text-xs">
                   <div className="font-semibold text-slate-600 dark:text-slate-300">
                     ریز هزینه‌های گمرکی و جانبی محموله
                   </div>
-                  <div className="divide-y divide-slate-100 dark:divide-slate-800">
+                  <div className="divide-y divide-slate-100 dark:divide-white/[0.06]">
                     <div className="py-1.5 flex items-center justify-between">
                       <span className="text-slate-500">ارزش ارزی محموله (FOB/CIF)</span>
                       <span className="font-code tabular-nums font-semibold text-slate-900 dark:text-white">
@@ -590,7 +590,7 @@ export const ImportAndSubcontractView: React.FC<{
             return (
               <div
                 key={ord.id}
-                className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5 space-y-4"
+                className="apex-bento-glass rounded-xl p-5 space-y-4"
               >
                 <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
                   <div>
@@ -638,7 +638,7 @@ export const ImportAndSubcontractView: React.FC<{
                     <button
                       type="button"
                       onClick={() => setBarcodeOrder(ord)}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-slate-700 dark:text-slate-200 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-lg transition-colors whitespace-nowrap"
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-slate-700 dark:text-slate-200 bg-white dark:bg-[#0F1626]/80 border border-slate-200 dark:border-white/[0.11] hover:bg-slate-50 dark:hover:bg-white/[0.07] rounded-lg transition-colors whitespace-nowrap"
                     >
                       <Printer className="w-3.5 h-3.5" />
                       <span>چاپ برچسب بارکد کارتن/لات</span>
@@ -650,7 +650,7 @@ export const ImportAndSubcontractView: React.FC<{
                           setDispatchingOrder(ord);
                           setDispItems(ord.items.map((i) => ({ ...i })));
                         }}
-                        className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-semibold text-white bg-slate-800 hover:bg-slate-900 dark:bg-slate-700 rounded-lg transition-colors whitespace-nowrap"
+                        className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-semibold text-white bg-slate-800 hover:bg-slate-900 dark:bg-white/[0.1] rounded-lg transition-colors whitespace-nowrap"
                       >
                         <Scale className="w-3.5 h-3.5" />
                         <span>ثبت وزن باسکول و حواله خروج</span>
@@ -660,7 +660,7 @@ export const ImportAndSubcontractView: React.FC<{
                       <button
                         type="button"
                         onClick={() => invoiceSalesOrder(ord.id)}
-                        className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-semibold text-white bg-teal-700 hover:bg-teal-800 rounded-lg transition-colors whitespace-nowrap"
+                        className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-semibold apex-obsidian-cta rounded-lg transition-colors whitespace-nowrap"
                       >
                         <ClipboardCheck className="w-3.5 h-3.5" />
                         <span>تبدیل به فاکتور فروش نهایی</span>
@@ -672,7 +672,7 @@ export const ImportAndSubcontractView: React.FC<{
                 <div className="overflow-x-auto">
                   <table className="w-full text-right text-xs border-collapse">
                     <thead>
-                      <tr className="border-b border-slate-200 dark:border-slate-800 text-slate-500">
+                      <tr className="border-b border-slate-200 dark:border-white/[0.08] text-slate-500">
                         <th className="py-2 px-2">شرح نخ و لات</th>
                         <th className="py-2 px-2">وزن و کارتن سفارشی</th>
                         <th className="py-2 px-2">وزن واقعی باسکول</th>
@@ -680,7 +680,7 @@ export const ImportAndSubcontractView: React.FC<{
                         <th className="py-2 px-2 text-left">مبلغ نهایی بر اساس باسکول</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+                    <tbody className="divide-y divide-slate-100 dark:divide-white/[0.06]">
                       {ord.items.map((it, i) => (
                         <tr key={i}>
                           <td className="py-2.5 px-2">
@@ -731,7 +731,7 @@ export const ImportAndSubcontractView: React.FC<{
             return (
               <div
                 key={job.id}
-                className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5 space-y-3"
+                className="apex-bento-glass rounded-xl p-5 space-y-3"
               >
                 <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
                   <div>
@@ -776,7 +776,7 @@ export const ImportAndSubcontractView: React.FC<{
                           setCompLot(job.finishedLotNumber);
                           setCompDate(getTodayShamsi());
                         }}
-                        className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-semibold text-white bg-teal-700 hover:bg-teal-800 rounded-lg transition-colors whitespace-nowrap"
+                        className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-semibold apex-obsidian-cta rounded-lg transition-colors whitespace-nowrap"
                       >
                         <Package className="w-3.5 h-3.5" />
                         <span>دریافت محصول نهایی و صدور سند کارمزد</span>
@@ -785,7 +785,7 @@ export const ImportAndSubcontractView: React.FC<{
                   </div>
                 </div>
 
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-3 border-t border-slate-100 dark:border-slate-800 text-xs">
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-3 border-t border-slate-100 dark:border-white/[0.08] text-xs">
                   <div>
                     <div className="text-slate-500">وزن برگشتی / افت واقعی</div>
                     <div className="font-code tabular-nums font-bold text-slate-900 dark:text-white mt-1">
@@ -855,15 +855,15 @@ export const ImportAndSubcontractView: React.FC<{
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <div>
               <label className="block text-slate-500 mb-1">شماره پرونده واردات</label>
-              <input value={impNumber} onChange={(e) => setImpNumber(e.target.value)} placeholder="ورود شماره پرونده گمرکی" className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 font-code" required />
+              <input value={impNumber} onChange={(e) => setImpNumber(e.target.value)} placeholder="ورود شماره پرونده گمرکی" className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-white/[0.11] bg-slate-50 dark:bg-white/[0.035] font-code" required />
             </div>
             <div>
               <label className="block text-slate-500 mb-1">شماره پروفرما (PI)</label>
-              <input value={impProforma} onChange={(e) => setImpProforma(e.target.value)} placeholder="ورود شماره پروفرما اینویس" className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 font-code" required />
+              <input value={impProforma} onChange={(e) => setImpProforma(e.target.value)} placeholder="ورود شماره پروفرما اینویس" className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-white/[0.11] bg-slate-50 dark:bg-white/[0.035] font-code" required />
             </div>
             <div>
               <label className="block text-slate-500 mb-1">شماره کوتاژ گمرکی</label>
-              <input value={impCotage} onChange={(e) => setImpCotage(e.target.value)} placeholder="ورود شماره کوتاژ اظهارنامه" className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 font-code" />
+              <input value={impCotage} onChange={(e) => setImpCotage(e.target.value)} placeholder="ورود شماره کوتاژ اظهارنامه" className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-white/[0.11] bg-slate-50 dark:bg-white/[0.035] font-code" />
             </div>
             <div>
               <label className="block text-slate-500 mb-1">تأمین‌کننده / شرکت واردکننده</label>
@@ -894,7 +894,7 @@ export const ImportAndSubcontractView: React.FC<{
                   placeholder="نرخ هر واحد ارز"
                   unitLabel="ریال"
                   wrapperClassName="flex-1"
-                  className="py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950"
+                  className="py-2 rounded-lg border border-slate-200 dark:border-white/[0.11] bg-slate-50 dark:bg-white/[0.035]"
                 />
               </div>
             </div>
@@ -914,7 +914,7 @@ export const ImportAndSubcontractView: React.FC<{
           </div>
 
           {/* Items */}
-          <div className="space-y-2 pt-2 border-t border-slate-200 dark:border-slate-800">
+          <div className="space-y-2 pt-2 border-t border-slate-200 dark:border-white/[0.08]">
             <div className="flex items-center justify-between">
               <span className="font-bold text-slate-800 dark:text-slate-100">اقلام نخ محموله</span>
               <button
@@ -935,7 +935,7 @@ export const ImportAndSubcontractView: React.FC<{
                 <select
                   value={it.productId}
                   onChange={(e) => setImpItems((p) => p.map((x, i) => (i === idx ? { ...x, productId: e.target.value } : x)))}
-                  className="col-span-4 px-2 py-1.5 rounded border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950"
+                  className="col-span-4 px-2 py-1.5 rounded border border-slate-200 dark:border-white/[0.11] bg-slate-50 dark:bg-[#0D1526]"
                 >
                   {products.map((pr) => (
                     <option key={pr.id} value={pr.id}>{pr.name}</option>
@@ -945,7 +945,7 @@ export const ImportAndSubcontractView: React.FC<{
                   value={it.lotNumber}
                   onChange={(e) => setImpItems((p) => p.map((x, i) => (i === idx ? { ...x, lotNumber: e.target.value } : x)))}
                   placeholder="شماره لات"
-                  className="col-span-2 px-2 py-1.5 rounded border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 font-code"
+                  className="col-span-2 px-2 py-1.5 rounded border border-slate-200 dark:border-white/[0.11] bg-slate-50 dark:bg-white/[0.035] font-code"
                 />
                 <MoneyInput
                   allowDecimal
@@ -954,7 +954,7 @@ export const ImportAndSubcontractView: React.FC<{
                   placeholder="وزن خالص"
                   unitLabel="کیلو"
                   wrapperClassName="col-span-2"
-                  className="py-1.5 rounded border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950"
+                  className="py-1.5 rounded border border-slate-200 dark:border-white/[0.11] bg-slate-50 dark:bg-white/[0.035]"
                 />
                 <MoneyInput
                   allowDecimal
@@ -963,7 +963,7 @@ export const ImportAndSubcontractView: React.FC<{
                   placeholder="نرخ ارزی"
                   unitLabel={impCurrency}
                   wrapperClassName="col-span-2"
-                  className="py-1.5 rounded border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950"
+                  className="py-1.5 rounded border border-slate-200 dark:border-white/[0.11] bg-slate-50 dark:bg-white/[0.035]"
                 />
                 <div className="col-span-1 font-code text-[11px] text-teal-700 dark:text-teal-400">
                   {formatMoney(liveImportPreview.computedItems[idx]?.finalUnitCostIrr || 0, unit, false)}
@@ -980,7 +980,7 @@ export const ImportAndSubcontractView: React.FC<{
           </div>
 
           {/* Landed Costs */}
-          <div className="space-y-2 pt-2 border-t border-slate-200 dark:border-slate-800">
+          <div className="space-y-2 pt-2 border-t border-slate-200 dark:border-white/[0.08]">
             <div className="flex items-center justify-between">
               <span className="font-bold text-slate-800 dark:text-slate-100">هزینه‌های جانبی ترخیص (ریال)</span>
               <button
@@ -999,7 +999,7 @@ export const ImportAndSubcontractView: React.FC<{
             {impCosts.map((c, idx) => (
               <div
                 key={c.id}
-                className="p-2.5 rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60 space-y-2"
+                className="p-2.5 rounded-lg border border-slate-200 dark:border-white/[0.08] bg-slate-50/70 dark:bg-white/[0.03] space-y-2"
               >
                 <div className="grid grid-cols-12 gap-2 items-center">
                   <input
@@ -1010,7 +1010,7 @@ export const ImportAndSubcontractView: React.FC<{
                       )
                     }
                     placeholder="عنوان هزینه گمرکی، حمل یا بیمه"
-                    className="col-span-5 px-2 py-1.5 rounded border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900"
+                    className="col-span-5 px-2 py-1.5 rounded border border-slate-200 dark:border-white/[0.11] bg-white dark:bg-[#0F1626]/80"
                   />
                   <MoneyInput
                     value={c.amountIrr}
@@ -1024,7 +1024,7 @@ export const ImportAndSubcontractView: React.FC<{
                     placeholder="مبلغ هزینه به ریال"
                     unitLabel="ریال"
                     wrapperClassName="col-span-3"
-                    className="py-1.5 rounded border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900"
+                    className="py-1.5 rounded border border-slate-200 dark:border-white/[0.11] bg-white dark:bg-[#0F1626]/80"
                   />
                   <select
                     value={c.accountCode}
@@ -1035,7 +1035,7 @@ export const ImportAndSubcontractView: React.FC<{
                         )
                       )
                     }
-                    className="col-span-3 px-2 py-1.5 rounded border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900"
+                    className="col-span-3 px-2 py-1.5 rounded border border-slate-200 dark:border-white/[0.11] bg-white dark:bg-[#0F1626]/80"
                   >
                     {accounts
                       .filter(
@@ -1094,7 +1094,7 @@ export const ImportAndSubcontractView: React.FC<{
                             )
                           );
                         }}
-                        className="px-2 py-1 rounded border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-[11px]"
+                        className="px-2 py-1 rounded border border-slate-200 dark:border-white/[0.11] bg-white dark:bg-[#0F1626]/80 text-[11px]"
                       >
                         <option value="">تأمین‌کننده اصلی پرونده</option>
                         {parties.map((pt) => (
@@ -1110,7 +1110,7 @@ export const ImportAndSubcontractView: React.FC<{
             ))}
           </div>
 
-          <div className="p-3 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
+          <div className="p-3 rounded-lg bg-slate-50 dark:bg-white/[0.035] border border-slate-200 dark:border-white/[0.08] flex flex-wrap items-center justify-between gap-3">
             <span>
               ارزش ارزی:{' '}
               <strong className="font-code">
@@ -1219,7 +1219,7 @@ export const ImportAndSubcontractView: React.FC<{
                 onValueChange={(n) => setOrdCartons(n)}
                 placeholder="تعداد بسته"
                 unitLabel="کارتن"
-                className="py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950"
+                className="py-2 rounded-lg border border-slate-200 dark:border-white/[0.11] bg-slate-50 dark:bg-white/[0.035]"
               />
             </div>
             <div>
@@ -1230,7 +1230,7 @@ export const ImportAndSubcontractView: React.FC<{
                 onValueChange={(n) => setOrdWeightKg(n)}
                 placeholder="وزن سفارش"
                 unitLabel="کیلوگرم"
-                className="py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950"
+                className="py-2 rounded-lg border border-slate-200 dark:border-white/[0.11] bg-slate-50 dark:bg-white/[0.035]"
               />
             </div>
             <div>
@@ -1240,13 +1240,13 @@ export const ImportAndSubcontractView: React.FC<{
                 onValueChange={(n) => setOrdUnitPrice(n)}
                 placeholder="قیمت هر کیلو"
                 unitLabel="ریال"
-                className="py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950"
+                className="py-2 rounded-lg border border-slate-200 dark:border-white/[0.11] bg-slate-50 dark:bg-white/[0.035]"
               />
             </div>
           </div>
           <div>
             <label className="block text-slate-500 mb-1">توضیحات ارسال به انبار</label>
-            <input value={ordNotes} onChange={(e) => setOrdNotes(e.target.value)} placeholder="شرایط تحویل یا توضیحات انبار" className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950" />
+            <input value={ordNotes} onChange={(e) => setOrdNotes(e.target.value)} placeholder="شرایط تحویل یا توضیحات انبار" className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-white/[0.11] bg-slate-50 dark:bg-white/[0.035]" />
           </div>
         </form>
       </Modal>
@@ -1309,19 +1309,19 @@ export const ImportAndSubcontractView: React.FC<{
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <div>
                 <label className="block text-slate-500 mb-1">تاریخ خروج</label>
-                <input value={dispDate} onChange={(e) => setDispDate(e.target.value)} placeholder="تاریخ خروج شمسی" className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 font-code" />
+                <input value={dispDate} onChange={(e) => setDispDate(e.target.value)} placeholder="تاریخ خروج شمسی" className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-white/[0.11] bg-slate-50 dark:bg-white/[0.035] font-code" />
               </div>
               <div>
                 <label className="block text-slate-500 mb-1">نام راننده</label>
-                <input value={dispDriver} onChange={(e) => setDispDriver(e.target.value)} placeholder="ورود نام و نام خانوادگی راننده" className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950" />
+                <input value={dispDriver} onChange={(e) => setDispDriver(e.target.value)} placeholder="ورود نام و نام خانوادگی راننده" className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-white/[0.11] bg-slate-50 dark:bg-white/[0.035]" />
               </div>
               <div>
                 <label className="block text-slate-500 mb-1">پلاک خودرو</label>
-                <input value={dispPlate} onChange={(e) => setDispPlate(e.target.value)} placeholder="ورود شماره پلاک خودرو" className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950" />
+                <input value={dispPlate} onChange={(e) => setDispPlate(e.target.value)} placeholder="ورود شماره پلاک خودرو" className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-white/[0.11] bg-slate-50 dark:bg-white/[0.035]" />
               </div>
             </div>
             {dispItems.map((it, idx) => (
-              <div key={idx} className="p-3 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-2">
+              <div key={idx} className="p-3 rounded-lg bg-slate-50 dark:bg-white/[0.035] border border-slate-200 dark:border-white/[0.08] space-y-2">
                 <div className="font-semibold text-slate-900 dark:text-white">{it.productName}</div>
                 <div className="grid grid-cols-2 gap-3">
                   <div>
@@ -1336,7 +1336,7 @@ export const ImportAndSubcontractView: React.FC<{
                       }
                       placeholder="وزن خالص روی باسکول"
                       unitLabel="کیلوگرم"
-                      className="py-1.5 rounded border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 font-bold"
+                      className="py-1.5 rounded border border-slate-200 dark:border-white/[0.11] bg-white dark:bg-[#0F1626]/80 font-bold"
                     />
                   </div>
                   <div>
@@ -1351,7 +1351,7 @@ export const ImportAndSubcontractView: React.FC<{
                       }
                       placeholder="تعداد بسته تحویلی"
                       unitLabel="کارتن"
-                      className="py-1.5 rounded border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900"
+                      className="py-1.5 rounded border border-slate-200 dark:border-white/[0.11] bg-white dark:bg-[#0F1626]/80"
                     />
                   </div>
                 </div>
@@ -1373,7 +1373,7 @@ export const ImportAndSubcontractView: React.FC<{
             role="dialog"
             aria-modal="true"
             aria-label="برچسب بارکد کارتن و شماره لات"
-            className="fixed inset-0 z-[80] flex items-center justify-center bg-slate-950/60 p-4 overflow-y-auto"
+            className="fixed inset-0 z-[80] flex items-center justify-center bg-[#060911]/75 p-4 overflow-y-auto"
           >
             <motion.div
               initial={MODAL_DIALOG_INITIAL}
@@ -1381,7 +1381,7 @@ export const ImportAndSubcontractView: React.FC<{
               exit={MODAL_DIALOG_EXIT}
               transition={MODAL_SPRING_TRANSITION}
               onClick={(e) => e.stopPropagation()}
-              className="w-full max-w-lg max-h-[90dvh] overflow-y-auto bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl"
+              className="w-full max-w-lg max-h-[90dvh] overflow-y-auto apex-bento-glass rounded-xl"
             >
             <div className="px-5 py-3.5 bg-slate-900 text-white flex items-center justify-between no-print">
               <div className="text-sm font-bold">برچسب بارکد کارتن و شماره لات نخ ({barcodeOrder.orderNumber})</div>
@@ -1416,8 +1416,8 @@ export const ImportAndSubcontractView: React.FC<{
                 </div>
               ))}
             </div>
-            <div className="px-5 py-3 bg-slate-50 dark:bg-slate-950 border-t border-slate-200 dark:border-slate-800 flex justify-end gap-2 no-print">
-              <button type="button" onClick={() => setBarcodeOrder(null)} className="px-4 py-2 text-xs rounded-lg border border-slate-200 dark:border-slate-700">بستن</button>
+            <div className="px-5 py-3 bg-slate-50 dark:bg-white/[0.035] border-t border-slate-200 dark:border-white/[0.08] flex justify-end gap-2 no-print">
+              <button type="button" onClick={() => setBarcodeOrder(null)} className="px-4 py-2 text-xs rounded-lg border border-slate-200 dark:border-white/[0.11]">بستن</button>
               <button type="button" onClick={() => window.print()} className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-white bg-teal-700 rounded-lg">
                 <Printer className="w-3.5 h-3.5" />
                 <span>چاپ برچسب</span>
@@ -1533,7 +1533,7 @@ export const ImportAndSubcontractView: React.FC<{
                 onValueChange={(n) => setSubSentKg(n)}
                 placeholder="وزن نخ ارسالی"
                 unitLabel="کیلوگرم"
-                className="py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950"
+                className="py-2 rounded-lg border border-slate-200 dark:border-white/[0.11] bg-slate-50 dark:bg-white/[0.035]"
               />
             </div>
             <div>
@@ -1544,7 +1544,7 @@ export const ImportAndSubcontractView: React.FC<{
                 onValueChange={(n) => setSubLossPct(n)}
                 placeholder="درصد افت رنگرزی"
                 unitLabel="٪"
-                className="py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950"
+                className="py-2 rounded-lg border border-slate-200 dark:border-white/[0.11] bg-slate-50 dark:bg-white/[0.035]"
               />
             </div>
             <div>
@@ -1554,18 +1554,18 @@ export const ImportAndSubcontractView: React.FC<{
                 onValueChange={(n) => setSubFeePerKg(n)}
                 placeholder="اجرت کارمزد هر کیلو"
                 unitLabel="ریال"
-                className="py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950"
+                className="py-2 rounded-lg border border-slate-200 dark:border-white/[0.11] bg-slate-50 dark:bg-white/[0.035]"
               />
             </div>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <div className="sm:col-span-2">
               <label className="block text-slate-500 mb-1">نام محصول نهایی رنگ‌شده/تکمیل‌شده</label>
-              <input value={subFinishedName} onChange={(e) => setSubFinishedName(e.target.value)} placeholder="عنوان نخ تکمیل‌شده پس از رنگرزی" className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950" />
+              <input value={subFinishedName} onChange={(e) => setSubFinishedName(e.target.value)} placeholder="عنوان نخ تکمیل‌شده پس از رنگرزی" className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-white/[0.11] bg-slate-50 dark:bg-white/[0.035]" />
             </div>
             <div>
               <label className="block text-slate-500 mb-1">شماره لات جدید</label>
-              <input value={subFinishedLot} onChange={(e) => setSubFinishedLot(e.target.value)} placeholder="کد لات رنگ جدید" className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 font-code" />
+              <input value={subFinishedLot} onChange={(e) => setSubFinishedLot(e.target.value)} placeholder="کد لات رنگ جدید" className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-white/[0.11] bg-slate-50 dark:bg-white/[0.035] font-code" />
             </div>
           </div>
         </form>
@@ -1651,7 +1651,7 @@ export const ImportAndSubcontractView: React.FC<{
                     onValueChange={(n) => setCompReturnedKg(n)}
                     placeholder="ورود وزن واقعی برگشتی از کارگاه"
                     unitLabel="کیلوگرم"
-                    className="py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 font-bold"
+                    className="py-2 rounded-lg border border-slate-200 dark:border-white/[0.11] bg-slate-50 dark:bg-white/[0.035] font-bold"
                   />
                 </div>
                 <div className="grid grid-cols-2 gap-3">
@@ -1660,7 +1660,7 @@ export const ImportAndSubcontractView: React.FC<{
                     <input
                       value={compDate}
                       onChange={(e) => setCompDate(e.target.value)}
-                      className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 font-code"
+                      className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-white/[0.11] bg-slate-50 dark:bg-white/[0.035] font-code"
                     />
                   </div>
                   <div>
@@ -1668,12 +1668,12 @@ export const ImportAndSubcontractView: React.FC<{
                     <input
                       value={compLot}
                       onChange={(e) => setCompLot(e.target.value)}
-                      className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 font-code"
+                      className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-white/[0.11] bg-slate-50 dark:bg-white/[0.035] font-code"
                     />
                   </div>
                 </div>
 
-                <div className="flex items-center gap-2.5 p-2.5 rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950">
+                <div className="flex items-center gap-2.5 p-2.5 rounded-lg border border-slate-200 dark:border-white/[0.08] bg-slate-50 dark:bg-white/[0.035]">
                   <Switch
                     checked={compIncludeVat}
                     onCheckedChange={(checked) => setCompIncludeVat(checked)}
@@ -1684,7 +1684,7 @@ export const ImportAndSubcontractView: React.FC<{
                   </span>
                 </div>
 
-                <div className="p-3 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-1.5">
+                <div className="p-3 rounded-lg bg-slate-50 dark:bg-white/[0.035] border border-slate-200 dark:border-white/[0.08] space-y-1.5">
                   <div className="flex justify-between">
                     <span className="text-slate-500">افت مجاز ({toPersianDigits(completingSub.expectedLossPct)}٪):</span>
                     <span className="font-code tabular-nums">{formatWeight(normalLossKg)} کیلوگرم</span>

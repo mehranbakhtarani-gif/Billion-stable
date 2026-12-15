@@ -104,7 +104,7 @@ export const PeerMeshSyncButton: React.FC<PeerMeshSyncButtonProps> = ({
       onClick={onClick}
       disabled={disabled || isSyncing}
       title={title}
-      className={`relative inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-teal-700 hover:bg-teal-800 text-white text-xs font-semibold transition-colors disabled:opacity-65 whitespace-nowrap ${waveClass} ${className}`}
+      className={`relative inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg apex-obsidian-cta text-xs font-semibold transition-colors disabled:opacity-65 whitespace-nowrap ${waveClass} ${className}`}
     >
       {showWave && (
         <span

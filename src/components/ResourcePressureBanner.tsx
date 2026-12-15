@@ -89,7 +89,7 @@ export const ResourcePressureBanner: React.FC<ResourcePressureBannerProps> = ({
           <button
             type="button"
             onClick={() => window.location.reload()}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-rose-300 dark:border-rose-700 bg-white dark:bg-slate-900 text-rose-800 dark:text-rose-200 hover:bg-rose-50 dark:hover:bg-rose-950/60 font-semibold whitespace-nowrap"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-rose-300 dark:border-rose-700 bg-white dark:bg-[#0F1626]/80 text-rose-800 dark:text-rose-200 hover:bg-rose-50 dark:hover:bg-rose-950/60 font-semibold whitespace-nowrap"
           >
             <RefreshCw className="w-3.5 h-3.5" />
             <span>بازآوری امن صفحه</span>

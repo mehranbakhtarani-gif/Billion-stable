@@ -69,9 +69,9 @@ export const FinancialRatioTooltip: React.FC<FinancialRatioTooltipProps> = ({
       {open && (
         <div
           role="tooltip"
-          className="absolute bottom-full right-0 mb-2 z-50 w-72 p-3.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 shadow-xl text-right space-y-2 pointer-events-none no-print"
+          className="absolute bottom-full right-0 mb-2 z-50 w-72 p-3.5 rounded-xl bg-white dark:bg-[#0F1626]/80 border border-slate-200 dark:border-white/[0.11] shadow-xl text-right space-y-2 pointer-events-none no-print"
         >
-          <div className="flex items-center justify-between gap-2 border-b border-slate-100 dark:border-slate-800 pb-1.5">
+          <div className="flex items-center justify-between gap-2 border-b border-slate-100 dark:border-white/[0.08] pb-1.5">
             <span className="text-xs font-bold text-slate-900 dark:text-white">{title}</span>
             <span className={`text-[10.5px] font-bold ${toneMeta.badge}`}>{toneMeta.label}</span>
           </div>
@@ -81,14 +81,14 @@ export const FinancialRatioTooltip: React.FC<FinancialRatioTooltipProps> = ({
               {valueLabel}
             </span>
           </div>
-          <div className="p-2 rounded-lg bg-slate-50 dark:bg-slate-950/70 border border-slate-200/70 dark:border-slate-800 text-[10.5px] text-slate-600 dark:text-slate-300 leading-relaxed">
+          <div className="p-2 rounded-lg bg-slate-50 dark:bg-white/[0.03] border border-slate-200/70 dark:border-white/[0.08] text-[10.5px] text-slate-600 dark:text-slate-300 leading-relaxed">
             <div className="font-semibold text-slate-700 dark:text-slate-200 mb-0.5">فرمول محاسبه:</div>
             <div>{formula}</div>
           </div>
           <div className="text-[11px] text-slate-600 dark:text-slate-300 leading-relaxed">
             {interpretation}
           </div>
-          <div className="text-[10.5px] text-slate-500 dark:text-slate-500 pt-0.5 border-t border-slate-100 dark:border-slate-800">
+          <div className="text-[10.5px] text-slate-500 dark:text-slate-500 pt-0.5 border-t border-slate-100 dark:border-white/[0.08]">
             محدوده استاندارد: {benchmark}
           </div>
         </div>

@@ -41,17 +41,17 @@ export const QuickActionsAndAlertsBentoCard: React.FC<QuickActionsAndAlertsBento
   return (
     <Glass
       variant="regular"
-      style={{ borderRadius: 26 }}
-      className="h-full glisse-card-elevate p-5 flex flex-col justify-between gap-4 overflow-hidden"
+      style={{ borderRadius: 20 }}
+      className="h-full spatial-card apex-bento-glass p-5 flex flex-col justify-between gap-4 overflow-hidden"
     >
       <div>
         <div className="flex items-start gap-2 mb-4">
           {dragControls}
           <div className="min-w-0">
-            <h2 className="font-bold text-base text-slate-900 dark:text-white leading-snug">
+            <h2 className="font-bold text-sm sm:text-base text-slate-900 dark:text-white leading-snug">
               {customTitle || 'دسترسی سریع'}
             </h2>
-            <p className="text-xs text-slate-600 dark:text-slate-300 mt-0.5">
+            <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
               عملیات پرتکرار خزانه، انبار و تراز مالی
             </p>
           </div>
@@ -96,14 +96,16 @@ export const QuickActionsAndAlertsBentoCard: React.FC<QuickActionsAndAlertsBento
                 whileTap={{ scale: 0.97 }}
                 transition={snappySpring}
                 onClick={action.onClick}
-                className="p-3.5 min-h-[78px] rounded-2xl bg-white/55 dark:bg-white/[0.07] hover:bg-white/80 dark:hover:bg-white/[0.13] border border-white/60 dark:border-white/[0.12] hover:border-sky-400/50 dark:hover:border-sky-400/40 text-right transition-colors cursor-pointer flex flex-col justify-between shadow-[inset_0_1px_0_rgba(255,255,255,0.45)] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]"
+                className="p-3.5 min-h-[78px] rounded-xl bg-white/70 dark:bg-white/[0.04] hover:bg-white/90 dark:hover:bg-white/[0.08] border border-slate-200/75 dark:border-white/[0.08] hover:border-cyan-400/50 text-right transition-all cursor-pointer flex flex-col justify-between shadow-[inset_0_1px_0_rgba(255,255,255,0.45)] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]"
               >
-                <Icon className="w-4 h-4 text-sky-600 dark:text-sky-400 mb-2 shrink-0" />
+                <span className="w-7 h-7 rounded-lg bg-cyan-500/10 border border-cyan-400/20 inline-flex items-center justify-center mb-2 shrink-0">
+                  <Icon className="w-3.5 h-3.5 text-cyan-600 dark:text-cyan-300" />
+                </span>
                 <div>
                   <div className="text-xs font-bold text-slate-900 dark:text-slate-100 leading-snug">
                     {action.title}
                   </div>
-                  <div className="text-[11px] text-slate-600 dark:text-slate-300 mt-0.5 leading-snug tabular-nums">
+                  <div className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 leading-snug tabular-nums">
                     {action.sub}
                   </div>
                 </div>
@@ -118,7 +120,7 @@ export const QuickActionsAndAlertsBentoCard: React.FC<QuickActionsAndAlertsBento
         <button
           type="button"
           onClick={() => onNavigate('inventory')}
-          className="w-full text-right p-4 rounded-2xl bg-rose-500/12 dark:bg-rose-500/16 border border-rose-400/35 dark:border-rose-400/25 hover:bg-rose-500/18 dark:hover:bg-rose-500/22 transition-colors cursor-pointer"
+          className="w-full text-right p-4 rounded-xl bg-rose-500/10 dark:bg-rose-500/[0.12] border border-rose-400/35 dark:border-rose-400/25 hover:bg-rose-500/15 dark:hover:bg-rose-500/[0.18] transition-colors cursor-pointer"
         >
           <div className="flex items-center justify-between gap-2 text-rose-800 dark:text-rose-200 text-xs font-bold mb-1.5">
             <span className="inline-flex items-center gap-1.5">
@@ -147,10 +149,10 @@ export const QuickActionsAndAlertsBentoCard: React.FC<QuickActionsAndAlertsBento
         <button
           type="button"
           onClick={() => onNavigate('inventory')}
-          className="w-full text-right p-4 rounded-2xl bg-emerald-500/12 dark:bg-emerald-500/16 border border-emerald-400/35 dark:border-emerald-400/25 hover:bg-emerald-500/18 dark:hover:bg-emerald-500/22 transition-colors cursor-pointer"
+          className="w-full text-right p-4 rounded-xl bg-emerald-500/10 dark:bg-emerald-500/[0.12] border border-emerald-400/35 dark:border-emerald-400/25 hover:bg-emerald-500/15 dark:hover:bg-emerald-500/[0.18] transition-colors cursor-pointer"
         >
           <div className="flex items-center gap-2 text-emerald-800 dark:text-emerald-200 text-xs font-bold mb-1">
-            <CheckCircle2 className="w-4 h-4 shrink-0" />
+            <CheckCircle2 className="w-4 h-4 shrink-0 text-emerald-600 dark:text-emerald-300" />
             <span>وضعیت موجودی انبار مطلوب است</span>
           </div>
           <p className="text-xs text-emerald-800/90 dark:text-emerald-100/85 leading-relaxed tabular-nums">

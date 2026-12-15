@@ -727,7 +727,7 @@ export const WarehouseCrmOpsView: React.FC<{
 
   return (
     <div className="space-y-6">
-      <div>
+      <div className="apex-bento-glass rounded-2xl p-4 sm:p-5">
         <h1 className="text-xl font-bold text-slate-900 dark:text-white tracking-tight">
           انبار تخصصی لات/BOM و فروش اقساطی
         </h1>
@@ -792,7 +792,7 @@ export const WarehouseCrmOpsView: React.FC<{
         <div className="space-y-5 text-xs">
           <form
             onSubmit={handleAddDyeLot}
-            className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5 space-y-3"
+            className="apex-bento-glass rounded-xl p-5 space-y-3"
           >
             <h2 className="text-sm font-bold text-slate-900 dark:text-white">
               ثبت پارت / شماره لات و شید رنگ جدید (جلوگیری از اختلاط رنگ در بافت)
@@ -803,7 +803,7 @@ export const WarehouseCrmOpsView: React.FC<{
                 <select
                   value={lotProductId}
                   onChange={(e) => setLotProductId(e.target.value)}
-                  className="w-full px-2.5 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950"
+                  className="w-full px-2.5 py-2 rounded-lg border border-slate-200 dark:border-white/[0.11] bg-white dark:bg-[#0D1526]"
                 >
                   {products.map((p) => (
                     <option key={p.id} value={p.id}>
@@ -818,7 +818,7 @@ export const WarehouseCrmOpsView: React.FC<{
                   value={lotCode}
                   onChange={(e) => setLotCode(e.target.value)}
                   placeholder="مثلاً: LOT-1405-C22"
-                  className="w-full px-3 py-2 font-code rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950"
+                  className="w-full px-3 py-2 font-code rounded-lg border border-slate-200 dark:border-white/[0.11] bg-white dark:bg-white/[0.035]"
                 />
               </div>
               <div>
@@ -827,7 +827,7 @@ export const WarehouseCrmOpsView: React.FC<{
                   value={lotShade}
                   onChange={(e) => setLotShade(e.target.value)}
                   placeholder="RAW-WHITE / NAVY-12"
-                  className="w-full px-3 py-2 font-code rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950"
+                  className="w-full px-3 py-2 font-code rounded-lg border border-slate-200 dark:border-white/[0.11] bg-white dark:bg-white/[0.035]"
                 />
               </div>
               <div>
@@ -840,7 +840,7 @@ export const WarehouseCrmOpsView: React.FC<{
                     placeholder="وزن لات"
                     unitLabel="کیلو"
                     wrapperClassName="flex-1 min-w-0"
-                    className="py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950"
+                    className="py-2 rounded-lg border border-slate-200 dark:border-white/[0.11] bg-white dark:bg-white/[0.035]"
                   />
                   <MoneyInput
                     value={lotCartons}
@@ -848,14 +848,14 @@ export const WarehouseCrmOpsView: React.FC<{
                     placeholder="تعداد"
                     unitLabel="کارتن"
                     wrapperClassName="w-24 shrink-0"
-                    className="py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950"
+                    className="py-2 rounded-lg border border-slate-200 dark:border-white/[0.11] bg-white dark:bg-white/[0.035]"
                   />
                 </div>
               </div>
               <div className="flex items-end">
                 <button
                   type="submit"
-                  className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 font-semibold text-white bg-teal-700 hover:bg-teal-800 rounded-lg"
+                  className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 font-semibold apex-obsidian-cta rounded-lg"
                 >
                   <Plus className="w-4 h-4" />
                   <span>ثبت لات</span>
@@ -864,15 +864,15 @@ export const WarehouseCrmOpsView: React.FC<{
             </div>
           </form>
 
-          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden">
-            <div className="p-4 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
+          <div className="apex-bento-glass rounded-xl overflow-hidden">
+            <div className="p-4 border-b border-slate-200 dark:border-white/[0.08] flex flex-wrap items-center justify-between gap-2">
               <span className="font-bold text-slate-900 dark:text-white">
                 موجودی تفکیکی به لات و شید ({toPersianDigits(filteredDyeLots.length)} پارت)
               </span>
               <select
                 value={lotFilterProd}
                 onChange={(e) => setLotFilterProd(e.target.value)}
-                className="px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950"
+                className="px-3 py-1.5 rounded-lg border border-slate-200 dark:border-white/[0.11] bg-slate-50 dark:bg-[#0D1526]"
               >
                 <option value="all">همه کالاها</option>
                 {products.map((p) => (
@@ -884,7 +884,7 @@ export const WarehouseCrmOpsView: React.FC<{
             </div>
             <div className="overflow-x-auto">
               <table className="w-full text-right border-collapse">
-                <thead className="bg-slate-50 dark:bg-slate-950 text-slate-500 border-b border-slate-200 dark:border-slate-800">
+                <thead className="bg-slate-50 dark:bg-[#0D1526]/95 text-slate-500 border-b border-slate-200 dark:border-white/[0.08]">
                   <tr>
                     <th className="py-2.5 px-4">شماره لات</th>
                     <th className="py-2.5 px-4">شید رنگ</th>
@@ -894,9 +894,9 @@ export const WarehouseCrmOpsView: React.FC<{
                     <th className="py-2.5 px-4 text-center">حذف</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+                <tbody className="divide-y divide-slate-100 dark:divide-white/[0.06]">
                   {filteredDyeLots.map((lot) => (
-                    <tr key={lot.id} className="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+                    <tr key={lot.id} className="hover:bg-slate-50 dark:hover:bg-white/[0.05]">
                       <td className="py-2.5 px-4 font-code font-bold text-teal-700 dark:text-teal-400">
                         {lot.lotCode}
                       </td>
@@ -940,7 +940,7 @@ export const WarehouseCrmOpsView: React.FC<{
         <div className="space-y-5 text-xs">
           <form
             onSubmit={handleCreateWarehouseSlip}
-            className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5 space-y-4"
+            className="apex-bento-glass rounded-xl p-5 space-y-4"
           >
             <h2 className="text-sm font-bold text-slate-900 dark:text-white">
               صدور رسید ورود، حواله خروج مستقل از فاکتور یا برگه کالای امانی
@@ -951,7 +951,7 @@ export const WarehouseCrmOpsView: React.FC<{
                 <select
                   value={slipType}
                   onChange={(e) => setSlipType(e.target.value as WarehouseSlipType)}
-                  className="w-full px-2.5 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950"
+                  className="w-full px-2.5 py-2 rounded-lg border border-slate-200 dark:border-white/[0.11] bg-white dark:bg-[#0D1526]"
                 >
                   {(Object.keys(SLIP_TYPE_LABELS) as WarehouseSlipType[]).map((k) => (
                     <option key={k} value={k}>
@@ -965,7 +965,7 @@ export const WarehouseCrmOpsView: React.FC<{
                 <select
                   value={slipPartyId}
                   onChange={(e) => setSlipPartyId(e.target.value)}
-                  className="w-full px-2.5 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950"
+                  className="w-full px-2.5 py-2 rounded-lg border border-slate-200 dark:border-white/[0.11] bg-white dark:bg-[#0D1526]"
                 >
                   {parties.map((p) => (
                     <option key={p.id} value={p.id}>
@@ -979,7 +979,7 @@ export const WarehouseCrmOpsView: React.FC<{
                 <select
                   value={slipProductId}
                   onChange={(e) => setSlipProductId(e.target.value)}
-                  className="w-full px-2.5 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950"
+                  className="w-full px-2.5 py-2 rounded-lg border border-slate-200 dark:border-white/[0.11] bg-white dark:bg-[#0D1526]"
                 >
                   {products.map((p) => (
                     <option key={p.id} value={p.id}>
@@ -997,7 +997,7 @@ export const WarehouseCrmOpsView: React.FC<{
                     onValueChange={(_n, raw) => setSlipWeight(raw)}
                     placeholder="ورود وزن"
                     unitLabel="کیلو"
-                    className="py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950"
+                    className="py-2 rounded-lg border border-slate-200 dark:border-white/[0.11] bg-white dark:bg-white/[0.035]"
                   />
                 </div>
                 <div>
@@ -1007,7 +1007,7 @@ export const WarehouseCrmOpsView: React.FC<{
                     onValueChange={(_n, raw) => setSlipCartons(raw)}
                     placeholder="محاسبه خودکار"
                     unitLabel="کارتن"
-                    className="py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950"
+                    className="py-2 rounded-lg border border-slate-200 dark:border-white/[0.11] bg-white dark:bg-white/[0.035]"
                   />
                 </div>
               </div>
@@ -1018,24 +1018,24 @@ export const WarehouseCrmOpsView: React.FC<{
                   value={slipDriver}
                   onChange={(e) => setSlipDriver(e.target.value)}
                   placeholder="نام راننده (اختیاری)"
-                  className="px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 w-40"
+                  className="px-3 py-1.5 rounded-lg border border-slate-200 dark:border-white/[0.11] bg-white dark:bg-white/[0.035] w-40"
                 />
                 <input
                   value={slipPlate}
                   onChange={(e) => setSlipPlate(e.target.value)}
                   placeholder="پلاک خودرو"
-                  className="px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 w-36"
+                  className="px-3 py-1.5 rounded-lg border border-slate-200 dark:border-white/[0.11] bg-white dark:bg-white/[0.035] w-36"
                 />
                 <input
                   value={slipNotes}
                   onChange={(e) => setSlipNotes(e.target.value)}
                   placeholder="توضیحات برگه انبار..."
-                  className="px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 w-56"
+                  className="px-3 py-1.5 rounded-lg border border-slate-200 dark:border-white/[0.11] bg-white dark:bg-white/[0.035] w-56"
                 />
               </div>
               <button
                 type="submit"
-                className="inline-flex items-center gap-1.5 px-4 py-2 font-semibold text-white bg-teal-700 hover:bg-teal-800 rounded-lg"
+                className="inline-flex items-center gap-1.5 px-4 py-2 font-semibold apex-obsidian-cta rounded-lg"
               >
                 <Plus className="w-4 h-4" />
                 <span>صدور برگه انبار</span>
@@ -1043,10 +1043,10 @@ export const WarehouseCrmOpsView: React.FC<{
             </div>
           </form>
 
-          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden">
+          <div className="apex-bento-glass rounded-xl overflow-hidden">
             <div className="overflow-x-auto">
               <table className="w-full text-right border-collapse">
-                <thead className="bg-slate-50 dark:bg-slate-950 text-slate-500 border-b border-slate-200 dark:border-slate-800">
+                <thead className="bg-slate-50 dark:bg-[#0D1526]/95 text-slate-500 border-b border-slate-200 dark:border-white/[0.08]">
                   <tr>
                     <th className="py-2.5 px-4">شماره برگه</th>
                     <th className="py-2.5 px-4">نوع</th>
@@ -1057,7 +1057,7 @@ export const WarehouseCrmOpsView: React.FC<{
                     <th className="py-2.5 px-4 text-center">عملیات</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+                <tbody className="divide-y divide-slate-100 dark:divide-white/[0.06]">
                   {warehouseSlips.length === 0 ? (
                     <tr>
                       <td colSpan={7} className="py-8 text-center text-slate-500">
@@ -1066,7 +1066,7 @@ export const WarehouseCrmOpsView: React.FC<{
                     </tr>
                   ) : (
                     warehouseSlips.map((s) => (
-                      <tr key={s.id} className="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+                      <tr key={s.id} className="hover:bg-slate-50 dark:hover:bg-white/[0.05]">
                         <td className="py-2.5 px-4 font-code font-bold">{s.slipNumber}</td>
                         <td className={`py-2.5 px-4 font-semibold ${SLIP_TYPE_LABELS[s.slipType].badgeClass}`}>
                           {SLIP_TYPE_LABELS[s.slipType].label}
@@ -1094,7 +1094,7 @@ export const WarehouseCrmOpsView: React.FC<{
                                 type="button"
                                 disabled={confirmingSlipId === s.id}
                                 onClick={() => handleConfirmWarehouseSlip(s)}
-                                className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-teal-700 hover:bg-teal-800 text-white font-semibold"
+                                className="inline-flex items-center gap-1 px-2.5 py-1 rounded apex-obsidian-cta font-semibold"
                               >
                                 {confirmingSlipId === s.id ? (
                                   <Loader2 className="w-3 h-3 animate-spin" />
@@ -1110,7 +1110,7 @@ export const WarehouseCrmOpsView: React.FC<{
                                 setPrintingSlip(s);
                                 setTimeout(() => window.print(), 120);
                               }}
-                              className="p-1.5 rounded border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800"
+                              className="p-1.5 rounded border border-slate-200 dark:border-white/[0.11] text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/[0.07]"
                               title="چاپ برگه انبار"
                             >
                               <Printer className="w-3.5 h-3.5" />
@@ -1185,7 +1185,7 @@ export const WarehouseCrmOpsView: React.FC<{
         <div className="space-y-5 text-xs">
           <form
             onSubmit={handleCreateBom}
-            className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5 space-y-4"
+            className="apex-bento-glass rounded-xl p-5 space-y-4"
           >
             <h2 className="text-sm font-bold text-slate-900 dark:text-white">
               تعریف فرمول تولید (BOM) — دولاتابی، رنگرزی یا مونتاژ نخ با محاسبه خودکار بهای تمام‌شده
@@ -1197,7 +1197,7 @@ export const WarehouseCrmOpsView: React.FC<{
                   value={bomTitle}
                   onChange={(e) => setBomTitle(e.target.value)}
                   placeholder="مثلاً: دولاتابی نخ ۱۵۰/۴۸ به ۳۰۰/۹۶"
-                  className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950"
+                  className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-white/[0.11] bg-white dark:bg-white/[0.035]"
                 />
               </div>
               <div>
@@ -1205,7 +1205,7 @@ export const WarehouseCrmOpsView: React.FC<{
                 <select
                   value={bomFinishedId}
                   onChange={(e) => setBomFinishedId(e.target.value)}
-                  className="w-full px-2.5 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950"
+                  className="w-full px-2.5 py-2 rounded-lg border border-slate-200 dark:border-white/[0.11] bg-white dark:bg-[#0D1526]"
                 >
                   {products.map((p) => (
                     <option key={p.id} value={p.id}>
@@ -1219,7 +1219,7 @@ export const WarehouseCrmOpsView: React.FC<{
                 <select
                   value={bomRawId}
                   onChange={(e) => setBomRawId(e.target.value)}
-                  className="w-full px-2.5 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950"
+                  className="w-full px-2.5 py-2 rounded-lg border border-slate-200 dark:border-white/[0.11] bg-white dark:bg-[#0D1526]"
                 >
                   {products.map((p) => (
                     <option key={p.id} value={p.id}>
@@ -1238,7 +1238,7 @@ export const WarehouseCrmOpsView: React.FC<{
                     placeholder="ضریب"
                     unitLabel="کیلو"
                     wrapperClassName="flex-1 min-w-0"
-                    className="py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950"
+                    className="py-2 rounded-lg border border-slate-200 dark:border-white/[0.11] bg-white dark:bg-white/[0.035]"
                   />
                   <MoneyInput
                     allowDecimal
@@ -1247,7 +1247,7 @@ export const WarehouseCrmOpsView: React.FC<{
                     placeholder="افت"
                     unitLabel="٪"
                     wrapperClassName="w-20 shrink-0"
-                    className="py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950"
+                    className="py-2 rounded-lg border border-slate-200 dark:border-white/[0.11] bg-white dark:bg-white/[0.035]"
                   />
                 </div>
               </div>
@@ -1260,11 +1260,11 @@ export const WarehouseCrmOpsView: React.FC<{
                     placeholder={`هزینه هر کیلو`}
                     unitLabel={unitName}
                     wrapperClassName="flex-1 min-w-0"
-                    className="py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950"
+                    className="py-2 rounded-lg border border-slate-200 dark:border-white/[0.11] bg-white dark:bg-white/[0.035]"
                   />
                   <button
                     type="submit"
-                    className="px-3 py-2 font-semibold text-white bg-teal-700 hover:bg-teal-800 rounded-lg shrink-0"
+                    className="px-3 py-2 font-semibold apex-obsidian-cta rounded-lg shrink-0"
                   >
                     ثبت
                   </button>
@@ -1274,7 +1274,7 @@ export const WarehouseCrmOpsView: React.FC<{
           </form>
 
           {bomFormulas.length === 0 ? (
-            <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-8 text-center text-slate-500">
+            <div className="apex-bento-glass rounded-xl p-8 text-center text-slate-500">
               هنوز فرمول تولید (BOM) تعریف نشده است.
             </div>
           ) : (
@@ -1288,7 +1288,7 @@ export const WarehouseCrmOpsView: React.FC<{
                 return (
                   <div
                     key={bom.id}
-                    className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 space-y-3"
+                    className="apex-bento-glass rounded-xl p-4 space-y-3"
                   >
                     <div className="flex items-start justify-between gap-2">
                       <div>
@@ -1316,7 +1316,7 @@ export const WarehouseCrmOpsView: React.FC<{
                       </button>
                     </div>
 
-                    <div className="bg-slate-50 dark:bg-slate-950/60 p-2.5 rounded-lg border border-slate-100 dark:border-slate-800 space-y-1">
+                    <div className="bg-slate-50 dark:bg-white/[0.03] p-2.5 rounded-lg border border-slate-100 dark:border-white/[0.08] space-y-1">
                       {bom.ingredients.map((ing, i) => (
                         <div key={i} className="flex items-center justify-between">
                           <span>{ing.productName}</span>
@@ -1325,7 +1325,7 @@ export const WarehouseCrmOpsView: React.FC<{
                           </span>
                         </div>
                       ))}
-                      <div className="pt-1.5 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between font-semibold">
+                      <div className="pt-1.5 border-t border-slate-200 dark:border-white/[0.08] flex items-center justify-between font-semibold">
                         <span>بهای تمام‌شده برآوردی هر کیلو:</span>
                         <span className="font-code text-teal-700 dark:text-teal-400">
                           {formatMoney(estUnitCost, unit)}
@@ -1343,13 +1343,13 @@ export const WarehouseCrmOpsView: React.FC<{
                         placeholder="وزن تولید"
                         unitLabel="کیلو"
                         wrapperClassName="w-36"
-                        className="py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950"
+                        className="py-1.5 rounded-lg border border-slate-200 dark:border-white/[0.11] bg-white dark:bg-white/[0.035]"
                       />
                       <button
                         type="button"
                         disabled={runningBomId === bom.id}
                         onClick={() => handleExecuteBomProduction(bom)}
-                        className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-1.5 font-semibold text-white bg-teal-700 hover:bg-teal-800 disabled:opacity-50 rounded-lg"
+                        className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-1.5 font-semibold apex-obsidian-cta disabled:opacity-50 rounded-lg"
                       >
                         {runningBomId === bom.id ? (
                           <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -1373,7 +1373,7 @@ export const WarehouseCrmOpsView: React.FC<{
           {/* Installment Builder */}
           <form
             onSubmit={handleCreateInstallmentPlan}
-            className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5 space-y-4"
+            className="apex-bento-glass rounded-xl p-5 space-y-4"
           >
             <h2 className="text-sm font-bold text-slate-900 dark:text-white">
               صدور دفترچه فروش اقساطی (تبدیل مانده فاکتور یا قرارداد قسطی جدید)
@@ -1384,7 +1384,7 @@ export const WarehouseCrmOpsView: React.FC<{
                 <select
                   value={instInvoiceId}
                   onChange={(e) => handleSelectInvoiceForInstallment(e.target.value)}
-                  className="w-full px-2.5 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950"
+                  className="w-full px-2.5 py-2 rounded-lg border border-slate-200 dark:border-white/[0.11] bg-white dark:bg-[#0D1526]"
                 >
                   <option value="">قرارداد مستقل...</option>
                   {saleInvoices.slice(0, 30).map((inv) => (
@@ -1399,7 +1399,7 @@ export const WarehouseCrmOpsView: React.FC<{
                 <select
                   value={instPartyId}
                   onChange={(e) => setInstPartyId(e.target.value)}
-                  className="w-full px-2.5 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950"
+                  className="w-full px-2.5 py-2 rounded-lg border border-slate-200 dark:border-white/[0.11] bg-white dark:bg-[#0D1526]"
                 >
                   {customerParties.map((p) => (
                     <option key={p.id} value={p.id}>
@@ -1415,7 +1415,7 @@ export const WarehouseCrmOpsView: React.FC<{
                   onValueChange={(_n, raw) => setInstTotalDisplay(raw)}
                   placeholder={`مبلغ کل قرارداد`}
                   unitLabel={unitName}
-                  className="py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950"
+                  className="py-2 rounded-lg border border-slate-200 dark:border-white/[0.11] bg-white dark:bg-white/[0.035]"
                 />
               </div>
               <div>
@@ -1425,7 +1425,7 @@ export const WarehouseCrmOpsView: React.FC<{
                   onValueChange={(_n, raw) => setInstDownDisplay(raw)}
                   placeholder="مبلغ پیش‌پرداخت"
                   unitLabel={unitName}
-                  className="py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950"
+                  className="py-2 rounded-lg border border-slate-200 dark:border-white/[0.11] bg-white dark:bg-white/[0.035]"
                 />
               </div>
               <div>
@@ -1437,7 +1437,7 @@ export const WarehouseCrmOpsView: React.FC<{
                     placeholder="تعداد"
                     unitLabel="قسط"
                     wrapperClassName="w-24 shrink-0"
-                    className="py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950"
+                    className="py-2 rounded-lg border border-slate-200 dark:border-white/[0.11] bg-white dark:bg-white/[0.035]"
                   />
                   <MoneyInput
                     allowDecimal
@@ -1446,14 +1446,14 @@ export const WarehouseCrmOpsView: React.FC<{
                     placeholder="سود ماهانه"
                     unitLabel="٪"
                     wrapperClassName="flex-1 min-w-0"
-                    className="py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950"
+                    className="py-2 rounded-lg border border-slate-200 dark:border-white/[0.11] bg-white dark:bg-white/[0.035]"
                   />
                 </div>
               </div>
               <div className="flex items-end">
                 <button
                   type="submit"
-                  className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 font-semibold text-white bg-teal-700 hover:bg-teal-800 rounded-lg"
+                  className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 font-semibold apex-obsidian-cta rounded-lg"
                 >
                   <Plus className="w-4 h-4" />
                   <span>صدور دفترچه قسط</span>
@@ -1470,9 +1470,9 @@ export const WarehouseCrmOpsView: React.FC<{
                 return (
                   <div
                     key={plan.id}
-                    className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden"
+                    className="apex-bento-glass rounded-xl overflow-hidden"
                   >
-                    <div className="p-4 border-b border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
+                    <div className="p-4 border-b border-slate-100 dark:border-white/[0.08] flex flex-wrap items-center justify-between gap-2">
                       <div>
                         <div className="font-bold text-sm text-slate-900 dark:text-white">
                           {plan.partyName}{' '}
@@ -1501,7 +1501,7 @@ export const WarehouseCrmOpsView: React.FC<{
                     </div>
                     <div className="overflow-x-auto">
                       <table className="w-full text-right border-collapse">
-                        <thead className="bg-slate-50 dark:bg-slate-950 text-slate-500 border-b border-slate-200 dark:border-slate-800">
+                        <thead className="bg-slate-50 dark:bg-[#0D1526]/95 text-slate-500 border-b border-slate-200 dark:border-white/[0.08]">
                           <tr>
                             <th className="py-2 px-3">قسط</th>
                             <th className="py-2 px-3">سررسید</th>
@@ -1509,7 +1509,7 @@ export const WarehouseCrmOpsView: React.FC<{
                             <th className="py-2 px-3 text-center">وصول / یادآور واتساپ</th>
                           </tr>
                         </thead>
-                        <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+                        <tbody className="divide-y divide-slate-100 dark:divide-white/[0.06]">
                           {plan.installments.map((inst) => {
                             const key = `${plan.id}-${inst.index}`;
                             const msg = `یادآور قسط #${toPersianDigits(inst.index)} (${plan.planNumber}) — ${profile.companyName}\nمشتری گرامی ${plan.partyName}\nسررسید: ${toPersianDigits(inst.dueDate)}\nمبلغ قسط: ${formatMoney(inst.amountIrr, unit)}`;
@@ -1533,7 +1533,7 @@ export const WarehouseCrmOpsView: React.FC<{
                                         type="button"
                                         disabled={collectingInstKey === key}
                                         onClick={() => handleCollectInstallment(plan, inst.index)}
-                                        className="px-2.5 py-1 rounded bg-teal-700 hover:bg-teal-800 text-white font-semibold disabled:opacity-50"
+                                        className="px-2.5 py-1 rounded apex-obsidian-cta font-semibold disabled:opacity-50"
                                       >
                                         ثبت وصول و سند
                                       </button>
@@ -1545,7 +1545,7 @@ export const WarehouseCrmOpsView: React.FC<{
                                       />
                                       <a
                                         href={buildSmsUrl(plan.partyPhone, msg)}
-                                        className="px-2 py-1 rounded border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300"
+                                        className="px-2 py-1 rounded border border-slate-200 dark:border-white/[0.11] text-slate-600 dark:text-slate-300"
                                       >
                                         پیامک
                                       </a>
@@ -1565,8 +1565,8 @@ export const WarehouseCrmOpsView: React.FC<{
           )}
 
           {/* Volume Tiered Discount Rules */}
-          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5 space-y-4">
-            <div className="flex items-center gap-2 border-b border-slate-200 dark:border-slate-800 pb-3">
+          <div className="apex-bento-glass rounded-xl p-5 space-y-4">
+            <div className="flex items-center gap-2 border-b border-slate-200 dark:border-white/[0.08] pb-3">
               <Percent className="w-4 h-4 text-teal-700 dark:text-teal-400" />
               <h2 className="text-sm font-bold text-slate-900 dark:text-white">
                 قوانین تخفیف پلکانی حجمی و قرارداد اختصاصی مشتریان (اعمال خودکار در فاکتور فروش)
@@ -1578,7 +1578,7 @@ export const WarehouseCrmOpsView: React.FC<{
                 value={ruleTitle}
                 onChange={(e) => setRuleTitle(e.target.value)}
                 placeholder="عنوان تخفیف (مثلاً: خرید بالای ۵ تن)"
-                className="sm:col-span-2 px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950"
+                className="sm:col-span-2 px-3 py-2 rounded-lg border border-slate-200 dark:border-white/[0.11] bg-white dark:bg-white/[0.035]"
               />
               <MoneyInput
                 allowDecimal
@@ -1586,7 +1586,7 @@ export const WarehouseCrmOpsView: React.FC<{
                 onValueChange={(_n, raw) => setRuleMinKg(raw)}
                 placeholder="حداقل وزن خرید"
                 unitLabel="کیلوگرم"
-                className="py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950"
+                className="py-2 rounded-lg border border-slate-200 dark:border-white/[0.11] bg-white dark:bg-white/[0.035]"
               />
               <MoneyInput
                 allowDecimal
@@ -1594,13 +1594,13 @@ export const WarehouseCrmOpsView: React.FC<{
                 onValueChange={(_n, raw) => setRuleDiscountPct(raw)}
                 placeholder="درصد تخفیف پلکانی"
                 unitLabel="٪"
-                className="py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950"
+                className="py-2 rounded-lg border border-slate-200 dark:border-white/[0.11] bg-white dark:bg-white/[0.035]"
               />
               <div className="flex gap-1.5">
                 <select
                   value={rulePartyId}
                   onChange={(e) => setRulePartyId(e.target.value)}
-                  className="flex-1 min-w-0 px-2 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950"
+                  className="flex-1 min-w-0 px-2 py-2 rounded-lg border border-slate-200 dark:border-white/[0.11] bg-white dark:bg-[#0D1526]"
                 >
                   <option value="">همه مشتریان</option>
                   {customerParties.map((p) => (
@@ -1611,14 +1611,14 @@ export const WarehouseCrmOpsView: React.FC<{
                 </select>
                 <button
                   type="submit"
-                  className="px-3 py-2 font-semibold text-white bg-teal-700 hover:bg-teal-800 rounded-lg shrink-0"
+                  className="px-3 py-2 font-semibold apex-obsidian-cta rounded-lg shrink-0"
                 >
                   افزودن
                 </button>
               </div>
             </form>
 
-            <div className="divide-y divide-slate-100 dark:divide-slate-800">
+            <div className="divide-y divide-slate-100 dark:divide-white/[0.06]">
               {volumeDiscountRules.map((rule) => (
                 <div key={rule.id} className="py-2.5 flex flex-wrap items-center justify-between gap-2">
                   <div>
@@ -1642,7 +1642,7 @@ export const WarehouseCrmOpsView: React.FC<{
                       className={`px-2.5 py-1 rounded font-semibold ${
                         rule.active
                           ? 'bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300'
-                          : 'bg-slate-100 dark:bg-slate-800 text-slate-500'
+                          : 'bg-slate-100 dark:bg-white/[0.06] text-slate-500'
                       }`}
                     >
                       {rule.active ? 'فعال' : 'غیرفعال'}

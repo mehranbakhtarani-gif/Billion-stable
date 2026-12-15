@@ -88,14 +88,14 @@ export const NativeNotificationsPanel: React.FC<NativeNotificationsPanelProps> =
   return (
     <section
       aria-label="تنظیمات اعلان‌های بومی سیستم (Notifications API)"
-      className={`bg-white dark:bg-slate-900 border rounded-xl p-5 sm:p-6 space-y-5 scroll-mt-20 transition-all ${
+      className={`bg-white dark:bg-[#0F1626]/80 border rounded-xl p-5 sm:p-6 space-y-5 scroll-mt-20 transition-all ${
         highlighted
           ? 'border-indigo-500 ring-2 ring-indigo-500/20'
-          : 'border-slate-200 dark:border-slate-800'
+          : 'border-slate-200 dark:border-white/[0.08]'
       }`}
     >
       {/* Header & Permission Action */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200 dark:border-slate-800 pb-4">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200 dark:border-white/[0.08] pb-4">
         <div className="flex items-start gap-3 min-w-0">
           <div
             className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${
@@ -137,7 +137,7 @@ export const NativeNotificationsPanel: React.FC<NativeNotificationsPanelProps> =
               className={`inline-flex items-center gap-2 px-3.5 py-2 text-xs font-semibold rounded-lg transition-colors cursor-pointer whitespace-nowrap ${
                 prefs.enabled
                   ? 'bg-emerald-600 hover:bg-emerald-700 text-white'
-                  : 'bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-300 dark:hover:bg-slate-700'
+                  : 'bg-slate-200 dark:bg-white/[0.06] text-slate-700 dark:text-slate-200 hover:bg-slate-300 dark:hover:bg-white/[0.1]'
               }`}
             >
               {prefs.enabled ? (
@@ -157,7 +157,7 @@ export const NativeNotificationsPanel: React.FC<NativeNotificationsPanelProps> =
               type="button"
               disabled={isDenied}
               onClick={() => void requestPermission()}
-              className="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed whitespace-nowrap"
+              className="spatial-cta-gradient inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold rounded-xl transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed whitespace-nowrap"
             >
               <BellRing className="w-4 h-4" />
               <span>{isDenied ? 'مجوز در مرورگر مسدود است' : 'فعال‌سازی اعلان‌های بومی'}</span>
@@ -178,7 +178,7 @@ export const NativeNotificationsPanel: React.FC<NativeNotificationsPanelProps> =
 
       {/* Live Status Summary Strip */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
-        <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200/80 dark:border-slate-800">
+        <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-white/[0.03] border border-slate-200/80 dark:border-white/[0.08]">
           <div className="text-slate-500 dark:text-slate-400">وضعیت مجوز مرورگر</div>
           <div className="mt-1 font-bold text-slate-900 dark:text-white flex items-center gap-1.5">
             {isGranted ? (
@@ -202,14 +202,14 @@ export const NativeNotificationsPanel: React.FC<NativeNotificationsPanelProps> =
           </div>
         </div>
 
-        <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200/80 dark:border-slate-800">
+        <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-white/[0.03] border border-slate-200/80 dark:border-white/[0.08]">
           <div className="text-slate-500 dark:text-slate-400">چک‌های ضروری در صف پایش</div>
           <div className="mt-1 font-bold font-code tabular-nums text-slate-900 dark:text-white">
             {toPersianDigits(urgentChequeCount)} فقره چک
           </div>
         </div>
 
-        <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200/80 dark:border-slate-800">
+        <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-white/[0.03] border border-slate-200/80 dark:border-white/[0.08]">
           <div className="text-slate-500 dark:text-slate-400">اسناد موقت در انتظار تأیید</div>
           <div className="mt-1 font-bold font-code tabular-nums text-slate-900 dark:text-white">
             {toPersianDigits(draftVoucherCount)} سند حسابداری
@@ -219,7 +219,7 @@ export const NativeNotificationsPanel: React.FC<NativeNotificationsPanelProps> =
 
       {/* Granular Notification Rules */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
-        <label className="flex items-start justify-between gap-3 p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-950/30 cursor-pointer hover:border-indigo-300 dark:hover:border-indigo-800/70 transition-colors">
+        <label className="flex items-start justify-between gap-3 p-3.5 rounded-xl border border-slate-200 dark:border-white/[0.08] bg-slate-50/50 dark:bg-white/[0.03] cursor-pointer hover:border-indigo-300 dark:hover:border-indigo-800/70 transition-colors">
           <div className="space-y-0.5">
             <div className="font-semibold text-slate-900 dark:text-white flex items-center gap-1.5">
               <BellRing className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400" />
@@ -237,7 +237,7 @@ export const NativeNotificationsPanel: React.FC<NativeNotificationsPanelProps> =
           />
         </label>
 
-        <label className="flex items-start justify-between gap-3 p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-950/30 cursor-pointer hover:border-indigo-300 dark:hover:border-indigo-800/70 transition-colors">
+        <label className="flex items-start justify-between gap-3 p-3.5 rounded-xl border border-slate-200 dark:border-white/[0.08] bg-slate-50/50 dark:bg-white/[0.03] cursor-pointer hover:border-indigo-300 dark:hover:border-indigo-800/70 transition-colors">
           <div className="space-y-0.5">
             <div className="font-semibold text-slate-900 dark:text-white flex items-center gap-1.5">
               <FileCheck2 className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
@@ -255,7 +255,7 @@ export const NativeNotificationsPanel: React.FC<NativeNotificationsPanelProps> =
           />
         </label>
 
-        <label className="flex items-start justify-between gap-3 p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-950/30 cursor-pointer hover:border-indigo-300 dark:hover:border-indigo-800/70 transition-colors">
+        <label className="flex items-start justify-between gap-3 p-3.5 rounded-xl border border-slate-200 dark:border-white/[0.08] bg-slate-50/50 dark:bg-white/[0.03] cursor-pointer hover:border-indigo-300 dark:hover:border-indigo-800/70 transition-colors">
           <div className="space-y-0.5">
             <div className="font-semibold text-slate-900 dark:text-white">
               نمایش ماندگار برای چک‌های بحرانی
@@ -272,7 +272,7 @@ export const NativeNotificationsPanel: React.FC<NativeNotificationsPanelProps> =
           />
         </label>
 
-        <label className="flex items-start justify-between gap-3 p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-950/30 cursor-pointer hover:border-indigo-300 dark:hover:border-indigo-800/70 transition-colors">
+        <label className="flex items-start justify-between gap-3 p-3.5 rounded-xl border border-slate-200 dark:border-white/[0.08] bg-slate-50/50 dark:bg-white/[0.03] cursor-pointer hover:border-indigo-300 dark:hover:border-indigo-800/70 transition-colors">
           <div className="space-y-0.5">
             <div className="font-semibold text-slate-900 dark:text-white">
               فقط در زمان پس‌زمینه بودن پنجره PWA
@@ -298,7 +298,7 @@ export const NativeNotificationsPanel: React.FC<NativeNotificationsPanelProps> =
             <div
               role="group"
               aria-label="بازه بررسی دوره‌ای سررسید چک‌ها"
-              className="inline-flex items-center gap-1 p-0.5 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700"
+              className="inline-flex items-center gap-1 p-0.5 rounded-lg bg-slate-100 dark:bg-white/[0.06] border border-slate-200 dark:border-white/[0.11]"
             >
               {INTERVAL_OPTIONS.map((opt) => (
                 <button
@@ -307,7 +307,7 @@ export const NativeNotificationsPanel: React.FC<NativeNotificationsPanelProps> =
                   onClick={() => updatePrefs({ periodicIntervalMinutes: opt.value })}
                   className={`px-2.5 py-1 rounded-md text-[11px] font-medium transition-colors cursor-pointer whitespace-nowrap ${
                     prefs.periodicIntervalMinutes === opt.value
-                      ? 'bg-white dark:bg-slate-950 text-slate-900 dark:text-white shadow-sm'
+                      ? 'bg-white dark:bg-white/[0.035] text-slate-900 dark:text-white shadow-sm'
                       : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
                   }`}
                 >
@@ -320,7 +320,7 @@ export const NativeNotificationsPanel: React.FC<NativeNotificationsPanelProps> =
           <button
             type="button"
             onClick={() => updatePrefs({ silent: !prefs.silent })}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-white/[0.11] text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-white/[0.07] transition-colors cursor-pointer"
           >
             {prefs.silent ? <VolumeX className="w-3.5 h-3.5" /> : <Volume2 className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" />}
             <span>{prefs.silent ? 'اعلان بی‌صدا' : 'همراه با صدای سیستم'}</span>
@@ -332,7 +332,7 @@ export const NativeNotificationsPanel: React.FC<NativeNotificationsPanelProps> =
             type="button"
             disabled={!isSupported || isDenied || isSendingTest}
             onClick={() => void handleTest()}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium rounded-lg border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors cursor-pointer disabled:opacity-50 whitespace-nowrap"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium rounded-lg border border-slate-200 dark:border-white/[0.11] text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-white/[0.07] transition-colors cursor-pointer disabled:opacity-50 whitespace-nowrap"
           >
             <Send className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" />
             <span>ارسال اعلان آزمایشی</span>
@@ -342,7 +342,7 @@ export const NativeNotificationsPanel: React.FC<NativeNotificationsPanelProps> =
             type="button"
             disabled={!isSupported || isDenied || isSendingCheques}
             onClick={() => void handleTriggerCheques()}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold rounded-lg bg-teal-700 hover:bg-teal-800 text-white transition-colors cursor-pointer disabled:opacity-50 whitespace-nowrap"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold rounded-lg apex-obsidian-cta transition-colors cursor-pointer disabled:opacity-50 whitespace-nowrap"
           >
             <BellRing className="w-3.5 h-3.5" />
             <span>ارسال یادآوری چک‌های ضروری الان</span>
@@ -352,7 +352,7 @@ export const NativeNotificationsPanel: React.FC<NativeNotificationsPanelProps> =
 
       {/* Recent Native Notifications History */}
       {history.length > 0 && (
-        <div className="pt-3 border-t border-slate-200 dark:border-slate-800 space-y-2.5">
+        <div className="pt-3 border-t border-slate-200 dark:border-white/[0.08] space-y-2.5">
           <div className="flex items-center justify-between gap-2 text-xs">
             <span className="font-semibold text-slate-700 dark:text-slate-200">
               آخرین اعلان‌های بومی ارسال‌شده ({toPersianDigits(history.length)})
@@ -367,11 +367,11 @@ export const NativeNotificationsPanel: React.FC<NativeNotificationsPanelProps> =
             </button>
           </div>
 
-          <div className="max-h-52 overflow-y-auto divide-y divide-slate-100 dark:divide-slate-800 border border-slate-200 dark:border-slate-800 rounded-xl">
+          <div className="max-h-52 overflow-y-auto divide-y divide-slate-100 dark:divide-white/[0.06] border border-slate-200 dark:border-white/[0.08] rounded-xl">
             {history.slice(0, 10).map((item) => (
               <div
                 key={item.id}
-                className="px-3.5 py-2.5 flex items-start justify-between gap-3 text-xs hover:bg-slate-50/70 dark:hover:bg-slate-800/30"
+                className="px-3.5 py-2.5 flex items-start justify-between gap-3 text-xs hover:bg-slate-50/70 dark:hover:bg-white/[0.05]"
               >
                 <div className="min-w-0 space-y-0.5">
                   <div className="flex items-center gap-2">

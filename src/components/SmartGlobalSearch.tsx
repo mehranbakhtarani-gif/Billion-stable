@@ -252,7 +252,7 @@ export const SmartGlobalSearchModal: React.FC<{
           exit={{ opacity: 0 }}
           transition={{ duration: 0.14 }}
           onClick={onClose}
-          className="fixed inset-0 z-[85] flex items-start justify-center pt-[6dvh] sm:pt-[9dvh] bg-slate-950/60 backdrop-blur-sm p-3 sm:p-4 no-print"
+          className="fixed inset-0 z-[85] flex items-start justify-center pt-[6dvh] sm:pt-[9dvh] bg-[#060911]/75 backdrop-blur-md p-3 sm:p-4 no-print"
         >
           <motion.div
             key="smart-global-search-panel"
@@ -261,11 +261,11 @@ export const SmartGlobalSearchModal: React.FC<{
             exit={{ opacity: 0, scale: 0.98, y: -6 }}
             transition={springCurve}
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-2xl rounded-2xl bg-white dark:bg-[#111622] border border-slate-200 dark:border-slate-800 overflow-hidden shadow-2xl flex flex-col max-h-[85dvh]"
+            className="apex-glass-popover w-full max-w-2xl rounded-3xl overflow-hidden shadow-2xl flex flex-col max-h-[85dvh]"
           >
             {/* Search Input Bar */}
-            <div className="flex items-center gap-2.5 px-4 py-3.5 border-b border-slate-200/80 dark:border-slate-800">
-              <Search className="w-4 h-4 text-indigo-600 dark:text-indigo-400 shrink-0" />
+            <div className="flex items-center gap-2.5 px-4 py-3.5 border-b border-slate-200/80 dark:border-white/[0.08]">
+              <Search className="w-4 h-4 text-cyan-600 dark:text-cyan-400 shrink-0" />
               <input
                 ref={inputRef}
                 type="text"
@@ -306,7 +306,7 @@ export const SmartGlobalSearchModal: React.FC<{
                     inputRef.current?.focus();
                   }}
                   aria-label="پاک کردن جستجو"
-                  className="p-1.5 rounded-lg text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
+                  className="p-1.5 rounded-xl text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/[0.06] cursor-pointer"
                 >
                   <X className="w-3.5 h-3.5" />
                 </button>
@@ -318,10 +318,10 @@ export const SmartGlobalSearchModal: React.FC<{
                   onClick={speech.toggleListening}
                   title={speech.isListening ? 'توقف ضبط صوتی' : 'جستجوی صوتی فارسی'}
                   aria-label={speech.isListening ? 'توقف ضبط صوتی' : 'جستجوی صوتی فارسی'}
-                  className={`h-8 px-2.5 rounded-lg text-xs font-semibold inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
+                  className={`h-8 px-2.5 rounded-xl text-xs font-semibold inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
                     speech.isListening
                       ? 'bg-rose-600 text-white'
-                      : 'bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 hover:bg-indigo-100 dark:hover:bg-indigo-900/60 border border-indigo-200/70 dark:border-indigo-800/70'
+                      : 'bg-cyan-500/10 text-cyan-700 dark:text-cyan-300 hover:bg-cyan-500/20 border border-cyan-500/25'
                   }`}
                 >
                   {speech.isListening ? (
@@ -342,14 +342,14 @@ export const SmartGlobalSearchModal: React.FC<{
                 type="button"
                 onClick={onClose}
                 aria-label="بستن جستجو"
-                className="p-2 min-w-[36px] min-h-[36px] inline-flex items-center justify-center rounded-lg text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
+                className="p-2 min-w-[36px] min-h-[36px] inline-flex items-center justify-center rounded-xl text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/[0.06] cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
             {speech.errorMessage && (
-              <div className="px-4 py-2 text-xs text-rose-700 dark:text-rose-300 bg-rose-50/80 dark:bg-rose-950/40 border-b border-rose-200/70 dark:border-rose-900/60">
+              <div className="px-4 py-2 text-xs text-rose-700 dark:text-rose-300 bg-rose-500/10 border-b border-rose-500/20">
                 {speech.errorMessage}
               </div>
             )}
@@ -358,7 +358,7 @@ export const SmartGlobalSearchModal: React.FC<{
             <div
               role="tablist"
               aria-label="فیلتر دسته‌بندی نتایج"
-              className="px-4 py-2 border-b border-slate-100 dark:border-slate-800/80 bg-slate-50/70 dark:bg-slate-950/40 flex items-center gap-1 overflow-x-auto"
+              className="px-4 py-2 border-b border-slate-200/70 dark:border-white/[0.07] bg-slate-50/70 dark:bg-white/[0.02] flex items-center gap-1 overflow-x-auto"
             >
               {CATEGORY_TABS.map((tab) => {
                 const count = response.counts[tab.id];
@@ -372,17 +372,17 @@ export const SmartGlobalSearchModal: React.FC<{
                     role="tab"
                     aria-selected={active}
                     onClick={() => setCategory(tab.id)}
-                    className={`px-2.5 py-1.5 rounded-lg text-xs whitespace-nowrap shrink-0 transition-colors cursor-pointer tabular-nums ${
+                    className={`px-2.5 py-1.5 rounded-xl text-xs whitespace-nowrap shrink-0 transition-all cursor-pointer tabular-nums border ${
                       active
-                        ? 'bg-indigo-600 text-white font-semibold shadow-xs'
-                        : 'text-slate-600 dark:text-slate-300 hover:bg-slate-200/70 dark:hover:bg-slate-800 font-medium'
+                        ? 'bg-gradient-to-r from-cyan-500/20 to-violet-500/20 border-cyan-500/40 text-cyan-800 dark:text-cyan-200 font-semibold shadow-[0_0_12px_rgba(34,211,238,0.16)]'
+                        : 'border-transparent text-slate-600 dark:text-slate-300 hover:bg-slate-200/70 dark:hover:bg-white/[0.06] font-medium'
                     }`}
                   >
                     <span>{tab.label}</span>
                     {(debouncedQuery.trim() || tab.id === 'menu') && (
                       <span
                         className={`mr-1.5 font-code text-[11px] ${
-                          active ? 'text-indigo-100' : 'text-slate-500 dark:text-slate-500'
+                          active ? 'text-cyan-700 dark:text-cyan-300' : 'text-slate-500 dark:text-slate-400'
                         }`}
                       >
                         {toPersianDigits(count)}
@@ -394,9 +394,9 @@ export const SmartGlobalSearchModal: React.FC<{
             </div>
 
             {/* Results List */}
-            <div className="flex-1 min-h-0 overflow-y-auto overscroll-y-contain divide-y divide-slate-100 dark:divide-slate-800/80">
+            <div className="flex-1 min-h-0 overflow-y-auto overscroll-y-contain divide-y divide-slate-200/60 dark:divide-white/[0.06]">
               {!debouncedQuery.trim() && (
-                <div className="px-4 py-2.5 bg-slate-50/70 dark:bg-slate-900/50 space-y-2">
+                <div className="px-4 py-2.5 bg-slate-50/60 dark:bg-white/[0.02] space-y-2">
                   <div className="flex flex-wrap items-center gap-1.5">
                     <button
                       type="button"
@@ -404,9 +404,9 @@ export const SmartGlobalSearchModal: React.FC<{
                         onNavigate('invoices', 'new-sale');
                         onClose();
                       }}
-                      className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-[11px] font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-indigo-400 dark:hover:border-indigo-500 transition-colors cursor-pointer whitespace-nowrap"
+                      className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-[11px] font-semibold bg-white/80 dark:bg-white/[0.04] border border-slate-200/90 dark:border-white/[0.09] text-slate-700 dark:text-slate-200 hover:border-cyan-400/60 transition-colors cursor-pointer whitespace-nowrap"
                     >
-                      <FilePlus2 className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" />
+                      <FilePlus2 className="w-3.5 h-3.5 text-cyan-600 dark:text-cyan-400" />
                       <span>فاکتور فروش جدید</span>
                       <span className="font-code text-[10px] text-slate-500 dark:text-slate-400">F2</span>
                     </button>
@@ -416,9 +416,9 @@ export const SmartGlobalSearchModal: React.FC<{
                         onNavigate('vouchers', 'new-voucher');
                         onClose();
                       }}
-                      className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-[11px] font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-indigo-400 dark:hover:border-indigo-500 transition-colors cursor-pointer whitespace-nowrap"
+                      className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-[11px] font-semibold bg-white/80 dark:bg-white/[0.04] border border-slate-200/90 dark:border-white/[0.09] text-slate-700 dark:text-slate-200 hover:border-cyan-400/60 transition-colors cursor-pointer whitespace-nowrap"
                     >
-                      <BookOpen className="w-3.5 h-3.5 text-teal-600 dark:text-teal-400" />
+                      <BookOpen className="w-3.5 h-3.5 text-violet-600 dark:text-violet-400" />
                       <span>سند حسابداری جدید</span>
                       <span className="font-code text-[10px] text-slate-500 dark:text-slate-400">F3</span>
                     </button>
@@ -429,10 +429,10 @@ export const SmartGlobalSearchModal: React.FC<{
                         showToast(enabled ? 'مبالغ مالی تار شدند (حریم خصوصی).' : 'نمایش مبالغ مالی فعال شد.');
                         onClose();
                       }}
-                      className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-[11px] font-semibold border transition-colors cursor-pointer whitespace-nowrap ${
+                      className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-[11px] font-semibold border transition-colors cursor-pointer whitespace-nowrap ${
                         privacyBlur
-                          ? 'bg-amber-50 dark:bg-amber-950/50 border-amber-300 dark:border-amber-700 text-amber-800 dark:text-amber-300'
-                          : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-amber-400'
+                          ? 'bg-amber-500/15 border-amber-500/40 text-amber-800 dark:text-amber-300'
+                          : 'bg-white/80 dark:bg-white/[0.04] border-slate-200/90 dark:border-white/[0.09] text-slate-700 dark:text-slate-200 hover:border-amber-400/60'
                       }`}
                     >
                       {privacyBlur ? (
@@ -451,7 +451,7 @@ export const SmartGlobalSearchModal: React.FC<{
                         showToast(next === 'compact' ? 'نمای جداول فشرده شد.' : 'نمای جداول استاندارد شد.');
                         onClose();
                       }}
-                      className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-[11px] font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-indigo-400 dark:hover:border-indigo-500 transition-colors cursor-pointer whitespace-nowrap"
+                      className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-[11px] font-semibold bg-white/80 dark:bg-white/[0.04] border border-slate-200/90 dark:border-white/[0.09] text-slate-700 dark:text-slate-200 hover:border-cyan-400/60 transition-colors cursor-pointer whitespace-nowrap"
                     >
                       <Rows3 className="w-3.5 h-3.5 text-slate-500" />
                       <span>{tableDensity === 'compact' ? 'نمای استاندارد جداول' : 'نمای فشرده جداول'}</span>
@@ -460,7 +460,7 @@ export const SmartGlobalSearchModal: React.FC<{
                   </div>
                   {/* Law 12: Recognition over Recall — Instant Recent Picks */}
                   {recentSearches.length > 0 && (
-                    <div className="pt-1 border-t border-slate-200/70 dark:border-slate-800/80 space-y-1.5">
+                    <div className="pt-1 border-t border-slate-200/70 dark:border-white/[0.07] space-y-1.5">
                       <div className="flex items-center justify-between text-[11px] font-semibold text-slate-500 dark:text-slate-400">
                         <span>جستجوها و مراجعات اخیر</span>
                         <button
@@ -484,7 +484,7 @@ export const SmartGlobalSearchModal: React.FC<{
                             key={recent.label}
                             type="button"
                             onClick={() => setQuery(recent.query)}
-                            className="w-full min-h-[36px] px-2.5 py-1.5 rounded-lg text-right flex items-center justify-between gap-2 text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-white dark:hover:bg-slate-800/80 transition-colors cursor-pointer"
+                            className="w-full min-h-[36px] px-2.5 py-1.5 rounded-xl text-right flex items-center justify-between gap-2 text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-white dark:hover:bg-white/[0.05] transition-colors cursor-pointer"
                           >
                             <span className="inline-flex items-center gap-2 min-w-0 truncate">
                               <Clock className="w-3.5 h-3.5 text-slate-400 shrink-0" />
@@ -506,7 +506,7 @@ export const SmartGlobalSearchModal: React.FC<{
                       <button
                         type="button"
                         onClick={() => setCategory('menu')}
-                        className="text-indigo-600 dark:text-indigo-400 hover:underline font-semibold cursor-pointer"
+                        className="text-cyan-600 dark:text-cyan-400 hover:underline font-semibold cursor-pointer"
                       >
                         نمایش همه {toPersianDigits(totalMenuCount)} منو
                       </button>
@@ -548,16 +548,16 @@ export const SmartGlobalSearchModal: React.FC<{
                       onClick={() => handleSelectItem(item)}
                       className={`w-full flex items-center justify-between gap-3 px-4 py-3 text-right transition-colors cursor-pointer ${
                         isActive
-                          ? 'bg-indigo-50/90 dark:bg-indigo-950/50'
-                          : 'hover:bg-slate-50 dark:hover:bg-slate-800/40'
+                          ? 'bg-gradient-to-r from-cyan-500/12 to-violet-500/10'
+                          : 'hover:bg-slate-50 dark:hover:bg-white/[0.04]'
                       }`}
                     >
                       <div className="flex items-start gap-3 min-w-0 flex-1">
                         <div
-                          className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 mt-0.5 ${
+                          className={`w-8 h-8 rounded-xl flex items-center justify-center shrink-0 mt-0.5 ${
                             item.category === 'menu'
-                              ? 'bg-indigo-100/80 dark:bg-indigo-900/50 text-indigo-700 dark:text-indigo-300'
-                              : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'
+                              ? 'bg-cyan-500/15 border border-cyan-500/25 text-cyan-700 dark:text-cyan-300'
+                              : 'bg-slate-100 dark:bg-white/[0.06] text-slate-600 dark:text-slate-300'
                           }`}
                         >
                           <Icon className="w-4 h-4 shrink-0" />
@@ -584,14 +584,14 @@ export const SmartGlobalSearchModal: React.FC<{
                           </div>
                         </div>
                         {item.shortcut ? (
-                          <kbd className="font-code text-[10.5px] font-semibold px-1.5 py-0.5 rounded border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300">
+                          <kbd className="font-code text-[10.5px] font-semibold px-1.5 py-0.5 rounded-md border border-slate-200/80 dark:border-white/[0.1] bg-white/80 dark:bg-white/[0.05] text-slate-600 dark:text-slate-300">
                             {item.shortcut}
                           </kbd>
                         ) : (
                           <ArrowLeft
                             className={`w-3.5 h-3.5 shrink-0 transition-transform ${
                               isActive
-                                ? 'text-indigo-600 dark:text-indigo-400 -translate-x-0.5'
+                                ? 'text-cyan-600 dark:text-cyan-400 -translate-x-0.5'
                                 : 'text-slate-300 dark:text-slate-600'
                             }`}
                           />
@@ -604,9 +604,9 @@ export const SmartGlobalSearchModal: React.FC<{
             </div>
 
             {/* Footer Hints */}
-            <div className="px-4 py-2.5 bg-slate-50 dark:bg-slate-950/70 border-t border-slate-200/80 dark:border-slate-800 flex items-center justify-between gap-2 text-[11px] text-slate-500 dark:text-slate-400 shrink-0">
+            <div className="px-4 py-2.5 bg-slate-50/75 dark:bg-white/[0.02] border-t border-slate-200/80 dark:border-white/[0.08] flex items-center justify-between gap-2 text-[11px] text-slate-500 dark:text-slate-400 shrink-0">
               <span className="inline-flex items-center gap-1.5 truncate">
-                <Command className="w-3.5 h-3.5 shrink-0" />
+                <Command className="w-3.5 h-3.5 shrink-0 text-cyan-600 dark:text-cyan-400" />
                 <span>
                   ایندکس زنده {toPersianDigits(totalMenuCount)} منوی درختی سیستم + اسناد، فاکتورها، حساب‌ها، کالاها و چک‌ها
                 </span>
@@ -621,9 +621,9 @@ export const SmartGlobalSearchModal: React.FC<{
 };
 
 /**
- * Inline Smart Search Input used on the Executive Dashboard header.
- * Keeps live dashboard filtering intact while popping open an instant dropdown
- * with matching HOLOO_MENU_TREE modules, accounts, vouchers, invoices, parties, products, and cheques.
+ * Inline Smart Search Input used for contextual module/dashboard filtering.
+ * Pops open an instant dropdown with matching HOLOO_MENU_TREE modules,
+ * recent searches, accounts, vouchers, invoices, parties, products, and cheques.
  */
 export const SmartDashboardSearchBox: React.FC<{
   value: string;
@@ -705,7 +705,7 @@ export const SmartDashboardSearchBox: React.FC<{
         aria-expanded={showDropdown}
         className={`w-full h-11 pr-10 ${
           value ? 'pl-28' : 'pl-20'
-        } rounded-xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 text-sm text-ellipsis overflow-hidden text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition-colors`}
+        } rounded-xl apex-bento-glass text-sm text-ellipsis overflow-hidden text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition-colors`}
       />
 
       <div className="absolute left-1.5 top-1/2 -translate-y-1/2 flex items-center gap-1">
@@ -744,9 +744,9 @@ export const SmartDashboardSearchBox: React.FC<{
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 4, scale: 0.985 }}
             transition={{ duration: 0.14 }}
-            className="absolute right-0 left-0 sm:left-auto sm:w-[440px] max-w-[94vw] mt-2 z-40 rounded-2xl bg-white dark:bg-[#151A24] border border-slate-200 dark:border-slate-700/90 shadow-2xl overflow-hidden"
+            className="apex-glass-popover absolute right-0 left-0 sm:left-auto sm:w-[440px] max-w-[94vw] mt-2 z-[70] rounded-2xl shadow-2xl overflow-hidden"
           >
-            <div className="px-3.5 py-2 border-b border-slate-100 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/60 flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400">
+            <div className="px-3.5 py-2 border-b border-slate-100 dark:border-white/[0.08] bg-slate-50/70 dark:bg-white/[0.04] flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400">
               <span>
                 {showRecentMode
                   ? 'جستجوهای اخیر (انتخاب سریع)'
@@ -758,7 +758,7 @@ export const SmartDashboardSearchBox: React.FC<{
             </div>
 
             {showRecentMode ? (
-              <div className="py-1.5 divide-y divide-slate-100 dark:divide-slate-800/80">
+              <div className="py-1.5 divide-y divide-slate-100 dark:divide-white/[0.06]">
                 {recentSearches.slice(0, 5).map((recent) => (
                   <button
                     key={recent.label}
@@ -767,7 +767,7 @@ export const SmartDashboardSearchBox: React.FC<{
                       e.preventDefault();
                       onChange(recent.query);
                     }}
-                    className="w-full min-h-[42px] px-3.5 py-2 flex items-center justify-between gap-2.5 text-right hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors cursor-pointer"
+                    className="w-full min-h-[42px] px-3.5 py-2 flex items-center justify-between gap-2.5 text-right hover:bg-slate-50 dark:hover:bg-white/[0.05] transition-colors cursor-pointer"
                   >
                     <span className="inline-flex items-center gap-2.5 text-xs font-medium text-slate-700 dark:text-slate-200 truncate">
                       <Clock className="w-3.5 h-3.5 text-slate-400 shrink-0" />
@@ -786,7 +786,7 @@ export const SmartDashboardSearchBox: React.FC<{
                 id="smart-search-results"
                 role="listbox"
                 aria-label="نتایج جستجوی هوشمند"
-                className="max-h-80 overflow-y-auto divide-y divide-slate-100 dark:divide-slate-800/80"
+                className="max-h-80 overflow-y-auto divide-y divide-slate-100 dark:divide-white/[0.06]"
               >
                 {results.map((item, idx) => {
                   const Icon = getCategoryIcon(item.category);
@@ -806,7 +806,7 @@ export const SmartDashboardSearchBox: React.FC<{
                       className={`w-full px-3.5 py-2.5 flex items-center justify-between gap-2.5 text-right transition-colors cursor-pointer ${
                         isActive
                           ? 'bg-indigo-50/90 dark:bg-indigo-950/50'
-                          : 'hover:bg-slate-50 dark:hover:bg-slate-800/40'
+                          : 'hover:bg-slate-50 dark:hover:bg-white/[0.05]'
                       }`}
                     >
                       <div className="flex items-start gap-2.5 min-w-0 flex-1">
@@ -814,7 +814,7 @@ export const SmartDashboardSearchBox: React.FC<{
                           className={`w-7 h-7 rounded-lg flex items-center justify-center shrink-0 mt-0.5 ${
                             item.category === 'menu'
                               ? 'bg-indigo-100/80 dark:bg-indigo-900/50 text-indigo-700 dark:text-indigo-300'
-                              : 'bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-300'
+                              : 'bg-slate-100 dark:bg-white/[0.06] text-slate-500 dark:text-slate-300'
                           }`}
                         >
                           <Icon className="w-3.5 h-3.5 shrink-0" />
@@ -834,7 +834,7 @@ export const SmartDashboardSearchBox: React.FC<{
                             {item.metaText}
                           </div>
                         ) : item.shortcut ? (
-                          <kbd className="font-code text-[10px] px-1.5 py-0.5 rounded border border-slate-200 dark:border-slate-700 text-slate-500">
+                          <kbd className="font-code text-[10px] px-1.5 py-0.5 rounded border border-slate-200 dark:border-white/[0.11] text-slate-500">
                             {item.shortcut}
                           </kbd>
                         ) : null}
@@ -853,3 +853,4 @@ export const SmartDashboardSearchBox: React.FC<{
     </div>
   );
 };
+

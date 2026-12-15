@@ -72,19 +72,19 @@ export const MorningSmartBriefingBar: React.FC<MorningSmartBriefingBarProps> = (
     <section aria-label="نوار خلاصه هوشمند صبحگاهی" className={glowClass}>
       <Glass
         variant="regular"
-        style={{ borderRadius: 20 }}
-        className="glisse-card-elevate px-4 py-3.5 overflow-hidden"
+        style={{ borderRadius: 18 }}
+        className="spatial-card apex-bento-glass px-4 py-3.5 overflow-hidden"
       >
       <div className="relative z-10 flex flex-col xl:flex-row xl:items-center justify-between gap-3">
         {/* Left: Greeting + Balance-Aware Glow Status */}
         <div className="flex flex-wrap items-center gap-2.5 min-w-0">
           <span
-            className={`w-9 h-9 rounded-xl inline-flex items-center justify-center shrink-0 ${
+            className={`w-9 h-9 rounded-xl border inline-flex items-center justify-center shrink-0 ${
               balanceGlowLevel === 'danger'
-                ? 'bg-rose-500/15 text-rose-600 dark:text-rose-400'
+                ? 'bg-rose-500/15 border-rose-400/30 text-rose-600 dark:text-rose-300'
                 : balanceGlowLevel === 'warning'
-                  ? 'bg-amber-500/15 text-amber-600 dark:text-amber-400'
-                  : 'bg-indigo-500/12 text-indigo-600 dark:text-indigo-400'
+                  ? 'bg-amber-500/15 border-amber-400/30 text-amber-600 dark:text-amber-300'
+                  : 'bg-cyan-500/12 border-cyan-400/25 text-cyan-700 dark:text-cyan-300'
             }`}
           >
             {balanceGlowLevel === 'danger' ? (
@@ -104,12 +104,12 @@ export const MorningSmartBriefingBar: React.FC<MorningSmartBriefingBarProps> = (
                 {toPersianDigits(todayShamsi)}
               </span>
               <span
-                className={`inline-flex items-center gap-1 text-[11px] font-semibold px-2 py-0.5 rounded-md ${
+                className={`inline-flex items-center gap-1 text-[11px] font-semibold px-2.5 py-0.5 rounded-full ${
                   balanceGlowLevel === 'danger'
-                    ? 'bg-rose-100/90 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300'
+                    ? 'apex-obsidian-badge-rose'
                     : balanceGlowLevel === 'warning'
-                      ? 'bg-amber-100/90 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300'
-                      : 'bg-emerald-100/80 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300'
+                      ? 'apex-obsidian-badge-amber'
+                      : 'apex-obsidian-badge-emerald'
                 }`}
               >
                 {balanceGlowLevel === 'neutral' ? (
@@ -131,7 +131,7 @@ export const MorningSmartBriefingBar: React.FC<MorningSmartBriefingBarProps> = (
           <button
             type="button"
             onClick={() => onNavigate('treasury', 'cheques', 'tr-cheques')}
-            className="px-3 py-2 rounded-xl bg-white/70 dark:bg-slate-950/45 border border-slate-200/75 dark:border-slate-800/80 hover:border-indigo-300 dark:hover:border-indigo-700 text-right transition-colors flex items-center justify-between gap-2.5 cursor-pointer"
+            className="px-3 py-2 rounded-xl bg-white/65 dark:bg-white/[0.04] border border-slate-200/75 dark:border-white/[0.08] hover:border-cyan-400/50 dark:hover:bg-white/[0.07] text-right transition-all flex items-center justify-between gap-2.5 cursor-pointer"
           >
             <div className="flex items-center gap-2 min-w-0">
               <Landmark
@@ -159,7 +159,7 @@ export const MorningSmartBriefingBar: React.FC<MorningSmartBriefingBarProps> = (
           <button
             type="button"
             onClick={() => onNavigate('inventory', 'reorder-alerts', 'inv-products')}
-            className="px-3 py-2 rounded-xl bg-white/70 dark:bg-slate-950/45 border border-slate-200/75 dark:border-slate-800/80 hover:border-indigo-300 dark:hover:border-indigo-700 text-right transition-colors flex items-center justify-between gap-2.5 cursor-pointer"
+            className="px-3 py-2 rounded-xl bg-white/65 dark:bg-white/[0.04] border border-slate-200/75 dark:border-white/[0.08] hover:border-cyan-400/50 dark:hover:bg-white/[0.07] text-right transition-all flex items-center justify-between gap-2.5 cursor-pointer"
           >
             <div className="flex items-center gap-2 min-w-0">
               <Package
@@ -186,10 +186,10 @@ export const MorningSmartBriefingBar: React.FC<MorningSmartBriefingBarProps> = (
           <button
             type="button"
             onClick={() => onNavigate('invoices')}
-            className="px-3 py-2 rounded-xl bg-white/70 dark:bg-slate-950/45 border border-slate-200/75 dark:border-slate-800/80 hover:border-indigo-300 dark:hover:border-indigo-700 text-right transition-colors flex items-center justify-between gap-2.5 cursor-pointer"
+            className="px-3 py-2 rounded-xl bg-white/65 dark:bg-white/[0.04] border border-slate-200/75 dark:border-white/[0.08] hover:border-cyan-400/50 dark:hover:bg-white/[0.07] text-right transition-all flex items-center justify-between gap-2.5 cursor-pointer"
           >
             <div className="flex items-center gap-2 min-w-0">
-              <Clock className="w-4 h-4 shrink-0 text-indigo-600 dark:text-indigo-400" />
+              <Clock className="w-4 h-4 shrink-0 text-cyan-600 dark:text-cyan-300" />
               <div className="min-w-0">
                 <div className="text-[10.5px] text-slate-500 dark:text-slate-400 whitespace-nowrap">
                   فاکتورهای باز / نسیه

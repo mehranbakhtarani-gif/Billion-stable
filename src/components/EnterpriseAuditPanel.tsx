@@ -46,13 +46,13 @@ export const EnterpriseAuditPanel: React.FC<EnterpriseAuditPanelProps> = ({
   return (
     <section
       aria-label="تست سلامت، شبیه‌سازی چندکاربری و ممیزی کل سیستم"
-      className={`rounded-2xl bg-white dark:bg-slate-900 border transition-all overflow-hidden shadow-[0_2px_12px_-4px_rgba(15,23,42,0.06)] ${
+      className={`rounded-2xl bg-white dark:bg-[#0F1626]/80 border transition-all overflow-hidden shadow-[0_2px_12px_-4px_rgba(15,23,42,0.06)] ${
         highlighted
           ? 'border-indigo-500 ring-2 ring-indigo-500/20'
-          : 'border-slate-200 dark:border-slate-800'
+          : 'border-slate-200 dark:border-white/[0.08]'
       }`}
     >
-      <div className="p-5 sm:p-6 border-b border-slate-200/80 dark:border-slate-800 bg-gradient-to-l from-indigo-50/70 via-white to-white dark:from-indigo-950/30 dark:via-slate-900 dark:to-slate-900 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="p-5 sm:p-6 border-b border-slate-200/80 dark:border-white/[0.08] bg-gradient-to-l from-indigo-50/70 via-white to-white dark:from-indigo-950/30 dark:via-[#0D1526]/90 dark:to-[#0D1526]/90 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="flex items-start gap-3">
           <div className="w-10 h-10 rounded-xl bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 flex items-center justify-center shrink-0">
             <Cpu className="w-5 h-5" />
@@ -71,7 +71,7 @@ export const EnterpriseAuditPanel: React.FC<EnterpriseAuditPanelProps> = ({
           type="button"
           onClick={() => void handleRunAudit()}
           disabled={running}
-          className="h-10 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold inline-flex items-center justify-center gap-2 disabled:opacity-55 shrink-0 cursor-pointer whitespace-nowrap shadow-xs"
+          className="spatial-cta-gradient h-10 px-4 rounded-xl text-xs font-bold inline-flex items-center justify-center gap-2 disabled:opacity-55 shrink-0 cursor-pointer whitespace-nowrap"
         >
           {running ? (
             <Activity className="w-4 h-4 animate-spin" />
@@ -86,7 +86,7 @@ export const EnterpriseAuditPanel: React.FC<EnterpriseAuditPanelProps> = ({
         <div className="p-5 sm:p-6 space-y-4">
           {/* Executive KPI Strip */}
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-            <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200/80 dark:border-slate-800">
+            <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-white/[0.03] border border-slate-200/80 dark:border-white/[0.08]">
               <div className="text-[11px] text-slate-500 dark:text-slate-400">نتیجه کل ممیزی</div>
               <div
                 className={`mt-1 font-code tabular-nums text-sm font-extrabold flex items-center gap-1.5 ${
@@ -106,7 +106,7 @@ export const EnterpriseAuditPanel: React.FC<EnterpriseAuditPanelProps> = ({
               </div>
             </div>
 
-            <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200/80 dark:border-slate-800">
+            <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-white/[0.03] border border-slate-200/80 dark:border-white/[0.08]">
               <div className="text-[11px] text-slate-500 dark:text-slate-400">اختلاف تراز کل (آزمون فشار)</div>
               <div
                 className={`mt-1 font-code tabular-nums text-sm font-extrabold ${
@@ -119,7 +119,7 @@ export const EnterpriseAuditPanel: React.FC<EnterpriseAuditPanelProps> = ({
               </div>
             </div>
 
-            <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200/80 dark:border-slate-800">
+            <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-white/[0.03] border border-slate-200/80 dark:border-white/[0.08]">
               <div className="text-[11px] text-slate-500 dark:text-slate-400">اختلاف کاردکس انبار با معین ۱۰۵۰۱</div>
               <div
                 className={`mt-1 font-code tabular-nums text-sm font-extrabold ${
@@ -132,7 +132,7 @@ export const EnterpriseAuditPanel: React.FC<EnterpriseAuditPanelProps> = ({
               </div>
             </div>
 
-            <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200/80 dark:border-slate-800">
+            <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-white/[0.03] border border-slate-200/80 dark:border-white/[0.08]">
               <div className="text-[11px] text-slate-500 dark:text-slate-400">زمان کل اجرا ({toPersianDigits(report.stressVouchersCount)} سند)</div>
               <div className="mt-1 font-code tabular-nums text-sm font-extrabold text-indigo-700 dark:text-indigo-400">
                 {toPersianDigits(report.totalDurationMs)} ms
@@ -162,7 +162,7 @@ export const EnterpriseAuditPanel: React.FC<EnterpriseAuditPanelProps> = ({
                       {sc.title}
                     </span>
                   </div>
-                  <span className="font-code tabular-nums text-[10.5px] font-semibold px-2 py-0.5 rounded-md bg-white/80 dark:bg-slate-900/80 border border-slate-200/70 dark:border-slate-700 text-slate-600 dark:text-slate-300 shrink-0">
+                  <span className="font-code tabular-nums text-[10.5px] font-semibold px-2 py-0.5 rounded-md bg-white/80 dark:bg-[#0F1626]/80 border border-slate-200/70 dark:border-white/[0.11] text-slate-600 dark:text-slate-300 shrink-0">
                     {toPersianDigits(sc.durationMs)} ms
                   </span>
                 </div>

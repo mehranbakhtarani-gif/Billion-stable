@@ -159,7 +159,7 @@ export const SessionLockModal: React.FC<SessionLockModalProps> = ({
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={MODAL_BACKDROP_TRANSITION}
-          className="fixed inset-0 z-[88] bg-slate-950/75 backdrop-blur-2xl flex items-center justify-center p-4 no-print"
+          className="fixed inset-0 z-[88] bg-[#060911]/85 backdrop-blur-2xl flex items-center justify-center p-4 no-print"
         >
           <motion.div
             key="session-lock-dialog"
@@ -167,12 +167,12 @@ export const SessionLockModal: React.FC<SessionLockModalProps> = ({
             animate={MODAL_DIALOG_ANIMATE}
             exit={MODAL_DIALOG_EXIT}
             transition={MODAL_SPRING_TRANSITION}
-            className="w-full max-w-md rounded-3xl apex-glass-popover border border-white/25 dark:border-white/10 p-5 sm:p-6 shadow-2xl space-y-4 text-right"
+            className="w-full max-w-md rounded-3xl apex-glass-popover border border-white/25 dark:border-white/[0.12] p-5 sm:p-6 shadow-2xl space-y-4 text-right"
           >
             {/* Header */}
         <div className="flex items-start justify-between gap-3">
           <div className="flex items-center gap-3 min-w-0">
-            <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-indigo-600 to-teal-600 flex items-center justify-center text-white shadow-lg shadow-indigo-600/30 shrink-0">
+            <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-cyan-500 to-violet-600 flex items-center justify-center text-white shadow-[0_0_20px_rgba(34,211,238,0.32)] shrink-0">
               <Lock className="w-5 h-5" />
             </div>
             <div className="min-w-0">
@@ -185,10 +185,10 @@ export const SessionLockModal: React.FC<SessionLockModalProps> = ({
             </div>
           </div>
           <span
-            className={`shrink-0 inline-flex items-center gap-1 px-2.5 py-1 rounded-xl text-[10.5px] font-bold border ${
+            className={`shrink-0 inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10.5px] font-bold ${
               reason === 'idle'
-                ? 'bg-amber-50/90 dark:bg-amber-950/50 text-amber-700 dark:text-amber-300 border-amber-200 dark:border-amber-800'
-                : 'bg-indigo-50/90 dark:bg-indigo-950/50 text-indigo-700 dark:text-indigo-300 border-indigo-200 dark:border-indigo-800'
+                ? 'apex-obsidian-badge-amber'
+                : 'apex-obsidian-badge-cyan'
             }`}
           >
             <ShieldCheck className="w-3.5 h-3.5" />
@@ -251,7 +251,7 @@ export const SessionLockModal: React.FC<SessionLockModalProps> = ({
                       dir="ltr"
                       autoComplete="current-password"
                       placeholder="••••"
-                      className="w-full pr-9 pl-3 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white/85 dark:bg-slate-900/90 text-slate-900 dark:text-white font-code text-sm tracking-widest focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                      className="w-full pr-9 pl-3 py-2.5 rounded-xl border border-slate-300 dark:border-white/[0.11] bg-white/85 dark:bg-white/[0.05] text-slate-900 dark:text-white font-code text-sm tracking-widest focus:outline-none focus:ring-2 focus:ring-indigo-500"
                     />
                   </div>
                 </div>
@@ -298,7 +298,7 @@ export const SessionLockModal: React.FC<SessionLockModalProps> = ({
                 ) : (
                   <form
                     onSubmit={handleSetupPinAndUnlock}
-                    className="space-y-2.5 p-3 rounded-2xl border border-slate-200 dark:border-slate-700 bg-white/70 dark:bg-slate-900/70"
+                    className="space-y-2.5 p-3 rounded-2xl border border-slate-200 dark:border-white/[0.11] bg-white/70 dark:bg-white/[0.04]"
                   >
                     <label className="block text-[11px] font-semibold text-slate-600 dark:text-slate-300">
                       تعیین پین جدید (حداقل ۴ کاراکتر):
@@ -312,7 +312,7 @@ export const SessionLockModal: React.FC<SessionLockModalProps> = ({
                       }}
                       dir="ltr"
                       placeholder="پین جدید (۴ تا ۲۴)"
-                      className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 font-code text-xs"
+                      className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-white/[0.11] bg-white dark:bg-white/[0.05] font-code text-xs"
                     />
                     {setupError && (
                       <div className="text-[11px] font-semibold text-rose-600 dark:text-rose-400">
@@ -411,7 +411,7 @@ export const SessionLockModal: React.FC<SessionLockModalProps> = ({
                     dir="ltr"
                     autoFocus
                     placeholder="پین RBAC"
-                    className="flex-1 px-3 py-1.5 rounded-xl border border-amber-300 dark:border-amber-700 bg-white dark:bg-slate-900 font-code text-xs"
+                    className="flex-1 px-3 py-1.5 rounded-xl border border-amber-300 dark:border-amber-700 bg-white dark:bg-white/[0.05] font-code text-xs"
                   />
                   <GlisseButton type="submit" size="sm" variant="filled" tint="#d97706">
                     تأیید

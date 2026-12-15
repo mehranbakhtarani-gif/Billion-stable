@@ -332,7 +332,7 @@ export const ConsolidatedStatementModal: React.FC<ConsolidatedStatementModalProp
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               transition={MODAL_BACKDROP_TRANSITION}
-              className="fixed inset-0 z-[80] flex items-center justify-center bg-slate-950/55 backdrop-blur-[2px] p-4 no-print"
+              className="fixed inset-0 z-[80] flex items-center justify-center bg-[#060911]/75 backdrop-blur-[2px] p-4 no-print"
               onClick={onClose}
             >
             <motion.div
@@ -344,10 +344,10 @@ export const ConsolidatedStatementModal: React.FC<ConsolidatedStatementModalProp
               exit={MODAL_DIALOG_EXIT}
               transition={MODAL_SPRING_TRANSITION}
               onClick={(e) => e.stopPropagation()}
-              className="w-full max-w-3xl max-h-[90vh] flex flex-col bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-2xl overflow-hidden"
+              className="w-full max-w-3xl max-h-[90vh] flex flex-col apex-bento-glass rounded-2xl shadow-2xl overflow-hidden"
             >
               {/* Header */}
-              <div className="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-3">
+              <div className="px-5 py-4 border-b border-slate-200 dark:border-white/[0.08] flex items-center justify-between gap-3">
                 <div className="flex items-center gap-2.5 min-w-0">
                   <div className="w-9 h-9 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 flex items-center justify-center shrink-0">
                     <FileSpreadsheet className="w-4.5 h-4.5" />
@@ -365,7 +365,7 @@ export const ConsolidatedStatementModal: React.FC<ConsolidatedStatementModalProp
                   type="button"
                   onClick={onClose}
                   aria-label="بستن"
-                  className="p-2 min-w-[36px] min-h-[36px] inline-flex items-center justify-center rounded-lg text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
+                  className="p-2 min-w-[36px] min-h-[36px] inline-flex items-center justify-center rounded-lg text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/[0.07] cursor-pointer"
                 >
                   <X className="w-4 h-4" />
                 </button>
@@ -383,7 +383,7 @@ export const ConsolidatedStatementModal: React.FC<ConsolidatedStatementModalProp
                       <select
                         value={partyId}
                         onChange={(e) => handlePartyChange(e.target.value)}
-                        className="w-full pr-8 pl-3 py-2 text-xs rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100"
+                        className="w-full pr-8 pl-3 py-2 text-xs rounded-xl border border-slate-300 dark:border-white/[0.11] bg-white dark:bg-[#0D1526] text-slate-900 dark:text-slate-100"
                       >
                         {partiesWithInvoices.map((p) => (
                           <option key={p.id} value={p.id}>
@@ -409,7 +409,7 @@ export const ConsolidatedStatementModal: React.FC<ConsolidatedStatementModalProp
                           const parsed = Number(normalizeDigitsToAscii(e.target.value));
                           setCashDiscountPct(Number.isFinite(parsed) ? Math.max(0, Math.min(35, parsed)) : 0);
                         }}
-                        className="w-full pl-8 pr-3 py-2 text-xs rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 font-code tabular-nums"
+                        className="w-full pl-8 pr-3 py-2 text-xs rounded-xl border border-slate-300 dark:border-white/[0.11] bg-white dark:bg-[#0F1626]/80 text-slate-900 dark:text-slate-100 font-code tabular-nums"
                       />
                     </div>
                   </div>
@@ -436,16 +436,16 @@ export const ConsolidatedStatementModal: React.FC<ConsolidatedStatementModalProp
                       type="checkbox"
                       checked={includeSettled}
                       onChange={(e) => setIncludeSettled(e.target.checked)}
-                      className="rounded border-slate-300 dark:border-slate-700 text-indigo-600"
+                      className="rounded border-slate-300 dark:border-white/[0.11] text-indigo-600"
                     />
                     <span>نمایش فاکتورهای تسویه‌شده</span>
                   </label>
                 </div>
 
                 {/* Invoice Selector Table */}
-                <div className="border border-slate-200 dark:border-slate-800 rounded-xl overflow-x-auto">
+                <div className="border border-slate-200 dark:border-white/[0.08] rounded-xl overflow-x-auto">
                   <table className="w-full text-xs">
-                    <thead className="bg-slate-50 dark:bg-slate-950/70 text-[11px] text-slate-500 dark:text-slate-400 border-b border-slate-200 dark:border-slate-800">
+                    <thead className="bg-slate-50 dark:bg-[#0D1526]/95 text-[11px] text-slate-500 dark:text-slate-400 border-b border-slate-200 dark:border-white/[0.08]">
                       <tr>
                         <th className="px-3 py-2 w-9" />
                         <th className="px-3 py-2 text-right font-semibold">شماره فاکتور</th>
@@ -455,7 +455,7 @@ export const ConsolidatedStatementModal: React.FC<ConsolidatedStatementModalProp
                         <th className="px-3 py-2 text-left font-semibold">مانده باز</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+                    <tbody className="divide-y divide-slate-100 dark:divide-white/[0.06]">
                       {partyInvoices.length === 0 ? (
                         <tr>
                           <td colSpan={6} className="px-3 py-6 text-center text-slate-500 dark:text-slate-400">
@@ -472,7 +472,7 @@ export const ConsolidatedStatementModal: React.FC<ConsolidatedStatementModalProp
                               className={`cursor-pointer transition-colors ${
                                 checked
                                   ? 'bg-emerald-50/50 dark:bg-emerald-950/20'
-                                  : 'bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800/40'
+                                  : 'bg-white dark:bg-[#0F1626]/80 hover:bg-slate-50 dark:hover:bg-white/[0.05]'
                               }`}
                             >
                               <td className="px-3 py-2 text-center">
@@ -506,7 +506,7 @@ export const ConsolidatedStatementModal: React.FC<ConsolidatedStatementModalProp
                 </div>
 
                 {/* Live Calculation Summary */}
-                <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800 space-y-2">
+                <div className="p-4 rounded-xl bg-slate-50 dark:bg-white/[0.03] border border-slate-200 dark:border-white/[0.08] space-y-2">
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
                     <div>
                       <div className="text-[11px] text-slate-500 dark:text-slate-400">جمع فاکتورها</div>
@@ -536,7 +536,7 @@ export const ConsolidatedStatementModal: React.FC<ConsolidatedStatementModalProp
                     </div>
                   </div>
                   {totals.netPayable > 0 && (
-                    <div className="pt-2 border-t border-slate-200/80 dark:border-slate-800 text-[11px] text-slate-500 dark:text-slate-400">
+                    <div className="pt-2 border-t border-slate-200/80 dark:border-white/[0.08] text-[11px] text-slate-500 dark:text-slate-400">
                       مبلغ به حروف: <span className="font-medium text-slate-700 dark:text-slate-200">{numberToPersianWords(totals.netPayable)} ریال</span>
                     </div>
                   )}
@@ -544,7 +544,7 @@ export const ConsolidatedStatementModal: React.FC<ConsolidatedStatementModalProp
               </div>
 
               {/* Footer Actions */}
-              <div className="px-5 py-3.5 border-t border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60 flex flex-wrap items-center justify-between gap-3">
+              <div className="px-5 py-3.5 border-t border-slate-200 dark:border-white/[0.08] bg-slate-50/70 dark:bg-white/[0.03] flex flex-wrap items-center justify-between gap-3">
                 <div className="flex items-center gap-2 flex-wrap">
                   {selectedList.length > 0 && (
                     <MessengerShareActions
@@ -562,7 +562,7 @@ export const ConsolidatedStatementModal: React.FC<ConsolidatedStatementModalProp
                     type="button"
                     disabled={selectedList.length === 0}
                     onClick={() => void handleCopyText()}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer whitespace-nowrap disabled:opacity-50"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-white/[0.11] bg-white dark:bg-[#0F1626]/80 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/[0.07] cursor-pointer whitespace-nowrap disabled:opacity-50"
                   >
                     {copied ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
                     <span>{copied ? 'کپی شد' : 'کپی متن'}</span>
@@ -571,7 +571,7 @@ export const ConsolidatedStatementModal: React.FC<ConsolidatedStatementModalProp
                     type="button"
                     disabled={selectedList.length === 0}
                     onClick={() => window.print()}
-                    className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 dark:bg-indigo-600 dark:hover:bg-indigo-700 text-white text-xs font-semibold cursor-pointer whitespace-nowrap disabled:opacity-50"
+                    className="spatial-cta-gradient inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-semibold cursor-pointer whitespace-nowrap disabled:opacity-50"
                   >
                     <Printer className="w-3.5 h-3.5" />
                     <span>چاپ صورتحساب</span>

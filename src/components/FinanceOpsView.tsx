@@ -706,7 +706,7 @@ export const FinanceOpsView: React.FC<{
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+      <div className="apex-bento-glass rounded-2xl p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div>
           <h1 className="text-xl font-bold text-slate-900 dark:text-white tracking-tight">
             مرکز عملیات مالی پیشرفته Billion.co
@@ -773,8 +773,8 @@ export const FinanceOpsView: React.FC<{
         <div className="space-y-5">
           {/* KPI Strip */}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4">
-              <div className="text-xs text-slate-500">سقف مجاز تنخواه‌گردان</div>
+            <div className="apex-bento-glass rounded-2xl p-4">
+              <div className="text-xs text-slate-500 dark:text-slate-400">سقف مجاز تنخواه‌گردان</div>
               <div className="text-xl font-bold font-code tabular-nums text-slate-900 dark:text-white mt-1.5">
                 {formatCompactMoney(pettyCashCeilingIrr, unit)}
               </div>
@@ -785,7 +785,7 @@ export const FinanceOpsView: React.FC<{
                   placeholder="سقف تنخواه"
                   unitLabel={unitName}
                   wrapperClassName="w-40"
-                  className="py-1 text-xs rounded border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950"
+                  className="py-1 text-xs rounded-lg border border-slate-200/90 dark:border-white/[0.1] bg-white/80 dark:bg-white/[0.03]"
                 />
                 <button
                   type="button"
@@ -799,30 +799,30 @@ export const FinanceOpsView: React.FC<{
                     updateExtensions((prev) => ({ ...prev, pettyCashCeilingIrr: nextIrr }));
                     showToast('سقف تنخواه‌گردان به‌روزرسانی شد.');
                   }}
-                  className="px-2 py-1 text-[11px] font-semibold rounded bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-teal-50 dark:hover:bg-teal-950/50"
+                  className="px-2.5 py-1 text-[11px] font-semibold rounded-lg border border-slate-200/90 dark:border-white/[0.1] bg-slate-100/80 dark:bg-white/[0.05] text-slate-700 dark:text-slate-200 hover:border-cyan-400/50 hover:text-cyan-700 dark:hover:text-cyan-300 transition-colors"
                 >
                   تنظیم سقف ({unitName})
                 </button>
               </div>
             </div>
 
-            <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4">
-              <div className="text-xs text-slate-500">هزینه‌های در انتظار تسویه ({toPersianDigits(pendingPettyItems.length)} فقره)</div>
-              <div className="text-xl font-bold font-code tabular-nums text-amber-700 dark:text-amber-400 mt-1.5">
+            <div className="apex-bento-glass rounded-2xl p-4">
+              <div className="text-xs text-slate-500 dark:text-slate-400">هزینه‌های در انتظار تسویه ({toPersianDigits(pendingPettyItems.length)} فقره)</div>
+              <div className="text-xl font-bold font-code tabular-nums text-amber-700 dark:text-amber-300 mt-1.5">
                 {formatCompactMoney(pendingPettyTotal, unit)}
               </div>
-              <div className="w-full h-1.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden mt-2.5">
+              <div className="w-full h-1.5 bg-slate-200/80 dark:bg-white/[0.08] rounded-full overflow-hidden mt-2.5">
                 <div
-                  className={`h-full rounded-full ${pettyUsagePct >= 85 ? 'bg-rose-600' : 'bg-teal-600'}`}
+                  className={`h-full rounded-full transition-all ${pettyUsagePct >= 85 ? 'bg-gradient-to-l from-rose-500 to-amber-500' : 'bg-gradient-to-l from-cyan-400 to-violet-500'}`}
                   style={{ width: `${pettyUsagePct}%` }}
                 />
               </div>
             </div>
 
-            <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 flex flex-col justify-between">
+            <div className="apex-bento-glass rounded-2xl p-4 flex flex-col justify-between">
               <div>
-                <div className="text-xs text-slate-500">مانده قابل مصرف تنخواه</div>
-                <div className="text-xl font-bold font-code tabular-nums text-emerald-700 dark:text-emerald-400 mt-1.5">
+                <div className="text-xs text-slate-500 dark:text-slate-400">مانده قابل مصرف تنخواه</div>
+                <div className="text-xl font-bold font-code tabular-nums text-emerald-700 dark:text-emerald-300 mt-1.5">
                   {formatCompactMoney(pettyRemaining, unit)}
                 </div>
               </div>
@@ -830,7 +830,7 @@ export const FinanceOpsView: React.FC<{
                 <select
                   value={pcBankAccount}
                   onChange={(e) => setPcBankAccount(e.target.value)}
-                  className="flex-1 px-2 py-1 text-[11px] rounded border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950"
+                  className="flex-1 px-2 py-1 text-[11px] rounded border border-slate-200 dark:border-white/[0.11] bg-white dark:bg-[#0D1526]"
                 >
                   {bankCashAccounts.map((a) => (
                     <option key={a.code} value={a.code}>
@@ -842,7 +842,7 @@ export const FinanceOpsView: React.FC<{
                   type="button"
                   disabled={settlingPc || pendingPettyItems.length === 0}
                   onClick={handleSettlePettyCash}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg bg-teal-700 hover:bg-teal-800 disabled:opacity-50 text-white whitespace-nowrap shrink-0"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg apex-obsidian-cta disabled:opacity-50 text-white whitespace-nowrap shrink-0"
                 >
                   {settlingPc ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <CheckCircle2 className="w-3.5 h-3.5" />}
                   <span>تسویه و شارژ مجدد</span>
@@ -854,9 +854,9 @@ export const FinanceOpsView: React.FC<{
           {/* Add Expense Form */}
           <form
             onSubmit={handleAddPettyCashItem}
-            className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5 space-y-4 text-xs"
+            className="apex-bento-glass rounded-xl p-5 space-y-4 text-xs"
           >
-            <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100 dark:border-slate-800">
+            <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100 dark:border-white/[0.08]">
               <h2 className="text-sm font-bold text-slate-900 dark:text-white">
                 ثبت هزینه جدید تنخواه‌گردان
               </h2>
@@ -869,7 +869,7 @@ export const FinanceOpsView: React.FC<{
                   value={pcTitle}
                   onChange={(e) => setPcTitle(e.target.value)}
                   placeholder="مثلاً: کرایه پیک ارسال نمونه نخ، پذیرایی، لوازم‌التحریر"
-                  className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950"
+                  className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-white/[0.11] bg-white dark:bg-white/[0.035]"
                 />
               </div>
               <div>
@@ -877,7 +877,7 @@ export const FinanceOpsView: React.FC<{
                 <select
                   value={pcCategoryCode}
                   onChange={(e) => setPcCategoryCode(e.target.value)}
-                  className="w-full px-2.5 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950"
+                  className="w-full px-2.5 py-2 rounded-lg border border-slate-200 dark:border-white/[0.11] bg-white dark:bg-[#0D1526]"
                 >
                   {expenseAccounts.map((a) => (
                     <option key={a.code} value={a.code}>
@@ -894,7 +894,7 @@ export const FinanceOpsView: React.FC<{
                   placeholder={`ورود مبلغ به ${unitName}`}
                   unitLabel={unitName}
                   hint="مبلغ پرداخت‌شده از تنخواه"
-                  className="py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950"
+                  className="py-2 rounded-lg border border-slate-200 dark:border-white/[0.11] bg-white dark:bg-white/[0.035]"
                 />
               </div>
               <div>
@@ -902,13 +902,13 @@ export const FinanceOpsView: React.FC<{
                 <input
                   value={pcDate}
                   onChange={(e) => setPcDate(e.target.value)}
-                  className="w-full px-3 py-2 font-code rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950"
+                  className="w-full px-3 py-2 font-code rounded-lg border border-slate-200 dark:border-white/[0.11] bg-white dark:bg-white/[0.035]"
                 />
               </div>
               <div className="flex items-end">
                 <button
                   type="submit"
-                  className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 font-semibold text-white bg-teal-700 hover:bg-teal-800 rounded-lg"
+                  className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 font-semibold apex-obsidian-cta rounded-lg"
                 >
                   <Plus className="w-4 h-4" />
                   <span>افزودن به تنخواه</span>
@@ -918,10 +918,10 @@ export const FinanceOpsView: React.FC<{
           </form>
 
           {/* Petty Cash Table */}
-          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden">
+          <div className="apex-bento-glass rounded-xl overflow-hidden">
             <div className="overflow-x-auto">
               <table className="w-full text-right text-xs border-collapse">
-                <thead className="bg-slate-50 dark:bg-slate-950 text-slate-500 border-b border-slate-200 dark:border-slate-800">
+                <thead className="bg-slate-50 dark:bg-[#0D1526]/95 text-slate-500 border-b border-slate-200 dark:border-white/[0.08]">
                   <tr>
                     <th className="py-2.5 px-4">تاریخ</th>
                     <th className="py-2.5 px-4">شرح هزینه</th>
@@ -931,7 +931,7 @@ export const FinanceOpsView: React.FC<{
                     <th className="py-2.5 px-4 text-center">حذف</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+                <tbody className="divide-y divide-slate-100 dark:divide-white/[0.06]">
                   {pettyCashItems.length === 0 ? (
                     <tr>
                       <td colSpan={6} className="py-8 text-center text-slate-500">
@@ -940,7 +940,7 @@ export const FinanceOpsView: React.FC<{
                     </tr>
                   ) : (
                     pettyCashItems.map((it) => (
-                      <tr key={it.id} className="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+                      <tr key={it.id} className="hover:bg-slate-50 dark:hover:bg-white/[0.05]">
                         <td className="py-2.5 px-4 font-code">{toPersianDigits(it.date)}</td>
                         <td className="py-2.5 px-4 font-medium text-slate-900 dark:text-white">
                           {it.title}
@@ -998,7 +998,7 @@ export const FinanceOpsView: React.FC<{
         <div className="space-y-5">
           <form
             onSubmit={handleAddRecurringTemplate}
-            className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5 space-y-4 text-xs"
+            className="apex-bento-glass rounded-xl p-5 space-y-4 text-xs"
           >
             <h2 className="text-sm font-bold text-slate-900 dark:text-white">
               تعریف الگوی سند تکرارشونده ماهانه (اجاره، قبوض، آبونمان و...)
@@ -1010,7 +1010,7 @@ export const FinanceOpsView: React.FC<{
                   value={recTitle}
                   onChange={(e) => setRecTitle(e.target.value)}
                   placeholder="مثلاً: اجاره انبار شادآباد"
-                  className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950"
+                  className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-white/[0.11] bg-white dark:bg-white/[0.035]"
                 />
               </div>
               <div>
@@ -1018,7 +1018,7 @@ export const FinanceOpsView: React.FC<{
                 <select
                   value={recDebitCode}
                   onChange={(e) => setRecDebitCode(e.target.value)}
-                  className="w-full px-2.5 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950"
+                  className="w-full px-2.5 py-2 rounded-lg border border-slate-200 dark:border-white/[0.11] bg-white dark:bg-[#0D1526]"
                 >
                   {leafAccounts.map((a) => (
                     <option key={a.code} value={a.code}>
@@ -1032,7 +1032,7 @@ export const FinanceOpsView: React.FC<{
                 <select
                   value={recCreditCode}
                   onChange={(e) => setRecCreditCode(e.target.value)}
-                  className="w-full px-2.5 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950"
+                  className="w-full px-2.5 py-2 rounded-lg border border-slate-200 dark:border-white/[0.11] bg-white dark:bg-[#0D1526]"
                 >
                   {bankCashAccounts.map((a) => (
                     <option key={a.code} value={a.code}>
@@ -1050,7 +1050,7 @@ export const FinanceOpsView: React.FC<{
                     placeholder={`مبلغ (${unitName})`}
                     unitLabel={unitName}
                     wrapperClassName="flex-1 min-w-0"
-                    className="py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950"
+                    className="py-2 rounded-lg border border-slate-200 dark:border-white/[0.11] bg-white dark:bg-white/[0.035]"
                   />
                   <MoneyInput
                     value={recDay}
@@ -1059,14 +1059,14 @@ export const FinanceOpsView: React.FC<{
                     unitLabel="ماه"
                     allowFormula={false}
                     wrapperClassName="w-24 shrink-0"
-                    className="py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950"
+                    className="py-2 rounded-lg border border-slate-200 dark:border-white/[0.11] bg-white dark:bg-white/[0.035]"
                   />
                 </div>
               </div>
               <div className="flex items-end">
                 <button
                   type="submit"
-                  className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 font-semibold text-white bg-teal-700 hover:bg-teal-800 rounded-lg"
+                  className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 font-semibold apex-obsidian-cta rounded-lg"
                 >
                   <Plus className="w-4 h-4" />
                   <span>افزودن الگو</span>
@@ -1082,7 +1082,7 @@ export const FinanceOpsView: React.FC<{
               return (
                 <div
                   key={tpl.id}
-                  className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 space-y-3 text-xs"
+                  className="apex-bento-glass rounded-xl p-4 space-y-3 text-xs"
                 >
                   <div className="flex items-start justify-between gap-2">
                     <div>
@@ -1109,7 +1109,7 @@ export const FinanceOpsView: React.FC<{
                     </button>
                   </div>
 
-                  <div className="space-y-1 bg-slate-50 dark:bg-slate-950/60 rounded-lg p-2.5 border border-slate-100 dark:border-slate-800">
+                  <div className="space-y-1 bg-slate-50 dark:bg-white/[0.03] rounded-lg p-2.5 border border-slate-100 dark:border-white/[0.08]">
                     {tpl.lines.map((l, idx) => (
                       <div key={idx} className="flex items-center justify-between gap-2">
                         <span className="truncate text-slate-700 dark:text-slate-300">
@@ -1142,7 +1142,7 @@ export const FinanceOpsView: React.FC<{
                       className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg font-semibold whitespace-nowrap ${
                         issuedThisMonth
                           ? 'bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800'
-                          : 'bg-teal-700 hover:bg-teal-800 text-white'
+                          : 'apex-obsidian-cta'
                       }`}
                     >
                       {issuingRecId === tpl.id ? (
@@ -1167,7 +1167,7 @@ export const FinanceOpsView: React.FC<{
         <div className="space-y-5">
           <form
             onSubmit={handleCreateLoan}
-            className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5 space-y-4 text-xs"
+            className="apex-bento-glass rounded-xl p-5 space-y-4 text-xs"
           >
             <h2 className="text-sm font-bold text-slate-900 dark:text-white">
               ثبت تسهیلات / وام بانکی جدید و محاسبه خودکار جدول اصل و سود
@@ -1179,7 +1179,7 @@ export const FinanceOpsView: React.FC<{
                   value={loanTitle}
                   onChange={(e) => setLoanTitle(e.target.value)}
                   placeholder="مثلاً: تسهیلات سرمایه در گردش واردات"
-                  className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950"
+                  className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-white/[0.11] bg-white dark:bg-white/[0.035]"
                 />
               </div>
               <div>
@@ -1191,7 +1191,7 @@ export const FinanceOpsView: React.FC<{
                     const acc = bankCashAccounts.find((a) => a.code === e.target.value);
                     if (acc) setLoanBankName(acc.title.split('—')[0].trim());
                   }}
-                  className="w-full px-2.5 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950"
+                  className="w-full px-2.5 py-2 rounded-lg border border-slate-200 dark:border-white/[0.11] bg-white dark:bg-white/[0.035]"
                 >
                   {bankCashAccounts.map((a) => (
                     <option key={a.code} value={a.code}>
@@ -1205,7 +1205,7 @@ export const FinanceOpsView: React.FC<{
                 <select
                   value={loanLiabilityCode}
                   onChange={(e) => setLoanLiabilityCode(e.target.value)}
-                  className="w-full px-2.5 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950"
+                  className="w-full px-2.5 py-2 rounded-lg border border-slate-200 dark:border-white/[0.11] bg-white dark:bg-[#0D1526]"
                 >
                   {loanLiabilityAccounts.map((a) => (
                     <option key={a.code} value={a.code}>{a.code} — {a.title}</option>
@@ -1220,7 +1220,7 @@ export const FinanceOpsView: React.FC<{
                   placeholder={`ورود اصل وام به ${unitName}`}
                   unitLabel={unitName}
                   hint="مبلغ کل اصل تسهیلات دریافتی"
-                  className="py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950"
+                  className="py-2 rounded-lg border border-slate-200 dark:border-white/[0.11] bg-white dark:bg-white/[0.035]"
                 />
               </div>
               <div className="grid grid-cols-2 gap-2">
@@ -1232,7 +1232,7 @@ export const FinanceOpsView: React.FC<{
                     onValueChange={(_n, raw) => setLoanInterestPct(raw)}
                     placeholder="درصد سود"
                     unitLabel="٪"
-                    className="py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950"
+                    className="py-2 rounded-lg border border-slate-200 dark:border-white/[0.11] bg-white dark:bg-white/[0.035]"
                   />
                 </div>
                 <div>
@@ -1243,7 +1243,7 @@ export const FinanceOpsView: React.FC<{
                     placeholder="تعداد ماه"
                     unitLabel="قسط"
                     allowFormula={false}
-                    className="py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950"
+                    className="py-2 rounded-lg border border-slate-200 dark:border-white/[0.11] bg-white dark:bg-white/[0.035]"
                   />
                 </div>
               </div>
@@ -1254,19 +1254,19 @@ export const FinanceOpsView: React.FC<{
                   value={loanNumber}
                   onChange={(e) => setLoanNumber(e.target.value)}
                   placeholder="شماره قرارداد تسهیلات (اختیاری)"
-                  className="px-3 py-1.5 font-code rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 w-52"
+                  className="px-3 py-1.5 font-code rounded-lg border border-slate-200 dark:border-white/[0.11] bg-white dark:bg-white/[0.035] w-52"
                 />
                 <input
                   value={loanStartDate}
                   onChange={(e) => setLoanStartDate(e.target.value)}
                   placeholder="تاریخ شروع"
-                  className="px-3 py-1.5 font-code rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 w-32"
+                  className="px-3 py-1.5 font-code rounded-lg border border-slate-200 dark:border-white/[0.11] bg-white dark:bg-white/[0.035] w-32"
                 />
               </div>
               <button
                 type="submit"
                 disabled={creatingLoan}
-                className="inline-flex items-center gap-1.5 px-4 py-2 font-semibold text-white bg-teal-700 hover:bg-teal-800 disabled:opacity-50 rounded-lg"
+                className="inline-flex items-center gap-1.5 px-4 py-2 font-semibold apex-obsidian-cta disabled:opacity-50 rounded-lg"
               >
                 <Coins className="w-4 h-4" />
                 <span>{creatingLoan ? 'در حال ثبت و صدور سند...' : 'ثبت وام و صدور سند دریافت اصل تسهیلات'}</span>
@@ -1275,7 +1275,7 @@ export const FinanceOpsView: React.FC<{
           </form>
 
           {bankLoans.length === 0 ? (
-            <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-8 text-center text-xs text-slate-500">
+            <div className="apex-bento-glass rounded-xl p-8 text-center text-xs text-slate-500">
               هنوز تسهیلات بانکی ثبت نشده است. با فرم بالا وام جدید تعریف کنید تا جدول اقساط اصل و سود خودکار ساخته شود.
             </div>
           ) : (
@@ -1291,7 +1291,7 @@ export const FinanceOpsView: React.FC<{
                 return (
                   <div
                     key={loan.id}
-                    className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden text-xs"
+                    className="apex-bento-glass rounded-xl overflow-hidden text-xs"
                   >
                     <div className="p-4 flex flex-wrap items-center justify-between gap-3">
                       <div>
@@ -1323,7 +1323,7 @@ export const FinanceOpsView: React.FC<{
                         <button
                           type="button"
                           onClick={() => setExpandedLoanId(isExpanded ? null : loan.id)}
-                          className="px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800"
+                          className="px-3 py-1.5 rounded-lg border border-slate-200 dark:border-white/[0.11] font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-white/[0.07]"
                         >
                           {isExpanded ? 'بستن جدول اقساط' : 'مشاهده و پرداخت اقساط'}
                         </button>
@@ -1331,9 +1331,9 @@ export const FinanceOpsView: React.FC<{
                     </div>
 
                     {isExpanded && (
-                      <div className="border-t border-slate-200 dark:border-slate-800 overflow-x-auto">
+                      <div className="border-t border-slate-200 dark:border-white/[0.08] overflow-x-auto">
                         <table className="w-full text-right border-collapse">
-                          <thead className="bg-slate-50 dark:bg-slate-950 text-slate-500 border-b border-slate-200 dark:border-slate-800">
+                          <thead className="bg-slate-50 dark:bg-[#0D1526]/95 text-slate-500 border-b border-slate-200 dark:border-white/[0.08]">
                             <tr>
                               <th className="py-2 px-3">قسط</th>
                               <th className="py-2 px-3">سررسید</th>
@@ -1343,11 +1343,11 @@ export const FinanceOpsView: React.FC<{
                               <th className="py-2 px-3 text-center">عملیات</th>
                             </tr>
                           </thead>
-                          <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+                          <tbody className="divide-y divide-slate-100 dark:divide-white/[0.06]">
                             {loan.installments.map((inst) => {
                               const key = `${loan.id}-${inst.index}`;
                               return (
-                                <tr key={inst.index} className="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+                                <tr key={inst.index} className="hover:bg-slate-50 dark:hover:bg-white/[0.05]">
                                   <td className="py-2 px-3 font-code font-semibold">
                                     #{toPersianDigits(inst.index)}
                                   </td>
@@ -1371,7 +1371,7 @@ export const FinanceOpsView: React.FC<{
                                         type="button"
                                         disabled={payingInstallmentKey === key}
                                         onClick={() => handlePayLoanInstallment(loan, inst.index)}
-                                        className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-teal-700 hover:bg-teal-800 text-white font-semibold disabled:opacity-50"
+                                        className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md apex-obsidian-cta font-semibold disabled:opacity-50"
                                       >
                                         {payingInstallmentKey === key ? (
                                           <Loader2 className="w-3 h-3 animate-spin" />
@@ -1400,8 +1400,8 @@ export const FinanceOpsView: React.FC<{
       {/* ==================== TAB 4: FISCAL YEAR ROLLOVER ==================== */}
       {activeTab === 'fiscal-rollover' && (
         <div className="space-y-5 text-xs">
-          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5 space-y-4">
-            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 dark:border-slate-800 pb-3">
+          <div className="apex-bento-glass rounded-xl p-5 space-y-4">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 dark:border-white/[0.08] pb-3">
               <div>
                 <h2 className="text-sm font-bold text-slate-900 dark:text-white">
                   انتقال دوره و افتتاح سال مالی جدید (آرشیو سال {toPersianDigits(profile.fiscalYear)})
@@ -1416,19 +1416,19 @@ export const FinanceOpsView: React.FC<{
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-              <div className="p-3.5 rounded-lg bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800">
+              <div className="p-3.5 rounded-lg bg-slate-50 dark:bg-white/[0.03] border border-slate-200 dark:border-white/[0.08]">
                 <div className="text-slate-500">جمع دارایی‌های انتقالی</div>
                 <div className="text-base font-bold font-code tabular-nums mt-1">
                   {formatCompactMoney(balanceSheet.totalAssets, unit)}
                 </div>
               </div>
-              <div className="p-3.5 rounded-lg bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800">
+              <div className="p-3.5 rounded-lg bg-slate-50 dark:bg-white/[0.03] border border-slate-200 dark:border-white/[0.08]">
                 <div className="text-slate-500">جمع بدهی و سرمایه انتقالی</div>
                 <div className="text-base font-bold font-code tabular-nums mt-1">
                   {formatCompactMoney(balanceSheet.totalLiabilities + balanceSheet.totalEquity, unit)}
                 </div>
               </div>
-              <div className="p-3.5 rounded-lg bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800">
+              <div className="p-3.5 rounded-lg bg-slate-50 dark:bg-white/[0.03] border border-slate-200 dark:border-white/[0.08]">
                 <div className="text-slate-500">تعداد سرفصل‌های دائم انتقالی</div>
                 <div className="text-base font-bold font-code tabular-nums mt-1">
                   {toPersianDigits(permanentAccountBalances.length)} حساب معین
@@ -1443,7 +1443,7 @@ export const FinanceOpsView: React.FC<{
                   <input
                     value={nextYearInput}
                     onChange={(e) => setNextYearInput(e.target.value)}
-                    className="w-24 px-3 py-1.5 font-code font-bold text-center rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950"
+                    className="w-24 px-3 py-1.5 font-code font-bold text-center rounded-lg border border-slate-200 dark:border-white/[0.11] bg-white dark:bg-white/[0.035]"
                   />
                 </div>
                 <label className="inline-flex items-center gap-2 cursor-pointer text-slate-700 dark:text-slate-300">
@@ -1460,7 +1460,7 @@ export const FinanceOpsView: React.FC<{
                 type="button"
                 disabled={rollingOver}
                 onClick={handleExecuteFiscalRollover}
-                className="inline-flex items-center gap-2 px-4 py-2 font-semibold text-white bg-teal-700 hover:bg-teal-800 disabled:opacity-50 rounded-lg"
+                className="inline-flex items-center gap-2 px-4 py-2 font-semibold apex-obsidian-cta disabled:opacity-50 rounded-lg"
               >
                 {rollingOver ? (
                   <RefreshCw className="w-4 h-4 animate-spin" />
@@ -1473,7 +1473,7 @@ export const FinanceOpsView: React.FC<{
           </div>
 
           {/* Archived Fiscal Years */}
-          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5 space-y-3">
+          <div className="apex-bento-glass rounded-xl p-5 space-y-3">
             <h3 className="text-sm font-bold text-slate-900 dark:text-white">
               آرشیو سنوات مالی گذشته ({toPersianDigits(fiscalArchives.length)} دوره)
             </h3>
@@ -1484,7 +1484,7 @@ export const FinanceOpsView: React.FC<{
             ) : (
               <div className="overflow-x-auto">
                 <table className="w-full text-right border-collapse">
-                  <thead className="bg-slate-50 dark:bg-slate-950 text-slate-500 border-b border-slate-200 dark:border-slate-800">
+                  <thead className="bg-slate-50 dark:bg-[#0D1526]/95 text-slate-500 border-b border-slate-200 dark:border-white/[0.08]">
                     <tr>
                       <th className="py-2 px-3">سال مالی</th>
                       <th className="py-2 px-3">تاریخ آرشیو</th>
@@ -1494,7 +1494,7 @@ export const FinanceOpsView: React.FC<{
                       <th className="py-2 px-3">سند افتتاحیه سال بعد</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+                  <tbody className="divide-y divide-slate-100 dark:divide-white/[0.06]">
                     {fiscalArchives.map((ar) => (
                       <tr key={ar.id}>
                         <td className="py-2.5 px-3 font-code font-bold text-teal-700 dark:text-teal-400">

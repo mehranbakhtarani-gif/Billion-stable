@@ -252,7 +252,7 @@ export const SmartAlertsActivityDrawer: React.FC<SmartAlertsActivityDrawerProps>
           exit={{ opacity: 0 }}
           transition={{ duration: 0.16 }}
           onClick={onClose}
-          className="fixed inset-0 z-[80] bg-slate-950/45 backdrop-blur-[2px] flex justify-end no-print"
+          className="fixed inset-0 z-[80] bg-[#060911]/65 backdrop-blur-sm flex justify-end no-print"
         >
           <motion.aside
             role="dialog"
@@ -264,10 +264,10 @@ export const SmartAlertsActivityDrawer: React.FC<SmartAlertsActivityDrawerProps>
             transition={{ type: 'spring', stiffness: 420, damping: 38, mass: 0.9 }}
             onClick={(e) => e.stopPropagation()}
             aria-label="مرکز اعلان‌های مالی و آخرین اقدامات"
-            className="w-full max-w-md h-full bg-white/95 dark:bg-slate-900/95 backdrop-blur-xl border-r border-slate-200 dark:border-slate-800 shadow-2xl flex flex-col overflow-hidden"
+            className="apex-glass-popover w-full max-w-md h-full border-r border-slate-200/80 dark:border-white/[0.1] shadow-2xl flex flex-col overflow-hidden"
           >
             {/* Header */}
-            <div className="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-3 bg-slate-50/80 dark:bg-slate-950/60">
+            <div className="px-5 py-4 border-b border-slate-200/80 dark:border-white/[0.08] flex items-center justify-between gap-3 bg-slate-50/60 dark:bg-white/[0.03]">
               <div className="flex items-center gap-2.5 min-w-0">
                 <Bell className="w-4 h-4 text-indigo-600 dark:text-indigo-400 shrink-0" />
                 <div className="min-w-0">
@@ -283,14 +283,14 @@ export const SmartAlertsActivityDrawer: React.FC<SmartAlertsActivityDrawerProps>
                 type="button"
                 onClick={onClose}
                 aria-label="بستن مرکز اعلان‌ها"
-                className="p-2 min-w-[36px] min-h-[36px] inline-flex items-center justify-center rounded-lg text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
+                className="p-2 min-w-[36px] min-h-[36px] inline-flex items-center justify-center rounded-lg text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/[0.07] cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
             {/* Segmented Tab Switcher */}
-            <div className="px-4 pt-3 pb-2 border-b border-slate-200/80 dark:border-slate-800">
+            <div className="px-4 pt-3 pb-2 border-b border-slate-200/80 dark:border-white/[0.08]">
               <ScrollableSegmentedStrip
                 size="sm"
                 tabWidth="180px"
@@ -339,7 +339,7 @@ export const SmartAlertsActivityDrawer: React.FC<SmartAlertsActivityDrawerProps>
                           ? 'bg-rose-50/70 dark:bg-rose-950/25 border-rose-200/90 dark:border-rose-900/70'
                           : item.severity === 'warning'
                             ? 'bg-amber-50/70 dark:bg-amber-950/25 border-amber-200/90 dark:border-amber-900/70'
-                            : 'bg-slate-50/80 dark:bg-slate-950/50 border-slate-200 dark:border-slate-800'
+                            : 'bg-slate-50/80 dark:bg-white/[0.03] border-slate-200 dark:border-white/[0.08]'
                       }`}
                     >
                       <div className="flex items-start justify-between gap-2">
@@ -365,7 +365,7 @@ export const SmartAlertsActivityDrawer: React.FC<SmartAlertsActivityDrawerProps>
                         <button
                           type="button"
                           onClick={() => jumpTo(item.target)}
-                          className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-[11px] font-semibold text-indigo-700 dark:text-indigo-300 hover:border-indigo-400 cursor-pointer whitespace-nowrap"
+                          className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white dark:bg-white/[0.05] border border-slate-200 dark:border-white/[0.11] text-[11px] font-semibold text-indigo-700 dark:text-indigo-300 hover:border-indigo-400 cursor-pointer whitespace-nowrap"
                         >
                           <span>{item.actionLabel}</span>
                           <ArrowUpLeft className="w-3 h-3" />
@@ -375,7 +375,7 @@ export const SmartAlertsActivityDrawer: React.FC<SmartAlertsActivityDrawerProps>
                   ))
                 )
               ) : (
-                <div className="divide-y divide-slate-100 dark:divide-slate-800/80 border-t border-b border-slate-100 dark:border-slate-800/80">
+                <div className="divide-y divide-slate-100 dark:divide-white/[0.06] border-t border-b border-slate-100 dark:border-white/[0.08]">
                   {recentActivity.map((act) => {
                     const Icon =
                       act.kind === 'voucher'
@@ -390,7 +390,7 @@ export const SmartAlertsActivityDrawer: React.FC<SmartAlertsActivityDrawerProps>
                         key={act.id}
                         type="button"
                         onClick={() => jumpTo(act.target)}
-                        className="w-full py-3 px-1.5 flex items-start justify-between gap-3 text-right hover:bg-slate-50 dark:hover:bg-slate-800/40 transition-colors cursor-pointer"
+                        className="w-full py-3 px-1.5 flex items-start justify-between gap-3 text-right hover:bg-slate-50 dark:hover:bg-white/[0.05] transition-colors cursor-pointer"
                       >
                         <div className="flex items-start gap-2.5 min-w-0">
                           <Icon className="w-4 h-4 text-slate-400 dark:text-slate-500 shrink-0 mt-0.5" />

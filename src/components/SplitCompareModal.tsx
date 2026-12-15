@@ -211,7 +211,7 @@ export const SplitCompareModal: React.FC<SplitCompareModalProps> = ({
           exit={{ opacity: 0 }}
           transition={MODAL_BACKDROP_TRANSITION}
           onClick={onClose}
-          className="fixed inset-0 z-[80] bg-slate-950/60 backdrop-blur-[2px] flex items-center justify-center p-3 sm:p-5 no-print"
+          className="fixed inset-0 z-[80] bg-[#060911]/75 backdrop-blur-[2px] flex items-center justify-center p-3 sm:p-5 no-print"
         >
           <motion.div
             key="split-compare-panel"
@@ -220,10 +220,10 @@ export const SplitCompareModal: React.FC<SplitCompareModalProps> = ({
             exit={MODAL_DIALOG_EXIT}
             transition={MODAL_SPRING_TRANSITION}
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-5xl max-h-[90dvh] bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-2xl flex flex-col overflow-hidden"
+            className="w-full max-w-5xl max-h-[90dvh] apex-bento-glass rounded-2xl shadow-2xl flex flex-col overflow-hidden"
           >
             {/* Header */}
-            <div className="px-5 py-4 border-b border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-950/60 flex items-center justify-between gap-3">
+            <div className="px-5 py-4 border-b border-slate-200 dark:border-white/[0.08] bg-slate-50/80 dark:bg-white/[0.03] flex items-center justify-between gap-3">
               <div className="flex items-center gap-2">
                 <GitCompareArrows className="w-5 h-5 text-indigo-600 dark:text-indigo-400 shrink-0" />
                 <div>
@@ -241,14 +241,14 @@ export const SplitCompareModal: React.FC<SplitCompareModalProps> = ({
                 type="button"
                 onClick={onClose}
                 aria-label="بستن"
-                className="p-2 min-w-[36px] min-h-[36px] inline-flex items-center justify-center rounded-lg text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-200/70 dark:hover:bg-slate-800 cursor-pointer"
+                className="p-2 min-w-[36px] min-h-[36px] inline-flex items-center justify-center rounded-lg text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-200/70 dark:hover:bg-white/[0.07] cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
             {/* Dual Selector Bar */}
-            <div className="px-5 py-3 border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 grid grid-cols-1 md:grid-cols-[1fr_auto_1fr] items-center gap-3 text-xs">
+            <div className="px-5 py-3 border-b border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#0F1626]/80 grid grid-cols-1 md:grid-cols-[1fr_auto_1fr] items-center gap-3 text-xs">
               <div>
                 <label className="block text-[11px] font-semibold text-teal-700 dark:text-teal-400 mb-1">
                   {mode === 'vouchers' ? 'سند اول (الف)' : 'فاکتور اول (الف)'}
@@ -256,7 +256,7 @@ export const SplitCompareModal: React.FC<SplitCompareModalProps> = ({
                 <select
                   value={leftId}
                   onChange={(e) => setLeftId(e.target.value)}
-                  className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-950 font-medium"
+                  className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-white/[0.11] bg-slate-50/70 dark:bg-[#0D1526] font-medium"
                 >
                   {mode === 'vouchers'
                     ? sortedVouchers.map((v) => (
@@ -278,7 +278,7 @@ export const SplitCompareModal: React.FC<SplitCompareModalProps> = ({
                 type="button"
                 onClick={swapSides}
                 title="جابه‌جایی طرفین مقایسه"
-                className="mt-4 md:mt-5 p-2 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 justify-self-center cursor-pointer"
+                className="mt-4 md:mt-5 p-2 rounded-lg border border-slate-200 dark:border-white/[0.11] text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/[0.07] justify-self-center cursor-pointer"
               >
                 <ArrowLeftRight className="w-4 h-4" />
               </button>
@@ -290,7 +290,7 @@ export const SplitCompareModal: React.FC<SplitCompareModalProps> = ({
                 <select
                   value={rightId}
                   onChange={(e) => setRightId(e.target.value)}
-                  className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-950 font-medium"
+                  className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-white/[0.11] bg-slate-50/70 dark:bg-[#0D1526] font-medium"
                 >
                   {mode === 'vouchers'
                     ? sortedVouchers.map((v) => (
@@ -320,7 +320,7 @@ export const SplitCompareModal: React.FC<SplitCompareModalProps> = ({
                     const delta = rightSum - leftSum;
                     return (
                       <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-                        <div className="p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-950/50">
+                        <div className="p-3.5 rounded-xl border border-slate-200 dark:border-white/[0.08] bg-slate-50/60 dark:bg-white/[0.03]">
                           <div className="text-[11px] text-slate-500">جمع سند الف (#{toPersianDigits(leftVoucher.voucherNumber)})</div>
                           <div className="text-base font-bold font-code tabular-nums text-slate-900 dark:text-white mt-1">
                             {formatMoney(leftSum, unit)}
@@ -329,7 +329,7 @@ export const SplitCompareModal: React.FC<SplitCompareModalProps> = ({
                             {toPersianDigits(leftVoucher.date)} · {toPersianDigits(leftVoucher.lines.length)} آرتیکل
                           </div>
                         </div>
-                        <div className="p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-950/50">
+                        <div className="p-3.5 rounded-xl border border-slate-200 dark:border-white/[0.08] bg-slate-50/60 dark:bg-white/[0.03]">
                           <div className="text-[11px] text-slate-500">جمع سند ب (#{toPersianDigits(rightVoucher.voucherNumber)})</div>
                           <div className="text-base font-bold font-code tabular-nums text-slate-900 dark:text-white mt-1">
                             {formatMoney(rightSum, unit)}
@@ -338,7 +338,7 @@ export const SplitCompareModal: React.FC<SplitCompareModalProps> = ({
                             {toPersianDigits(rightVoucher.date)} · {toPersianDigits(rightVoucher.lines.length)} آرتیکل
                           </div>
                         </div>
-                        <div className="p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-950/50">
+                        <div className="p-3.5 rounded-xl border border-slate-200 dark:border-white/[0.08] bg-slate-50/60 dark:bg-white/[0.03]">
                           <div className="text-[11px] text-slate-500">اختلاف ریالی (ب منهای الف)</div>
                           <div
                             className={`text-base font-bold font-code tabular-nums mt-1 flex items-center gap-1.5 ${
@@ -368,11 +368,11 @@ export const SplitCompareModal: React.FC<SplitCompareModalProps> = ({
                   })()}
 
                   {/* Line-by-Line Account Comparison Table */}
-                  <div className="border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden">
+                  <div className="border border-slate-200 dark:border-white/[0.08] rounded-xl overflow-hidden">
                     <div className="overflow-x-auto">
                       <table className="w-full text-right border-collapse text-xs">
                         <thead>
-                          <tr className="border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 text-slate-500">
+                          <tr className="border-b border-slate-200 dark:border-white/[0.08] bg-slate-50 dark:bg-[#0D1526]/95 text-slate-500">
                             <th className="py-2.5 px-3">کد و عنوان حساب</th>
                             <th className="py-2.5 px-3 text-left">گردش سند الف</th>
                             <th className="py-2.5 px-3 text-left">گردش سند ب</th>
@@ -380,7 +380,7 @@ export const SplitCompareModal: React.FC<SplitCompareModalProps> = ({
                             <th className="py-2.5 px-3">وضعیت تطبیق</th>
                           </tr>
                         </thead>
-                        <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+                        <tbody className="divide-y divide-slate-100 dark:divide-white/[0.06]">
                           {voucherDiffRows.map((row, i) => {
                             const netLeft = row.leftDebit - row.leftCredit;
                             const netRight = row.rightDebit - row.rightCredit;
@@ -393,7 +393,7 @@ export const SplitCompareModal: React.FC<SplitCompareModalProps> = ({
                                 key={`${row.code}-${i}`}
                                 className={
                                   matched
-                                    ? 'bg-white dark:bg-slate-900'
+                                    ? 'bg-white dark:bg-[#0F1626]/80'
                                     : onlyLeft || onlyRight
                                       ? 'bg-amber-50/55 dark:bg-amber-950/20'
                                       : 'bg-indigo-50/45 dark:bg-indigo-950/20'
@@ -449,7 +449,7 @@ export const SplitCompareModal: React.FC<SplitCompareModalProps> = ({
                 <>
                   {/* Invoice Summary Delta Cards */}
                   <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-                    <div className="p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-950/50">
+                    <div className="p-3.5 rounded-xl border border-slate-200 dark:border-white/[0.08] bg-slate-50/60 dark:bg-white/[0.03]">
                       <div className="text-[11px] text-slate-500">
                         فاکتور الف ({leftInvoice.invoiceNumber}) · {leftInvoice.partyName}
                       </div>
@@ -462,7 +462,7 @@ export const SplitCompareModal: React.FC<SplitCompareModalProps> = ({
                       </div>
                     </div>
 
-                    <div className="p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-950/50">
+                    <div className="p-3.5 rounded-xl border border-slate-200 dark:border-white/[0.08] bg-slate-50/60 dark:bg-white/[0.03]">
                       <div className="text-[11px] text-slate-500">
                         فاکتور ب ({rightInvoice.invoiceNumber}) · {rightInvoice.partyName}
                       </div>
@@ -475,7 +475,7 @@ export const SplitCompareModal: React.FC<SplitCompareModalProps> = ({
                       </div>
                     </div>
 
-                    <div className="p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-950/50">
+                    <div className="p-3.5 rounded-xl border border-slate-200 dark:border-white/[0.08] bg-slate-50/60 dark:bg-white/[0.03]">
                       <div className="text-[11px] text-slate-500">تفاوت مبلغ کل (ب نسبت به الف)</div>
                       {(() => {
                         const diff = rightInvoice.grandTotal - leftInvoice.grandTotal;
@@ -509,11 +509,11 @@ export const SplitCompareModal: React.FC<SplitCompareModalProps> = ({
                   </div>
 
                   {/* Product-by-Product Quantity & Unit Price Comparison */}
-                  <div className="border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden">
+                  <div className="border border-slate-200 dark:border-white/[0.08] rounded-xl overflow-hidden">
                     <div className="overflow-x-auto">
                       <table className="w-full text-right border-collapse text-xs">
                         <thead>
-                          <tr className="border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 text-slate-500">
+                          <tr className="border-b border-slate-200 dark:border-white/[0.08] bg-slate-50 dark:bg-[#0D1526]/95 text-slate-500">
                             <th className="py-2.5 px-3">نام کالا / نخ</th>
                             <th className="py-2.5 px-3 text-left">مقدار و نرخ الف</th>
                             <th className="py-2.5 px-3 text-left">مقدار و نرخ ب</th>
@@ -521,7 +521,7 @@ export const SplitCompareModal: React.FC<SplitCompareModalProps> = ({
                             <th className="py-2.5 px-3 text-left">تفاوت مبلغ ردیف</th>
                           </tr>
                         </thead>
-                        <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+                        <tbody className="divide-y divide-slate-100 dark:divide-white/[0.06]">
                           {invoiceItemDiffRows.map((row) => {
                             const priceDiff = row.rightPrice - row.leftPrice;
                             const pricePct =

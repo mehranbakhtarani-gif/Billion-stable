@@ -214,7 +214,7 @@ export const BatchChequeWizardModal: React.FC<BatchChequeWizardModalProps> = ({
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={MODAL_BACKDROP_TRANSITION}
-            className="fixed inset-0 z-[80] flex items-center justify-center bg-slate-950/55 backdrop-blur-[2px] p-4 no-print"
+            className="fixed inset-0 z-[80] flex items-center justify-center bg-[#060911]/75 backdrop-blur-[2px] p-4 no-print"
             onClick={onClose}
           >
             <motion.div
@@ -226,10 +226,10 @@ export const BatchChequeWizardModal: React.FC<BatchChequeWizardModalProps> = ({
               exit={MODAL_DIALOG_EXIT}
               transition={MODAL_SPRING_TRANSITION}
               onClick={(e) => e.stopPropagation()}
-              className="w-full max-w-2xl max-h-[88vh] flex flex-col bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-2xl overflow-hidden"
+              className="w-full max-w-2xl max-h-[88vh] flex flex-col apex-bento-glass rounded-2xl shadow-2xl overflow-hidden"
             >
               {/* Header */}
-              <div className="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-3">
+              <div className="px-5 py-4 border-b border-slate-200 dark:border-white/[0.08] flex items-center justify-between gap-3">
                 <div className="flex items-center gap-2.5 min-w-0">
                   <div className="w-9 h-9 rounded-xl bg-teal-50 dark:bg-teal-950/60 text-teal-700 dark:text-teal-300 flex items-center justify-center shrink-0">
                     <Landmark className="w-4.5 h-4.5" />
@@ -247,7 +247,7 @@ export const BatchChequeWizardModal: React.FC<BatchChequeWizardModalProps> = ({
                   type="button"
                   onClick={onClose}
                   aria-label="بستن"
-                  className="p-2 min-w-[36px] min-h-[36px] inline-flex items-center justify-center rounded-lg text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
+                  className="p-2 min-w-[36px] min-h-[36px] inline-flex items-center justify-center rounded-lg text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/[0.07] cursor-pointer"
                 >
                   <X className="w-4 h-4" />
                 </button>
@@ -260,13 +260,13 @@ export const BatchChequeWizardModal: React.FC<BatchChequeWizardModalProps> = ({
                     <label className="block text-[11px] font-semibold text-slate-600 dark:text-slate-300 mb-1.5">
                       نوع عملیات بانکی
                     </label>
-                    <div className="grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
+                    <div className="grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-slate-100 dark:bg-white/[0.035] border border-slate-200 dark:border-white/[0.08]">
                       <button
                         type="button"
                         onClick={() => setTargetStatus('deposited')}
                         className={`py-2 px-2.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
                           targetStatus === 'deposited'
-                            ? 'bg-white dark:bg-slate-800 text-indigo-700 dark:text-indigo-300 shadow-xs'
+                            ? 'bg-white dark:bg-white/[0.06] text-indigo-700 dark:text-indigo-300 shadow-xs'
                             : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'
                         }`}
                       >
@@ -277,7 +277,7 @@ export const BatchChequeWizardModal: React.FC<BatchChequeWizardModalProps> = ({
                         onClick={() => setTargetStatus('cleared')}
                         className={`py-2 px-2.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
                           targetStatus === 'cleared'
-                            ? 'bg-white dark:bg-slate-800 text-emerald-700 dark:text-emerald-300 shadow-xs'
+                            ? 'bg-white dark:bg-white/[0.06] text-emerald-700 dark:text-emerald-300 shadow-xs'
                             : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'
                         }`}
                       >
@@ -295,7 +295,7 @@ export const BatchChequeWizardModal: React.FC<BatchChequeWizardModalProps> = ({
                       <select
                         value={effectiveBankCode}
                         onChange={(e) => setBankAccountCode(e.target.value)}
-                        className="w-full pr-8 pl-3 py-2 text-xs rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100"
+                        className="w-full pr-8 pl-3 py-2 text-xs rounded-xl border border-slate-300 dark:border-white/[0.11] bg-white dark:bg-[#0D1526] text-slate-900 dark:text-slate-100"
                       >
                         {bankAccounts.map((bank) => (
                           <option key={bank.id} value={bank.code}>
@@ -316,7 +316,7 @@ export const BatchChequeWizardModal: React.FC<BatchChequeWizardModalProps> = ({
                 )}
 
                 {/* Summary Strip */}
-                <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
+                <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-white/[0.03] border border-slate-200 dark:border-white/[0.08] flex flex-wrap items-center justify-between gap-3">
                   <div>
                     <div className="text-[11px] text-slate-500 dark:text-slate-400">
                       مجموع مبلغ {toPersianDigits(eligibleCheques.length)} فقره چک قابل اجرا
@@ -334,7 +334,7 @@ export const BatchChequeWizardModal: React.FC<BatchChequeWizardModalProps> = ({
                     type="button"
                     disabled={eligibleCheques.length === 0}
                     onClick={handlePrintSlip}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer whitespace-nowrap shrink-0 disabled:opacity-50"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-white/[0.11] bg-white dark:bg-[#0F1626]/80 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/[0.07] transition-colors cursor-pointer whitespace-nowrap shrink-0 disabled:opacity-50"
                   >
                     <Printer className="w-3.5 h-3.5" />
                     <span>چاپ برگ واگذاری</span>
@@ -342,9 +342,9 @@ export const BatchChequeWizardModal: React.FC<BatchChequeWizardModalProps> = ({
                 </div>
 
                 {/* Cheque Preview List */}
-                <div className="border border-slate-200 dark:border-slate-800 rounded-xl overflow-x-auto">
+                <div className="border border-slate-200 dark:border-white/[0.08] rounded-xl overflow-x-auto">
                   <table className="w-full text-xs">
-                    <thead className="bg-slate-50 dark:bg-slate-950/70 text-[11px] text-slate-500 dark:text-slate-400 border-b border-slate-200 dark:border-slate-800">
+                    <thead className="bg-slate-50 dark:bg-[#0D1526]/95 text-[11px] text-slate-500 dark:text-slate-400 border-b border-slate-200 dark:border-white/[0.08]">
                       <tr>
                         <th className="px-3 py-2 text-right font-semibold">سریال / صیادی</th>
                         <th className="px-3 py-2 text-right font-semibold">طرف حساب</th>
@@ -352,7 +352,7 @@ export const BatchChequeWizardModal: React.FC<BatchChequeWizardModalProps> = ({
                         <th className="px-3 py-2 text-left font-semibold">مبلغ</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+                    <tbody className="divide-y divide-slate-100 dark:divide-white/[0.06]">
                       {eligibleCheques.length === 0 ? (
                         <tr>
                           <td colSpan={4} className="px-3 py-6 text-center text-slate-500 dark:text-slate-400">
@@ -361,7 +361,7 @@ export const BatchChequeWizardModal: React.FC<BatchChequeWizardModalProps> = ({
                         </tr>
                       ) : (
                         eligibleCheques.map((ch) => (
-                          <tr key={ch.id} className="bg-white dark:bg-slate-900">
+                          <tr key={ch.id} className="bg-white dark:bg-[#0F1626]/80">
                             <td className="px-3 py-2 font-code tabular-nums">
                               <div className="font-semibold text-slate-900 dark:text-slate-100">
                                 {toPersianDigits(ch.serial)}
@@ -389,7 +389,7 @@ export const BatchChequeWizardModal: React.FC<BatchChequeWizardModalProps> = ({
               </div>
 
               {/* Footer */}
-              <div className="px-5 py-3.5 border-t border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60 flex items-center justify-between gap-2">
+              <div className="px-5 py-3.5 border-t border-slate-200 dark:border-white/[0.08] bg-slate-50/70 dark:bg-white/[0.03] flex items-center justify-between gap-2">
                 <span className="text-[11px] text-slate-500 dark:text-slate-400">
                   سند حسابداری هر چک به‌صورت خودکار صادر و ثبت می‌شود.
                 </span>
@@ -397,7 +397,7 @@ export const BatchChequeWizardModal: React.FC<BatchChequeWizardModalProps> = ({
                   <button
                     type="button"
                     onClick={onClose}
-                    className="px-3.5 py-2 rounded-lg border border-slate-200 dark:border-slate-700 text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer whitespace-nowrap"
+                    className="px-3.5 py-2 rounded-lg border border-slate-200 dark:border-white/[0.11] text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/[0.07] cursor-pointer whitespace-nowrap"
                   >
                     انصراف
                   </button>

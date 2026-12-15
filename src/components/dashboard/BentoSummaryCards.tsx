@@ -1,6 +1,6 @@
 import React, { useId, useMemo, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { motion, type Variants } from 'framer-motion';
+import { motion } from 'framer-motion';
 import {
   closestCenter,
   defaultDropAnimationSideEffects,
@@ -25,10 +25,14 @@ import { CSS } from '@dnd-kit/utilities';
 import {
   ArrowDown,
   ArrowUp,
+  CreditCard,
   GripVertical,
   Maximize2,
+  Package,
   SlidersHorizontal,
   Trash2,
+  TrendingUp,
+  Wallet,
 } from 'lucide-react';
 import type { DashboardKpiCardId } from '../../lib/dashboardLayout';
 import { BentoKpiCardSkeleton } from './DashboardCardSkeletons';
@@ -57,6 +61,12 @@ export interface BentoSummaryCardItem {
   previousPeriodText?: string;
   onClick: () => void;
 }
+
+const KPI_ICON_MAP: Record<DashboardKpiCardId, React.ComponentType<{ className?: string }>> = {
+  balance: Wallet,
+  receivables: CreditCard,
+  inventory: Package,
+};
 
 function buildSmoothSparklinePaths(values: number[], width = 260, height = 46): {
   linePath: string;
@@ -93,22 +103,30 @@ const TONE_CONFIG: Record<
     stroke: string;
     glow: string;
     trendText: string;
+    iconTone: string;
+    topSpecular: string;
   }
 > = {
   emerald: {
-    stroke: '#10B981',
-    glow: 'rgba(16, 185, 129, 0.36)',
+    stroke: '#34D399',
+    glow: 'rgba(52, 211, 153, 0.45)',
     trendText: 'text-emerald-600 dark:text-emerald-400',
+    iconTone: 'apex-kpi-icon-accent text-cyan-700 dark:text-cyan-300 bg-slate-100/80 dark:bg-white/[0.06] border-slate-200/80 dark:border-white/[0.09]',
+    topSpecular: 'apex-kpi-specular-accent from-transparent via-cyan-400/75 to-transparent',
   },
   indigo: {
-    stroke: '#3B66F5',
-    glow: 'rgba(59, 102, 245, 0.34)',
-    trendText: 'text-[#2554EB] dark:text-[#7C9BFF]',
+    stroke: 'var(--accent-primary, #38BDF8)',
+    glow: 'var(--accent-primary-glow, rgba(56, 189, 248, 0.48))',
+    trendText: 'text-emerald-600 dark:text-emerald-400',
+    iconTone: 'apex-kpi-icon-accent text-cyan-700 dark:text-cyan-300 bg-slate-100/80 dark:bg-white/[0.06] border-slate-200/80 dark:border-white/[0.09]',
+    topSpecular: 'apex-kpi-specular-accent from-transparent via-cyan-400/70 to-transparent',
   },
   coral: {
-    stroke: '#F43F5E',
-    glow: 'rgba(244, 63, 94, 0.32)',
+    stroke: 'var(--accent-secondary, #A855F7)',
+    glow: 'var(--accent-secondary-glow, rgba(168, 85, 247, 0.46))',
     trendText: 'text-rose-600 dark:text-rose-400',
+    iconTone: 'apex-kpi-icon-secondary text-violet-700 dark:text-violet-300 bg-slate-100/80 dark:bg-white/[0.06] border-slate-200/80 dark:border-white/[0.09]',
+    topSpecular: 'apex-kpi-specular-secondary from-transparent via-violet-400/75 to-transparent',
   },
 };
 
@@ -282,14 +300,7 @@ const KpiCardSurface: React.FC<KpiCardContentProps> = ({
   dragHandleProps,
 }) => {
   const cfg = TONE_CONFIG[card.tone];
-  const amountColor =
-    card.amountAccent === 'indigo'
-      ? 'text-[#2554EB] dark:text-[#7C9BFF]'
-      : card.amountAccent === 'emerald'
-        ? 'text-emerald-600 dark:text-emerald-400'
-        : card.amountAccent === 'coral'
-          ? 'text-rose-600 dark:text-rose-400'
-          : 'text-[#0F172A] dark:text-white';
+  const KpiIcon = KPI_ICON_MAP[card.id] || TrendingUp;
 
   const stopPointer = (e: React.PointerEvent) => {
     e.stopPropagation();
@@ -299,7 +310,6 @@ const KpiCardSurface: React.FC<KpiCardContentProps> = ({
     <div
       role="button"
       tabIndex={0}
-      style={{ borderRadius: compact ? 18 : 16 }}
       onClick={() => {
         if (!isCustomizing && !isDragging) {
           card.onClick();
@@ -312,64 +322,136 @@ const KpiCardSurface: React.FC<KpiCardContentProps> = ({
         }
       }}
       data-hover-elevate={isDragging || isOverlay || isCustomizing ? 'off' : 'on'}
-      className={`group relative h-full glisse-card-elevate ${card.surfaceToneClass || ''} ${
-        compact ? 'p-3.5 pb-2.5 sm:p-4 sm:pb-3' : 'p-4 pb-3 sm:p-5 sm:pb-3.5'
-      } flex flex-col justify-between text-right overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3B66F5]/45 ${
+      className={`bg-[#0B121E]/65 backdrop-blur-xl border border-white/10 border-t-white/20 rounded-xl p-3 shadow-lg group relative h-full ${card.surfaceToneClass || ''} flex flex-col justify-between text-right overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--apex-primary)]/50 transition-all ${
         isOverlay
-          ? 'ring-2 ring-[#3B66F5]/50 shadow-2xl cursor-grabbing bg-white dark:bg-slate-900'
+          ? 'spatial-glow-border apex-glass-popover ring-2 ring-[var(--apex-primary)]/55 shadow-2xl cursor-grabbing'
           : isDragging
-            ? 'border-dashed border-[#3B66F5] shadow-none'
+            ? 'border-dashed border-[var(--apex-primary)] shadow-none'
             : isCustomizing
-              ? 'ring-1 ring-dashed ring-[#3B66F5]/65 select-none'
-              : 'cursor-pointer'
+              ? 'ring-1 ring-dashed ring-[var(--apex-primary)]/60 select-none'
+              : 'cursor-pointer apex-hover-accent'
       }`}
     >
-      {/* Header Row with Drag Handle, Direct Step Buttons, Expand, Customize & Delete */}
-      <div className="flex items-start justify-between gap-2">
-        <div className="min-w-0">
-          {card.kicker && (
-            <div className="text-[13px] font-semibold text-slate-900 dark:text-slate-100 leading-snug mb-1">
+      {/* Delicate top-edge cyan/violet specular light reflection */}
+      <span
+        aria-hidden="true"
+        className={`pointer-events-none absolute inset-x-5 top-0 h-[1.5px] bg-gradient-to-r ${cfg.topSpecular} opacity-95`}
+      />
+      <span
+        aria-hidden="true"
+        className={`pointer-events-none absolute inset-x-10 -top-2 h-4 bg-gradient-to-r ${cfg.topSpecular} blur-md opacity-35 dark:opacity-55`}
+      />
+
+      {/* Header Row with Full Non-Truncated Persian Title, Muted Icon Badge & Controls */}
+      <div className="flex items-center justify-between gap-2 w-full">
+        <div className="flex-1 min-w-0">
+          <div className="text-[11px] font-medium text-slate-700 dark:text-slate-300 leading-snug">
+            {card.title}
+          </div>
+          {card.kicker && !compact && (
+            <div className="text-[10px] font-medium text-slate-500 dark:text-slate-400 leading-snug mt-0.5">
               {card.kicker}
             </div>
           )}
-          <div className="text-xs font-medium text-slate-600 dark:text-slate-300 leading-snug">
-            {card.title}
-          </div>
         </div>
-        <div className="inline-flex items-center gap-1 -mt-1 -ml-1 shrink-0">
-          {isCustomizing && !isOverlay && onMoveStep && (
-            <>
+
+        {!isCustomizing && !isOverlay && (
+          <span
+            className="w-5 h-5 inline-flex items-center justify-center shrink-0 text-cyan-600 dark:text-cyan-400 transition-all sm:group-hover:opacity-0 sm:group-focus-within:opacity-0"
+            aria-hidden="true"
+          >
+            <KpiIcon className="w-4 h-4" />
+          </span>
+        )}
+
+        {(isCustomizing || isOverlay) && (
+          <div className="inline-flex items-center gap-1 shrink-0">
+            {isCustomizing && !isOverlay && onMoveStep && (
+              <>
+                <button
+                  type="button"
+                  disabled={!canMoveUp}
+                  onPointerDown={stopPointer}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    onMoveStep(card.id, 'up');
+                  }}
+                  title={`انتقال «${card.title}» به بالا`}
+                  aria-label={`انتقال کارت ${card.title} به بالا`}
+                  className="h-7 w-7 rounded-lg border border-slate-200/80 dark:border-white/[0.10] bg-white/80 dark:bg-white/[0.05] text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white disabled:opacity-35 disabled:cursor-not-allowed inline-flex items-center justify-center cursor-pointer"
+                >
+                  <ArrowUp className="w-3.5 h-3.5 shrink-0" />
+                </button>
+                <button
+                  type="button"
+                  disabled={!canMoveDown}
+                  onPointerDown={stopPointer}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    onMoveStep(card.id, 'down');
+                  }}
+                  title={`انتقال «${card.title}» به پایین`}
+                  aria-label={`انتقال کارت ${card.title} به پایین`}
+                  className="h-7 w-7 rounded-lg border border-slate-200/80 dark:border-white/[0.10] bg-white/80 dark:bg-white/[0.05] text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white disabled:opacity-35 disabled:cursor-not-allowed inline-flex items-center justify-center cursor-pointer"
+                >
+                  <ArrowDown className="w-3.5 h-3.5 shrink-0" />
+                </button>
+              </>
+            )}
+            {onCustomize && !isOverlay && (
               <button
                 type="button"
-                disabled={!canMoveUp}
                 onPointerDown={stopPointer}
                 onClick={(e) => {
                   e.stopPropagation();
-                  onMoveStep(card.id, 'up');
+                  onCustomize(card.id);
                 }}
-                title={`انتقال «${card.title}» به بالا`}
-                aria-label={`انتقال کارت ${card.title} به بالا`}
-                className="h-8 w-8 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:text-[#2554EB] disabled:opacity-35 disabled:cursor-not-allowed inline-flex items-center justify-center cursor-pointer"
+                title={`تنظیمات کارت «${card.title}»`}
+                aria-label={`تنظیمات کارت ${card.title}`}
+                className="apex-chip-active h-7 w-7 rounded-lg border inline-flex items-center justify-center transition-all cursor-pointer"
               >
-                <ArrowUp className="w-3.5 h-3.5 shrink-0" />
+                <SlidersHorizontal className="w-3.5 h-3.5 shrink-0" />
               </button>
+            )}
+            {isCustomizing && !isOverlay && onRemove && (
               <button
                 type="button"
-                disabled={!canMoveDown}
                 onPointerDown={stopPointer}
                 onClick={(e) => {
                   e.stopPropagation();
-                  onMoveStep(card.id, 'down');
+                  onRemove(card.id);
                 }}
-                title={`انتقال «${card.title}» به پایین`}
-                aria-label={`انتقال کارت ${card.title} به پایین`}
-                className="h-8 w-8 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:text-[#2554EB] disabled:opacity-35 disabled:cursor-not-allowed inline-flex items-center justify-center cursor-pointer"
+                title={`حذف کارت «${card.title}»`}
+                aria-label={`حذف کارت ${card.title}`}
+                className="h-7 w-7 rounded-lg border border-slate-200/80 dark:border-white/[0.10] bg-white/80 dark:bg-white/[0.05] text-slate-500 hover:text-rose-500 inline-flex items-center justify-center transition-colors cursor-pointer"
               >
-                <ArrowDown className="w-3.5 h-3.5 shrink-0" />
+                <Trash2 className="w-3.5 h-3.5 shrink-0" />
               </button>
-            </>
-          )}
-          {onCustomize && !isOverlay && (
+            )}
+            <button
+              ref={dragHandleRef}
+              type="button"
+              data-drag-handle="true"
+              onClick={(e) => e.stopPropagation()}
+              title={`کشیدن برای جابه‌جایی کارت «${card.title}»`}
+              aria-label={`جابه‌جایی کارت ${card.title}`}
+              {...dragHandleProps}
+              className={`h-7 w-7 rounded-lg border inline-flex items-center justify-center touch-none select-none shrink-0 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--apex-primary)]/45 ${
+                isOverlay
+                  ? 'cursor-grabbing spatial-cta-gradient'
+                  : 'cursor-grab apex-chip-active apex-hover-accent'
+              }`}
+            >
+              <GripVertical className="w-3.5 h-3.5" />
+            </button>
+          </div>
+        )}
+      </div>
+
+      {/* Desktop-only hover controls positioned cleanly in top-left corner so mobile titles never wrap */}
+      {!isCustomizing && !isOverlay && (
+        <div className="hidden sm:inline-flex absolute top-2.5 left-2.5 z-10 items-center gap-0.5 rounded-lg bg-white/85 dark:bg-white/[0.08] backdrop-blur-md border border-slate-200/80 dark:border-white/10 p-0.5 opacity-0 pointer-events-none group-hover:opacity-100 group-hover:pointer-events-auto focus-within:opacity-100 focus-within:pointer-events-auto transition-opacity shadow-sm">
+          {onCustomize && (
             <button
               type="button"
               onPointerDown={stopPointer}
@@ -379,31 +461,12 @@ const KpiCardSurface: React.FC<KpiCardContentProps> = ({
               }}
               title={`تنظیمات کارت «${card.title}»`}
               aria-label={`تنظیمات کارت ${card.title}`}
-              className={`h-8 w-8 rounded-lg border inline-flex items-center justify-center transition-colors cursor-pointer ${
-                isCustomizing
-                  ? 'border-[#3B66F5]/40 bg-white dark:bg-slate-900 text-[#2554EB] dark:text-[#8FB0FF]'
-                  : 'border-transparent text-slate-500 dark:text-slate-400 hover:text-[#2554EB] dark:hover:text-[#8FB0FF] hover:bg-slate-100/80 dark:hover:bg-white/[0.08]'
-              }`}
+              className="h-6 w-6 rounded-md text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100/80 dark:hover:bg-white/[0.08] inline-flex items-center justify-center transition-colors cursor-pointer"
             >
               <SlidersHorizontal className="w-3.5 h-3.5 shrink-0" />
             </button>
           )}
-          {isCustomizing && !isOverlay && onRemove && (
-            <button
-              type="button"
-              onPointerDown={stopPointer}
-              onClick={(e) => {
-                e.stopPropagation();
-                onRemove(card.id);
-              }}
-              title={`حذف کارت «${card.title}»`}
-              aria-label={`حذف کارت ${card.title}`}
-              className="h-8 w-8 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-500 hover:text-rose-600 dark:hover:text-rose-400 inline-flex items-center justify-center transition-colors cursor-pointer"
-            >
-              <Trash2 className="w-3.5 h-3.5 shrink-0" />
-            </button>
-          )}
-          {onExpand && !isOverlay && (
+          {onExpand && (
             <button
               type="button"
               onPointerDown={stopPointer}
@@ -413,7 +476,7 @@ const KpiCardSurface: React.FC<KpiCardContentProps> = ({
               }}
               title={`نمایش «${card.title}» در ابعاد کامل`}
               aria-label={`نمایش در ابعاد کامل ${card.title}`}
-              className="h-8 w-8 rounded-lg border border-transparent text-slate-500 dark:text-slate-400 hover:text-[#2554EB] dark:hover:text-[#8FB0FF] hover:bg-slate-100/80 dark:hover:bg-white/[0.08] inline-flex items-center justify-center transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3B66F5]/40"
+              className="h-6 w-6 rounded-md text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100/80 dark:hover:bg-white/[0.08] inline-flex items-center justify-center transition-colors cursor-pointer"
             >
               <Maximize2 className="w-3.5 h-3.5 shrink-0" />
             </button>
@@ -426,57 +489,57 @@ const KpiCardSurface: React.FC<KpiCardContentProps> = ({
             title={`کشیدن برای جابه‌جایی کارت «${card.title}»`}
             aria-label={`جابه‌جایی کارت ${card.title}`}
             {...dragHandleProps}
-            className={`h-8 w-8 rounded-lg border inline-flex items-center justify-center touch-none select-none shrink-0 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3B66F5]/40 ${
-              isOverlay
-                ? 'cursor-grabbing bg-[#3B66F5] border-[#3B66F5] text-white'
-                : isCustomizing
-                  ? 'cursor-grab bg-[#3B66F5]/12 border-[#3B66F5]/45 text-[#2554EB] dark:text-[#8FB0FF] hover:bg-[#3B66F5]/20'
-                  : 'cursor-grab border-transparent text-slate-500 dark:text-slate-400 hover:text-[#2554EB] dark:hover:text-[#8FB0FF] hover:bg-slate-100/80 dark:hover:bg-white/[0.08]'
-            }`}
+            className="h-6 w-6 rounded-md cursor-grab text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100/80 dark:hover:bg-white/[0.08] inline-flex items-center justify-center touch-none select-none transition-colors"
           >
-            <GripVertical className="w-4 h-4" />
+            <GripVertical className="w-3.5 h-3.5" />
           </button>
-        </div>
-      </div>
-
-      {/* Value + Clean Unboxed Trend Metadata Row */}
-      <div className={`${compact ? 'mt-2' : 'mt-3'} flex items-baseline justify-between gap-2 flex-wrap`}>
-        <div className="flex items-baseline gap-1.5 min-w-0 flex-wrap">
-          <AnimatedMetricValue
-            value={card.amount}
-            className={`${
-              compact ? 'text-lg sm:text-[21px]' : 'text-xl sm:text-2xl xl:text-[26px]'
-            } font-extrabold tracking-tight tabular-nums font-code break-words ${amountColor}`}
-          />
-          <span className="text-[11px] font-medium text-slate-500 dark:text-slate-400 shrink-0">
-            {card.unitText}
-          </span>
-        </div>
-
-        <span
-          className={`text-[11px] font-bold tabular-nums font-code whitespace-nowrap shrink-0 ${cfg.trendText}`}
-        >
-          {card.badgeText}
-        </span>
-      </div>
-
-      {card.subtext && (
-        <div className={`${compact ? 'mt-1 text-[10.5px]' : 'mt-1.5 text-[11px]'} text-slate-500 dark:text-slate-400 leading-snug tabular-nums truncate`}>
-          {card.subtext}
         </div>
       )}
 
+      {/* Primary Bold Tabular-Nums Figure */}
+      <div
+        data-sensitive-money="true"
+        className="mt-1.5 flex items-baseline gap-1.5 flex-wrap min-w-0"
+      >
+        <AnimatedMetricValue
+          value={card.amount}
+          className="text-sm font-bold tracking-tight tabular-nums font-code whitespace-nowrap leading-tight text-slate-900 dark:text-white"
+        />
+        <span className="text-[10.5px] font-semibold text-slate-500 dark:text-slate-400 shrink-0">
+          {card.unitText}
+        </span>
+      </div>
+
+      {/* Crisp Semantic Delta & Subtext Row */}
+      <div className="mt-1.5 flex items-center justify-between gap-2 flex-wrap">
+        <span
+          className={`inline-flex items-center gap-1 text-[10.5px] sm:text-[11px] font-bold tabular-nums font-code whitespace-nowrap ${cfg.trendText}`}
+        >
+          <span aria-hidden="true">{card.tone === 'coral' ? '↘' : '↗'}</span>
+          <span>{card.badgeText}</span>
+        </span>
+        {card.subtext && (
+          <span
+            className={`${
+              compact ? 'hidden sm:inline' : ''
+            } text-[10px] sm:text-[10.5px] text-slate-500 dark:text-slate-400 leading-snug tabular-nums truncate max-w-full`}
+          >
+            {card.subtext}
+          </span>
+        )}
+      </div>
+
       {/* Period-over-Period Comparison Delta Row */}
       {showPeriodComparison && typeof card.periodDeltaPct === 'number' && (
-        <div className="mt-1.5 flex items-center justify-between gap-2 text-[10.5px] pt-1.5 border-t border-slate-200/70 dark:border-slate-800/80 tabular-nums">
-          <span className="text-slate-500 dark:text-slate-400 leading-snug">
+        <div className="mt-2 flex items-center justify-between gap-2 text-[10.5px] pt-1.5 border-t border-slate-200/60 dark:border-white/[0.07] tabular-nums">
+          <span className="text-slate-500 dark:text-slate-400 leading-snug truncate">
             {card.previousPeriodText || 'نسبت به دوره قبل (خط‌چین)'}
           </span>
           <span
             className={`font-code font-bold whitespace-nowrap shrink-0 ${
               card.periodDeltaPct >= 0
-                ? 'text-emerald-600 dark:text-emerald-400'
-                : 'text-rose-600 dark:text-rose-400'
+                ? 'text-emerald-600 dark:text-emerald-300'
+                : 'text-rose-600 dark:text-rose-300'
             }`}
             dir="ltr"
           >
@@ -486,14 +549,16 @@ const KpiCardSurface: React.FC<KpiCardContentProps> = ({
         </div>
       )}
 
-      {/* Smooth SVG Area Sparkline (with optional dashed Period-over-Period comparison line) */}
-      <SparklineSvg
-        data={card.sparkline}
-        previousData={card.previousSparkline}
-        showComparison={showPeriodComparison}
-        compact={compact}
-        tone={card.tone}
-      />
+      {/* Smooth Glowing SVG Area Sparkline (shown in expanded/non-compact mode or when Period Comparison is toggled on) */}
+      {(!compact || showPeriodComparison) && (
+        <SparklineSvg
+          data={card.sparkline}
+          previousData={card.previousSparkline}
+          showComparison={showPeriodComparison}
+          compact={compact}
+          tone={card.tone}
+        />
+      )}
     </div>
   );
 };
@@ -580,8 +645,8 @@ export const BentoSummaryCards: React.FC<{
   isCustomizing?: boolean;
   balanceGlowClass?: string;
   showPeriodComparison?: boolean;
-  layout?: 'grid' | 'stacked';
-  itemVariants?: Variants;
+  layout?: 'grid' | 'stacked' | 'row4';
+  extraSlot?: React.ReactNode;
   onReorder?: (activeId: DashboardKpiCardId, overId: DashboardKpiCardId) => void;
   onMoveStep?: (id: DashboardKpiCardId, direction: 'up' | 'down') => void;
   onExpand?: (id: DashboardKpiCardId) => void;
@@ -594,6 +659,7 @@ export const BentoSummaryCards: React.FC<{
   balanceGlowClass = 'apex-bento-glow-neutral',
   showPeriodComparison = false,
   layout = 'grid',
+  extraSlot,
   onReorder,
   onMoveStep,
   onExpand,
@@ -633,12 +699,14 @@ export const BentoSummaryCards: React.FC<{
   };
 
   const containerLayoutClass =
-    layout === 'stacked'
-      ? 'grid grid-cols-1 min-[520px]:grid-cols-2 md:grid-cols-3 xl:grid-cols-1 gap-2.5 sm:gap-3 h-full'
-      : 'grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4';
+    layout === 'row4'
+      ? 'grid grid-cols-2 md:grid-cols-4 gap-2.5 sm:gap-3 items-stretch'
+      : layout === 'stacked'
+        ? 'grid grid-cols-1 min-[520px]:grid-cols-2 md:grid-cols-3 xl:grid-cols-1 gap-2.5 sm:gap-3 h-full'
+        : 'grid grid-cols-2 md:grid-cols-4 gap-2.5 sm:gap-3';
 
   if (isLoading) {
-    const skeletonCount = Math.max(3, cards.length);
+    const skeletonCount = layout === 'row4' ? 4 : Math.max(3, cards.length);
     return (
       <section
         aria-label="در حال بارگذاری شاخص‌های کلیدی مالی"
@@ -665,7 +733,7 @@ export const BentoSummaryCards: React.FC<{
                   isCustomizing={isCustomizing}
                   balanceGlowClass={balanceGlowClass}
                   showPeriodComparison={showPeriodComparison}
-                  compact={layout === 'stacked'}
+                  compact={layout === 'stacked' || layout === 'row4'}
                   isOverlay
                 />
               </div>
@@ -696,7 +764,7 @@ export const BentoSummaryCards: React.FC<{
               isAnyDragging={activeId !== null}
               balanceGlowClass={balanceGlowClass}
               showPeriodComparison={showPeriodComparison}
-              compact={layout === 'stacked'}
+              compact={layout === 'stacked' || layout === 'row4'}
               canMoveUp={idx > 0}
               canMoveDown={idx < cards.length - 1}
               onMoveStep={onMoveStep}
@@ -705,6 +773,7 @@ export const BentoSummaryCards: React.FC<{
               onRemove={onRemove}
             />
           ))}
+          {extraSlot}
         </section>
       </SortableContext>
 

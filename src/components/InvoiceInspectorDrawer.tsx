@@ -325,7 +325,7 @@ export const InvoiceInspectorDrawer: React.FC<InvoiceInspectorDrawerProps> = ({
       <div className="flex items-center gap-1.5 shrink-0">
         {typeof currentIndex === 'number' && typeof totalCount === 'number' && totalCount > 1 && (
           <div
-            className="inline-flex items-center gap-0.5 p-0.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-[11px]"
+            className="inline-flex items-center gap-0.5 p-0.5 rounded-xl bg-white/80 dark:bg-white/[0.04] border border-slate-200/80 dark:border-white/[0.09] text-[11px]"
             title="مرور سریع فاکتورها (کلیدهای K قبلی · J بعدی)"
           >
             <button
@@ -334,7 +334,7 @@ export const InvoiceInspectorDrawer: React.FC<InvoiceInspectorDrawerProps> = ({
               onClick={onPrev}
               aria-label="فاکتور قبلی (K)"
               title="فاکتور قبلی (کلید K)"
-              className="p-2 min-w-[36px] min-h-[36px] inline-flex items-center justify-center rounded-md text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 disabled:opacity-35 cursor-pointer"
+              className="p-2 min-w-[36px] min-h-[36px] inline-flex items-center justify-center rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/[0.08] disabled:opacity-35 cursor-pointer"
             >
               <ChevronRight className="w-3.5 h-3.5" />
             </button>
@@ -347,7 +347,7 @@ export const InvoiceInspectorDrawer: React.FC<InvoiceInspectorDrawerProps> = ({
               onClick={onNext}
               aria-label="فاکتور بعدی (J)"
               title="فاکتور بعدی (کلید J)"
-              className="p-1 rounded-md text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 disabled:opacity-35 cursor-pointer"
+              className="p-1 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/[0.08] disabled:opacity-35 cursor-pointer"
             >
               <ChevronLeft className="w-3.5 h-3.5" />
             </button>
@@ -359,7 +359,7 @@ export const InvoiceInspectorDrawer: React.FC<InvoiceInspectorDrawerProps> = ({
             onClick={() => onOpenPrintPreview(invoice)}
             title="پیش‌نمایش کاغذی A4/A5 با مهر وضعیت"
             aria-label="پیش‌نمایش کاغذی فاکتور"
-            className="p-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
+            className="p-2 rounded-xl border border-slate-200/80 dark:border-white/[0.09] bg-white/75 dark:bg-white/[0.04] text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/[0.09] cursor-pointer transition-colors"
           >
             <Printer className="w-4 h-4" />
           </button>
@@ -369,7 +369,7 @@ export const InvoiceInspectorDrawer: React.FC<InvoiceInspectorDrawerProps> = ({
             type="button"
             onClick={onClose}
             aria-label="بستن پنل بازرسی"
-            className="p-2 min-w-[36px] min-h-[36px] inline-flex items-center justify-center rounded-lg text-slate-500 hover:bg-slate-200/70 dark:hover:bg-slate-800 cursor-pointer shrink-0"
+            className="p-2 min-w-[36px] min-h-[36px] inline-flex items-center justify-center rounded-xl text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-white hover:bg-slate-200/70 dark:hover:bg-white/[0.08] cursor-pointer shrink-0 transition-colors"
           >
             <X className="w-4 h-4" />
           </button>
@@ -390,9 +390,9 @@ export const InvoiceInspectorDrawer: React.FC<InvoiceInspectorDrawerProps> = ({
 
         {/* Attention / Aging Warnings */}
         {attention?.needsAction && (
-          <div className="p-3 rounded-lg bg-amber-50/85 dark:bg-amber-950/35 border border-amber-200 dark:border-amber-900/70 text-amber-900 dark:text-amber-200 space-y-1">
+          <div className="p-3 rounded-2xl bg-amber-50/85 dark:bg-amber-500/[0.09] border border-amber-300/70 dark:border-amber-400/25 text-amber-900 dark:text-amber-200 space-y-1">
             <div className="flex items-center gap-1.5 font-bold">
-              <AlertTriangle className="w-3.5 h-3.5 text-amber-600 shrink-0" />
+              <AlertTriangle className="w-3.5 h-3.5 text-amber-500 shrink-0" />
               <span>موارد نیازمند بررسی مالی</span>
             </div>
             <div className="text-[11px] text-amber-800 dark:text-amber-300">
@@ -402,39 +402,40 @@ export const InvoiceInspectorDrawer: React.FC<InvoiceInspectorDrawerProps> = ({
         )}
 
         {/* Financial Breakdown */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 border-b border-slate-200 dark:border-slate-800 pb-4">
-          <div>
-            <div className="text-[11px] text-slate-500">جمع کل فاکتور</div>
-            <div className="font-code tabular-nums font-bold text-sm text-slate-900 dark:text-white mt-0.5">
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pb-2">
+          <div className="apex-bento-glass rounded-2xl p-3">
+            <div className="text-[11px] text-slate-500 dark:text-slate-400">جمع کل فاکتور</div>
+            <div data-sensitive-money="true" className="font-code tabular-nums font-bold text-sm text-slate-900 dark:text-white mt-0.5">
               {formatMoney(invoice.grandTotal, unit)}
             </div>
             {isForeignCurrency(invoice.currencyCode) && invoice.foreignGrandTotal !== undefined && (
-              <div className="text-[10.5px] font-code text-teal-700 dark:text-teal-400 mt-0.5">
+              <div data-sensitive-money="true" className="text-[10.5px] font-code text-cyan-700 dark:text-cyan-400 mt-0.5">
                 {formatForeignMoney(invoice.foreignGrandTotal, invoice.currencyCode!, currencies)}
               </div>
             )}
           </div>
-          <div>
-            <div className="text-[11px] text-slate-500">مالیات و تخفیف</div>
-            <div className="font-code tabular-nums font-semibold text-slate-800 dark:text-slate-200 mt-0.5">
+          <div className="apex-bento-glass rounded-2xl p-3">
+            <div className="text-[11px] text-slate-500 dark:text-slate-400">مالیات و تخفیف</div>
+            <div data-sensitive-money="true" className="font-code tabular-nums font-semibold text-slate-800 dark:text-slate-200 mt-0.5">
               {formatMoney(invoice.vatAmount, unit, false)}
             </div>
-            <div className="text-[10.5px] text-slate-500">
+            <div className="text-[10.5px] text-slate-500 dark:text-slate-400">
               تخفیف: {formatMoney(invoice.discount, unit, false)}
             </div>
           </div>
-          <div>
-            <div className="text-[11px] text-slate-500">تسویه‌شده</div>
-            <div className="font-code tabular-nums font-semibold text-emerald-700 dark:text-emerald-400 mt-0.5">
+          <div className="apex-bento-glass rounded-2xl p-3">
+            <div className="text-[11px] text-slate-500 dark:text-slate-400">تسویه‌شده</div>
+            <div data-sensitive-money="true" className="font-code tabular-nums font-semibold text-emerald-700 dark:text-emerald-400 mt-0.5">
               {formatMoney(invoice.paidCash + invoice.paidBank + invoice.paidCheque, unit)}
             </div>
-            <div className="text-[10.5px] text-slate-500">
+            <div className="text-[10.5px] text-slate-500 dark:text-slate-400">
               نقد {formatMoney(invoice.paidCash, unit, false)} · بانک {formatMoney(invoice.paidBank, unit, false)}
             </div>
           </div>
-          <div>
-            <div className="text-[11px] text-slate-500">مانده نسیه باز</div>
+          <div className="apex-bento-glass rounded-2xl p-3">
+            <div className="text-[11px] text-slate-500 dark:text-slate-400">مانده نسیه باز</div>
             <div
+              data-sensitive-money="true"
               className={`font-code tabular-nums font-bold text-sm mt-0.5 ${
                 invoice.creditAmount > 0
                   ? 'text-amber-700 dark:text-amber-400'
@@ -448,7 +449,7 @@ export const InvoiceInspectorDrawer: React.FC<InvoiceInspectorDrawerProps> = ({
                 className={`text-[10.5px] mt-0.5 font-medium ${
                   attention.aging.isOverdue
                     ? 'text-rose-700 dark:text-rose-400'
-                    : 'text-slate-500'
+                    : 'text-slate-500 dark:text-slate-400'
                 }`}
               >
                 سن مانده: {attention.aging.label}
@@ -459,10 +460,10 @@ export const InvoiceInspectorDrawer: React.FC<InvoiceInspectorDrawerProps> = ({
 
         {/* Inline One-Click Partial / Full Settlement */}
         {canSettle && (
-          <div className="border border-teal-200 dark:border-teal-900/70 rounded-xl bg-teal-50/45 dark:bg-teal-950/20 p-4 space-y-3">
+          <div className="border border-cyan-400/35 dark:border-cyan-400/25 rounded-2xl bg-cyan-50/50 dark:bg-cyan-500/[0.06] backdrop-blur-md p-4 space-y-3">
             <div className="flex items-center justify-between gap-2">
-              <div className="flex items-center gap-1.5 font-bold text-teal-900 dark:text-teal-200">
-                <Wallet className="w-4 h-4 text-teal-700 dark:text-teal-400" />
+              <div className="flex items-center gap-1.5 font-bold text-cyan-950 dark:text-cyan-200">
+                <Wallet className="w-4 h-4 text-cyan-600 dark:text-cyan-400" />
                 <span>
                   {isReceiptDirection
                     ? 'ثبت دریافت سریع و تسویه فاکتور'
@@ -472,7 +473,7 @@ export const InvoiceInspectorDrawer: React.FC<InvoiceInspectorDrawerProps> = ({
               <button
                 type="button"
                 onClick={() => setShowSettleForm((v) => !v)}
-                className="text-[11px] font-semibold text-teal-700 dark:text-teal-300 hover:underline cursor-pointer"
+                className="text-[11px] font-semibold text-cyan-700 dark:text-cyan-300 hover:underline cursor-pointer"
               >
                 {showSettleForm ? 'بستن فرم' : 'باز کردن فرم تسویه'}
               </button>
@@ -505,17 +506,17 @@ export const InvoiceInspectorDrawer: React.FC<InvoiceInspectorDrawerProps> = ({
                       onValueChange={(v) => setSettleAmount(Math.min(invoice.creditAmount, Math.max(0, v)))}
                       placeholder="مبلغ به ریال"
                       unitLabel="ریال"
-                      className="py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950"
+                      className="py-1.5 rounded-xl border border-slate-200/90 dark:border-white/[0.09] bg-white/85 dark:bg-white/[0.03]"
                     />
                     <div className="flex items-center gap-2 mt-1 text-[10.5px]">
                       <button
                         type="button"
                         onClick={() => setSettleAmount(invoice.creditAmount)}
-                        className="text-teal-700 dark:text-teal-400 hover:underline font-medium cursor-pointer"
+                        className="text-cyan-700 dark:text-cyan-400 hover:underline font-medium cursor-pointer"
                       >
                         تسویه کامل
                       </button>
-                      <span className="text-slate-300">·</span>
+                      <span className="text-slate-300 dark:text-slate-700">·</span>
                       <button
                         type="button"
                         onClick={() => setSettleAmount(Math.round(invoice.creditAmount / 2))}
@@ -523,7 +524,7 @@ export const InvoiceInspectorDrawer: React.FC<InvoiceInspectorDrawerProps> = ({
                       >
                         ۵۰٪
                       </button>
-                      <span className="text-slate-300">·</span>
+                      <span className="text-slate-300 dark:text-slate-700">·</span>
                       <button
                         type="button"
                         onClick={() => setSettleAmount(Math.round(invoice.creditAmount / 4))}
@@ -546,7 +547,7 @@ export const InvoiceInspectorDrawer: React.FC<InvoiceInspectorDrawerProps> = ({
                             ? '10301 — اسناد دریافتنی (چک‌های نزد صندوق)'
                             : '30201 — اسناد پرداختنی (چک‌های صادره)'
                         }
-                        className="w-full px-2.5 py-2 text-[11px] rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-900 text-slate-600 dark:text-slate-300"
+                        className="w-full px-2.5 py-2 text-[11px] rounded-xl border border-slate-200/80 dark:border-white/[0.08] bg-slate-100/80 dark:bg-white/[0.04] text-slate-600 dark:text-slate-300"
                       />
                     ) : (
                       <Select
@@ -571,7 +572,7 @@ export const InvoiceInspectorDrawer: React.FC<InvoiceInspectorDrawerProps> = ({
                     <input
                       value={settleDate}
                       onChange={(e) => setSettleDate(e.target.value)}
-                      className="w-full px-2.5 py-1.5 font-code rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950"
+                      className="w-full px-2.5 py-1.5 font-code rounded-xl border border-slate-200/90 dark:border-white/[0.09] bg-white/85 dark:bg-white/[0.03] text-slate-900 dark:text-white focus:outline-none focus:border-cyan-400/60 focus:ring-2 focus:ring-cyan-400/20"
                     />
                   </div>
                   <div className="sm:col-span-2">
@@ -582,7 +583,7 @@ export const InvoiceInspectorDrawer: React.FC<InvoiceInspectorDrawerProps> = ({
                       value={settleNote}
                       onChange={(e) => setSettleNote(e.target.value)}
                       placeholder={`تسویه بابت فاکتور ${invoice.invoiceNumber}`}
-                      className="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950"
+                      className="w-full px-2.5 py-1.5 rounded-xl border border-slate-200/90 dark:border-white/[0.09] bg-white/85 dark:bg-white/[0.03] text-slate-900 dark:text-white focus:outline-none focus:border-cyan-400/60 focus:ring-2 focus:ring-cyan-400/20"
                     />
                   </div>
                 </div>
@@ -599,7 +600,7 @@ export const InvoiceInspectorDrawer: React.FC<InvoiceInspectorDrawerProps> = ({
                         value={chequeSayadiId}
                         onChange={(e) => setChequeSayadiId(e.target.value)}
                         placeholder="تولید خودکار ۱۶ رقمی"
-                        className="w-full px-2.5 py-1.5 font-code text-left rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950"
+                        className="w-full px-2.5 py-1.5 font-code text-left rounded-xl border border-slate-200/90 dark:border-white/[0.09] bg-white/85 dark:bg-white/[0.03] text-slate-900 dark:text-white focus:outline-none focus:border-cyan-400/60 focus:ring-2 focus:ring-cyan-400/20"
                       />
                     </div>
                     <div>
@@ -610,7 +611,7 @@ export const InvoiceInspectorDrawer: React.FC<InvoiceInspectorDrawerProps> = ({
                         value={chequeBankName}
                         onChange={(e) => setChequeBankName(e.target.value)}
                         placeholder="مثلاً بانک ملت"
-                        className="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950"
+                        className="w-full px-2.5 py-1.5 rounded-xl border border-slate-200/90 dark:border-white/[0.09] bg-white/85 dark:bg-white/[0.03] text-slate-900 dark:text-white focus:outline-none focus:border-cyan-400/60 focus:ring-2 focus:ring-cyan-400/20"
                       />
                     </div>
                     <div>
@@ -622,7 +623,7 @@ export const InvoiceInspectorDrawer: React.FC<InvoiceInspectorDrawerProps> = ({
                         value={chequeDueDate}
                         onChange={(e) => setChequeDueDate(e.target.value)}
                         placeholder={settleDate}
-                        className="w-full px-2.5 py-1.5 font-code text-left rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950"
+                        className="w-full px-2.5 py-1.5 font-code text-left rounded-xl border border-slate-200/90 dark:border-white/[0.09] bg-white/85 dark:bg-white/[0.03] text-slate-900 dark:text-white focus:outline-none focus:border-cyan-400/60 focus:ring-2 focus:ring-cyan-400/20"
                       />
                     </div>
                   </div>
@@ -654,12 +655,12 @@ export const InvoiceInspectorDrawer: React.FC<InvoiceInspectorDrawerProps> = ({
         <div className="space-y-2.5">
           <div className="flex items-center justify-between">
             <h3 className="font-bold text-slate-900 dark:text-white flex items-center gap-1.5">
-              <FileText className="w-4 h-4 text-teal-700 dark:text-teal-400" />
+              <FileText className="w-4 h-4 text-cyan-600 dark:text-cyan-400" />
               <span>اسناد حسابداری متصل ({toPersianDigits(linkedVouchers.length)})</span>
             </h3>
           </div>
           {linkedVouchers.length === 0 ? (
-            <div className="text-slate-500 py-3 border-t border-slate-100 dark:border-slate-800">
+            <div className="text-slate-500 dark:text-slate-400 py-3 border-t border-slate-200/70 dark:border-white/[0.07]">
               {invoice.invoiceType === 'proforma'
                 ? 'پیش‌فاکتور تا پیش از تبدیل به فروش قطعی، سند حسابداری ندارد.'
                 : 'سند حسابداری متناظر یافت نشد.'}
@@ -669,37 +670,37 @@ export const InvoiceInspectorDrawer: React.FC<InvoiceInspectorDrawerProps> = ({
               {linkedVouchers.map((v) => (
                 <div
                   key={v.id}
-                  className="border border-slate-200 dark:border-slate-800 rounded-lg overflow-hidden"
+                  className="apex-bento-glass rounded-2xl overflow-hidden"
                 >
-                  <div className="px-3 py-2 bg-slate-50 dark:bg-slate-950/60 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-2">
+                  <div className="px-3 py-2 bg-slate-50/75 dark:bg-white/[0.03] border-b border-slate-200/75 dark:border-white/[0.07] flex items-center justify-between gap-2">
                     <div className="font-semibold text-slate-900 dark:text-white">
                       سند #{toPersianDigits(v.voucherNumber)}{' '}
-                      <span className="font-normal text-slate-500">
+                      <span className="font-normal text-slate-500 dark:text-slate-400">
                         · {toPersianDigits(v.date)}
                       </span>
                     </div>
-                    <span className="font-code tabular-nums text-[11px] font-semibold text-teal-800 dark:text-teal-300">
+                    <span data-sensitive-money="true" className="font-code tabular-nums text-[11px] font-semibold text-cyan-700 dark:text-cyan-300">
                       {formatMoney(v.totalDebit, unit)}
                     </span>
                   </div>
-                  <div className="divide-y divide-slate-100 dark:divide-slate-800">
+                  <div className="divide-y divide-slate-100/80 dark:divide-white/[0.06]">
                     {v.lines.map((line, i) => (
                       <div
                         key={i}
                         className="px-3 py-2 flex items-center justify-between gap-2 text-[11px]"
                       >
                         <div className="min-w-0">
-                          <span className="font-code font-semibold text-teal-700 dark:text-teal-400 ml-1.5">
+                          <span className="font-code font-semibold text-cyan-700 dark:text-cyan-400 ml-1.5">
                             {line.accountCode}
                           </span>
                           <span className="text-slate-800 dark:text-slate-200 font-medium">
                             {line.accountTitle}
                           </span>
                           {line.partyName && (
-                            <span className="text-slate-500"> ({line.partyName})</span>
+                            <span className="text-slate-500 dark:text-slate-400"> ({line.partyName})</span>
                           )}
                         </div>
-                        <div className="font-code tabular-nums shrink-0 text-left">
+                        <div data-sensitive-money="true" className="font-code tabular-nums shrink-0 text-left">
                           {line.debit > 0 ? (
                             <span className="text-slate-900 dark:text-white">
                               بد: {formatMoney(line.debit, unit, false)}
@@ -722,10 +723,10 @@ export const InvoiceInspectorDrawer: React.FC<InvoiceInspectorDrawerProps> = ({
         {/* Line Items + Active FIFO Cost Layers */}
         <div className="space-y-2.5">
           <h3 className="font-bold text-slate-900 dark:text-white flex items-center gap-1.5">
-            <Layers className="w-4 h-4 text-teal-700 dark:text-teal-400" />
+            <Layers className="w-4 h-4 text-cyan-600 dark:text-cyan-400" />
             <span>اقلام کالا و لایه‌های بهای تمام‌شده FIFO ({toPersianDigits(invoice.items.length)})</span>
           </h3>
-          <div className="border border-slate-200 dark:border-slate-800 rounded-lg divide-y divide-slate-100 dark:divide-slate-800">
+          <div className="apex-bento-glass rounded-2xl divide-y divide-slate-100/80 dark:divide-white/[0.06]">
             {invoice.items.map((item, idx) => {
               const prod = products.find((p) => p.id === item.productId);
               const activeLayers = (prod?.costLayers || []).filter((l) => l.remainingQty > 0);
@@ -736,23 +737,23 @@ export const InvoiceInspectorDrawer: React.FC<InvoiceInspectorDrawerProps> = ({
                       <div className="font-semibold text-slate-900 dark:text-white">
                         {item.productName}
                       </div>
-                      <div className="text-[11px] text-slate-500 font-code">
+                      <div className="text-[11px] text-slate-500 dark:text-slate-400 font-code">
                         {item.sku} · {formatWeight(item.quantity)} {item.unit}
                         {item.cartonCount ? ` (${formatWeight(item.cartonCount)} کارتن)` : ''}
                         {item.lotNumber ? ` · لات ${item.lotNumber}` : ''}
                       </div>
                     </div>
-                    <div className="text-left font-code tabular-nums shrink-0">
+                    <div data-sensitive-money="true" className="text-left font-code tabular-nums shrink-0">
                       <div className="font-semibold text-slate-900 dark:text-white">
                         {formatMoney(item.lineTotal, unit, false)}
                       </div>
-                      <div className="text-[10.5px] text-slate-500">
+                      <div className="text-[10.5px] text-slate-500 dark:text-slate-400">
                         فی {formatMoney(item.unitPrice, unit, false)}
                       </div>
                     </div>
                   </div>
                   {prod && (
-                    <div className="text-[10.5px] text-slate-500 dark:text-slate-400 flex flex-wrap items-center gap-2 pt-1 border-t border-slate-100 dark:border-slate-800/80">
+                    <div className="text-[10.5px] text-slate-500 dark:text-slate-400 flex flex-wrap items-center gap-2 pt-1 border-t border-slate-100/80 dark:border-white/[0.06]">
                       <span>
                         موجودی فعلی: <strong className="font-code text-slate-700 dark:text-slate-300">{formatWeight(prod.stock)} کیلو</strong>
                       </span>
@@ -765,7 +766,7 @@ export const InvoiceInspectorDrawer: React.FC<InvoiceInspectorDrawerProps> = ({
                           <span aria-hidden="true">·</span>
                           <span>
                             {toPersianDigits(activeLayers.length)} لایه فعال FIFO (اولین لایه:{' '}
-                            <strong className="font-code text-teal-700 dark:text-teal-400">
+                            <strong className="font-code text-cyan-700 dark:text-cyan-300">
                               {formatMoney(activeLayers[0].unitCostIrr, unit, false)}
                             </strong>
                             )
@@ -784,32 +785,32 @@ export const InvoiceInspectorDrawer: React.FC<InvoiceInspectorDrawerProps> = ({
         {partyCheques.length > 0 && (
           <div className="space-y-2">
             <h3 className="font-bold text-slate-900 dark:text-white flex items-center gap-1.5">
-              <CreditCard className="w-4 h-4 text-teal-700 dark:text-teal-400" />
+              <CreditCard className="w-4 h-4 text-cyan-600 dark:text-cyan-400" />
               <span>چک‌های ثبت‌شده این طرف‌حساب ({toPersianDigits(partyCheques.length)})</span>
             </h3>
-            <div className="border border-slate-200 dark:border-slate-800 rounded-lg divide-y divide-slate-100 dark:divide-slate-800">
+            <div className="apex-bento-glass rounded-2xl divide-y divide-slate-100/80 dark:divide-white/[0.06]">
               {partyCheques.map((ch) => (
-                <div key={ch.id} className="px-3 py-2 flex items-center justify-between gap-2 text-[11px]">
-                  <div>
+                <div key={ch.id} className="px-3 py-2.5 flex items-center justify-between gap-2 text-[11px]">
+                  <div className="flex flex-wrap items-center gap-1.5">
                     <span className="font-code font-semibold text-slate-800 dark:text-slate-200">
                       صیادی {toPersianDigits(ch.sayadiId)}
                     </span>
-                    <span className="text-slate-500 dark:text-slate-400 mx-1.5">·</span>
-                    <span className="text-slate-500">سررسید {toPersianDigits(ch.dueDate)}</span>
-                    <span className="text-slate-500 dark:text-slate-400 mx-1.5">·</span>
+                    <span className="text-slate-400 dark:text-slate-600">·</span>
+                    <span className="text-slate-500 dark:text-slate-400">سررسید {toPersianDigits(ch.dueDate)}</span>
+                    <span className="text-slate-400 dark:text-slate-600">·</span>
                     <span
-                      className={
+                      className={`px-2 py-0.5 rounded-full text-[10px] font-semibold ${
                         ch.status === 'bounced'
-                          ? 'text-rose-600 font-semibold'
+                          ? 'apex-obsidian-badge-rose'
                           : ch.status === 'cleared'
-                            ? 'text-emerald-700 dark:text-emerald-400'
-                            : 'text-amber-700 dark:text-amber-400'
-                      }
+                            ? 'apex-obsidian-badge-emerald'
+                            : 'apex-obsidian-badge-amber'
+                      }`}
                     >
                       {CHEQUE_STATUS_LABELS[ch.status]}
                     </span>
                   </div>
-                  <span className="font-code tabular-nums font-semibold text-slate-900 dark:text-white">
+                  <span data-sensitive-money="true" className="font-code tabular-nums font-semibold text-slate-900 dark:text-white">
                     {formatMoney(ch.amount, unit, false)}
                   </span>
                 </div>
@@ -822,7 +823,7 @@ export const InvoiceInspectorDrawer: React.FC<InvoiceInspectorDrawerProps> = ({
 
   const renderFooterBar = () =>
     invoice ? (
-      <div className="px-5 py-3.5 border-t border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-950/60 flex flex-wrap items-center justify-between gap-2 text-xs">
+      <div className="px-5 py-3.5 border-t border-slate-200/80 dark:border-white/[0.08] bg-slate-50/80 dark:bg-white/[0.025] flex flex-wrap items-center justify-between gap-2 text-xs">
         <div className="flex flex-wrap items-center gap-2">
           <GlisseButton
             type="button"
@@ -900,7 +901,7 @@ export const InvoiceInspectorDrawer: React.FC<InvoiceInspectorDrawerProps> = ({
       >
         {invoice && (
           <div dir="rtl" className="flex flex-col h-full min-h-0 text-right">
-            <div className="px-4 py-2.5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-2 bg-slate-50/70 dark:bg-slate-950/40">
+            <div className="px-4 py-2.5 border-b border-slate-200 dark:border-white/[0.08] flex items-center justify-between gap-2 bg-slate-50/70 dark:bg-white/[0.03]">
               <div className="min-w-0">
                 <div className="text-xs font-bold text-slate-900 dark:text-white truncate">
                   {invoice.partyName}
@@ -941,7 +942,7 @@ export const InvoiceInspectorDrawer: React.FC<InvoiceInspectorDrawerProps> = ({
           exit={{ opacity: 0 }}
           transition={{ duration: 0.16 }}
           onClick={onClose}
-          className="fixed inset-0 z-[80] bg-slate-950/45 backdrop-blur-[1px] flex justify-end no-print"
+          className="fixed inset-0 z-[80] bg-[#04070E]/75 backdrop-blur-md flex justify-end no-print"
         >
           <motion.aside
             role="dialog"
@@ -954,7 +955,7 @@ export const InvoiceInspectorDrawer: React.FC<InvoiceInspectorDrawerProps> = ({
             onClick={(e) => e.stopPropagation()}
             aria-label="پنل بازرسی سریع فاکتور"
             style={{ width: `min(100vw, ${drawerWidth}px)` }}
-            className="relative h-full bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 shadow-2xl flex flex-col overflow-hidden"
+            className="apex-glass-popover relative h-full border-r border-slate-200/80 dark:border-white/[0.1] shadow-2xl flex flex-col overflow-hidden"
           >
             {/* Drag-to-resize inner edge handle (double-click resets to default 576px) */}
             <div
@@ -968,28 +969,28 @@ export const InvoiceInspectorDrawer: React.FC<InvoiceInspectorDrawerProps> = ({
               className="hidden sm:block apex-pane-resizer absolute top-0 bottom-0 right-0 z-30"
             />
             {/* Header */}
-            <div className="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex items-start justify-between gap-3 bg-slate-50/80 dark:bg-slate-950/60">
+            <div className="px-5 py-4 border-b border-slate-200/80 dark:border-white/[0.08] flex items-start justify-between gap-3 bg-slate-50/80 dark:bg-white/[0.025]">
               <div className="min-w-0">
-                <div className="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
+                <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
                   <span>{TYPE_LABELS[invoice.invoiceType]}</span>
                   <span aria-hidden="true">·</span>
                   <span
-                    className={
+                    className={`px-2 py-0.5 rounded-full text-[10.5px] font-semibold ${
                       invoice.status === 'cancelled'
-                        ? 'text-rose-600 dark:text-rose-400 font-semibold'
+                        ? 'apex-obsidian-badge-rose'
                         : invoice.status === 'settled'
-                          ? 'text-emerald-700 dark:text-emerald-400 font-semibold'
-                          : 'text-amber-700 dark:text-amber-400 font-semibold'
-                    }
+                          ? 'apex-obsidian-badge-emerald'
+                          : 'apex-obsidian-badge-amber'
+                    }`}
                   >
                     {STATUS_LABELS[invoice.status]}
                   </span>
                   <span aria-hidden="true">·</span>
                   <span className="font-code">{toPersianDigits(invoice.date)}</span>
                 </div>
-                <h2 className="text-base font-bold text-slate-900 dark:text-white mt-1 flex items-center gap-2">
-                  <span className="font-code">{invoice.invoiceNumber}</span>
-                  <span className="text-slate-500 dark:text-slate-400 font-normal">—</span>
+                <h2 className="text-base font-bold text-slate-900 dark:text-white mt-1.5 flex items-center gap-2">
+                  <span className="font-code text-cyan-700 dark:text-cyan-300">{invoice.invoiceNumber}</span>
+                  <span className="text-slate-400 dark:text-slate-600 font-normal">—</span>
                   <span className="truncate">{invoice.partyName}</span>
                 </h2>
                 {invoice.taxSerial && (

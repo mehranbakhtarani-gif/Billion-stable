@@ -225,7 +225,7 @@ export const BackupGuardianBadge: React.FC = () => {
       {open && (
         <>
           <div className="fixed inset-0 z-[74]" onClick={() => setOpen(false)} aria-hidden="true" />
-          <div className="fixed inset-x-3 top-20 sm:absolute sm:inset-x-auto sm:left-0 sm:top-auto sm:mt-2 sm:w-88 z-[75] rounded-2xl bg-white dark:bg-[#151A24] border border-slate-200 dark:border-white/12 shadow-2xl text-right overflow-hidden">
+          <div className="fixed inset-x-3 top-20 sm:absolute sm:inset-x-auto sm:left-0 sm:top-auto sm:mt-2 sm:w-88 z-[75] rounded-2xl apex-glass-popover shadow-2xl text-right overflow-hidden">
             <div className="px-4 py-3 border-b border-slate-200 dark:border-white/[0.08] flex items-center justify-between gap-2">
               <div>
                 <div className="text-xs font-bold text-slate-900 dark:text-white">
@@ -291,7 +291,7 @@ export const BackupGuardianBadge: React.FC = () => {
                       className={`py-1.5 rounded-lg border text-[11px] font-semibold transition-colors cursor-pointer ${
                         reminderDays === d
                           ? 'bg-teal-700 text-white border-teal-700'
-                          : 'border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800'
+                          : 'border-slate-200 dark:border-white/[0.11] text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-white/[0.07]'
                       }`}
                     >
                       هر {toPersianDigits(d)} روز
@@ -322,7 +322,7 @@ export const BackupGuardianBadge: React.FC = () => {
                 type="button"
                 disabled={isRunning}
                 onClick={handleBackupAndVerify}
-                className="w-full inline-flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl bg-teal-700 hover:bg-teal-800 disabled:opacity-50 text-white font-semibold transition-colors cursor-pointer"
+                className="w-full inline-flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl apex-obsidian-cta disabled:opacity-50 text-white font-semibold transition-colors cursor-pointer"
               >
                 <HardDriveDownload className="w-4 h-4" />
                 <span>

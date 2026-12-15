@@ -315,10 +315,10 @@ export const SystemResetCenter: React.FC<SystemResetCenterProps> = ({
   return (
     <section
       aria-label="مرکز بازنشانی و خام‌سازی داده‌ها و بانک‌های اطلاعاتی محلی"
-      className="rounded-2xl bg-white dark:bg-slate-900 border border-rose-200/80 dark:border-rose-900/60 shadow-[0_2px_12px_-4px_rgba(15,23,42,0.06)] overflow-hidden"
+      className="rounded-2xl bg-white dark:bg-[#0F1626]/80 border border-rose-200/80 dark:border-rose-900/60 shadow-[0_2px_12px_-4px_rgba(15,23,42,0.06)] overflow-hidden"
     >
       {/* Header */}
-      <div className="p-5 sm:p-6 border-b border-rose-100 dark:border-rose-950/80 bg-gradient-to-l from-rose-50/70 via-white to-white dark:from-rose-950/30 dark:via-slate-900 dark:to-slate-900 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="p-5 sm:p-6 border-b border-rose-100 dark:border-rose-950/80 bg-gradient-to-l from-rose-50/70 via-white to-white dark:from-rose-950/30 dark:via-[#0D1526]/90 dark:to-[#0D1526]/90 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="flex items-start gap-3">
           <div className="w-10 h-10 rounded-xl bg-rose-100 dark:bg-rose-950/70 text-rose-700 dark:text-rose-400 flex items-center justify-center shrink-0">
             <ShieldAlert className="w-5 h-5" />
@@ -337,7 +337,7 @@ export const SystemResetCenter: React.FC<SystemResetCenterProps> = ({
           <button
             type="button"
             onClick={onDownloadBackupBeforeReset}
-            className="min-h-10 py-2 px-3.5 max-w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-700 text-xs font-semibold inline-flex items-center gap-2 shrink-0 cursor-pointer"
+            className="min-h-10 py-2 px-3.5 max-w-full rounded-xl border border-slate-200 dark:border-white/[0.11] bg-white dark:bg-white/[0.06] text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-white/[0.1] text-xs font-semibold inline-flex items-center gap-2 shrink-0 cursor-pointer"
           >
             <Download className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
             <span>دانلود پشتیبان JSON قبل از ریست</span>
@@ -348,7 +348,7 @@ export const SystemResetCenter: React.FC<SystemResetCenterProps> = ({
       <div className="p-5 sm:p-6 space-y-5">
         {/* Live Current Data Footprint Strip (tabular-nums) */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-          <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200/80 dark:border-slate-800">
+          <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-white/[0.03] border border-slate-200/80 dark:border-white/[0.08]">
             <div className="text-[11px] text-slate-500 dark:text-slate-400">جداول فعلی برنامه</div>
             <div className="mt-1 font-code tabular-nums text-sm font-bold text-slate-900 dark:text-white">
               {toPersianDigits(vouchers.length)} سند · {toPersianDigits(invoices.length)} فاکتور
@@ -359,7 +359,7 @@ export const SystemResetCenter: React.FC<SystemResetCenterProps> = ({
             </div>
           </div>
 
-          <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200/80 dark:border-slate-800">
+          <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-white/[0.03] border border-slate-200/80 dark:border-white/[0.08]">
             <div className="text-[11px] text-slate-500 dark:text-slate-400">دیتابیس‌های محلی دستگاه</div>
             <div className="mt-1 font-code tabular-nums text-sm font-bold text-slate-900 dark:text-white">
               {toPersianDigits(knownLocalDbCount)} پایگاه IndexedDB
@@ -369,7 +369,7 @@ export const SystemResetCenter: React.FC<SystemResetCenterProps> = ({
             </div>
           </div>
 
-          <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200/80 dark:border-slate-800">
+          <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-white/[0.03] border border-slate-200/80 dark:border-white/[0.08]">
             <div className="text-[11px] text-slate-500 dark:text-slate-400">وضعیت شبکه ۳ دستگاه P2P</div>
             <div className="mt-1 font-code tabular-nums text-sm font-bold text-slate-900 dark:text-white">
               {localMesh?.selectedDeviceProfile?.shortLabel || 'تنظیم‌نشده'} · {toPersianDigits(pendingSyncQueueCount)} در صف
@@ -431,7 +431,7 @@ export const SystemResetCenter: React.FC<SystemResetCenterProps> = ({
                 className={`p-4 rounded-xl border text-right flex flex-col justify-between gap-2.5 transition-all cursor-pointer ${
                   isSelected
                     ? 'border-rose-500 dark:border-rose-500 ring-2 ring-rose-500/20 bg-rose-50/40 dark:bg-rose-950/20'
-                    : `border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900/80 ${item.border}`
+                    : `border-slate-200/80 dark:border-white/[0.08] bg-white dark:bg-[#0F1626]/80 ${item.border}`
                 }`}
               >
                 <div className={`w-9 h-9 rounded-lg flex items-center justify-center ${item.accent}`}>
@@ -451,7 +451,7 @@ export const SystemResetCenter: React.FC<SystemResetCenterProps> = ({
         </div>
 
         {/* Custom Granular Selector Matrix */}
-        <div className="p-4 rounded-xl bg-slate-50/80 dark:bg-slate-950/60 border border-slate-200/80 dark:border-slate-800 space-y-3">
+        <div className="p-4 rounded-xl bg-slate-50/80 dark:bg-white/[0.03] border border-slate-200/80 dark:border-white/[0.08] space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="text-xs font-bold text-slate-800 dark:text-slate-100 flex items-center gap-1.5">
               <Database className="w-3.5 h-3.5 text-rose-600 dark:text-rose-400" />
@@ -471,7 +471,7 @@ export const SystemResetCenter: React.FC<SystemResetCenterProps> = ({
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
             {/* Group A: Tables */}
-            <div className="p-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/70 dark:border-slate-800 space-y-2">
+            <div className="p-3 rounded-xl bg-white dark:bg-[#0F1626]/80 border border-slate-200/70 dark:border-white/[0.08] space-y-2">
               <div className="font-bold text-slate-800 dark:text-slate-200">۱. اطلاعات و جداول برنامه</div>
               <label className="flex items-start gap-2 cursor-pointer">
                 <Checkbox
@@ -504,7 +504,7 @@ export const SystemResetCenter: React.FC<SystemResetCenterProps> = ({
                   </label>
                 </div>
               )}
-              <label className="flex items-start gap-2 cursor-pointer pt-1 border-t border-slate-100 dark:border-slate-800">
+              <label className="flex items-start gap-2 cursor-pointer pt-1 border-t border-slate-100 dark:border-white/[0.08]">
                 <Checkbox
                   checked={restoreDemoMode}
                   onCheckedChange={(checked) => {
@@ -520,7 +520,7 @@ export const SystemResetCenter: React.FC<SystemResetCenterProps> = ({
             </div>
 
             {/* Group B: Local Databases */}
-            <div className="p-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/70 dark:border-slate-800 space-y-2">
+            <div className="p-3 rounded-xl bg-white dark:bg-[#0F1626]/80 border border-slate-200/70 dark:border-white/[0.08] space-y-2">
               <div className="font-bold text-slate-800 dark:text-slate-200">۲. بانک‌های اطلاعاتی محلی</div>
               <label className="flex items-start gap-2 cursor-pointer">
                 <Checkbox
@@ -649,7 +649,7 @@ export const SystemResetCenter: React.FC<SystemResetCenterProps> = ({
                   className={`p-3 rounded-xl border flex items-center justify-between gap-2 ${
                     isMandatoryBackupComplete
                       ? 'bg-emerald-50/80 dark:bg-emerald-950/30 border-emerald-200 dark:border-emerald-800 text-emerald-800 dark:text-emerald-200'
-                      : 'bg-white/90 dark:bg-slate-900 border-rose-300 dark:border-rose-700 text-rose-900 dark:text-rose-200'
+                      : 'bg-white/90 dark:bg-[#0F1626]/80 border-rose-300 dark:border-rose-700 text-rose-900 dark:text-rose-200'
                   }`}
                 >
                   <div className="flex items-center gap-2 min-w-0">

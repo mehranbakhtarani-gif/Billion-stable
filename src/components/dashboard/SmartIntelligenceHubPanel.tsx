@@ -187,7 +187,11 @@ export const SmartIntelligenceHubPanel: React.FC<SmartIntelligenceHubPanelProps>
   return (
     <div className="space-y-6">
       {/* SECTION 1: REAL-TIME WHAT-IF FINANCIAL SIMULATOR */}
-      <section className="bg-white dark:bg-[#151A24] rounded-2xl border border-slate-200/80 dark:border-white/[0.07] shadow-[0_2px_12px_-4px_rgba(15,23,42,0.05)] p-5 space-y-5">
+      <section className="apex-bento-glass relative rounded-2xl p-5 space-y-5 overflow-hidden">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-10 top-0 h-px bg-gradient-to-r from-transparent via-cyan-400/50 to-transparent"
+        />
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
             <div className="flex flex-wrap items-center gap-2">
@@ -208,7 +212,7 @@ export const SmartIntelligenceHubPanel: React.FC<SmartIntelligenceHubPanelProps>
             <button
               type="button"
               onClick={() => setScenario({ fxChangePct: 0, chequeDelayDays: 0, salesVolumeChangePct: 0, marginShiftPct: 0 })}
-              className="min-h-9 py-1.5 px-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 text-xs font-medium text-slate-700 dark:text-slate-200 inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer transition-colors"
+              className="min-h-9 py-1.5 px-3 rounded-xl border border-slate-200/80 dark:border-white/[0.1] bg-white/70 dark:bg-white/[0.04] hover:border-cyan-400/40 text-xs font-medium text-slate-700 dark:text-slate-200 inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer transition-colors"
             >
               <RotateCcw className="w-3.5 h-3.5 shrink-0" />
               <span>بازگشت به حالت پایه</span>
@@ -216,7 +220,7 @@ export const SmartIntelligenceHubPanel: React.FC<SmartIntelligenceHubPanelProps>
             <button
               type="button"
               onClick={onOpenVisionScanner}
-              className="min-h-9 py-1.5 px-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer transition-colors"
+              className="apex-obsidian-cta min-h-9 py-1.5 px-3.5 rounded-xl text-xs font-semibold inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer"
             >
               <ScanLine className="w-3.5 h-3.5 shrink-0" />
               <span>اسکن هوشمند سند (OCR)</span>
@@ -226,13 +230,13 @@ export const SmartIntelligenceHubPanel: React.FC<SmartIntelligenceHubPanelProps>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
           {/* Interactive Sliders Column */}
-          <div className="lg:col-span-5 space-y-4 rounded-xl border border-slate-200/75 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-950/40 p-4">
+          <div className="lg:col-span-5 space-y-4 rounded-xl border border-slate-200/75 dark:border-white/[0.07] bg-slate-50/60 dark:bg-white/[0.03] p-4">
             <div className="space-y-1.5">
               <div className="flex items-center justify-between text-xs">
                 <label htmlFor="sim-fx-slider" className="font-semibold text-slate-700 dark:text-slate-200">
                   تغییر نرخ ارز (واردات باز)
                 </label>
-                <span className="font-code tabular-nums font-bold text-indigo-600 dark:text-indigo-400">
+                <span className="font-code tabular-nums font-bold text-cyan-700 dark:text-cyan-300">
                   {scenario.fxChangePct > 0 ? '+' : ''}
                   {toPersianDigits(scenario.fxChangePct)}٪
                 </span>
@@ -253,7 +257,7 @@ export const SmartIntelligenceHubPanel: React.FC<SmartIntelligenceHubPanelProps>
                 <label htmlFor="sim-cheque-slider" className="font-semibold text-slate-700 dark:text-slate-200">
                   تأخیر در وصول چک‌های دریافتی
                 </label>
-                <span className="font-code tabular-nums font-bold text-amber-700 dark:text-amber-400">
+                <span className="font-code tabular-nums font-bold text-amber-700 dark:text-amber-300">
                   {toPersianDigits(scenario.chequeDelayDays)} روز
                 </span>
               </div>
@@ -273,7 +277,7 @@ export const SmartIntelligenceHubPanel: React.FC<SmartIntelligenceHubPanelProps>
                 <label htmlFor="sim-sales-slider" className="font-semibold text-slate-700 dark:text-slate-200">
                   تغییر حجم فروش دوره
                 </label>
-                <span className="font-code tabular-nums font-bold text-emerald-700 dark:text-emerald-400">
+                <span className="font-code tabular-nums font-bold text-emerald-700 dark:text-emerald-300">
                   {scenario.salesVolumeChangePct > 0 ? '+' : ''}
                   {toPersianDigits(scenario.salesVolumeChangePct)}٪
                 </span>
@@ -294,7 +298,7 @@ export const SmartIntelligenceHubPanel: React.FC<SmartIntelligenceHubPanelProps>
                 <label htmlFor="sim-margin-slider" className="font-semibold text-slate-700 dark:text-slate-200">
                   تغییر حاشیه سود ناخالص
                 </label>
-                <span className="font-code tabular-nums font-bold text-sky-700 dark:text-sky-400">
+                <span className="font-code tabular-nums font-bold text-violet-700 dark:text-violet-300">
                   {scenario.marginShiftPct > 0 ? '+' : ''}
                   {toPersianDigits(scenario.marginShiftPct)}٪
                 </span>
@@ -310,7 +314,7 @@ export const SmartIntelligenceHubPanel: React.FC<SmartIntelligenceHubPanelProps>
               />
             </div>
 
-            <p className="text-[11.5px] text-slate-600 dark:text-slate-400 pt-2 border-t border-slate-200/75 dark:border-slate-800 leading-relaxed">
+            <p className="text-[11.5px] text-slate-600 dark:text-slate-400 pt-2 border-t border-slate-200/75 dark:border-white/[0.07] leading-relaxed">
               {sim.headlineInsight}
             </p>
           </div>
@@ -318,9 +322,10 @@ export const SmartIntelligenceHubPanel: React.FC<SmartIntelligenceHubPanelProps>
           {/* Results KPIs + Comparison Chart */}
           <div className="lg:col-span-7 flex flex-col justify-between gap-4">
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-              <div className="rounded-xl border border-slate-200/80 dark:border-slate-800 p-3.5">
+              <div className="rounded-xl border border-slate-200/80 dark:border-white/[0.07] bg-slate-50/50 dark:bg-white/[0.025] p-3.5">
                 <div className="text-[11px] text-slate-500 dark:text-slate-400">نقدینگی ۳۰ روزه (شبیه‌سازی)</div>
                 <div
+                  data-sensitive-money="true"
                   className={`text-lg font-extrabold font-code tabular-nums mt-1 ${
                     sim.simulatedLiquidity30d < 0
                       ? 'text-rose-600 dark:text-rose-400'
@@ -330,6 +335,7 @@ export const SmartIntelligenceHubPanel: React.FC<SmartIntelligenceHubPanelProps>
                   {formatCompactMoney(sim.simulatedLiquidity30d, unit)}
                 </div>
                 <div
+                  data-sensitive-money="true"
                   className={`text-[11px] font-code tabular-nums mt-1 font-semibold ${
                     sim.liquidityDeltaIrr < 0
                       ? 'text-rose-600 dark:text-rose-400'
@@ -341,9 +347,10 @@ export const SmartIntelligenceHubPanel: React.FC<SmartIntelligenceHubPanelProps>
                 </div>
               </div>
 
-              <div className="rounded-xl border border-slate-200/80 dark:border-slate-800 p-3.5">
+              <div className="rounded-xl border border-slate-200/80 dark:border-white/[0.07] bg-slate-50/50 dark:bg-white/[0.025] p-3.5">
                 <div className="text-[11px] text-slate-500 dark:text-slate-400">سود خالص پیش‌بینی‌شده</div>
                 <div
+                  data-sensitive-money="true"
                   className={`text-lg font-extrabold font-code tabular-nums mt-1 ${
                     sim.simulatedNetProfitIrr < 0
                       ? 'text-rose-600 dark:text-rose-400'
@@ -357,41 +364,48 @@ export const SmartIntelligenceHubPanel: React.FC<SmartIntelligenceHubPanelProps>
                 </div>
               </div>
 
-              <div className="rounded-xl border border-slate-200/80 dark:border-slate-800 p-3.5">
+              <div className="rounded-xl border border-slate-200/80 dark:border-white/[0.07] bg-slate-50/50 dark:bg-white/[0.025] p-3.5">
                 <div className="text-[11px] text-slate-500 dark:text-slate-400">تأثیر ارزی بر واردات باز</div>
-                <div className="text-lg font-extrabold font-code tabular-nums mt-1 text-slate-900 dark:text-white">
+                <div
+                  data-sensitive-money="true"
+                  className="text-lg font-extrabold font-code tabular-nums mt-1 text-slate-900 dark:text-white"
+                >
                   {sim.importCostDeltaIrr >= 0 ? '+' : ''}
                   {formatCompactMoney(sim.importCostDeltaIrr, unit)}
                 </div>
-                <div className="text-[11px] font-code tabular-nums mt-1 text-slate-500 dark:text-slate-400">
+                <div
+                  data-sensitive-money="true"
+                  className="text-[11px] font-code tabular-nums mt-1 text-slate-500 dark:text-slate-400"
+                >
                   چک معوق‌شده: {formatCompactMoney(sim.delayedReceivablesIrr, unit)}
                 </div>
               </div>
             </div>
 
-            <div className="h-52 w-full rounded-xl border border-slate-200/75 dark:border-slate-800 p-3" dir="ltr">
-              <ResponsiveContainer width="100%" height="100%">
+            <div className="h-52 w-full min-w-0 rounded-xl border border-slate-200/75 dark:border-white/[0.07] bg-slate-50/40 dark:bg-white/[0.02] p-3" dir="ltr">
+              <ResponsiveContainer width="100%" height="100%" minWidth={0}>
                 <BarChart data={chartData} margin={{ top: 8, right: 12, left: 0, bottom: 0 }}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" vertical={false} />
-                  <XAxis dataKey="name" tick={{ fontSize: 11, fill: '#64748b' }} />
-                  <YAxis tick={{ fontSize: 11, fill: '#64748b' }} />
+                  <CartesianGrid strokeDasharray="3 3" stroke="rgba(148,163,184,0.16)" vertical={false} />
+                  <XAxis dataKey="name" tick={{ fontSize: 11, fill: '#94a3b8' }} axisLine={false} tickLine={false} />
+                  <YAxis tick={{ fontSize: 11, fill: '#94a3b8' }} axisLine={false} tickLine={false} />
                   <Tooltip
                     contentStyle={{
-                      borderRadius: '10px',
-                      border: '1px solid #cbd5e1',
-                      backgroundColor: '#ffffff',
-                      color: '#0f172a',
+                      borderRadius: '14px',
+                      border: '1px solid rgba(255,255,255,0.14)',
+                      backgroundColor: 'rgba(11,17,32,0.92)',
+                      color: '#f8fafc',
                       fontSize: '12px',
                       direction: 'rtl',
                       textAlign: 'right',
+                      boxShadow: '0 16px 36px -8px rgba(0,0,0,0.55)',
                     }}
                     formatter={(val: unknown, name: unknown) => [
                       `${toPersianDigits(Number(val).toLocaleString('en-US'))} ${unitLabel}`,
                       String(name ?? ''),
                     ]}
                   />
-                  <Bar dataKey="فعلی" fill="#94a3b8" radius={[6, 6, 0, 0]} />
-                  <Bar dataKey="شبیه‌سازی" fill="#4f46e5" radius={[6, 6, 0, 0]} />
+                  <Bar dataKey="فعلی" fill="#38BDF8" radius={[6, 6, 0, 0]} />
+                  <Bar dataKey="شبیه‌سازی" fill="#A855F7" radius={[6, 6, 0, 0]} />
                 </BarChart>
               </ResponsiveContainer>
             </div>
@@ -402,24 +416,24 @@ export const SmartIntelligenceHubPanel: React.FC<SmartIntelligenceHubPanelProps>
       {/* SECTION 2: SMART AUTOMATION RULES ENGINE & LIVE TRIGGERS */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
         {/* Live Triggered Automations (7 cols) */}
-        <section className="lg:col-span-7 bg-white dark:bg-[#151A24] rounded-2xl border border-slate-200/80 dark:border-white/[0.07] shadow-[0_2px_12px_-4px_rgba(15,23,42,0.05)] p-5 space-y-4">
+        <section className="lg:col-span-7 apex-bento-glass rounded-2xl p-5 space-y-4">
           <div className="flex items-center justify-between gap-2">
             <div>
               <h3 className="text-sm sm:text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                <Zap className="w-4 h-4 text-amber-500 shrink-0" />
+                <Zap className="w-4 h-4 text-amber-500 dark:text-amber-400 shrink-0" />
                 <span>اقدامات پیشنهادی موتور قوانین هوشمند</span>
               </h3>
               <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
                 بر اساس قوانین فعال شما و داده‌های لحظه‌ای دفاتر، اقدامات زیر آماده اجرای یک‌کلیکه هستند
               </p>
             </div>
-            <span className="text-xs font-code tabular-nums font-bold text-indigo-600 dark:text-indigo-400 shrink-0">
+            <span className="apex-obsidian-badge-cyan px-2.5 py-1 rounded-full text-[11px] font-code tabular-nums font-bold shrink-0">
               {toPersianDigits(triggers.length)} مورد فعال
             </span>
           </div>
 
           {triggers.length === 0 ? (
-            <div className="rounded-xl border border-slate-200/75 dark:border-slate-800 p-6 text-center space-y-1.5">
+            <div className="rounded-xl border border-slate-200/75 dark:border-white/[0.07] bg-slate-50/50 dark:bg-white/[0.025] p-6 text-center space-y-1.5">
               <CheckCircle2 className="w-6 h-6 text-emerald-600 dark:text-emerald-400 mx-auto" />
               <div className="text-sm font-semibold text-slate-900 dark:text-white">
                 همه قوانین در وضعیت پایدار هستند
@@ -436,13 +450,13 @@ export const SmartIntelligenceHubPanel: React.FC<SmartIntelligenceHubPanelProps>
                   trig.severity === 'critical'
                     ? 'text-rose-600 dark:text-rose-400'
                     : trig.severity === 'warning'
-                      ? 'text-amber-700 dark:text-amber-400'
-                      : 'text-indigo-600 dark:text-indigo-400';
+                      ? 'text-amber-700 dark:text-amber-300'
+                      : 'text-cyan-700 dark:text-cyan-300';
 
                 return (
                   <div
                     key={trig.ruleId}
-                    className="rounded-xl border border-slate-200/80 dark:border-slate-800 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+                    className="rounded-xl border border-slate-200/80 dark:border-white/[0.08] bg-slate-50/50 dark:bg-white/[0.025] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
                   >
                     <div className="min-w-0 space-y-1">
                       <div className="flex flex-wrap items-center gap-1.5 text-[11px] text-slate-500 dark:text-slate-400">
@@ -468,7 +482,7 @@ export const SmartIntelligenceHubPanel: React.FC<SmartIntelligenceHubPanelProps>
                       type="button"
                       disabled={isBusy}
                       onClick={() => void handleRunTrigger(trig)}
-                      className="min-h-9 py-1.5 px-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 disabled:opacity-60 text-white text-xs font-semibold inline-flex items-center justify-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer transition-colors"
+                      className="min-h-9 py-1.5 px-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 disabled:opacity-60 text-white text-xs font-semibold inline-flex items-center justify-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer transition-colors"
                     >
                       {isBusy ? (
                         <Loader2 className="w-3.5 h-3.5 animate-spin shrink-0" />
@@ -485,7 +499,7 @@ export const SmartIntelligenceHubPanel: React.FC<SmartIntelligenceHubPanelProps>
 
           {/* Quick Ready-to-Copy Debtor Reminder Messages */}
           {debtorReminders.length > 0 && (
-            <div className="pt-3 border-t border-slate-200/80 dark:border-slate-800 space-y-2.5">
+            <div className="pt-3 border-t border-slate-200/75 dark:border-white/[0.07] space-y-2.5">
               <div className="text-xs font-bold text-slate-800 dark:text-slate-200">
                 متن آماده یادآوری پرداخت برای ۳ مشتری با بیشترین بدهی
               </div>
@@ -493,7 +507,7 @@ export const SmartIntelligenceHubPanel: React.FC<SmartIntelligenceHubPanelProps>
                 {debtorReminders.map((rem) => (
                   <div
                     key={rem.partyId}
-                    className="rounded-xl border border-slate-200/75 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-950/40 p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5"
+                    className="rounded-xl border border-slate-200/75 dark:border-white/[0.07] bg-slate-50/60 dark:bg-white/[0.025] p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5"
                   >
                     <div className="min-w-0">
                       <div className="flex flex-wrap items-center gap-2 text-xs">
@@ -501,7 +515,10 @@ export const SmartIntelligenceHubPanel: React.FC<SmartIntelligenceHubPanelProps>
                         <span aria-hidden="true" className="text-slate-300 dark:text-slate-600">
                           ·
                         </span>
-                        <span className="font-code tabular-nums font-bold text-rose-600 dark:text-rose-400">
+                        <span
+                          data-sensitive-money="true"
+                          className="font-code tabular-nums font-bold text-rose-600 dark:text-rose-400"
+                        >
                           {formatMoney(rem.balanceIrr, unit)}
                         </span>
                         {rem.overCreditLimit && (
@@ -523,11 +540,11 @@ export const SmartIntelligenceHubPanel: React.FC<SmartIntelligenceHubPanelProps>
                     <button
                       type="button"
                       onClick={() => void handleCopyText(rem.partyId, rem.messageText)}
-                      className="h-8 px-3 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:border-indigo-400 text-xs font-semibold text-slate-700 dark:text-slate-200 inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer transition-colors"
+                      className="h-8 px-3 rounded-lg border border-slate-200/80 dark:border-white/[0.1] bg-white/75 dark:bg-white/[0.04] hover:border-cyan-400/50 text-xs font-semibold text-slate-700 dark:text-slate-200 inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer transition-colors"
                     >
                       {copiedId === rem.partyId ? (
                         <>
-                          <Check className="w-3.5 h-3.5 text-emerald-600" />
+                          <Check className="w-3.5 h-3.5 text-emerald-500" />
                           <span>کپی شد</span>
                         </>
                       ) : (
@@ -545,7 +562,7 @@ export const SmartIntelligenceHubPanel: React.FC<SmartIntelligenceHubPanelProps>
         </section>
 
         {/* Rule Configuration Panel (5 cols) */}
-        <section className="lg:col-span-5 bg-white dark:bg-[#151A24] rounded-2xl border border-slate-200/80 dark:border-white/[0.07] shadow-[0_2px_12px_-4px_rgba(15,23,42,0.05)] p-5 space-y-4">
+        <section className="lg:col-span-5 apex-bento-glass rounded-2xl p-5 space-y-4">
           <div className="flex items-center justify-between gap-2">
             <div>
               <h3 className="text-sm sm:text-base font-bold text-slate-900 dark:text-white">
@@ -558,7 +575,7 @@ export const SmartIntelligenceHubPanel: React.FC<SmartIntelligenceHubPanelProps>
             <button
               type="button"
               onClick={() => setShowAddRuleForm((p) => !p)}
-              className="min-h-8 py-1 px-2.5 rounded-lg border border-slate-200 dark:border-slate-700 hover:border-indigo-400 text-xs font-semibold text-indigo-600 dark:text-indigo-400 inline-flex items-center gap-1 whitespace-nowrap shrink-0 cursor-pointer transition-colors"
+              className="min-h-8 py-1 px-2.5 rounded-lg border border-slate-200/80 dark:border-white/[0.1] bg-white/70 dark:bg-white/[0.04] hover:border-cyan-400/50 text-xs font-semibold text-cyan-700 dark:text-cyan-300 inline-flex items-center gap-1 whitespace-nowrap shrink-0 cursor-pointer transition-colors"
             >
               <Plus className="w-3.5 h-3.5 shrink-0" />
               <span>قانون جدید</span>
@@ -568,7 +585,7 @@ export const SmartIntelligenceHubPanel: React.FC<SmartIntelligenceHubPanelProps>
           {showAddRuleForm && (
             <form
               onSubmit={handleCreateCustomRule}
-              className="rounded-xl border border-indigo-200/80 dark:border-indigo-800/70 bg-indigo-50/40 dark:bg-indigo-950/25 p-3.5 space-y-2.5"
+              className="rounded-xl border border-cyan-400/35 bg-cyan-500/[0.06] dark:bg-cyan-500/[0.08] p-3.5 space-y-2.5"
             >
               <input
                 type="text"
@@ -576,13 +593,13 @@ export const SmartIntelligenceHubPanel: React.FC<SmartIntelligenceHubPanelProps>
                 value={newRuleName}
                 onChange={(e) => setNewRuleName(e.target.value)}
                 placeholder="عنوان قانون (مثلاً کنترل اسناد خرد روزانه)"
-                className="w-full h-9 px-3 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs text-slate-900 dark:text-white"
+                className="w-full h-9 px-3 rounded-lg bg-white/80 dark:bg-white/[0.05] border border-slate-200/80 dark:border-white/[0.1] text-xs text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-cyan-400/40"
               />
               <div className="grid grid-cols-2 gap-2">
                 <select
                   value={newRuleKind}
                   onChange={(e) => setNewRuleKind(e.target.value as SmartRuleKind)}
-                  className="h-9 px-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs text-slate-900 dark:text-white"
+                  className="h-9 px-2 rounded-lg bg-white/80 dark:bg-white/[0.05] border border-slate-200/80 dark:border-white/[0.1] text-xs text-slate-900 dark:text-white"
                 >
                   <option value="safe_draft_batch_approve">تأیید گروهی اسناد سالم</option>
                   <option value="cheque_bank_shortfall">انتقال بین‌بانکی چک</option>
@@ -595,7 +612,7 @@ export const SmartIntelligenceHubPanel: React.FC<SmartIntelligenceHubPanelProps>
                   value={newRuleThreshold}
                   onChange={(e) => setNewRuleThreshold(Number(e.target.value) || 0)}
                   placeholder="مقدار آستانه"
-                  className="h-9 px-2.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs font-code tabular-nums text-slate-900 dark:text-white"
+                  className="h-9 px-2.5 rounded-lg bg-white/80 dark:bg-white/[0.05] border border-slate-200/80 dark:border-white/[0.1] text-xs font-code tabular-nums text-slate-900 dark:text-white"
                 />
               </div>
               <div className="flex items-center justify-end gap-2">
@@ -608,7 +625,7 @@ export const SmartIntelligenceHubPanel: React.FC<SmartIntelligenceHubPanelProps>
                 </button>
                 <button
                   type="submit"
-                  className="min-h-8 py-1 px-3 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold whitespace-nowrap cursor-pointer"
+                  className="apex-obsidian-cta min-h-8 py-1 px-3 rounded-lg text-xs font-semibold whitespace-nowrap cursor-pointer"
                 >
                   افزودن قانون
                 </button>
@@ -620,7 +637,7 @@ export const SmartIntelligenceHubPanel: React.FC<SmartIntelligenceHubPanelProps>
             {rules.map((rule) => (
               <div
                 key={rule.id}
-                className="rounded-xl border border-slate-200/80 dark:border-slate-800 p-3.5 space-y-2.5"
+                className="rounded-xl border border-slate-200/80 dark:border-white/[0.08] bg-slate-50/50 dark:bg-white/[0.025] p-3.5 space-y-2.5"
               >
                 <div className="flex items-start justify-between gap-2">
                   <div className="min-w-0">
@@ -638,7 +655,7 @@ export const SmartIntelligenceHubPanel: React.FC<SmartIntelligenceHubPanelProps>
                         type="button"
                         onClick={() => onDeleteRule(rule.id)}
                         aria-label="حذف قانون سفارشی"
-                        className="p-1.5 rounded-lg text-slate-500 dark:text-slate-400 hover:text-rose-600 cursor-pointer"
+                        className="p-1.5 rounded-lg text-slate-500 dark:text-slate-400 hover:text-rose-500 cursor-pointer"
                       >
                         <Trash2 className="w-3.5 h-3.5" />
                       </button>
@@ -649,7 +666,9 @@ export const SmartIntelligenceHubPanel: React.FC<SmartIntelligenceHubPanelProps>
                       aria-checked={rule.enabled}
                       onClick={() => onToggleRule(rule.id)}
                       className={`h-6 w-11 rounded-full p-0.5 transition-colors cursor-pointer ${
-                        rule.enabled ? 'bg-indigo-600' : 'bg-slate-300 dark:bg-slate-700'
+                        rule.enabled
+                          ? 'bg-gradient-to-l from-cyan-500 to-violet-500'
+                          : 'bg-slate-300 dark:bg-white/15'
                       }`}
                     >
                       <span
@@ -661,7 +680,7 @@ export const SmartIntelligenceHubPanel: React.FC<SmartIntelligenceHubPanelProps>
                   </div>
                 </div>
 
-                <div className="flex items-center justify-between gap-2 pt-1.5 border-t border-slate-100 dark:border-slate-800/80">
+                <div className="flex items-center justify-between gap-2 pt-1.5 border-t border-slate-200/60 dark:border-white/[0.06]">
                   <span className="text-[11px] text-slate-500 dark:text-slate-400">
                     آستانه ({rule.thresholdUnitLabel}):
                   </span>
@@ -672,7 +691,7 @@ export const SmartIntelligenceHubPanel: React.FC<SmartIntelligenceHubPanelProps>
                     onChange={(e) =>
                       onUpdateRuleThreshold(rule.id, Math.max(1, Number(e.target.value) || 1))
                     }
-                    className="w-36 h-8 px-2.5 rounded-lg bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs font-code tabular-nums text-left text-slate-900 dark:text-white"
+                    className="w-36 h-8 px-2.5 rounded-lg bg-white/80 dark:bg-white/[0.05] border border-slate-200/80 dark:border-white/[0.1] text-xs font-code tabular-nums text-left text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-cyan-400/40"
                   />
                 </div>
               </div>

@@ -523,7 +523,7 @@ export const UniversalExcelImportModal: React.FC<UniversalExcelImportModalProps>
         </p>
 
         {/* Stepper + Live Glisse Progress */}
-        <div className="space-y-2 pb-3 border-b border-slate-200/80 dark:border-slate-800">
+        <div className="space-y-2 pb-3 border-b border-slate-200/80 dark:border-white/[0.08]">
           <div className="flex flex-wrap items-center gap-2 sm:gap-3">
             {[
               { num: 1, label: '۱. انتخاب بخش و بارگذاری اکسل' },
@@ -535,10 +535,10 @@ export const UniversalExcelImportModal: React.FC<UniversalExcelImportModalProps>
                 type="button"
                 disabled={s.num > 1 && !sheet}
                 onClick={() => setStep(s.num as 1 | 2 | 3)}
-                className={`px-3 py-1 rounded-lg font-semibold transition-colors disabled:opacity-40 cursor-pointer ${
+                className={`px-3 py-1 rounded-xl font-semibold border transition-all disabled:opacity-40 cursor-pointer ${
                   step === s.num
-                    ? 'bg-emerald-600 text-white'
-                    : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'
+                    ? 'bg-gradient-to-r from-cyan-500/20 to-violet-500/20 text-cyan-800 dark:text-cyan-200 border-cyan-500/50 shadow-[0_0_12px_rgba(34,211,238,0.16)]'
+                    : 'bg-slate-100 dark:bg-white/[0.06] text-slate-600 dark:text-slate-300'
                 }`}
               >
                 {s.label}
@@ -586,7 +586,7 @@ export const UniversalExcelImportModal: React.FC<UniversalExcelImportModalProps>
                         className={`p-3 rounded-xl border text-right transition-all ${
                           active
                             ? 'border-emerald-600 bg-emerald-50/80 dark:bg-emerald-950/40 ring-2 ring-emerald-500/20'
-                            : 'border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800/50'
+                            : 'border-slate-200 dark:border-white/[0.08] hover:bg-slate-50 dark:hover:bg-white/[0.05]'
                         }`}
                       >
                         <div className="font-bold text-slate-900 dark:text-white">{item.title}</div>
@@ -616,7 +616,7 @@ export const UniversalExcelImportModal: React.FC<UniversalExcelImportModalProps>
                 className={`p-8 rounded-2xl border-2 border-dashed text-center cursor-pointer transition-colors ${
                   dragActive
                     ? 'border-emerald-600 bg-emerald-50/70 dark:bg-emerald-950/30'
-                    : 'border-slate-300 dark:border-slate-700 hover:border-emerald-500 bg-slate-50/60 dark:bg-slate-950/40'
+                    : 'border-slate-300 dark:border-white/[0.11] hover:border-emerald-500 bg-slate-50/60 dark:bg-white/[0.03]'
                 }`}
               >
                 <input
@@ -655,7 +655,7 @@ export const UniversalExcelImportModal: React.FC<UniversalExcelImportModalProps>
           {/* Step 2: Column Mapping */}
           {step === 2 && sheet && (
             <div className="space-y-4">
-              <div className="flex flex-wrap items-center justify-between gap-2 p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
+              <div className="flex flex-wrap items-center justify-between gap-2 p-3 rounded-xl bg-slate-50 dark:bg-white/[0.035] border border-slate-200 dark:border-white/[0.08]">
                 <div>
                   <span className="font-bold text-slate-900 dark:text-white">{fileName}</span>
                   <span className="text-slate-500 mr-2">
@@ -690,7 +690,7 @@ export const UniversalExcelImportModal: React.FC<UniversalExcelImportModalProps>
                 {schema.fields.map((field) => (
                   <div
                     key={field.key}
-                    className="p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950/50 space-y-1.5"
+                    className="p-3 rounded-xl border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-white/[0.03] space-y-1.5"
                   >
                     <div className="flex items-center justify-between gap-2">
                       <span className="font-bold text-slate-900 dark:text-white">
@@ -724,7 +724,7 @@ export const UniversalExcelImportModal: React.FC<UniversalExcelImportModalProps>
           {step === 3 && previewResult && (
             <div className="space-y-4">
               <div className="grid grid-cols-3 gap-3">
-                <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
+                <div className="p-3 rounded-xl bg-slate-50 dark:bg-white/[0.035] border border-slate-200 dark:border-white/[0.08]">
                   <div className="text-[11px] text-slate-500">کل ردیف‌های اکسل</div>
                   <div className="text-lg font-extrabold font-code text-slate-900 dark:text-white mt-0.5">
                     {toPersianDigits(previewResult.totalRows)}
@@ -782,14 +782,14 @@ export const UniversalExcelImportModal: React.FC<UniversalExcelImportModalProps>
               )}
 
               {previewResult.validRows.length > 0 && (
-                <div className="border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden">
-                  <div className="px-3 py-2 bg-slate-50 dark:bg-slate-950 text-[11px] font-semibold text-slate-600 dark:text-slate-300 border-b border-slate-200 dark:border-slate-800">
+                <div className="border border-slate-200 dark:border-white/[0.08] rounded-xl overflow-hidden">
+                  <div className="px-3 py-2 bg-slate-50 dark:bg-white/[0.035] text-[11px] font-semibold text-slate-600 dark:text-slate-300 border-b border-slate-200 dark:border-white/[0.08]">
                     پیش‌نمایش رکوردهای معتبر (نمایش حداکثر ۱۰ رکورد اول)
                   </div>
                   <div className="overflow-x-auto max-h-56">
                     <table className="w-full text-right text-[11px] border-collapse">
                       <thead>
-                        <tr className="bg-slate-50/80 dark:bg-slate-950/60 border-b border-slate-200 dark:border-slate-800 text-slate-500">
+                        <tr className="bg-slate-50/80 dark:bg-[#0D1526]/95 border-b border-slate-200 dark:border-white/[0.08] text-slate-500">
                           <th className="p-2">#</th>
                           {Object.keys(previewResult.validRows[0])
                             .filter((k) => k !== 'lines' && k !== 'items')
@@ -801,7 +801,7 @@ export const UniversalExcelImportModal: React.FC<UniversalExcelImportModalProps>
                             ))}
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+                      <tbody className="divide-y divide-slate-100 dark:divide-white/[0.06]">
                         {previewResult.validRows.slice(0, 10).map((r, idx) => (
                           <tr key={idx}>
                             <td className="p-2 font-code text-slate-500 dark:text-slate-400">{toPersianDigits(idx + 1)}</td>

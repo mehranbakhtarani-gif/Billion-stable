@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Button as GlisseButton, Glass } from 'glisse';
+import { Glass } from 'glisse';
 import {
   closestCenter,
   defaultDropAnimationSideEffects,
@@ -40,7 +40,6 @@ import {
   BookOpen,
   Briefcase,
   Check,
-  ChevronLeft,
   Clock,
   Coins,
   Eye,
@@ -62,6 +61,7 @@ import {
   SlidersHorizontal,
   Sparkles,
   Trash2,
+  TrendingUp,
   Users,
   WifiOff,
   Zap,
@@ -104,7 +104,7 @@ import { pushUndoAction } from '../lib/undoHistory';
 import { ScrollableSegmentedStrip } from './ui/ScrollableSegmentedStrip';
 import { AnimatedTabPanel } from './ui/AnimatedTabPanel';
 import { AnimatedMetricValue } from './ui/AnimatedMetricValue';
-import { SmartDashboardSearchBox } from './SmartGlobalSearch';
+import { ChequeCashflowCalendar } from './ChequeCashflowCalendar';
 import { FinancialHeatmapCalendar } from './FinancialHeatmapCalendar';
 import { FinancialRatioTooltip } from './FinancialRatioTooltip';
 import {
@@ -136,8 +136,6 @@ import {
   type QuickOperationTile,
 } from './dashboard/HolooOperationsPanel';
 import type { LocalFirstMeshController } from '../hooks/useLocalFirstMeshSync';
-import { fuzzyFilterAndRank, normalizeFuzzyText } from '../lib/fuzzySearch';
-import { useDebouncedValue } from '../hooks/useDebouncedValue';
 import {
   DashboardCardManagerModal,
   type CardInspectTarget,
@@ -177,28 +175,20 @@ import {
   updateCanvasCardInWorkspace,
 } from '../lib/dashboardLayout';
 
-const INVOICE_TYPE_SEARCH_LABELS: Record<string, string> = {
-  sale: 'فاکتور فروش رسمی مودیان',
-  purchase: 'فاکتور خرید واردات',
-  proforma: 'پیش‌فاکتور پیشفاکتور استعلام قیمت',
-  sale_return: 'برگشت از فروش مرجوعی',
-  purchase_return: 'برگشت از خرید مرجوعی',
-  waste: 'ضایعات کسری انبار',
-};
-
 type DashboardWorkspaceTab = 'executive' | 'intelligence' | 'analytics' | 'operations' | 'sync_health';
 
 const WORKSPACE_TABS: {
   id: DashboardWorkspaceTab;
   label: string;
+  mobileLabel: string;
   sublabel: string;
   icon: React.ComponentType<{ className?: string }>;
 }[] = [
-  { id: 'executive', label: 'نمای اجرایی', sublabel: 'اولویت‌های امروز', icon: LayoutDashboard },
-  { id: 'intelligence', label: 'هوشمندی و شبیه‌ساز', sublabel: 'What-If و قوانین خودکار', icon: Sparkles },
-  { id: 'analytics', label: 'تحلیل و نمودارها', sublabel: 'نقدینگی و سود و زیان', icon: BarChart3 },
-  { id: 'operations', label: 'عملیات سریع', sublabel: 'فست‌مد و ثبت فوری', icon: Zap },
-  { id: 'sync_health', label: 'سلامت آفلاین و سینک', sublabel: 'IndexedDB و P2P ۳ دستگاه', icon: Activity },
+  { id: 'executive', label: 'نمای اجرایی', mobileLabel: 'اجرایی', sublabel: 'اولویت‌های امروز', icon: LayoutDashboard },
+  { id: 'intelligence', label: 'هوشمندی و شبیه‌ساز', mobileLabel: 'هوشمندی', sublabel: 'What-If و قوانین خودکار', icon: Sparkles },
+  { id: 'analytics', label: 'تحلیل و نمودارها', mobileLabel: 'تحلیل', sublabel: 'نقدینگی و سود و زیان', icon: BarChart3 },
+  { id: 'operations', label: 'عملیات سریع', mobileLabel: 'عملیات', sublabel: 'فست‌مد و ثبت فوری', icon: Zap },
+  { id: 'sync_health', label: 'سلامت آفلاین و سینک', mobileLabel: 'همگام‌سازی', sublabel: 'IndexedDB و P2P ۳ دستگاه', icon: Activity },
 ];
 
 const SHAMSI_MONTHS = [
@@ -216,8 +206,8 @@ const SHAMSI_MONTHS = [
   { key: '12', name: 'اسفند' },
 ];
 
-const EXPENSE_COLORS = ['#4f46e5', '#0284c7', '#10b981', '#d97706', '#f43f5e', '#64748b'];
-const BANK_COLORS = ['#4f46e5', '#0ea5e9', '#10b981', '#6366f1', '#14b8a6'];
+const EXPENSE_COLORS = ['var(--accent-primary, #38BDF8)', 'var(--accent-secondary, #A855F7)', '#34D399', '#FBBF24', '#FB7185', '#818CF8'];
+const BANK_COLORS = ['var(--accent-primary, #38BDF8)', '#818CF8', '#34D399', 'var(--accent-secondary, #A855F7)', '#22D3EE'];
 
 const snappySpring = {
   type: 'spring' as const,
@@ -310,8 +300,6 @@ export const DashboardView: React.FC<{
       // ignore storage errors
     }
   }, [showPeriodComparison]);
-  const [quickSearch, setQuickSearch] = useState('');
-  const debouncedQuickSearch = useDebouncedValue(quickSearch, 90);
   const adaptivePerf = useAdaptivePerformance();
   const pointerRafRef = useRef<number | null>(null);
   const [appearancePrefs] = useAppearancePreferences();
@@ -338,7 +326,7 @@ export const DashboardView: React.FC<{
   // Vision OCR Scanner Modal, 15-Second Mobile Quick Entry Sheet & Smart Automation Rules State
   const [visionScannerOpen, setVisionScannerOpen] = useState(false);
   const [quickEntrySheetOpen, setQuickEntrySheetOpen] = useState(false);
-  const [showDesignLawsHub, setShowDesignLawsHub] = useState<boolean>(true);
+  const [showDesignLawsHub, setShowDesignLawsHub] = useState<boolean>(false);
   const [smartRules, setSmartRules] = useState<SmartAutomationRule[]>(() => loadSmartRules());
 
   useEffect(() => {
@@ -912,10 +900,14 @@ export const DashboardView: React.FC<{
           : latestBalance;
     const strokeColor =
       liquidityMetric === 'inflow'
-        ? '#10b981'
+        ? '#34D399'
         : liquidityMetric === 'outflow'
-          ? '#f43f5e'
-          : '#3b66f5';
+          ? '#FB7185'
+          : 'var(--accent-primary, #38BDF8)';
+    const secondaryDataKey = liquidityMetric === 'balance' ? 'ورودی' : 'مانده';
+    const secondaryLabel =
+      liquidityMetric === 'balance' ? 'ورودی نقدی ماهانه' : 'مانده تجمعی نقد و بانک';
+    const secondaryColor = 'var(--accent-secondary, #A855F7)';
     const caption =
       liquidityMetric === 'inflow'
         ? 'مجموع جریان ورودی دوره'
@@ -924,6 +916,9 @@ export const DashboardView: React.FC<{
           : 'مانده تجمعی نقد و بانک';
     return {
       activeDataKey,
+      secondaryDataKey,
+      secondaryLabel,
+      secondaryColor,
       headlineValue,
       strokeColor,
       caption,
@@ -1042,21 +1037,8 @@ export const DashboardView: React.FC<{
       if (dateCmp !== 0) return dateCmp;
       return b.invoiceNumber.localeCompare(a.invoiceNumber);
     });
-    if (!normalizeFuzzyText(debouncedQuickSearch)) return sorted.slice(0, 6);
-    const ranked = fuzzyFilterAndRank(sorted, debouncedQuickSearch, (inv) => [
-      { text: inv.invoiceNumber, weight: 1.45 },
-      { text: inv.partyName, weight: 1.3 },
-      { text: inv.date, weight: 1.05 },
-      { text: inv.taxSerial, weight: 1.1 },
-      { text: INVOICE_TYPE_SEARCH_LABELS[inv.invoiceType] || inv.invoiceType, weight: 1.0 },
-      { text: String(inv.grandTotal), weight: 0.85 },
-      {
-        text: inv.items.map((it) => `${it.sku} ${it.productName} ${it.lotNumber || ''}`).join(' '),
-        weight: 1.0,
-      },
-    ]);
-    return ranked.slice(0, 8).map((r) => r.item);
-  }, [invoices, debouncedQuickSearch]);
+    return sorted.slice(0, 6);
+  }, [invoices]);
 
   const bentoSummaryCards = useMemo<BentoSummaryCardItem[]>(() => {
     const liquiditySeries = cashFlowChartData.map((d) => d.مانده);
@@ -1300,8 +1282,8 @@ export const DashboardView: React.FC<{
         title: 'چاپ لیبل بارکد',
         hint: 'کارتن و بوبین',
         icon: Barcode,
-        iconBg: 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200',
-        borderHover: 'hover:border-slate-400 dark:hover:border-slate-600',
+        iconBg: 'bg-slate-100 dark:bg-white/[0.06] text-slate-700 dark:text-slate-200',
+        borderHover: 'hover:border-slate-400 dark:hover:border-white/[0.22]',
         action: () => onNavigate('inventory', 'barcode-print', 'inv-barcode-print'),
       },
       {
@@ -1467,105 +1449,85 @@ export const DashboardView: React.FC<{
   const balanceGlowClass = getBalanceGlowClass(balanceGlowLevel);
 
   return (
-    <div className="space-y-4">
-      {/* Clean Executive Header Row */}
-      <header className="flex flex-col xl:flex-row xl:items-center justify-between gap-3">
-        <div>
-          <div className="flex flex-wrap items-center gap-2.5">
-            <h1 className="text-lg sm:text-2xl font-bold text-slate-900 dark:text-white tracking-tight">
-              <span className="sm:hidden">داشبورد مالی</span>
-              <span className="hidden sm:inline">داشبورد مدیریت مالی Billion</span>
-            </h1>
-            {showOfflineIndicator && (
-              <span className="inline-flex items-center gap-1.5 text-xs font-medium text-amber-800 dark:text-amber-300 bg-amber-100/80 dark:bg-amber-950/50 px-2.5 py-1 rounded-lg">
-                <WifiOff className="w-3.5 h-3.5 shrink-0" />
-                <span>آفلاین (ذخیره محلی PWA)</span>
-              </span>
-            )}
-          </div>
-          <div className="flex flex-wrap items-center gap-2 text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">
-            <span className="hidden sm:inline">{profile.companyName}</span>
-            <span aria-hidden="true" className="hidden sm:inline">·</span>
-            <span className="tabular-nums">سال مالی {toPersianDigits(profile.fiscalYear)}</span>
-            <span aria-hidden="true">·</span>
-            <button
-              type="button"
-              onClick={() => onNavigate('reports', 'balance', 'rep-balance')}
-              className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap ${
-                balanceSheet.isBalanced
-                  ? 'bg-emerald-50/85 dark:bg-emerald-950/40 border-emerald-200/85 dark:border-emerald-800/70 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-100/80 dark:hover:bg-emerald-950/70'
-                  : 'bg-rose-50/85 dark:bg-rose-950/40 border-rose-200/85 dark:border-rose-800/70 text-rose-700 dark:text-rose-300 hover:bg-rose-100/80 dark:hover:bg-rose-950/70'
-              }`}
-            >
-              <span>ترازنامه: {balanceSheet.isBalanced ? 'متوازن' : 'نیاز به بررسی'}</span>
-            </button>
-          </div>
+    <div className="space-y-2 sm:space-y-3">
+      {/* Ultra-Clean Single-Row Executive Header */}
+      <header className="flex items-center justify-between gap-2">
+        <div className="flex items-center gap-2 min-w-0">
+          <h1 className="text-[13px] sm:text-base font-extrabold text-slate-900 dark:text-white tracking-tight truncate">
+            <span className="sm:hidden">داشبورد مالی</span>
+            <span className="hidden sm:inline">شاخص‌های کلیدی مالی (KPI)</span>
+          </h1>
+          {showOfflineIndicator && (
+            <span className="inline-flex items-center gap-1 text-[10px] sm:text-[10.5px] font-semibold text-amber-800 dark:text-amber-300 bg-amber-500/12 border border-amber-400/30 px-2 py-0.5 rounded-full shrink-0">
+              <WifiOff className="w-3 h-3 shrink-0" />
+              <span>آفلاین</span>
+            </span>
+          )}
+          <button
+            type="button"
+            onClick={() => onNavigate('reports', 'balance', 'rep-balance')}
+            className={`inline-flex items-center gap-1 rounded-full px-2 sm:px-2.5 py-0.5 text-[10px] sm:text-[10.5px] font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
+              balanceSheet.isBalanced
+                ? 'apex-obsidian-badge-emerald'
+                : 'apex-obsidian-badge-rose'
+            }`}
+          >
+            <span>ترازنامه: {balanceSheet.isBalanced ? 'متوازن' : 'نیاز به بررسی'}</span>
+          </button>
         </div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-[minmax(0,1fr)_auto_auto_auto] items-center gap-2.5 min-w-0 w-full xl:max-w-[760px]">
-          <div className="col-span-2 sm:col-span-1 min-w-0">
-          <SmartDashboardSearchBox
-            value={quickSearch}
-            onChange={(next) => {
-              setQuickSearch(next);
-              if (activeWorkspaceTab !== 'executive') setActiveWorkspaceTab('executive');
-            }}
-            onNavigate={onNavigate}
-          />
-          </div>
-
-          <GlisseButton
-            size="md"
-            variant="filled"
-            onClick={() => setQuickEntrySheetOpen(true)}
-            icon={<Zap />}
-          >
-            ثبت سریع ۱۵ ثانیه‌ای
-          </GlisseButton>
-
-          <GlisseButton
-            size="md"
-            variant="glass"
-            onClick={() => onNavigate('invoices', 'new-sale', 'inv-sale')}
-            icon={<Plus />}
-          >
-            فاکتور جدید
-          </GlisseButton>
-
-          <div className="hidden sm:inline-flex shrink-0">
-            <GlisseButton
-              size="md"
-              variant="glass"
-              onClick={() => onNavigate('vouchers', 'new-voucher', 'voucher-new')}
-              icon={<BookOpen />}
+        <div className="flex items-center gap-1.5 shrink-0">
+          {activeWorkspaceTab === 'executive' && (
+            <button
+              type="button"
+              onClick={() => setShowMobileDisplayTools((prev) => !prev)}
+              aria-expanded={showMobileDisplayTools}
+              className={`md:hidden h-7 px-2 py-1 rounded-lg border inline-flex items-center gap-1 text-[11px] font-semibold transition-colors whitespace-nowrap cursor-pointer ${
+                showMobileDisplayTools || showPeriodComparison || isCustomizingLayout
+                  ? 'apex-chip-active apex-hover-accent'
+                  : 'bg-white/70 dark:bg-white/[0.04] border-slate-900/[0.08] dark:border-white/[0.09] text-slate-700 dark:text-slate-200'
+              }`}
             >
-              ثبت سند
-            </GlisseButton>
-          </div>
+              <SlidersHorizontal className="w-3 h-3 shrink-0" />
+              <span>نما</span>
+              {(showPeriodComparison || isCustomizingLayout) && (
+                <span className="apex-nav-dot w-1.5 h-1.5 rounded-full bg-cyan-400 shrink-0" />
+              )}
+            </button>
+          )}
+
+          <button
+            type="button"
+            onClick={() => setQuickEntrySheetOpen(true)}
+            className="hidden md:inline-flex h-8 px-3 rounded-xl border apex-chip-active apex-hover-accent items-center gap-1.5 text-[11.5px] font-bold transition-colors cursor-pointer whitespace-nowrap"
+          >
+            <Zap className="apex-icon-accent w-3.5 h-3.5 shrink-0" />
+            <span>ثبت سریع ۱۵ ثانیه‌ای</span>
+          </button>
 
           {onOpenCopilot && (
-            <div className="hidden sm:inline-flex shrink-0">
-              <GlisseButton
-                size="md"
-                variant="glass"
-                tint="var(--lg-fill)"
-                onClick={onOpenCopilot}
-                icon={<Sparkles />}
-              >
-                دستیار هوشمند
-              </GlisseButton>
-            </div>
+            <button
+              type="button"
+              onClick={onOpenCopilot}
+              title="دستیار هوشمند مالی (Ctrl+J)"
+              className="hidden md:inline-flex h-8 px-3 rounded-xl border border-slate-900/[0.08] dark:border-white/[0.09] bg-white/70 dark:bg-white/[0.04] apex-hover-accent text-slate-700 dark:text-slate-200 items-center gap-1.5 text-[11.5px] font-semibold transition-colors cursor-pointer whitespace-nowrap"
+            >
+              <Sparkles className="apex-cal-accent-text w-3.5 h-3.5 shrink-0" />
+              <span>دستیار هوشمند</span>
+            </button>
           )}
         </div>
       </header>
 
-      {/* Priority Workspace Tab Switcher (Unified Rounded Strip + Minimalist Toggle Chips) */}
+      {/* Priority Workspace Tab Switcher (Collapsed behind single mobile header on < 768px so KPIs + Cashflow open immediately) */}
       <nav
         aria-label="بخش‌های اولویت‌بندی‌شده داشبورد"
-        className="flex flex-col xl:flex-row xl:items-center justify-between gap-2.5 min-w-0 max-w-full"
+        className={`${
+          showMobileDisplayTools || activeWorkspaceTab !== 'executive' ? 'flex' : 'hidden md:flex'
+        } flex-wrap xl:flex-nowrap items-center justify-between gap-1.5 sm:gap-2 min-w-0 max-w-full`}
       >
         <ScrollableSegmentedStrip
-          size="md"
+          size="sm"
           centerWhenFits={false}
           className="flex-1 min-w-0"
           aria-label="تب‌های داشبورد"
@@ -1577,11 +1539,12 @@ export const DashboardView: React.FC<{
             return {
               value: tab.id,
               label: (
-                <span dir="rtl" className="inline-flex items-center gap-1.5 text-xs">
-                  <Icon className="w-3.5 h-3.5 shrink-0" />
-                  <span className="leading-snug">{tab.label}</span>
+                <span dir="rtl" className="inline-flex items-center gap-1 sm:gap-1.5 text-[11px] sm:text-[11.5px]">
+                  <Icon className="w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0" />
+                  <span className="sm:hidden leading-tight">{tab.mobileLabel}</span>
+                  <span className="hidden sm:inline leading-snug">{tab.label}</span>
                   {showDot && (
-                    <span className="w-2 h-2 rounded-full bg-rose-500 shrink-0" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-rose-500 shrink-0" />
                   )}
                 </span>
               ),
@@ -1589,39 +1552,22 @@ export const DashboardView: React.FC<{
           })}
         />
 
-        <div className="flex flex-wrap items-center justify-between sm:justify-end gap-2 shrink-0">
+        <div className="flex flex-wrap items-center justify-end gap-1.5 shrink-0">
           {/* Compact Status Jump Indicator */}
           {hasSyncAttentionNeeded && activeWorkspaceTab !== 'sync_health' && (
             <button
               type="button"
               onClick={() => setActiveWorkspaceTab('sync_health')}
-              className="h-9 px-3 rounded-xl border border-rose-200/85 dark:border-rose-800/70 bg-rose-50/90 dark:bg-rose-950/45 text-rose-700 dark:text-rose-300 hover:bg-rose-100/90 dark:hover:bg-rose-950/70 inline-flex items-center gap-1.5 text-xs font-semibold transition-colors whitespace-nowrap cursor-pointer"
+              className="h-7 sm:h-8 px-2 sm:px-2.5 rounded-lg sm:rounded-xl border border-rose-400/35 bg-rose-500/12 text-rose-700 dark:text-rose-300 hover:bg-rose-500/20 inline-flex items-center gap-1 sm:gap-1.5 text-[11px] sm:text-[11.5px] font-semibold transition-colors whitespace-nowrap cursor-pointer"
             >
               <ShieldAlert className="w-3.5 h-3.5 shrink-0" />
-              <span>بررسی صف و همگام‌سازی</span>
+              <span>بررسی صف</span>
             </button>
           )}
 
-          {/* Period-over-Period Comparison Overlay Toggle + Drag-and-Drop Personalization Toggle (Executive Tab) */}
+          {/* Period-over-Period Comparison & Layout Personalization Controls (Executive Tab) */}
           {activeWorkspaceTab === 'executive' && (
             <>
-              <button
-                type="button"
-                onClick={() => setShowMobileDisplayTools((prev) => !prev)}
-                aria-expanded={showMobileDisplayTools}
-                className={`sm:hidden h-9 px-3 rounded-xl border inline-flex items-center gap-1.5 text-xs font-semibold transition-colors whitespace-nowrap cursor-pointer ${
-                  showMobileDisplayTools || showPeriodComparison || isCustomizingLayout
-                    ? 'bg-[#3B66F5]/10 dark:bg-[#3B66F5]/20 border-[#3B66F5]/40 text-[#2554EB] dark:text-[#8FB0FF]'
-                    : 'bg-white/90 dark:bg-[#10182E] border-slate-200/85 dark:border-white/[0.1] text-slate-700 dark:text-slate-200'
-                }`}
-              >
-                <SlidersHorizontal className="w-3.5 h-3.5 shrink-0" />
-                <span>نما</span>
-                {(showPeriodComparison || isCustomizingLayout) && (
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#3B66F5] shrink-0" />
-                )}
-              </button>
-
               <button
                 type="button"
                 onClick={() => {
@@ -1636,26 +1582,26 @@ export const DashboardView: React.FC<{
                 aria-pressed={showPeriodComparison}
                 title="نمایش درصد رشد و نمودار خط‌چین دوره قبل روی کارت‌های داشبورد"
                 className={`${
-                  showMobileDisplayTools ? 'inline-flex' : 'hidden sm:inline-flex'
-                } h-9 px-3 rounded-xl border items-center gap-1.5 text-xs font-semibold transition-colors whitespace-nowrap cursor-pointer ${
+                  showMobileDisplayTools ? 'inline-flex' : 'hidden md:inline-flex'
+                } h-8 px-2.5 rounded-xl border items-center gap-1.5 text-[11.5px] font-semibold transition-colors whitespace-nowrap cursor-pointer ${
                   showPeriodComparison
-                    ? 'bg-teal-600 border-teal-600 text-white shadow-xs'
-                    : 'bg-white/90 dark:bg-[#10182E] border-slate-200/85 dark:border-white/[0.1] text-slate-700 dark:text-slate-200 hover:border-slate-300 dark:hover:border-white/20'
+                    ? 'apex-chip-active shadow-sm'
+                    : 'bg-white/70 dark:bg-white/[0.04] border-slate-900/[0.08] dark:border-white/[0.09] text-slate-700 dark:text-slate-200 apex-hover-accent'
                 }`}
               >
                 <ArrowLeftRight className="w-3.5 h-3.5 shrink-0" />
-                <span>مقایسه دوره قبل</span>
+                <span>مقایسه دوره</span>
               </button>
 
               <button
                 type="button"
                 onClick={openSuggestedGallery}
                 className={`${
-                  showMobileDisplayTools ? 'inline-flex' : 'hidden sm:inline-flex'
-                } h-9 px-3 rounded-xl border border-slate-200/85 dark:border-white/[0.1] bg-white/90 dark:bg-[#10182E] text-slate-700 dark:text-slate-200 hover:border-indigo-400 items-center gap-1.5 text-xs font-semibold transition-colors whitespace-nowrap cursor-pointer`}
+                  showMobileDisplayTools ? 'inline-flex' : 'hidden md:inline-flex'
+                } h-8 px-2.5 rounded-xl border border-slate-900/[0.08] dark:border-white/[0.09] bg-white/70 dark:bg-white/[0.04] text-slate-700 dark:text-slate-200 apex-hover-accent items-center gap-1.5 text-[11.5px] font-semibold transition-colors whitespace-nowrap cursor-pointer`}
               >
                 <LayoutGrid className="w-3.5 h-3.5 shrink-0" />
-                <span>کارت‌های پیشنهادی و مخفی</span>
+                <span>کارت‌ها</span>
               </button>
 
               <button
@@ -1664,15 +1610,15 @@ export const DashboardView: React.FC<{
                 aria-pressed={showDesignLawsHub}
                 title="نمایش یا جمع کردن نمای استاندارد ۲۰ قانون طراحی"
                 className={`${
-                  showMobileDisplayTools ? 'inline-flex' : 'hidden sm:inline-flex'
-                } h-9 px-3 rounded-xl border items-center gap-1.5 text-xs font-bold transition-colors whitespace-nowrap cursor-pointer ${
+                  showMobileDisplayTools ? 'inline-flex' : 'hidden md:inline-flex'
+                } h-8 px-2.5 rounded-xl border items-center gap-1.5 text-[11.5px] font-semibold transition-colors whitespace-nowrap cursor-pointer ${
                   showDesignLawsHub
-                    ? 'bg-blue-50 dark:bg-blue-950/50 border-blue-300 dark:border-blue-700 text-[#2563EB] dark:text-blue-300 shadow-xs'
-                    : 'bg-white/90 dark:bg-slate-900 border-slate-200/85 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-slate-300 dark:hover:border-slate-600'
+                    ? 'apex-chip-active shadow-sm'
+                    : 'bg-white/70 dark:bg-white/[0.04] border-slate-900/[0.08] dark:border-white/[0.09] text-slate-700 dark:text-slate-200 apex-hover-accent'
                 }`}
               >
                 <Sparkles className="w-3.5 h-3.5 shrink-0" />
-                <span>نمای استاندارد طراحی</span>
+                <span>نمای استاندارد</span>
               </button>
 
               <button
@@ -1680,11 +1626,11 @@ export const DashboardView: React.FC<{
                 onClick={() => setIsCustomizingLayout((prev) => !prev)}
                 aria-pressed={isCustomizingLayout}
                 className={`${
-                  showMobileDisplayTools ? 'inline-flex' : 'hidden sm:inline-flex'
-                } h-9 px-3 rounded-xl border items-center gap-1.5 text-xs font-semibold transition-colors whitespace-nowrap cursor-pointer ${
+                  showMobileDisplayTools ? 'inline-flex' : 'hidden md:inline-flex'
+                } h-8 px-2.5 rounded-xl border items-center gap-1.5 text-[11.5px] font-semibold transition-colors whitespace-nowrap cursor-pointer ${
                   isCustomizingLayout
-                    ? 'bg-[#2563EB] border-[#2563EB] text-white shadow-xs'
-                    : 'bg-white/90 dark:bg-slate-900 border-slate-200/85 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-slate-300 dark:hover:border-slate-600'
+                    ? 'spatial-cta-gradient border-transparent text-white'
+                    : 'bg-white/70 dark:bg-white/[0.04] border-slate-900/[0.08] dark:border-white/[0.09] text-slate-700 dark:text-slate-200 apex-hover-accent'
                 }`}
               >
                 {isCustomizingLayout ? (
@@ -1692,7 +1638,7 @@ export const DashboardView: React.FC<{
                 ) : (
                   <SlidersHorizontal className="w-3.5 h-3.5 shrink-0" />
                 )}
-                <span>{isCustomizingLayout ? 'ذخیره و پایان چیدمان' : 'شخصی‌سازی چیدمان'}</span>
+                <span>{isCustomizingLayout ? 'ذخیره چیدمان' : 'چیدمان'}</span>
               </button>
             </>
           )}
@@ -1795,115 +1741,7 @@ export const DashboardView: React.FC<{
         );
       })()}
 
-      {/* Unified Compact Backup & 3-Device Sync Health Status Bar */}
-      {!workspaceConfig.coreCards.sync_health_bar.hidden && (
-        <section
-          aria-label="کارت واحد سلامت بکاپ و همگام‌سازی سه‌دستگاهه"
-          className={`glisse-card-elevate rounded-2xl px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs ${getCardToneSurfaceClass(
-            workspaceConfig.coreCards.sync_health_bar.tone
-          )}`}
-        >
-          <div className="flex flex-wrap items-center gap-2 sm:gap-3 min-w-0">
-            {workspaceConfig.coreCards.sync_health_bar.customTitle && (
-              <>
-                <span className="font-bold text-slate-900 dark:text-white">
-                  {workspaceConfig.coreCards.sync_health_bar.customTitle}
-                </span>
-                <span className="text-slate-300 dark:text-slate-700" aria-hidden="true">
-                  |
-                </span>
-              </>
-            )}
-            <span
-              className={`inline-flex items-center gap-1.5 font-semibold whitespace-nowrap ${
-                isBrowserOnline
-                  ? 'text-emerald-700 dark:text-emerald-400'
-                  : 'text-amber-700 dark:text-amber-400'
-              }`}
-            >
-              <span
-                className={`w-2 h-2 rounded-full shrink-0 ${
-                  isBrowserOnline ? 'bg-emerald-500' : 'bg-amber-500'
-                }`}
-              />
-              <span>{isBrowserOnline ? 'آنلاین (ذخیره محلی فعال)' : 'آفلاین (ذخیره امن محلی)'}</span>
-            </span>
-
-            <span className="text-slate-300 dark:text-slate-700" aria-hidden="true">
-              |
-            </span>
-
-            <button
-              type="button"
-              onClick={() => {
-                if (onOpenQueueMonitor) {
-                  onOpenQueueMonitor();
-                } else {
-                  setActiveWorkspaceTab('sync_health');
-                }
-              }}
-              className="inline-flex items-center gap-1.5 text-slate-700 dark:text-slate-200 hover:text-indigo-600 dark:hover:text-indigo-400 font-medium whitespace-nowrap cursor-pointer"
-            >
-              <span>
-                همگام‌سازی سه‌دستگاهه:{' '}
-                <strong className="font-code">
-                  {toPersianDigits(localMesh?.peerStates.filter((p) => p.status === 'connected').length ?? 0)}
-                </strong>{' '}
-                دستگاه متصل
-              </span>
-              {(localMesh?.pendingOutboxCount ?? 0) > 0 && (
-                <span className="px-1.5 py-0.5 rounded-md bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 text-[10.5px] font-bold">
-                  {toPersianDigits(localMesh?.pendingOutboxCount ?? 0)} در صف
-                </span>
-              )}
-            </button>
-
-            <span className="hidden md:inline text-slate-300 dark:text-slate-700" aria-hidden="true">
-              |
-            </span>
-
-            <span className="text-[11px] text-slate-500 dark:text-slate-400 truncate">
-              آخرین بکاپ:{' '}
-              <strong className="font-code text-slate-700 dark:text-slate-200">
-                {lastLocalBackupAt ? toPersianDigits(lastLocalBackupAt) : 'ثبت‌نشده'}
-              </strong>
-            </span>
-          </div>
-
-          <div className="flex items-center gap-1.5 shrink-0">
-            <button
-              type="button"
-              onClick={() => openInspectCoreSection('sync_health_bar')}
-              title={`تنظیمات کارت ${CORE_SECTION_DEFAULT_TITLES.sync_health_bar}`}
-              aria-label={`تنظیمات کارت ${CORE_SECTION_DEFAULT_TITLES.sync_health_bar}`}
-              className="h-7 w-7 rounded-lg border border-slate-200 dark:border-slate-700 bg-white/80 dark:bg-slate-900 text-slate-500 hover:text-indigo-600 dark:hover:text-indigo-400 inline-flex items-center justify-center cursor-pointer"
-            >
-              <SlidersHorizontal className="w-3.5 h-3.5" />
-            </button>
-            {isCustomizingLayout && (
-              <button
-                type="button"
-                onClick={() => handleUpdateCoreSection('sync_health_bar', { hidden: true })}
-                title="مخفی کردن نوار وضعیت همگام‌سازی"
-                aria-label="مخفی کردن نوار وضعیت همگام‌سازی"
-                className="h-7 w-7 rounded-lg border border-slate-200 dark:border-slate-700 bg-white/80 dark:bg-slate-900 text-slate-500 hover:text-rose-600 inline-flex items-center justify-center cursor-pointer"
-              >
-                <Trash2 className="w-3.5 h-3.5" />
-              </button>
-            )}
-            <button
-              type="button"
-              onClick={() => {
-                void triggerLocalBackupNow(false);
-              }}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] font-bold shadow-xs transition-colors whitespace-nowrap cursor-pointer"
-            >
-              <HardDrive className="w-3.5 h-3.5 shrink-0" />
-              <span>بکاپ فوری</span>
-            </button>
-          </div>
-        </section>
-      )}
+      {/* Primary Animated Workspace Tabs (Opens Immediately onto KPIs + Cashflow + Sayadi Calendar) */}
 
       <AnimatedTabPanel
         tabKey={activeWorkspaceTab}
@@ -1942,10 +1780,10 @@ export const DashboardView: React.FC<{
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 exit={{ opacity: 0, y: -6, scale: 0.99 }}
                 transition={snappySpring}
-                className="rounded-2xl bg-indigo-50/80 dark:bg-indigo-950/35 border border-indigo-200/80 dark:border-indigo-800/70 px-4 py-3 flex flex-wrap items-center justify-between gap-3"
+                className="spatial-card apex-bento-glass rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-3"
               >
-                <div className="flex items-center gap-2.5 text-xs text-indigo-950 dark:text-indigo-100 min-w-0">
-                  <GripVertical className="w-4 h-4 text-indigo-600 dark:text-indigo-400 shrink-0" />
+                <div className="flex items-center gap-2.5 text-xs text-slate-800 dark:text-slate-100 min-w-0">
+                  <GripVertical className="apex-icon-accent w-4 h-4 shrink-0" />
                   <span className="font-medium leading-relaxed">
                     همه کارت‌ها و بخش‌های داشبورد را می‌توانید با کشیدن یا دکمه‌های ↑↓ جابه‌جا، تغییر رنگ، تغییر نام، مخفی یا بازیابی کنید.
                   </span>
@@ -1955,7 +1793,7 @@ export const DashboardView: React.FC<{
                   <button
                     type="button"
                     onClick={openSuggestedGallery}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition-colors whitespace-nowrap cursor-pointer"
+                    className="apex-obsidian-cta inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-white text-xs font-bold transition-colors whitespace-nowrap cursor-pointer"
                   >
                     <LayoutGrid className="w-3.5 h-3.5 shrink-0" />
                     <span>مدیریت و کارت‌های پیشنهادی</span>
@@ -1970,7 +1808,7 @@ export const DashboardView: React.FC<{
                         key={hiddenCoreId}
                         type="button"
                         onClick={() => handleUpdateCoreSection(hiddenCoreId, { hidden: false })}
-                        className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-indigo-200 dark:border-indigo-800 text-[11px] font-semibold text-indigo-700 dark:text-indigo-300 cursor-pointer"
+                        className="apex-chip-active inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl border text-[11px] font-semibold cursor-pointer"
                       >
                         <Eye className="w-3.5 h-3.5 shrink-0" />
                         <span>نمایش {CORE_SECTION_DEFAULT_TITLES[hiddenCoreId]}</span>
@@ -1983,7 +1821,7 @@ export const DashboardView: React.FC<{
                     transition={snappySpring}
                     disabled={layoutIsDefault}
                     onClick={handleResetDashboardLayout}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:border-indigo-300 dark:hover:border-indigo-600 disabled:opacity-45 disabled:cursor-not-allowed transition-colors whitespace-nowrap cursor-pointer"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/80 dark:bg-white/[0.05] border border-slate-200/80 dark:border-white/[0.1] text-xs font-semibold text-slate-700 dark:text-slate-200 apex-hover-accent disabled:opacity-45 disabled:cursor-not-allowed transition-colors whitespace-nowrap cursor-pointer"
                   >
                     <RotateCcw className="w-3.5 h-3.5 shrink-0" />
                     <span>بازنشانی پیش‌فرض</span>
@@ -2025,7 +1863,7 @@ export const DashboardView: React.FC<{
                     onClick={() => handleMoveSectionStep(sectionId, 'up')}
                     title={`انتقال «${TOP_SECTION_LABELS[sectionId]}» به بالا`}
                     aria-label={`انتقال بخش ${TOP_SECTION_LABELS[sectionId]} به بالا`}
-                    className="h-7 w-7 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 disabled:opacity-35 inline-flex items-center justify-center cursor-pointer"
+                    className="h-7 w-7 rounded-lg border border-slate-200 dark:border-white/[0.11] bg-white/80 dark:bg-white/[0.04] text-slate-600 dark:text-slate-300 disabled:opacity-35 inline-flex items-center justify-center cursor-pointer"
                   >
                     <ArrowUp className="w-3.5 h-3.5" />
                   </button>
@@ -2035,7 +1873,7 @@ export const DashboardView: React.FC<{
                     onClick={() => handleMoveSectionStep(sectionId, 'down')}
                     title={`انتقال «${TOP_SECTION_LABELS[sectionId]}» به پایین`}
                     aria-label={`انتقال بخش ${TOP_SECTION_LABELS[sectionId]} به پایین`}
-                    className="h-7 w-7 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 disabled:opacity-35 inline-flex items-center justify-center cursor-pointer"
+                    className="h-7 w-7 rounded-lg border border-slate-200 dark:border-white/[0.11] bg-white/80 dark:bg-white/[0.04] text-slate-600 dark:text-slate-300 disabled:opacity-35 inline-flex items-center justify-center cursor-pointer"
                   >
                     <ArrowDown className="w-3.5 h-3.5" />
                   </button>
@@ -2045,10 +1883,84 @@ export const DashboardView: React.FC<{
 
             const heroCfg = workspaceConfig.coreCards.hero_liquidity;
             const kpisVisible = bentoSummaryCards.length > 0;
+            const netProfitPositive = incomeStatement.netProfit >= 0;
+            const netProfitKpiCard = (
+              <motion.div
+                variants={bentoMotionVariants.item}
+                className="min-w-0 h-full apex-bento-motion-item"
+              >
+                <div
+                  role="button"
+                  tabIndex={0}
+                  onClick={() => onNavigate('reports', 'pnl', 'rep-pnl')}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault();
+                      onNavigate('reports', 'pnl', 'rep-pnl');
+                    }
+                  }}
+                  className={`spatial-card apex-bento-glass group relative h-full min-h-[104px] rounded-2xl p-3 sm:p-3.5 flex flex-col justify-between gap-1.5 overflow-hidden text-right cursor-pointer transition-all apex-hover-accent ${balanceGlowClass}`}
+                >
+                  <span
+                    aria-hidden="true"
+                    className="apex-kpi-specular-secondary pointer-events-none absolute inset-x-5 top-0 h-[1.5px] bg-gradient-to-r from-transparent via-violet-400/75 to-transparent opacity-95"
+                  />
+                  <span
+                    aria-hidden="true"
+                    className="apex-kpi-specular-secondary pointer-events-none absolute inset-x-10 -top-2 h-4 bg-gradient-to-r from-transparent via-violet-400/70 to-transparent blur-md opacity-35 dark:opacity-55"
+                  />
+                  <div className="flex items-center justify-between gap-2.5 w-full">
+                    <span className="block text-xs font-medium text-slate-700 dark:text-slate-300 leading-snug flex-1 min-w-0">
+                      سود خالص ماه جاری
+                    </span>
+                    <span className="apex-kpi-icon-secondary w-7 h-7 rounded-xl bg-slate-100/80 dark:bg-white/[0.06] border border-slate-200/80 dark:border-white/[0.09] text-violet-700 dark:text-violet-300 inline-flex items-center justify-center shrink-0 transition-transform group-hover:scale-105">
+                      <TrendingUp className="w-3.5 h-3.5" />
+                    </span>
+                  </div>
+
+                  <div className="mt-2 flex items-baseline gap-1.5 flex-wrap" data-sensitive-money="true">
+                    <span
+                      className={`text-[15px] sm:text-[18px] xl:text-[20px] font-extrabold font-code tabular-nums tracking-tight leading-tight ${
+                        netProfitPositive
+                          ? 'text-slate-900 dark:text-white'
+                          : 'text-rose-600 dark:text-rose-400'
+                      }`}
+                    >
+                      {formatMoney(incomeStatement.netProfit, unit, false)}
+                    </span>
+                    <span className="text-[11px] font-semibold text-slate-500 dark:text-slate-400 shrink-0">
+                      {currencyWord}
+                    </span>
+                  </div>
+
+                  <div className="mt-1.5 flex items-center justify-between gap-2 text-[10.5px] sm:text-[11px]">
+                    <span
+                      className={`font-code tabular-nums font-bold inline-flex items-center gap-1 whitespace-nowrap ${
+                        netProfitPositive
+                          ? 'text-emerald-600 dark:text-emerald-400'
+                          : 'text-rose-600 dark:text-rose-400'
+                      }`}
+                    >
+                      <span>
+                        {netProfitPositive ? '↗' : '↘'}{' '}
+                        {toPersianDigits(Math.abs(incomeStatement.netMarginPct).toFixed(1))}٪
+                      </span>
+                      <span className="font-sans font-medium text-slate-500 dark:text-slate-400">
+                        حاشیه سود
+                      </span>
+                    </span>
+                    <span className="hidden sm:inline text-[10px] sm:text-[10.5px] text-slate-500 dark:text-slate-400 truncate">
+                      فروش {formatCompactMoney(incomeStatement.netSales, unit)}
+                    </span>
+                  </div>
+                </div>
+              </motion.div>
+            );
+
             const heroSectionBlock = (
               <section
                 aria-label="نمای اصلی جریان نقدینگی و شاخص‌های کلیدی"
-                className="space-y-2"
+                className="space-y-3 sm:space-y-3.5"
               >
                 {isCustomizingLayout && (
                   <div className="flex items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
@@ -2056,302 +1968,348 @@ export const DashboardView: React.FC<{
                     {renderSectionStepControls('hero_grid', heroIdx)}
                   </div>
                 )}
-                {(!heroCfg.hidden || kpisVisible) && (
-                  <div className="grid grid-cols-1 xl:grid-cols-12 gap-4 items-stretch">
-                    {/* 8 Columns: Interactive Liquidity AreaChart */}
-                    {!heroCfg.hidden && (
-                      <motion.div
-                        variants={bentoMotionVariants.item}
-                        className={
-                          kpisVisible
-                            ? 'order-2 xl:order-1 xl:col-span-8 min-w-0 apex-bento-motion-item'
-                            : 'order-2 xl:order-1 xl:col-span-12 min-w-0 apex-bento-motion-item'
-                        }
-                      >
-                        {isDashboardLoading ? (
-                          <BentoWidgetCardSkeleton
-                            widgetId="liquidity_pulse"
-                            colSpanClass="h-full min-h-[390px]"
-                          />
-                        ) : (
-                          <div
-                            className={`relative h-full apex-hero-chart-surface rounded-[24px] p-4 sm:p-6 flex flex-col justify-between overflow-hidden shadow-sm ${getCardToneSurfaceClass(
-                              heroCfg.tone
-                            )}`}
-                          >
-                            <div className="relative z-10 flex flex-wrap items-start justify-between gap-3 mb-3.5 sm:mb-4">
-                              <div className="min-w-0">
-                                <div className="flex items-center gap-2 text-xs font-semibold text-slate-500 dark:text-[#8BA3D8]">
-                                  <span>
-                                    {heroCfg.customTitle ||
-                                      CORE_SECTION_DEFAULT_TITLES.hero_liquidity}
-                                  </span>
-                                  <span aria-hidden="true">·</span>
-                                  <span>{unitLabel}</span>
-                                </div>
-                                <div className="mt-1.5 flex items-baseline gap-2.5 flex-wrap">
-                                  <AnimatedMetricValue
-                                    value={toPersianDigits(
-                                      liquidityMetricSummary.headlineValue.toLocaleString('en-US')
-                                    )}
-                                    className="text-3xl sm:text-[34px] font-extrabold tracking-tight text-[#0F172A] dark:text-white font-code"
-                                  />
-                                  <span className="text-xs font-medium text-slate-500 dark:text-[#7E95C7]">
-                                    {liquidityMetricSummary.caption}
-                                  </span>
-                                </div>
-                              </div>
 
-                              <div className="flex items-center gap-2 shrink-0 flex-wrap">
-                                <div
-                                  role="tablist"
-                                  aria-label="فیلتر سری نمودار اصلی نقدینگی"
-                                  className="inline-flex items-center p-0.5 rounded-xl bg-slate-100/95 dark:bg-[#060B18]/90 border border-slate-200/80 dark:border-[#1E2E54]"
-                                >
-                                  {metricOptions.map((opt) => {
-                                    const active = liquidityMetric === opt.id;
-                                    return (
-                                      <button
-                                        key={opt.id}
-                                        type="button"
-                                        role="tab"
-                                        aria-selected={active}
-                                        onClick={() => setLiquidityMetric(opt.id)}
-                                        className={`relative px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap ${
-                                          active
-                                            ? 'text-[#0F172A] dark:text-white'
-                                            : 'text-slate-500 dark:text-[#7A8FB8] hover:text-slate-900 dark:hover:text-white'
-                                        }`}
-                                      >
-                                        {active && (
-                                          <motion.span
-                                            layoutId="heroLiquidityMetricTab"
-                                            transition={
-                                              chartAnimEnabled
-                                                ? { type: 'spring', stiffness: 460, damping: 34 }
-                                                : { duration: 0 }
-                                            }
-                                            className="absolute inset-0 rounded-lg bg-white dark:bg-[#3B66F5] shadow-xs"
-                                          />
-                                        )}
-                                        <span className="relative z-10">{opt.label}</span>
-                                      </button>
-                                    );
-                                  })}
-                                </div>
-
-                                <button
-                                  type="button"
-                                  onClick={() => setActiveWorkspaceTab('analytics')}
-                                  className="hidden sm:inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl border border-slate-200/80 dark:border-[#1E2E54] text-xs font-semibold text-[#2554EB] dark:text-[#7FA2FF] hover:bg-slate-100/70 dark:hover:bg-[#3B66F5]/15 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-                                >
-                                  <span>رادار ۳۰ روزه</span>
-                                  <ChevronLeft className="w-3.5 h-3.5" />
-                                </button>
-
-                                <button
-                                  type="button"
-                                  onClick={() => openInspectCoreSection('hero_liquidity')}
-                                  title="تنظیمات کارت نبض نقدینگی"
-                                  aria-label="تنظیمات کارت نبض نقدینگی"
-                                  className="h-8 w-8 rounded-xl border border-slate-200/80 dark:border-[#1E2E54] text-slate-500 dark:text-[#8BA3D8] hover:text-[#2554EB] dark:hover:text-white inline-flex items-center justify-center cursor-pointer"
-                                >
-                                  <SlidersHorizontal className="w-3.5 h-3.5" />
-                                </button>
-
-                                {isCustomizingLayout && (
-                                  <button
-                                    type="button"
-                                    onClick={() =>
-                                      handleUpdateCoreSection('hero_liquidity', { hidden: true })
-                                    }
-                                    title="مخفی کردن نمودار نبض نقدینگی"
-                                    aria-label="مخفی کردن نمودار نبض نقدینگی"
-                                    className="h-8 w-8 rounded-xl border border-slate-200/80 dark:border-[#1E2E54] text-slate-500 hover:text-rose-600 inline-flex items-center justify-center cursor-pointer"
-                                  >
-                                    <Trash2 className="w-3.5 h-3.5" />
-                                  </button>
-                                )}
-                              </div>
-                            </div>
-
-                            <div className="relative z-10 h-[215px] sm:h-[275px] w-full" dir="ltr">
-                              <ResponsiveContainer width="100%" height="100%">
-                                <AreaChart
-                                  data={cashFlowChartData}
-                                  margin={{ top: 8, right: 8, left: 0, bottom: 2 }}
-                                >
-                                  <defs>
-                                    <linearGradient
-                                      id="heroLiquidityGrad"
-                                      x1="0"
-                                      y1="0"
-                                      x2="0"
-                                      y2="1"
-                                    >
-                                      <stop
-                                        offset="5%"
-                                        stopColor={liquidityMetricSummary.strokeColor}
-                                        stopOpacity={0.38}
-                                      />
-                                      <stop
-                                        offset="95%"
-                                        stopColor={liquidityMetricSummary.strokeColor}
-                                        stopOpacity={0.02}
-                                      />
-                                    </linearGradient>
-                                  </defs>
-                                  <CartesianGrid
-                                    strokeDasharray="3 3"
-                                    stroke="rgba(148,163,184,0.14)"
-                                    vertical={false}
-                                  />
-                                  <XAxis
-                                    dataKey="month"
-                                    axisLine={false}
-                                    tickLine={false}
-                                    interval="preserveStartEnd"
-                                    tick={{ fontSize: 11, fill: '#64748b' }}
-                                  />
-                                  <YAxis
-                                    width={36}
-                                    axisLine={false}
-                                    tickLine={false}
-                                    tick={{ fontSize: 11, fill: '#64748b' }}
-                                  />
-                                  <Tooltip
-                                    contentStyle={{
-                                      borderRadius: '14px',
-                                      border: '1px solid rgba(255,255,255,0.16)',
-                                      backgroundColor: 'rgba(11,18,38,0.95)',
-                                      backdropFilter: 'blur(12px)',
-                                      color: '#f8fafc',
-                                      fontSize: '12px',
-                                      direction: 'rtl',
-                                      textAlign: 'right',
-                                      boxShadow: '0 20px 40px -12px rgba(0, 0, 0, 0.55)',
-                                    }}
-                                    itemStyle={{ color: '#f8fafc' }}
-                                    labelStyle={{ color: '#94a3b8', marginBottom: 4 }}
-                                    formatter={(value: unknown) => [
-                                      `${toPersianDigits(Number(value).toLocaleString('en-US'))} ${unitLabel}`,
-                                      liquidityMetricSummary.caption,
-                                    ]}
-                                  />
-                                  <Area
-                                    type="monotone"
-                                    dataKey={liquidityMetricSummary.activeDataKey}
-                                    stroke={liquidityMetricSummary.strokeColor}
-                                    strokeWidth={2.75}
-                                    fill="url(#heroLiquidityGrad)"
-                                    activeDot={{ r: 5, strokeWidth: 2, stroke: '#ffffff' }}
-                                    isAnimationActive={chartAnimEnabled}
-                                    animationDuration={460}
-                                    animationEasing="ease-out"
-                                  />
-                                </AreaChart>
-                              </ResponsiveContainer>
-                            </div>
-
-                            <div className="relative z-10 mt-3 pt-3 border-t border-slate-200/70 dark:border-white/[0.08] flex flex-wrap items-center justify-between gap-3 text-xs">
-                              <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5 tabular-nums">
-                                <button
-                                  type="button"
-                                  onClick={() => setLiquidityMetric('balance')}
-                                  className={`inline-flex items-center gap-1.5 cursor-pointer transition-opacity ${
-                                    liquidityMetric === 'balance'
-                                      ? 'opacity-100 font-bold text-[#0F172A] dark:text-white'
-                                      : 'opacity-75 hover:opacity-100 text-slate-600 dark:text-slate-300'
-                                  }`}
-                                >
-                                  <span className="w-2.5 h-2.5 rounded-sm bg-[#3B66F5]" />
-                                  <span>مانده نقد:</span>
-                                  <span className="font-code">
-                                    {toPersianDigits(
-                                      liquidityMetricSummary.latestBalance.toLocaleString('en-US')
-                                    )}
-                                  </span>
-                                </button>
-                                <button
-                                  type="button"
-                                  onClick={() => setLiquidityMetric('inflow')}
-                                  className={`inline-flex items-center gap-1.5 cursor-pointer transition-opacity ${
-                                    liquidityMetric === 'inflow'
-                                      ? 'opacity-100 font-bold text-[#0F172A] dark:text-white'
-                                      : 'opacity-75 hover:opacity-100 text-slate-600 dark:text-slate-300'
-                                  }`}
-                                >
-                                  <span className="w-2.5 h-2.5 rounded-sm bg-emerald-500" />
-                                  <span>ورودی دوره:</span>
-                                  <span className="font-code">
-                                    {toPersianDigits(
-                                      liquidityMetricSummary.totalInflow.toLocaleString('en-US')
-                                    )}
-                                  </span>
-                                </button>
-                                <button
-                                  type="button"
-                                  onClick={() => setLiquidityMetric('outflow')}
-                                  className={`inline-flex items-center gap-1.5 cursor-pointer transition-opacity ${
-                                    liquidityMetric === 'outflow'
-                                      ? 'opacity-100 font-bold text-[#0F172A] dark:text-white'
-                                      : 'opacity-75 hover:opacity-100 text-slate-600 dark:text-slate-300'
-                                  }`}
-                                >
-                                  <span className="w-2.5 h-2.5 rounded-sm bg-rose-500" />
-                                  <span>خروجی دوره:</span>
-                                  <span className="font-code">
-                                    {toPersianDigits(
-                                      liquidityMetricSummary.totalOutflow.toLocaleString('en-US')
-                                    )}
-                                  </span>
-                                </button>
-                              </div>
-                              <span className="text-[11px] text-slate-500 dark:text-[#667AA3]">
-                                واحد اعداد: {unitLabel}
-                              </span>
-                            </div>
-                          </div>
-                        )}
-                      </motion.div>
-                    )}
-
-                    {/* 4 Columns: Stacked KPI Sparkline Cards */}
-                    <div
-                      className={
-                        heroCfg.hidden
-                          ? 'order-1 xl:order-2 xl:col-span-12 min-w-0'
-                          : 'order-1 xl:order-2 xl:col-span-4 min-w-0'
-                      }
+                {/* Top Row: 4-Column Desktop / 2x2 Mobile KPI Grid */}
+                {kpisVisible ? (
+                  <BentoSummaryCards
+                    cards={bentoSummaryCards}
+                    layout="row4"
+                    extraSlot={netProfitKpiCard}
+                    isLoading={isDashboardLoading}
+                    isCustomizing={isCustomizingLayout}
+                    balanceGlowClass={balanceGlowClass}
+                    showPeriodComparison={showPeriodComparison}
+                    onReorder={handleReorderKpiCards}
+                    onMoveStep={handleMoveKpiCardStep}
+                    onCustomize={openInspectKpiCard}
+                    onRemove={(kpiId) => handleUpdateKpiCard(kpiId, { hidden: true })}
+                    onExpand={(kpiId) => setExpandedCardId(`kpi:${kpiId}`)}
+                  />
+                ) : (
+                  <div className="apex-bento-glass rounded-2xl border-dashed p-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
+                    <span>همه کارت‌های KPI موقتاً مخفی شده‌اند.</span>
+                    <button
+                      type="button"
+                      onClick={openSuggestedGallery}
+                      className="apex-obsidian-cta px-3.5 py-1.5 rounded-xl text-white font-semibold cursor-pointer"
                     >
-                      {kpisVisible ? (
-                        <BentoSummaryCards
-                          cards={bentoSummaryCards}
-                          layout={heroCfg.hidden ? 'grid' : 'stacked'}
-                          isLoading={isDashboardLoading}
-                          isCustomizing={isCustomizingLayout}
-                          balanceGlowClass={balanceGlowClass}
-                          showPeriodComparison={showPeriodComparison}
-                          itemVariants={bentoMotionVariants.item}
-                          onReorder={handleReorderKpiCards}
-                          onMoveStep={handleMoveKpiCardStep}
-                          onCustomize={openInspectKpiCard}
-                          onRemove={(kpiId) => handleUpdateKpiCard(kpiId, { hidden: true })}
-                          onExpand={(kpiId) => setExpandedCardId(`kpi:${kpiId}`)}
+                      نمایش مجدد کارت‌های KPI
+                    </button>
+                  </div>
+                )}
+
+                {/* Main Analytical Row: Desktop 2-Column Split (Dual-Curve Cashflow Chart + 30-Day Sayadi Cheque Calendar) / Mobile Stacked */}
+                {!heroCfg.hidden && (
+                  <div className="grid grid-cols-1 xl:grid-cols-12 gap-4 items-stretch">
+                    {/* 8 Columns: Dual-Curve Glowing Cyan & Violet Cashflow & Liquidity AreaChart */}
+                    <motion.div
+                      variants={bentoMotionVariants.item}
+                      className="order-1 xl:order-1 xl:col-span-8 min-w-0 apex-bento-motion-item"
+                    >
+                      {isDashboardLoading ? (
+                        <BentoWidgetCardSkeleton
+                          widgetId="liquidity_pulse"
+                          colSpanClass="h-full min-h-[380px]"
                         />
                       ) : (
-                        <div className="h-full rounded-2xl border border-dashed border-slate-300 dark:border-slate-700 p-6 flex flex-col items-center justify-center gap-2 text-center text-xs text-slate-500 dark:text-slate-400">
-                          <span>همه کارت‌های KPI موقتاً مخفی شده‌اند.</span>
-                          <button
-                            type="button"
-                            onClick={openSuggestedGallery}
-                            className="px-3 py-1.5 rounded-lg bg-indigo-600 text-white font-semibold cursor-pointer"
-                          >
-                            نمایش مجدد کارت‌های KPI
-                          </button>
+                        <div
+                          className={`bg-[#0B121E]/60 backdrop-blur-xl border border-white/10 rounded-xl p-3 relative h-full flex flex-col justify-between overflow-hidden ${getCardToneSurfaceClass(
+                            heroCfg.tone
+                          )}`}
+                        >
+                          <span
+                            aria-hidden="true"
+                            className="apex-kpi-specular-accent pointer-events-none absolute inset-x-10 top-0 h-[1.5px] bg-gradient-to-r from-transparent via-cyan-400/75 to-transparent"
+                          />
+                          <span
+                            aria-hidden="true"
+                            className="apex-kpi-specular-accent pointer-events-none absolute inset-x-16 -top-2 h-4 bg-gradient-to-r from-transparent via-cyan-400/55 to-transparent blur-md opacity-45 dark:opacity-60"
+                          />
+                          <div className="relative z-10 flex flex-wrap items-start justify-between gap-3 mb-3.5">
+                            <div className="min-w-0">
+                              <div className="flex items-center gap-2 text-xs font-bold text-slate-800 dark:text-slate-100">
+                                <span>
+                                  {heroCfg.customTitle || 'جریان نقدینگی و نقدشوندگی'}
+                                </span>
+                                <span className="text-slate-400 dark:text-slate-500" aria-hidden="true">·</span>
+                                <span className="font-medium text-slate-500 dark:text-slate-400">{unitLabel}</span>
+                              </div>
+                              <div
+                                data-sensitive-money="true"
+                                className="mt-1.5 flex items-baseline gap-2.5 flex-wrap"
+                              >
+                                <AnimatedMetricValue
+                                  value={toPersianDigits(
+                                    liquidityMetricSummary.headlineValue.toLocaleString('en-US')
+                                  )}
+                                  className="text-2xl sm:text-[30px] font-extrabold tracking-tight text-slate-900 dark:text-white font-code"
+                                />
+                                <span className="text-xs font-medium text-slate-500 dark:text-slate-400">
+                                  {liquidityMetricSummary.caption}
+                                </span>
+                              </div>
+                            </div>
+
+                            <div className="flex items-center gap-1.5 shrink-0 flex-wrap">
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  const nextIdx = (metricOptions.findIndex((m) => m.id === liquidityMetric) + 1) % metricOptions.length;
+                                  setLiquidityMetric(metricOptions[nextIdx].id);
+                                }}
+                                title="تغییر وضعیت سری نمودار (مانده نقد / ورودی / خروجی)"
+                                className="px-2.5 py-1 text-[11px] rounded-lg bg-white/5 hover:bg-white/10 dark:bg-white/[0.04] dark:hover:bg-white/[0.08] border border-slate-200/80 dark:border-white/10 text-slate-700 dark:text-slate-200 flex items-center gap-1 transition-colors cursor-pointer"
+                              >
+                                <span>{metricOptions.find((m) => m.id === liquidityMetric)?.label || 'وضعیت'}</span>
+                                <span className="text-[9px] opacity-70">⌵</span>
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() => setActiveWorkspaceTab('analytics')}
+                                title="فیلتر بر اساس تاریخ شمسی"
+                                className="px-2.5 py-1 text-[11px] rounded-lg bg-white/5 hover:bg-white/10 dark:bg-white/[0.04] dark:hover:bg-white/[0.08] border border-slate-200/80 dark:border-white/10 text-slate-700 dark:text-slate-200 flex items-center gap-1 transition-colors cursor-pointer"
+                              >
+                                <span>تاریخ شمسی</span>
+                                <span className="text-[9px] opacity-70">⌵</span>
+                              </button>
+                            </div>
+                          </div>
+
+                          <div className="relative z-10 h-[225px] sm:h-[268px] w-full min-w-0" dir="ltr">
+                            {cashFlowChartData.length === 0 ? (
+                              <div className="h-full w-full flex items-center justify-center text-xs text-slate-500 dark:text-slate-400" dir="rtl">
+                                هنوز داده‌ای برای جریان نقدینگی این دوره ثبت نشده است.
+                              </div>
+                            ) : (
+                            <ResponsiveContainer width="100%" height="100%" minWidth={0}>
+                              <AreaChart
+                                data={cashFlowChartData}
+                                margin={{ top: 10, right: 10, left: 0, bottom: 2 }}
+                              >
+                                <defs>
+                                  <linearGradient
+                                    id="heroLiquidityPrimaryGrad"
+                                    x1="0"
+                                    y1="0"
+                                    x2="0"
+                                    y2="1"
+                                  >
+                                    <stop
+                                      offset="0%"
+                                      stopColor={liquidityMetricSummary.strokeColor}
+                                      stopOpacity={0.38}
+                                    />
+                                    <stop
+                                      offset="58%"
+                                      stopColor={liquidityMetricSummary.strokeColor}
+                                      stopOpacity={0.12}
+                                    />
+                                    <stop
+                                      offset="100%"
+                                      stopColor={liquidityMetricSummary.strokeColor}
+                                      stopOpacity={0.01}
+                                    />
+                                  </linearGradient>
+                                  <linearGradient
+                                    id="heroLiquidityVioletGrad"
+                                    x1="0"
+                                    y1="0"
+                                    x2="0"
+                                    y2="1"
+                                  >
+                                    <stop offset="0%" stopColor="var(--accent-secondary, #A855F7)" stopOpacity={0.32} />
+                                    <stop offset="55%" stopColor="var(--accent-secondary, #A855F7)" stopOpacity={0.1} />
+                                    <stop offset="100%" stopColor="var(--accent-secondary, #A855F7)" stopOpacity={0.01} />
+                                  </linearGradient>
+                                  <filter id="obsidianGlowCyan" x="-15%" y="-20%" width="130%" height="140%">
+                                    <feGaussianBlur stdDeviation="3" result="blur" />
+                                    <feMerge>
+                                      <feMergeNode in="blur" />
+                                      <feMergeNode in="SourceGraphic" />
+                                    </feMerge>
+                                  </filter>
+                                  <filter id="obsidianGlowViolet" x="-15%" y="-20%" width="130%" height="140%">
+                                    <feGaussianBlur stdDeviation="2.6" result="blur" />
+                                    <feMerge>
+                                      <feMergeNode in="blur" />
+                                      <feMergeNode in="SourceGraphic" />
+                                    </feMerge>
+                                  </filter>
+                                </defs>
+                                <CartesianGrid
+                                  strokeDasharray="3 4"
+                                  stroke="rgba(148,163,184,0.12)"
+                                  vertical={false}
+                                />
+                                <XAxis
+                                  dataKey="month"
+                                  axisLine={false}
+                                  tickLine={false}
+                                  interval="preserveStartEnd"
+                                  tick={{ fontSize: 11, fill: '#94a3b8' }}
+                                />
+                                <YAxis
+                                  width={38}
+                                  axisLine={false}
+                                  tickLine={false}
+                                  tick={{ fontSize: 11, fill: '#94a3b8' }}
+                                />
+                                <Tooltip
+                                  cursor={{
+                                    stroke: 'var(--accent-primary-glow, rgba(56, 189, 248, 0.35))',
+                                    strokeWidth: 1,
+                                    strokeDasharray: '4 4',
+                                  }}
+                                  contentStyle={{
+                                    borderRadius: '14px',
+                                    border: '1px solid var(--spatial-popover-border, rgba(148, 163, 184, 0.25))',
+                                    backgroundColor: 'var(--spatial-popover-bg, rgba(14, 16, 22, 0.92))',
+                                    backdropFilter: 'blur(20px)',
+                                    color: 'var(--apex-ink, #f8fafc)',
+                                    fontSize: '12px',
+                                    direction: 'rtl',
+                                    textAlign: 'right',
+                                    boxShadow: 'var(--spatial-popover-shadow)',
+                                  }}
+                                  itemStyle={{ color: 'var(--apex-ink, #f8fafc)' }}
+                                  labelStyle={{ color: 'var(--apex-ink-muted, #94a3b8)', marginBottom: 4 }}
+                                  formatter={(value: unknown, name: unknown) => [
+                                    `${toPersianDigits(Number(value).toLocaleString('en-US'))} ${unitLabel}`,
+                                    String(name),
+                                  ]}
+                                />
+                                <Area
+                                  type="monotone"
+                                  dataKey={liquidityMetricSummary.secondaryDataKey}
+                                  name={liquidityMetricSummary.secondaryLabel}
+                                  stroke={liquidityMetricSummary.secondaryColor}
+                                  strokeWidth={2.5}
+                                  fill="url(#heroLiquidityVioletGrad)"
+                                  filter={chartAnimEnabled ? 'url(#obsidianGlowViolet)' : undefined}
+                                  dot={{
+                                    r: 4,
+                                    fill: '#F8FAFC',
+                                    stroke: 'var(--accent-secondary, #A855F7)',
+                                    strokeWidth: 2.6,
+                                  }}
+                                  activeDot={{
+                                    r: 6,
+                                    fill: '#ffffff',
+                                    stroke: 'var(--accent-secondary, #A855F7)',
+                                    strokeWidth: 2.4,
+                                  }}
+                                  isAnimationActive={chartAnimEnabled}
+                                  animationDuration={500}
+                                  animationEasing="ease-out"
+                                />
+                                <Area
+                                  type="monotone"
+                                  dataKey={liquidityMetricSummary.activeDataKey}
+                                  name={liquidityMetricSummary.caption}
+                                  stroke={liquidityMetricSummary.strokeColor}
+                                  strokeWidth={2.9}
+                                  fill="url(#heroLiquidityPrimaryGrad)"
+                                  filter={chartAnimEnabled ? 'url(#obsidianGlowCyan)' : undefined}
+                                  dot={{
+                                    r: 4.4,
+                                    fill: '#F8FAFC',
+                                    stroke: liquidityMetricSummary.strokeColor,
+                                    strokeWidth: 2.6,
+                                  }}
+                                  activeDot={{
+                                    r: 6.2,
+                                    fill: '#ffffff',
+                                    stroke: liquidityMetricSummary.strokeColor,
+                                    strokeWidth: 2.6,
+                                  }}
+                                  isAnimationActive={chartAnimEnabled}
+                                  animationDuration={460}
+                                  animationEasing="ease-out"
+                                />
+                              </AreaChart>
+                            </ResponsiveContainer>
+                            )}
+                          </div>
+
+                          <div className="relative z-10 mt-3 pt-3 border-t border-slate-200/70 dark:border-white/[0.08] flex flex-wrap items-center justify-between gap-3 text-[10px]">
+                            <div
+                              data-sensitive-money="true"
+                              className="flex flex-wrap items-center gap-x-5 gap-y-1.5 tabular-nums"
+                            >
+                              <button
+                                type="button"
+                                onClick={() => setLiquidityMetric('balance')}
+                                className={`inline-flex items-center gap-1.5 cursor-pointer transition-opacity ${
+                                  liquidityMetric === 'balance'
+                                    ? 'opacity-100 font-bold text-slate-900 dark:text-white'
+                                    : 'opacity-70 hover:opacity-100 text-slate-600 dark:text-slate-300'
+                                }`}
+                              >
+                                <span className="apex-legend-primary-dot w-2.5 h-2.5 rounded-full bg-[#38BDF8] shadow-[0_0_8px_rgba(56,189,248,0.85)]" />
+                                <span>مانده نقد:</span>
+                                <span className="font-code">
+                                  {toPersianDigits(
+                                    liquidityMetricSummary.latestBalance.toLocaleString('en-US')
+                                  )}
+                                </span>
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() => setLiquidityMetric('inflow')}
+                                className={`inline-flex items-center gap-1.5 cursor-pointer transition-opacity ${
+                                  liquidityMetric === 'inflow'
+                                    ? 'opacity-100 font-bold text-slate-900 dark:text-white'
+                                    : 'opacity-70 hover:opacity-100 text-slate-600 dark:text-slate-300'
+                                }`}
+                              >
+                                <span className="apex-legend-secondary-dot w-2.5 h-2.5 rounded-full bg-[#A855F7] shadow-[0_0_8px_rgba(168,85,247,0.85)]" />
+                                <span>ورودی دوره:</span>
+                                <span className="font-code">
+                                  {toPersianDigits(
+                                    liquidityMetricSummary.totalInflow.toLocaleString('en-US')
+                                  )}
+                                </span>
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() => setLiquidityMetric('outflow')}
+                                className={`inline-flex items-center gap-1.5 cursor-pointer transition-opacity ${
+                                  liquidityMetric === 'outflow'
+                                    ? 'opacity-100 font-bold text-slate-900 dark:text-white'
+                                    : 'opacity-70 hover:opacity-100 text-slate-600 dark:text-slate-300'
+                                }`}
+                              >
+                                <span className="w-2.5 h-2.5 rounded-full bg-[#FB7185] shadow-[0_0_8px_rgba(251,113,133,0.85)]" />
+                                <span>خروجی دوره:</span>
+                                <span className="font-code">
+                                  {toPersianDigits(
+                                    liquidityMetricSummary.totalOutflow.toLocaleString('en-US')
+                                  )}
+                                </span>
+                              </button>
+                            </div>
+                            <span className="text-[11px] text-slate-500 dark:text-slate-400">
+                              واحد اعداد: {unitLabel}
+                            </span>
+                          </div>
                         </div>
                       )}
-                    </div>
+                    </motion.div>
+
+                    {/* 4 Columns: Interactive 30-Day Sayadi Cheque Calendar */}
+                    <motion.div
+                      variants={bentoMotionVariants.item}
+                      className="order-2 xl:order-2 xl:col-span-4 min-w-0 apex-bento-motion-item"
+                    >
+                      {isDashboardLoading ? (
+                        <BentoWidgetCardSkeleton
+                          widgetId="urgent_cheques"
+                          colSpanClass="h-full min-h-[380px]"
+                        />
+                      ) : (
+                        <ChequeCashflowCalendar compact onNavigate={onNavigate} />
+                      )}
+                    </motion.div>
                   </div>
                 )}
               </section>
@@ -2368,7 +2326,7 @@ export const DashboardView: React.FC<{
                     <h2 className="text-sm font-bold text-slate-800 dark:text-slate-100 whitespace-nowrap">
                       {morningCfg.customTitle || 'وضعیت مالی و حساب‌ها'}
                     </h2>
-                    <div className="h-px flex-1 bg-slate-200 dark:bg-slate-800" />
+                    <div className="h-px flex-1 bg-slate-200/80 dark:bg-white/[0.08]" />
                   </div>
                   <div className="flex items-center gap-1.5 shrink-0">
                     {renderSectionStepControls('morning_briefing', morningIdx)}
@@ -2377,7 +2335,7 @@ export const DashboardView: React.FC<{
                       onClick={() => openInspectCoreSection('morning_briefing')}
                       title="تنظیمات کارت خلاصه وضعیت مالی"
                       aria-label="تنظیمات کارت خلاصه وضعیت مالی"
-                      className="h-7 w-7 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-500 hover:text-indigo-600 inline-flex items-center justify-center cursor-pointer"
+                      className="h-7 w-7 rounded-lg border border-slate-200 dark:border-white/[0.11] bg-white/80 dark:bg-white/[0.04] text-slate-500 hover:text-indigo-600 inline-flex items-center justify-center cursor-pointer"
                     >
                       <SlidersHorizontal className="w-3.5 h-3.5" />
                     </button>
@@ -2389,7 +2347,7 @@ export const DashboardView: React.FC<{
                         }
                         title="مخفی کردن بخش خلاصه وضعیت مالی"
                         aria-label="مخفی کردن بخش خلاصه وضعیت مالی"
-                        className="h-7 w-7 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-500 hover:text-rose-600 inline-flex items-center justify-center cursor-pointer"
+                        className="h-7 w-7 rounded-lg border border-slate-200 dark:border-white/[0.11] bg-white/80 dark:bg-white/[0.04] text-slate-500 hover:text-rose-600 inline-flex items-center justify-center cursor-pointer"
                       >
                         <Trash2 className="w-3.5 h-3.5" />
                       </button>
@@ -2435,7 +2393,7 @@ export const DashboardView: React.FC<{
                     <h2 className="text-sm font-bold text-slate-800 dark:text-slate-100 whitespace-nowrap">
                       {pendingCfg.customTitle || 'پیگیری‌ها و عملیات روزانه'}
                     </h2>
-                    <div className="h-px flex-1 bg-slate-200 dark:bg-slate-800" />
+                    <div className="h-px flex-1 bg-slate-200/80 dark:bg-white/[0.08]" />
                   </div>
                   <div className="flex items-center gap-1.5 shrink-0">
                     {renderSectionStepControls('pending_approvals', pendingIdx)}
@@ -2444,7 +2402,7 @@ export const DashboardView: React.FC<{
                       onClick={() => openInspectCoreSection('pending_approvals')}
                       title="تنظیمات کارت کارتابل و عملیات روزانه"
                       aria-label="تنظیمات کارت کارتابل و عملیات روزانه"
-                      className="h-7 w-7 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-500 hover:text-indigo-600 inline-flex items-center justify-center cursor-pointer"
+                      className="h-7 w-7 rounded-lg border border-slate-200 dark:border-white/[0.11] bg-white/80 dark:bg-white/[0.04] text-slate-500 hover:text-indigo-600 inline-flex items-center justify-center cursor-pointer"
                     >
                       <SlidersHorizontal className="w-3.5 h-3.5" />
                     </button>
@@ -2456,7 +2414,7 @@ export const DashboardView: React.FC<{
                         }
                         title="مخفی کردن بخش کارتابل و عملیات روزانه"
                         aria-label="مخفی کردن بخش کارتابل و عملیات روزانه"
-                        className="h-7 w-7 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-500 hover:text-rose-600 inline-flex items-center justify-center cursor-pointer"
+                        className="h-7 w-7 rounded-lg border border-slate-200 dark:border-white/[0.11] bg-white/80 dark:bg-white/[0.04] text-slate-500 hover:text-rose-600 inline-flex items-center justify-center cursor-pointer"
                       >
                         <Trash2 className="w-3.5 h-3.5" />
                       </button>
@@ -2505,25 +2463,27 @@ export const DashboardView: React.FC<{
 
             const bentoCanvasBlock = (
               <div className="space-y-3">
-                <div className="flex items-center justify-between gap-3 pt-1">
-                  <div className="flex items-center gap-3 flex-1 min-w-0">
-                    <h2 className="text-sm font-bold text-slate-800 dark:text-slate-100 whitespace-nowrap">
-                      تابلوی نرخ ارز و کارت‌های عملیاتی
-                    </h2>
-                    <div className="h-px flex-1 bg-slate-200 dark:bg-slate-800" />
+                {isCustomizingLayout && (
+                  <div className="flex items-center justify-between gap-3 pt-1">
+                    <div className="flex items-center gap-3 flex-1 min-w-0">
+                      <h2 className="text-sm font-bold text-slate-800 dark:text-slate-100 whitespace-nowrap">
+                        تابلوی نرخ ارز و کارت‌های عملیاتی
+                      </h2>
+                      <div className="h-px flex-1 bg-slate-200/80 dark:bg-white/[0.08]" />
+                    </div>
+                    <div className="flex items-center gap-1.5 shrink-0">
+                      {renderSectionStepControls('bento_canvas', bentoIdx)}
+                      <button
+                        type="button"
+                        onClick={openSuggestedGallery}
+                        className="apex-cal-accent-text apex-hover-accent inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl border border-slate-200/80 dark:border-white/[0.1] bg-white/75 dark:bg-white/[0.04] text-[11px] font-semibold cursor-pointer"
+                      >
+                        <LayoutGrid className="w-3.5 h-3.5 shrink-0" />
+                        <span>افزودن / مدیریت کارت‌ها</span>
+                      </button>
+                    </div>
                   </div>
-                  <div className="flex items-center gap-1.5 shrink-0">
-                    {renderSectionStepControls('bento_canvas', bentoIdx)}
-                    <button
-                      type="button"
-                      onClick={openSuggestedGallery}
-                      className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-[11px] font-semibold text-indigo-600 dark:text-indigo-400 hover:border-indigo-400 cursor-pointer"
-                    >
-                      <LayoutGrid className="w-3.5 h-3.5 shrink-0" />
-                      <span>افزودن / مدیریت کارت‌ها</span>
-                    </button>
-                  </div>
-                </div>
+                )}
 
                 {isDashboardLoading ? (
                   <section
@@ -2544,14 +2504,14 @@ export const DashboardView: React.FC<{
                     ))}
                   </section>
                 ) : activeCanvasCards.length === 0 ? (
-                  <div className="rounded-2xl border border-dashed border-slate-300 dark:border-slate-700 p-8 text-center space-y-3">
+                  <div className="apex-bento-glass rounded-2xl border-dashed p-8 text-center space-y-3">
                     <p className="text-xs text-slate-600 dark:text-slate-300">
                       تمام کارت‌های این بخش حذف یا مخفی شده‌اند. می‌توانید دوباره کارت نرخ ارز، فاکتورها، چک‌ها یا کارت‌های پیشنهادی را اضافه کنید.
                     </p>
                     <button
                       type="button"
                       onClick={openSuggestedGallery}
-                      className="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer"
+                      className="apex-obsidian-cta px-4 py-2 rounded-xl text-white text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer"
                     >
                       <Plus className="w-3.5 h-3.5" />
                       <span>انتخاب از کارت‌های پیشنهادی</span>
@@ -2601,15 +2561,13 @@ export const DashboardView: React.FC<{
                                 if (entry.id === 'recent_invoices') {
                                   return (
                                     <div
-                                      className={`h-full rounded-[26px] ${getCardToneSurfaceClass(
+                                      className={`h-full rounded-2xl ${getCardToneSurfaceClass(
                                         entry.tone
                                       )}`}
                                     >
                                       <RecentInvoicesBentoCard
                                         invoices={filteredRecentInvoices}
                                         totalInvoicesCount={invoices.length}
-                                        quickSearch={quickSearch}
-                                        onClearSearch={() => setQuickSearch('')}
                                         unit={unit}
                                         currencyWord={currencyWord}
                                         onNavigate={onNavigate}
@@ -2623,13 +2581,15 @@ export const DashboardView: React.FC<{
 
                                 if (entry.id === 'urgent_cheques') {
                                   return (
-                                    <Glass
-                                      variant="regular"
-                                      style={{ borderRadius: 26 }}
-                                      className={`h-full glisse-card-elevate p-5 flex flex-col justify-between gap-4 overflow-hidden ${getCardToneSurfaceClass(
+                                    <div
+                                      className={`spatial-card apex-bento-glass relative h-full rounded-2xl p-5 flex flex-col justify-between gap-4 overflow-hidden ${getCardToneSurfaceClass(
                                         entry.tone
                                       )}`}
                                     >
+                                      <span
+                                        aria-hidden="true"
+                                        className="pointer-events-none absolute inset-x-10 top-0 h-[1.5px] bg-gradient-to-r from-transparent via-amber-400/60 to-transparent"
+                                      />
                                       <div>
                                         <div className="flex items-start justify-between gap-2 mb-3">
                                           <div className="flex items-start gap-2 min-w-0">
@@ -2643,10 +2603,10 @@ export const DashboardView: React.FC<{
                                                 <span
                                                   className={`font-semibold ${
                                                     liquidityRadar.riskLevel === 'critical'
-                                                      ? 'text-rose-600 dark:text-rose-400'
+                                                      ? 'text-rose-600 dark:text-rose-300'
                                                       : liquidityRadar.riskLevel === 'watch'
-                                                        ? 'text-amber-600 dark:text-amber-400'
-                                                        : 'text-emerald-600 dark:text-emerald-400'
+                                                        ? 'text-amber-600 dark:text-amber-300'
+                                                        : 'text-emerald-600 dark:text-emerald-300'
                                                   }`}
                                                 >
                                                   {liquidityRadar.riskLevel === 'critical'
@@ -2661,18 +2621,18 @@ export const DashboardView: React.FC<{
                                           <button
                                             type="button"
                                             onClick={() => onNavigate('treasury', 'cheques', 'tr-cheques')}
-                                            className="text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline whitespace-nowrap shrink-0 cursor-pointer"
+                                            className="apex-cal-accent-text text-xs font-semibold hover:underline whitespace-nowrap shrink-0 cursor-pointer"
                                           >
                                             مدیریت چک‌ها
                                           </button>
                                         </div>
 
                                         {pendingCheques.length === 0 ? (
-                                          <div className="py-8 text-center text-xs text-slate-600 dark:text-slate-300 rounded-2xl bg-white/30 dark:bg-white/[0.04] border border-white/45 dark:border-white/[0.09]">
+                                          <div className="py-8 text-center text-xs text-slate-600 dark:text-slate-300 rounded-xl bg-slate-100/60 dark:bg-white/[0.03] border border-slate-200/70 dark:border-white/[0.07]">
                                             چک در جریان وصول یا سررسید نزدیک ثبت نشده است.
                                           </div>
                                         ) : (
-                                          <div className="divide-y divide-white/35 dark:divide-white/[0.08] border-t border-b border-white/35 dark:border-white/[0.08]">
+                                          <div className="divide-y divide-slate-200/60 dark:divide-white/[0.06] border-t border-b border-slate-200/60 dark:border-white/[0.06]">
                                             {pendingCheques.slice(0, 4).map((alert) => {
                                               const ch = alert.cheque;
                                               const isCritical =
@@ -2688,7 +2648,7 @@ export const DashboardView: React.FC<{
                                               return (
                                                 <div
                                                   key={ch.id}
-                                                  className="py-2.5 px-1.5 rounded-xl flex flex-col gap-2 text-xs text-right hover:bg-white/40 dark:hover:bg-white/[0.07] transition-colors"
+                                                  className="py-2.5 px-1.5 rounded-xl flex flex-col gap-2 text-xs text-right hover:bg-slate-100/50 dark:hover:bg-white/[0.035] transition-colors"
                                                 >
                                                   <div className="flex items-center justify-between gap-2">
                                                     <button
@@ -2709,8 +2669,8 @@ export const DashboardView: React.FC<{
                                                         <span
                                                           className={
                                                             ch.direction === 'receivable'
-                                                              ? 'text-emerald-600 dark:text-emerald-400 font-medium'
-                                                              : 'text-rose-600 dark:text-rose-400 font-medium'
+                                                              ? 'text-emerald-600 dark:text-emerald-300 font-medium'
+                                                              : 'text-rose-600 dark:text-rose-300 font-medium'
                                                           }
                                                         >
                                                           {ch.direction === 'receivable'
@@ -2721,15 +2681,18 @@ export const DashboardView: React.FC<{
                                                         <span
                                                           className={
                                                             isCritical
-                                                              ? 'text-rose-600 dark:text-rose-400 font-semibold'
-                                                              : 'text-amber-600 dark:text-amber-400 font-medium'
+                                                              ? 'text-rose-600 dark:text-rose-300 font-semibold'
+                                                              : 'text-amber-600 dark:text-amber-300 font-medium'
                                                           }
                                                         >
                                                           {alert.urgencyLabel}
                                                         </span>
                                                       </div>
                                                     </button>
-                                                    <div className="font-code tabular-nums font-bold text-slate-900 dark:text-white shrink-0">
+                                                    <div
+                                                      data-sensitive-money="true"
+                                                      className="font-code tabular-nums font-bold text-slate-900 dark:text-white shrink-0"
+                                                    >
                                                       {formatCompactMoney(ch.amount, unit)}
                                                     </div>
                                                   </div>
@@ -2744,7 +2707,7 @@ export const DashboardView: React.FC<{
                                                               bankAccountCode: '10201',
                                                             });
                                                           }}
-                                                          className="px-2 py-1 rounded-lg bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800/70 text-[10.5px] font-bold text-emerald-700 dark:text-emerald-300 hover:bg-emerald-100 cursor-pointer"
+                                                          className="px-2.5 py-1 rounded-lg bg-emerald-500/12 border border-emerald-400/30 text-[10.5px] font-bold text-emerald-700 dark:text-emerald-300 hover:bg-emerald-500/20 cursor-pointer"
                                                         >
                                                           وصول شد
                                                         </button>
@@ -2754,7 +2717,7 @@ export const DashboardView: React.FC<{
                                                             onClick={() => {
                                                               void updateChequeStatus(ch.id, 'bounced');
                                                             }}
-                                                            className="px-2 py-1 rounded-lg bg-rose-50 dark:bg-rose-950/50 border border-rose-200 dark:border-rose-800/70 text-[10.5px] font-bold text-rose-700 dark:text-rose-300 hover:bg-rose-100 cursor-pointer"
+                                                            className="px-2.5 py-1 rounded-lg bg-rose-500/12 border border-rose-400/30 text-[10.5px] font-bold text-rose-700 dark:text-rose-300 hover:bg-rose-500/20 cursor-pointer"
                                                           >
                                                             برگشتی
                                                           </button>
@@ -2779,21 +2742,21 @@ export const DashboardView: React.FC<{
                                         <button
                                           type="button"
                                           onClick={() => setActiveWorkspaceTab('operations')}
-                                          className="text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 font-medium inline-flex items-center gap-1 cursor-pointer"
+                                          className="text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white font-medium inline-flex items-center gap-1 cursor-pointer"
                                         >
-                                          <Zap className="w-3.5 h-3.5" />
+                                          <Zap className="apex-icon-accent w-3.5 h-3.5" />
                                           <span>میز کار سریع</span>
                                         </button>
                                         <button
                                           type="button"
                                           onClick={() => setActiveWorkspaceTab('sync_health')}
-                                          className="text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 font-medium inline-flex items-center gap-1 cursor-pointer"
+                                          className="text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white font-medium inline-flex items-center gap-1 cursor-pointer"
                                         >
-                                          <Activity className="w-3.5 h-3.5" />
+                                          <Activity className="apex-icon-accent w-3.5 h-3.5" />
                                           <span>سلامت آفلاین و سینک</span>
                                         </button>
                                       </div>
-                                    </Glass>
+                                    </div>
                                   );
                                 }
 
@@ -2828,6 +2791,18 @@ export const DashboardView: React.FC<{
                           );
                         })}
                       </section>
+
+                      {/* Desktop Signature Luminous CTA Anchor (+ ثبت سریع فاکتور (F2)) */}
+                      <div className="hidden md:flex items-center justify-end pt-2 no-print">
+                        <button
+                          type="button"
+                          onClick={() => onNavigate('invoices', 'new-sale', 'inv-sale')}
+                          className="spatial-cta-gradient px-4 py-2 rounded-xl text-xs font-bold text-white inline-flex items-center gap-2 shadow-[0_4px_20px_rgba(6,182,212,0.28)] hover:scale-[1.02] active:scale-95 transition-all cursor-pointer"
+                        >
+                          <Plus className="w-4 h-4 shrink-0" />
+                          <span>ثبت سریع فاکتور (F2)</span>
+                        </button>
+                      </div>
                     </SortableContext>
 
                     {typeof document !== 'undefined' &&
@@ -2836,10 +2811,10 @@ export const DashboardView: React.FC<{
                           {activeDragWidgetId ? (
                             <div
                               dir="rtl"
-                              className="w-[300px] sm:w-[360px] rounded-2xl bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-2 border-indigo-500 shadow-2xl p-5 flex items-center justify-between gap-3 cursor-grabbing"
+                              className="apex-glass-popover w-[300px] sm:w-[360px] rounded-2xl border-2 border-[var(--apex-primary)]/60 shadow-2xl p-5 flex items-center justify-between gap-3 cursor-grabbing"
                             >
                               <div className="flex items-center gap-2.5 min-w-0">
-                                <span className="h-8 w-8 rounded-lg bg-indigo-600 text-white inline-flex items-center justify-center shrink-0">
+                                <span className="apex-chip-active h-8 w-8 rounded-xl border inline-flex items-center justify-center shrink-0">
                                   <GripVertical className="w-4 h-4" />
                                 </span>
                                 <div className="min-w-0">
@@ -2872,6 +2847,118 @@ export const DashboardView: React.FC<{
               <React.Fragment key={secId}>{sectionBlockMap[secId]}</React.Fragment>
             ));
           })()}
+
+          {/* Unified Compact Backup & 3-Device Sync Health Status Bar (Positioned cleanly below primary viewport) */}
+          {!workspaceConfig.coreCards.sync_health_bar.hidden && (
+            <section
+              aria-label="کارت واحد سلامت بکاپ و همگام‌سازی سه‌دستگاهه"
+              className={`spatial-card apex-bento-glass rounded-2xl px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs ${getCardToneSurfaceClass(
+                workspaceConfig.coreCards.sync_health_bar.tone
+              )}`}
+            >
+              <div className="flex flex-wrap items-center gap-2 sm:gap-3 min-w-0">
+                {workspaceConfig.coreCards.sync_health_bar.customTitle && (
+                  <>
+                    <span className="font-bold text-slate-900 dark:text-white">
+                      {workspaceConfig.coreCards.sync_health_bar.customTitle}
+                    </span>
+                    <span className="text-slate-300 dark:text-white/15" aria-hidden="true">
+                      |
+                    </span>
+                  </>
+                )}
+                <span
+                  className={`inline-flex items-center gap-1.5 font-semibold whitespace-nowrap ${
+                    isBrowserOnline
+                      ? 'text-emerald-700 dark:text-emerald-300'
+                      : 'text-amber-700 dark:text-amber-300'
+                  }`}
+                >
+                  <span
+                    className={`w-2 h-2 rounded-full shrink-0 ${
+                      isBrowserOnline
+                        ? 'bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.85)]'
+                        : 'bg-amber-400 shadow-[0_0_8px_rgba(251,191,36,0.85)]'
+                    }`}
+                  />
+                  <span>{isBrowserOnline ? 'آنلاین (ذخیره محلی فعال)' : 'آفلاین (ذخیره امن محلی)'}</span>
+                </span>
+
+                <span className="text-slate-300 dark:text-white/15" aria-hidden="true">
+                  |
+                </span>
+
+                <button
+                  type="button"
+                  onClick={() => {
+                    if (onOpenQueueMonitor) {
+                      onOpenQueueMonitor();
+                    } else {
+                      setActiveWorkspaceTab('sync_health');
+                    }
+                  }}
+                  className="inline-flex items-center gap-1.5 text-slate-700 dark:text-slate-200 hover:text-slate-900 dark:hover:text-white font-medium whitespace-nowrap cursor-pointer"
+                >
+                  <span>
+                    همگام‌سازی سه‌دستگاهه:{' '}
+                    <strong className="font-code">
+                      {toPersianDigits(localMesh?.peerStates.filter((p) => p.status === 'connected').length ?? 0)}
+                    </strong>{' '}
+                    دستگاه متصل
+                  </span>
+                  {(localMesh?.pendingOutboxCount ?? 0) > 0 && (
+                    <span className="apex-obsidian-badge-amber text-[10.5px]">
+                      {toPersianDigits(localMesh?.pendingOutboxCount ?? 0)} در صف
+                    </span>
+                  )}
+                </button>
+
+                <span className="hidden md:inline text-slate-300 dark:text-white/15" aria-hidden="true">
+                  |
+                </span>
+
+                <span className="text-[11px] text-slate-500 dark:text-slate-400 truncate">
+                  آخرین بکاپ:{' '}
+                  <strong className="font-code text-slate-700 dark:text-slate-200">
+                    {lastLocalBackupAt ? toPersianDigits(lastLocalBackupAt) : 'ثبت‌نشده'}
+                  </strong>
+                </span>
+              </div>
+
+              <div className="flex items-center gap-1.5 shrink-0">
+                <button
+                  type="button"
+                  onClick={() => openInspectCoreSection('sync_health_bar')}
+                  title={`تنظیمات کارت ${CORE_SECTION_DEFAULT_TITLES.sync_health_bar}`}
+                  aria-label={`تنظیمات کارت ${CORE_SECTION_DEFAULT_TITLES.sync_health_bar}`}
+                  className="h-7 w-7 rounded-lg border border-slate-200/80 dark:border-white/[0.1] bg-white/70 dark:bg-white/[0.04] text-slate-500 hover:text-slate-900 dark:hover:text-white inline-flex items-center justify-center cursor-pointer"
+                >
+                  <SlidersHorizontal className="w-3.5 h-3.5" />
+                </button>
+                {isCustomizingLayout && (
+                  <button
+                    type="button"
+                    onClick={() => handleUpdateCoreSection('sync_health_bar', { hidden: true })}
+                    title="مخفی کردن نوار وضعیت همگام‌سازی"
+                    aria-label="مخفی کردن نوار وضعیت همگام‌سازی"
+                    className="h-7 w-7 rounded-lg border border-slate-200/80 dark:border-white/[0.1] bg-white/70 dark:bg-white/[0.04] text-slate-500 hover:text-rose-500 inline-flex items-center justify-center cursor-pointer"
+                  >
+                    <Trash2 className="w-3.5 h-3.5" />
+                  </button>
+                )}
+                <button
+                  type="button"
+                  onClick={() => {
+                    void triggerLocalBackupNow(false);
+                  }}
+                  className="apex-obsidian-cta inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-white text-[11px] font-bold transition-colors whitespace-nowrap cursor-pointer"
+                >
+                  <HardDrive className="w-3.5 h-3.5 shrink-0" />
+                  <span>بکاپ فوری</span>
+                </button>
+              </div>
+            </section>
+          )}
 
         </motion.div>
       )}
@@ -2930,7 +3017,7 @@ export const DashboardView: React.FC<{
 
           <div className="flex items-center gap-3 pt-2" aria-label="گروه تحلیل هوشمند و پایش">
             <h2 className="text-sm font-bold text-slate-800 dark:text-slate-100 whitespace-nowrap">تحلیل هوشمند و پایش</h2>
-            <div className="h-px flex-1 bg-slate-200 dark:bg-slate-800" />
+            <div className="h-px flex-1 bg-slate-200/80 dark:bg-white/[0.08]" />
           </div>
 
           {/* Financial Ratios Strip (relocated from Executive Home to keep main screen light) */}
@@ -2954,8 +3041,8 @@ export const DashboardView: React.FC<{
             return (
               <Glass
                 variant="regular"
-                style={{ borderRadius: 22 }}
-                className="glisse-card-elevate px-4 py-3 grid grid-cols-2 lg:grid-cols-4 gap-3 text-xs overflow-hidden"
+                style={{ borderRadius: 20 }}
+                className="apex-bento-glass px-4 py-3.5 grid grid-cols-2 lg:grid-cols-4 gap-3 text-xs overflow-hidden"
               >
                 <div className="flex flex-col gap-0.5">
                   <div className="text-[11px] text-slate-500 dark:text-slate-400">

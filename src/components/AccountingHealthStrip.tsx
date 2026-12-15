@@ -112,7 +112,7 @@ export const AccountingHealthStrip: React.FC<AccountingHealthStripProps> = ({
 
   return (
     <div
-      className={`rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-3.5 py-2 flex flex-wrap items-center justify-between gap-2.5 ${className}`}
+      className={`rounded-xl apex-bento-glass px-3.5 py-2 flex flex-wrap items-center justify-between gap-2.5 ${className}`}
     >
       {/* Status Headline */}
       <div className="flex items-center gap-2 shrink-0">
@@ -134,7 +134,7 @@ export const AccountingHealthStrip: React.FC<AccountingHealthStripProps> = ({
       </div>
 
       {/* Inline Hairline-Separated Audit Signals */}
-      <div className="flex flex-wrap items-center divide-x divide-x-reverse divide-slate-200 dark:divide-slate-800">
+      <div className="flex flex-wrap items-center divide-x divide-x-reverse divide-slate-200 dark:divide-white/[0.06]">
         {items.map((item) => {
           const Icon = item.icon;
           const isActive = activeIssue === item.key;
@@ -143,7 +143,7 @@ export const AccountingHealthStrip: React.FC<AccountingHealthStripProps> = ({
               ? 'text-rose-700 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/30'
               : item.severity === 'warning'
                 ? 'text-amber-700 dark:text-amber-400 hover:bg-amber-50 dark:hover:bg-amber-950/30'
-                : 'text-slate-500 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800/60';
+                : 'text-slate-500 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-white/[0.05]';
 
           return (
             <button

@@ -431,7 +431,7 @@ export const CurrenciesView: React.FC<{
   return (
     <div className="space-y-6">
       {/* Page Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="apex-bento-glass rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h1 className="text-xl font-extrabold text-slate-900 dark:text-white tracking-tight">
             تعریف ارزها و نرخ برابری روزانه
@@ -447,17 +447,17 @@ export const CurrenciesView: React.FC<{
               <button
                 type="button"
                 onClick={() => onNavigate('invoices', 'new-sale', 'inv-sale')}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium border border-slate-200/90 dark:border-white/[0.1] bg-white/80 dark:bg-white/[0.04] text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-white/[0.08] transition-colors"
               >
-                <FileText className="w-3.5 h-3.5 text-teal-700 dark:text-teal-400" />
+                <FileText className="w-3.5 h-3.5 text-cyan-600 dark:text-cyan-400" />
                 <span>صدور فاکتور ارزی</span>
               </button>
               <button
                 type="button"
                 onClick={() => onNavigate('vouchers', 'new-voucher', 'voucher-new')}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium border border-slate-200/90 dark:border-white/[0.1] bg-white/80 dark:bg-white/[0.04] text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-white/[0.08] transition-colors"
               >
-                <BookOpen className="w-3.5 h-3.5 text-teal-700 dark:text-teal-400" />
+                <BookOpen className="w-3.5 h-3.5 text-violet-600 dark:text-violet-400" />
                 <span>ثبت سند ارزی</span>
               </button>
             </>
@@ -467,10 +467,12 @@ export const CurrenciesView: React.FC<{
 
       {/* KPI Strip */}
       <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
-        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4">
+        <div className="apex-bento-glass rounded-2xl p-4">
           <div className="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
             <span>ارز پایه دفاتر قانونی</span>
-            <Coins className="w-4 h-4 text-teal-700 dark:text-teal-400" />
+            <span className="w-8 h-8 rounded-xl bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center">
+              <Coins className="w-4 h-4 text-cyan-600 dark:text-cyan-400" />
+            </span>
           </div>
           <div className="mt-2 flex items-baseline gap-2">
             <span className="text-lg font-extrabold text-slate-900 dark:text-white font-code">
@@ -485,10 +487,10 @@ export const CurrenciesView: React.FC<{
           </div>
         </div>
 
-        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4">
+        <div className="apex-bento-glass rounded-2xl p-4">
           <div className="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
             <span>ارزهای عملیاتی فعال</span>
-            <span className="font-code text-[11px] text-teal-700 dark:text-teal-400 font-semibold">
+            <span className="font-code text-[11px] text-cyan-700 dark:text-cyan-300 font-semibold">
               {activeForeignCurrencies.map((c) => c.code).slice(0, 4).join(' · ')}
             </span>
           </div>
@@ -500,17 +502,17 @@ export const CurrenciesView: React.FC<{
           </div>
         </div>
 
-        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4">
+        <div className="apex-bento-glass rounded-2xl p-4">
           <div className="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
             <span>
               آخرین نرخ {usdSnapshot ? `${usdSnapshot.currency.name} (${usdSnapshot.currency.code})` : 'دلار'}
             </span>
             {usdSnapshot?.deltaPercent !== null && usdSnapshot?.deltaPercent !== undefined && (
               <span
-                className={`inline-flex items-center gap-0.5 text-[11px] font-code font-semibold ${
+                className={`inline-flex items-center gap-0.5 text-[11px] font-code font-semibold px-2 py-0.5 rounded-full ${
                   usdSnapshot.deltaPercent >= 0
-                    ? 'text-rose-600 dark:text-rose-400'
-                    : 'text-emerald-600 dark:text-emerald-400'
+                    ? 'apex-obsidian-badge-rose'
+                    : 'apex-obsidian-badge-emerald'
                 }`}
               >
                 {usdSnapshot.deltaPercent >= 0 ? (
@@ -534,10 +536,12 @@ export const CurrenciesView: React.FC<{
           </div>
         </div>
 
-        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4">
+        <div className="apex-bento-glass rounded-2xl p-4">
           <div className="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
             <span>تراکنش‌های ارزی ثبت‌شده</span>
-            <ArrowLeftRight className="w-4 h-4 text-slate-400" />
+            <span className="w-8 h-8 rounded-xl bg-violet-500/10 border border-violet-500/20 flex items-center justify-center">
+              <ArrowLeftRight className="w-4 h-4 text-violet-600 dark:text-violet-400" />
+            </span>
           </div>
           <div className="mt-2 text-2xl font-extrabold text-slate-900 dark:text-white font-code tabular-nums">
             {toPersianDigits(fxStats.totalFxDocs)} فقره
@@ -549,7 +553,7 @@ export const CurrenciesView: React.FC<{
       </div>
 
       {/* Segmented View Switcher */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 dark:border-slate-800 pb-3 min-w-0">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200/80 dark:border-white/[0.08] pb-3 min-w-0">
         <div className="min-w-0 flex-1">
           <ScrollableSegmentedStrip
             size="sm"
@@ -577,7 +581,7 @@ export const CurrenciesView: React.FC<{
           <button
             type="button"
             onClick={handleExportRatesCsv}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 shrink-0 whitespace-nowrap"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border border-slate-200 dark:border-white/[0.11] bg-white dark:bg-[#0F1626]/80 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-white/[0.07] shrink-0 whitespace-nowrap"
           >
             <Download className="w-3.5 h-3.5" />
             <span>خروجی اکسل نرخ‌ها</span>
@@ -636,14 +640,18 @@ export const CurrenciesView: React.FC<{
                   { value: 'tgju', label: 'TGJU (شبکه اطلاع‌رسانی طلا و ارز)', subtitle: 'مرجع رسمی نرخ‌های بازار' },
                 ]}
                 selectedValue={selectedFxSource}
-                onSelect={(val) => setSelectedFxSource(val as any)}
+                onSelect={(val) => {
+                  if (val === 'chand_app' || val === 'nerkhara' || val === 'chand' || val === 'tgju') {
+                    setSelectedFxSource(val);
+                  }
+                }}
                 onClose={() => setIsFxSourceModalOpen(false)}
               />
               <button
                 type="button"
                 disabled={isFetchingLiveRates}
                 onClick={handleFetchLiveRatesFromSource}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold text-white bg-teal-700 hover:bg-teal-800 disabled:opacity-50 transition-all shadow-md shadow-teal-700/25 cursor-pointer whitespace-nowrap"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold apex-obsidian-cta disabled:opacity-50 transition-all shadow-md shadow-teal-700/25 cursor-pointer whitespace-nowrap"
               >
                 <RefreshCw className={`w-3.5 h-3.5 ${isFetchingLiveRates ? 'animate-spin' : ''}`} />
                 <span>{isFetchingLiveRates ? 'درحال دریافت نرخ‌ها...' : 'دریافت نرخ زنده ارز'}</span>
@@ -654,7 +662,7 @@ export const CurrenciesView: React.FC<{
           {/* Quick Daily Rate Registration Form */}
           <form
             onSubmit={handleSaveDailyRate}
-            className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5"
+            className="apex-bento-glass rounded-xl p-5"
           >
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
               <div>
@@ -703,7 +711,7 @@ export const CurrenciesView: React.FC<{
                   value={rateDate}
                   onChange={(e) => setRateDate(e.target.value)}
                   placeholder="1405/08/30"
-                  className="w-full px-3 py-2 text-xs font-code rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-slate-900 dark:text-white text-left"
+                  className="w-full px-3 py-2 text-xs font-code rounded-lg border border-slate-300 dark:border-white/[0.11] bg-white dark:bg-white/[0.035] text-slate-900 dark:text-white text-left"
                   required
                 />
               </div>
@@ -718,7 +726,7 @@ export const CurrenciesView: React.FC<{
                   placeholder={`ورود نرخ روز هر ۱ ${rateCurrencyCode}`}
                   unitLabel="ریال"
                   hint={rateValueIrr > 0 ? `معادل: ${formatMoney(Math.round(rateValueIrr), 'IRT')}` : 'نرخ برابری هر یک واحد ارز به ریال'}
-                  className="py-2 text-xs rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-slate-900 dark:text-white"
+                  className="py-2 text-xs rounded-lg border border-slate-300 dark:border-white/[0.11] bg-white dark:bg-white/[0.035] text-slate-900 dark:text-white"
                   required
                 />
               </div>
@@ -750,11 +758,11 @@ export const CurrenciesView: React.FC<{
                       value={rateNotes}
                       onChange={(e) => setRateNotes(e.target.value)}
                       placeholder="مثلاً حواله صرافی یا مرکز مبادله"
-                      className="flex-1 min-w-0 px-3 py-2 text-xs rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-slate-900 dark:text-white"
+                      className="flex-1 min-w-0 px-3 py-2 text-xs rounded-lg border border-slate-300 dark:border-white/[0.11] bg-white dark:bg-white/[0.035] text-slate-900 dark:text-white"
                     />
                     <button
                       type="submit"
-                      className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-semibold text-white bg-teal-700 hover:bg-teal-800 transition-colors shrink-0"
+                      className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-semibold apex-obsidian-cta transition-colors shrink-0"
                     >
                       <Plus className="w-3.5 h-3.5" />
                       <span>ثبت نرخ</span>
@@ -766,8 +774,8 @@ export const CurrenciesView: React.FC<{
           </form>
 
           {/* Live Daily Parity Board */}
-          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden">
-            <div className="px-5 py-3.5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+          <div className="apex-bento-glass rounded-xl overflow-hidden">
+            <div className="px-5 py-3.5 border-b border-slate-200 dark:border-white/[0.08] flex items-center justify-between">
               <h2 className="text-sm font-bold text-slate-900 dark:text-white">
                 تابلوی آخرین نرخ برابری ارزهای عملیاتی
               </h2>
@@ -779,7 +787,7 @@ export const CurrenciesView: React.FC<{
             <div className="overflow-x-auto">
               <table className="w-full text-right border-collapse">
                 <thead>
-                  <tr className="bg-slate-50 dark:bg-slate-950/50 border-b border-slate-200 dark:border-slate-800 text-[11px] font-semibold text-slate-500 dark:text-slate-400">
+                  <tr className="bg-slate-50 dark:bg-[#0D1526]/95 border-b border-slate-200 dark:border-white/[0.08] text-[11px] font-semibold text-slate-500 dark:text-slate-400">
                     <th className="py-2.5 px-4">ارز</th>
                     <th className="py-2.5 px-4">آخرین نرخ (ریال)</th>
                     <th className="py-2.5 px-4">معادل (تومان)</th>
@@ -789,11 +797,11 @@ export const CurrenciesView: React.FC<{
                     <th className="py-2.5 px-4 text-left">اقدام</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100 dark:divide-slate-800 text-xs">
+                <tbody className="divide-y divide-slate-100 dark:divide-white/[0.06] text-xs">
                   {snapshots.map((snap) => (
                     <tr
                       key={snap.currency.id}
-                      className="hover:bg-slate-50/70 dark:hover:bg-slate-800/40 transition-colors"
+                      className="hover:bg-slate-50/70 dark:hover:bg-white/[0.05] transition-colors"
                     >
                       <td className="py-3 px-4">
                         <div className="flex items-center gap-2">
@@ -877,8 +885,8 @@ export const CurrenciesView: React.FC<{
           </div>
 
           {/* Historical Daily Rates Log */}
-          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden">
-            <div className="px-5 py-3.5 border-b border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div className="apex-bento-glass rounded-xl overflow-hidden">
+            <div className="px-5 py-3.5 border-b border-slate-200 dark:border-white/[0.08] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div>
                 <h2 className="text-sm font-bold text-slate-900 dark:text-white">
                   آرشیو و تاریخچه نرخ‌های برابری روزانه
@@ -891,7 +899,7 @@ export const CurrenciesView: React.FC<{
                 <select
                   value={historyFilterCode}
                   onChange={(e) => setHistoryFilterCode(e.target.value)}
-                  className="px-3 py-1.5 text-xs rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-slate-900 dark:text-white"
+                  className="px-3 py-1.5 text-xs rounded-lg border border-slate-300 dark:border-white/[0.11] bg-white dark:bg-[#0D1526] text-slate-900 dark:text-white"
                 >
                   <option value="all">همه ارزها ({toPersianDigits(exchangeRates.length)})</option>
                   {foreignCurrencies.map((c) => (
@@ -906,7 +914,7 @@ export const CurrenciesView: React.FC<{
             <div className="overflow-x-auto">
               <table className="w-full text-right border-collapse">
                 <thead>
-                  <tr className="bg-slate-50 dark:bg-slate-950/50 border-b border-slate-200 dark:border-slate-800 text-[11px] font-semibold text-slate-500 dark:text-slate-400">
+                  <tr className="bg-slate-50 dark:bg-[#0D1526]/95 border-b border-slate-200 dark:border-white/[0.08] text-[11px] font-semibold text-slate-500 dark:text-slate-400">
                     <th className="py-2.5 px-4">تاریخ شمسی</th>
                     <th className="py-2.5 px-4">کد ارز</th>
                     <th className="py-2.5 px-4">نرخ (ریال)</th>
@@ -916,7 +924,7 @@ export const CurrenciesView: React.FC<{
                     <th className="py-2.5 px-4 text-left">عملیات</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100 dark:divide-slate-800 text-xs">
+                <tbody className="divide-y divide-slate-100 dark:divide-white/[0.06] text-xs">
                   {sortedHistory.length === 0 ? (
                     <tr>
                       <td colSpan={7} className="py-8 text-center text-slate-500">
@@ -927,7 +935,7 @@ export const CurrenciesView: React.FC<{
                     sortedHistory.map((row) => (
                       <tr
                         key={row.id}
-                        className="hover:bg-slate-50/70 dark:hover:bg-slate-800/40 transition-colors"
+                        className="hover:bg-slate-50/70 dark:hover:bg-white/[0.05] transition-colors"
                       >
                         <td className="py-2.5 px-4 font-code tabular-nums font-medium text-slate-800 dark:text-slate-200">
                           {toPersianDigits(row.date)}
@@ -1001,7 +1009,7 @@ export const CurrenciesView: React.FC<{
         <div className="space-y-6">
           <form
             onSubmit={handleSaveCurrency}
-            className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5 space-y-4"
+            className="apex-bento-glass rounded-xl p-5 space-y-4"
           >
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
               <div>
@@ -1038,7 +1046,7 @@ export const CurrenciesView: React.FC<{
                       setCurDefaultRate(p.defaultRateToIrr);
                       setCurActive(true);
                     }}
-                    className="px-2.5 py-1 rounded-md border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 text-slate-700 dark:text-slate-200 hover:border-teal-500 transition-colors"
+                    className="px-2.5 py-1 rounded-md border border-slate-200 dark:border-white/[0.11] bg-slate-50 dark:bg-white/[0.05] text-slate-700 dark:text-slate-200 hover:border-teal-500 transition-colors"
                   >
                     <span className="font-code font-bold">{p.code}</span> · {p.name}
                   </button>
@@ -1059,7 +1067,7 @@ export const CurrenciesView: React.FC<{
                   onChange={(e) => setCurCode(e.target.value.toUpperCase())}
                   placeholder="TRY"
                   maxLength={10}
-                  className="w-full px-3 py-2 text-xs font-code uppercase rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-slate-900 dark:text-white disabled:opacity-60 text-left"
+                  className="w-full px-3 py-2 text-xs font-code uppercase rounded-lg border border-slate-300 dark:border-white/[0.11] bg-white dark:bg-white/[0.035] text-slate-900 dark:text-white disabled:opacity-60 text-left"
                   required
                 />
               </div>
@@ -1073,7 +1081,7 @@ export const CurrenciesView: React.FC<{
                   value={curName}
                   onChange={(e) => setCurName(e.target.value)}
                   placeholder="مثلاً لیر ترکیه"
-                  className="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-slate-900 dark:text-white"
+                  className="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 dark:border-white/[0.11] bg-white dark:bg-white/[0.035] text-slate-900 dark:text-white"
                   required
                 />
               </div>
@@ -1088,7 +1096,7 @@ export const CurrenciesView: React.FC<{
                   onChange={(e) => setCurSymbol(e.target.value)}
                   placeholder="₺"
                   maxLength={16}
-                  className="w-full px-3 py-2 text-xs font-code rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-slate-900 dark:text-white"
+                  className="w-full px-3 py-2 text-xs font-code rounded-lg border border-slate-300 dark:border-white/[0.11] bg-white dark:bg-white/[0.035] text-slate-900 dark:text-white"
                   required
                 />
               </div>
@@ -1102,7 +1110,7 @@ export const CurrenciesView: React.FC<{
                   onValueChange={(n) => setCurDefaultRate(n)}
                   placeholder="نرخ پایه به ریال"
                   unitLabel="ریال"
-                  className="py-2 text-xs rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-slate-900 dark:text-white"
+                  className="py-2 text-xs rounded-lg border border-slate-300 dark:border-white/[0.11] bg-white dark:bg-white/[0.035] text-slate-900 dark:text-white"
                   required
                 />
               </div>
@@ -1114,7 +1122,7 @@ export const CurrenciesView: React.FC<{
                 <select
                   value={curDecimals}
                   onChange={(e) => setCurDecimals(Number(e.target.value))}
-                  className="w-full px-3 py-2 text-xs font-code rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-slate-900 dark:text-white"
+                  className="w-full px-3 py-2 text-xs font-code rounded-lg border border-slate-300 dark:border-white/[0.11] bg-white dark:bg-[#0D1526] text-slate-900 dark:text-white"
                 >
                   <option value={0}>۰ (بدون اعشار)</option>
                   <option value={2}>۲ رقم اعشار (سنت)</option>
@@ -1136,7 +1144,7 @@ export const CurrenciesView: React.FC<{
 
               <button
                 type="submit"
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-semibold text-white bg-teal-700 hover:bg-teal-800 transition-colors"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-semibold apex-obsidian-cta transition-colors"
               >
                 <Plus className="w-3.5 h-3.5" />
                 <span>{editingCurrencyId ? 'ذخیره تغییرات' : 'افزودن ارز جدید'}</span>
@@ -1145,8 +1153,8 @@ export const CurrenciesView: React.FC<{
           </form>
 
           {/* Defined Currencies Table */}
-          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden">
-            <div className="px-5 py-3.5 border-b border-slate-200 dark:border-slate-800">
+          <div className="apex-bento-glass rounded-xl overflow-hidden">
+            <div className="px-5 py-3.5 border-b border-slate-200 dark:border-white/[0.08]">
               <h2 className="text-sm font-bold text-slate-900 dark:text-white">
                 فهرست ارزهای تعریف‌شده در شرکت
               </h2>
@@ -1155,7 +1163,7 @@ export const CurrenciesView: React.FC<{
             <div className="overflow-x-auto">
               <table className="w-full text-right border-collapse">
                 <thead>
-                  <tr className="bg-slate-50 dark:bg-slate-950/50 border-b border-slate-200 dark:border-slate-800 text-[11px] font-semibold text-slate-500 dark:text-slate-400">
+                  <tr className="bg-slate-50 dark:bg-[#0D1526]/95 border-b border-slate-200 dark:border-white/[0.08] text-[11px] font-semibold text-slate-500 dark:text-slate-400">
                     <th className="py-2.5 px-4">کد ارز</th>
                     <th className="py-2.5 px-4">عنوان</th>
                     <th className="py-2.5 px-4">نماد</th>
@@ -1166,11 +1174,11 @@ export const CurrenciesView: React.FC<{
                     <th className="py-2.5 px-4 text-left">عملیات</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100 dark:divide-slate-800 text-xs">
+                <tbody className="divide-y divide-slate-100 dark:divide-white/[0.06] text-xs">
                   {currencies.map((c) => (
                     <tr
                       key={c.id}
-                      className="hover:bg-slate-50/70 dark:hover:bg-slate-800/40 transition-colors"
+                      className="hover:bg-slate-50/70 dark:hover:bg-white/[0.05] transition-colors"
                     >
                       <td className="py-3 px-4 font-code font-bold text-slate-900 dark:text-white">
                         {c.code}
@@ -1263,7 +1271,7 @@ export const CurrenciesView: React.FC<{
 
       {/* TAB 3: CURRENCY CONVERTER */}
       {tab === 'converter' && (
-        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-6 max-w-3xl">
+        <div className="apex-bento-glass rounded-xl p-6 max-w-3xl">
           <h2 className="text-sm font-bold text-slate-900 dark:text-white">
             ماشین‌حساب تبدیل ارز بر اساس نرخ برابری تاریخ دلخواه
           </h2>
@@ -1282,7 +1290,7 @@ export const CurrenciesView: React.FC<{
                 onValueChange={(n) => setConvAmount(n)}
                 placeholder="ورود مبلغ جهت تبدیل"
                 unitLabel={convFrom === 'IRR' ? 'ریال' : convFrom}
-                className="py-2 text-xs rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-slate-900 dark:text-white"
+                className="py-2 text-xs rounded-lg border border-slate-300 dark:border-white/[0.11] bg-white dark:bg-white/[0.035] text-slate-900 dark:text-white"
               />
             </div>
 
@@ -1293,7 +1301,7 @@ export const CurrenciesView: React.FC<{
               <select
                 value={convFrom}
                 onChange={(e) => setConvFrom(e.target.value)}
-                className="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-slate-900 dark:text-white"
+                className="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 dark:border-white/[0.11] bg-white dark:bg-[#0D1526] text-slate-900 dark:text-white"
               >
                 {currencies.map((c) => (
                   <option key={c.id} value={c.code}>
@@ -1312,7 +1320,7 @@ export const CurrenciesView: React.FC<{
                   setConvTo(prevFrom);
                 }}
                 title="جابجایی ارز مبدأ و مقصد"
-                className="p-2 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800"
+                className="p-2 rounded-lg border border-slate-200 dark:border-white/[0.11] text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-white/[0.07]"
               >
                 <ArrowLeftRight className="w-4 h-4" />
               </button>
@@ -1325,7 +1333,7 @@ export const CurrenciesView: React.FC<{
               <select
                 value={convTo}
                 onChange={(e) => setConvTo(e.target.value)}
-                className="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-slate-900 dark:text-white"
+                className="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 dark:border-white/[0.11] bg-white dark:bg-[#0D1526] text-slate-900 dark:text-white"
               >
                 {currencies.map((c) => (
                   <option key={c.id} value={c.code}>
@@ -1344,12 +1352,12 @@ export const CurrenciesView: React.FC<{
                 dir="ltr"
                 value={convDate}
                 onChange={(e) => setConvDate(e.target.value)}
-                className="w-full px-3 py-2 text-xs font-code rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-slate-900 dark:text-white text-left"
+                className="w-full px-3 py-2 text-xs font-code rounded-lg border border-slate-300 dark:border-white/[0.11] bg-white dark:bg-white/[0.035] text-slate-900 dark:text-white text-left"
               />
             </div>
           </div>
 
-          <div className="mt-5 p-4 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 space-y-2">
+          <div className="mt-5 p-4 rounded-xl bg-slate-50 dark:bg-white/[0.03] border border-slate-200 dark:border-white/[0.08] space-y-2">
             {!converterResult ? (
               <div className="text-xs font-medium text-rose-700 dark:text-rose-300">تاریخ ملاک نامعتبر است؛ نتیجه تبدیل تا انتخاب تاریخ شمسی معتبر نمایش داده نمی‌شود.</div>
             ) : (
@@ -1365,7 +1373,7 @@ export const CurrenciesView: React.FC<{
                     converterResult.toDecimals
                   )}
             </div>
-            <div className="flex flex-wrap gap-x-6 gap-y-1 text-xs text-slate-600 dark:text-slate-400 pt-1 border-t border-slate-200 dark:border-slate-800 font-code tabular-nums">
+            <div className="flex flex-wrap gap-x-6 gap-y-1 text-xs text-slate-600 dark:text-slate-400 pt-1 border-t border-slate-200 dark:border-white/[0.08] font-code tabular-nums">
               <span>معادل ریالی: {formatMoney(converterResult.irrValue, 'IRR')}</span>
               <span>معادل تومانی: {formatMoney(converterResult.irrValue, 'IRT')}</span>
               {convFrom !== BASE_CURRENCY_CODE && (
@@ -1387,8 +1395,8 @@ export const CurrenciesView: React.FC<{
       {tab === 'revaluation' && (
         <div className="space-y-6">
           {/* FX Revaluation Engine */}
-          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden">
-            <div className="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+          <div className="apex-bento-glass rounded-xl overflow-hidden">
+            <div className="px-5 py-4 border-b border-slate-200 dark:border-white/[0.08] flex flex-col lg:flex-row lg:items-center justify-between gap-3">
               <div>
                 <h2 className="text-sm font-bold text-slate-900 dark:text-white">
                   تسعیر حساب‌های پولی ارزی پایان دوره (استاندارد ۱۶ حسابداری)
@@ -1405,7 +1413,7 @@ export const CurrenciesView: React.FC<{
                     dir="ltr"
                     value={revalDate}
                     onChange={(e) => setRevalDate(e.target.value)}
-                    className="w-28 px-2.5 py-1.5 text-xs font-code rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950"
+                    className="w-28 px-2.5 py-1.5 text-xs font-code rounded-lg border border-slate-300 dark:border-white/[0.11] bg-white dark:bg-white/[0.035]"
                   />
 
               {!isValidJalaliDate(revalDate) && <p className="mt-1 text-[11px] text-rose-600 dark:text-rose-400">تاریخ تسعیر معتبر نیست؛ گزارش تا اصلاح تاریخ محاسبه نمی‌شود.</p>}
@@ -1420,7 +1428,7 @@ export const CurrenciesView: React.FC<{
                 void postFxRevaluationVoucher(revaluationRows, revalDate);
               }}
                   disabled={revaluationRows.every((r) => Math.abs(r.revaluationDiffIrr) < 1)}
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-semibold text-white bg-teal-700 hover:bg-teal-800 disabled:opacity-50 transition-colors"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-semibold apex-obsidian-cta disabled:opacity-50 transition-colors"
                 >
                   <BookOpen className="w-3.5 h-3.5" />
                   <span>صدور سند تسعیر ارز پایان دوره</span>
@@ -1428,7 +1436,7 @@ export const CurrenciesView: React.FC<{
               </div>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 p-4 bg-slate-50/70 dark:bg-slate-950/40 border-b border-slate-200 dark:border-slate-800 text-xs">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 p-4 bg-slate-50/70 dark:bg-white/[0.03] border-b border-slate-200 dark:border-white/[0.08] text-xs">
               <div>
                 <span className="text-slate-500">جمع سود تسعیر (۶۰۹۰۱):</span>
                 <div className="font-code tabular-nums font-bold text-emerald-700 dark:text-emerald-400 text-sm mt-0.5">
@@ -1459,7 +1467,7 @@ export const CurrenciesView: React.FC<{
             <div className="overflow-x-auto">
               <table className="w-full text-right text-xs border-collapse">
                 <thead>
-                  <tr className="bg-slate-50 dark:bg-slate-950/50 border-b border-slate-200 dark:border-slate-800 text-[11px] font-semibold text-slate-500">
+                  <tr className="bg-slate-50 dark:bg-[#0D1526]/95 border-b border-slate-200 dark:border-white/[0.08] text-[11px] font-semibold text-slate-500">
                     <th className="py-2.5 px-4">حساب / طرف‌حساب</th>
                     <th className="py-2.5 px-4">ارز</th>
                     <th className="py-2.5 px-4 text-left">مانده ارزی</th>
@@ -1469,7 +1477,7 @@ export const CurrenciesView: React.FC<{
                     <th className="py-2.5 px-4 text-left">سود / (زیان) تسعیر</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+                <tbody className="divide-y divide-slate-100 dark:divide-white/[0.06]">
                   {revaluationRows.length === 0 ? (
                     <tr>
                       <td colSpan={7} className="py-8 text-center text-slate-500">
@@ -1478,7 +1486,7 @@ export const CurrenciesView: React.FC<{
                     </tr>
                   ) : (
                     revaluationRows.map((row) => (
-                      <tr key={row.key} className="hover:bg-slate-50/70 dark:hover:bg-slate-800/40">
+                      <tr key={row.key} className="hover:bg-slate-50/70 dark:hover:bg-white/[0.05]">
                         <td className="py-3 px-4">
                           <div className="font-semibold text-slate-900 dark:text-white">
                             <span className="font-code text-teal-700 dark:text-teal-400 ml-1.5">
@@ -1522,8 +1530,8 @@ export const CurrenciesView: React.FC<{
           </div>
 
           {/* Dual-Column Foreign/Rial Party Ledger */}
-          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden">
-            <div className="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div className="apex-bento-glass rounded-xl overflow-hidden">
+            <div className="px-5 py-4 border-b border-slate-200 dark:border-white/[0.08] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div>
                 <h2 className="text-sm font-bold text-slate-900 dark:text-white">
                   صورت‌حساب دو ستونه (ارزی و ریالی) طرف‌حساب‌ها
@@ -1535,7 +1543,7 @@ export const CurrenciesView: React.FC<{
               <select
                 value={activeDualPartyId}
                 onChange={(e) => setDualLedgerPartyId(e.target.value)}
-                className="px-3 py-2 text-xs rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-slate-900 dark:text-white"
+                className="px-3 py-2 text-xs rounded-lg border border-slate-300 dark:border-white/[0.11] bg-white dark:bg-[#0D1526] text-slate-900 dark:text-white"
               >
                 {fxParties.map((p) => (
                   <option key={p.id} value={p.id}>
@@ -1547,7 +1555,7 @@ export const CurrenciesView: React.FC<{
             <div className="overflow-x-auto">
               <table className="w-full text-right text-xs border-collapse">
                 <thead>
-                  <tr className="bg-slate-50 dark:bg-slate-950/50 border-b border-slate-200 dark:border-slate-800 text-[11px] font-semibold text-slate-500">
+                  <tr className="bg-slate-50 dark:bg-[#0D1526]/95 border-b border-slate-200 dark:border-white/[0.08] text-[11px] font-semibold text-slate-500">
                     <th className="py-2.5 px-3">سند</th>
                     <th className="py-2.5 px-3">تاریخ</th>
                     <th className="py-2.5 px-3">شرح</th>
@@ -1558,7 +1566,7 @@ export const CurrenciesView: React.FC<{
                     <th className="py-2.5 px-3 text-left">مانده ریالی</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+                <tbody className="divide-y divide-slate-100 dark:divide-white/[0.06]">
                   {dualPartyRows.length === 0 ? (
                     <tr>
                       <td colSpan={8} className="py-8 text-center text-slate-500">
@@ -1567,7 +1575,7 @@ export const CurrenciesView: React.FC<{
                     </tr>
                   ) : (
                     dualPartyRows.map((r, i) => (
-                      <tr key={i} className="hover:bg-slate-50/70 dark:hover:bg-slate-800/40">
+                      <tr key={i} className="hover:bg-slate-50/70 dark:hover:bg-white/[0.05]">
                         <td className="py-2.5 px-3 font-code font-semibold">
                           #{toPersianDigits(r.voucherNumber)}
                         </td>

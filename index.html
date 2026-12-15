@@ -21,16 +21,17 @@
         const root = document.documentElement;
         try {
           const savedMode = window.localStorage.getItem('holoo_theme_mode');
-          const mode = savedMode === 'light' || savedMode === 'paper' || savedMode === 'dark' ? savedMode : 'dark';
-          root.classList.toggle('dark', mode === 'dark');
-          root.classList.toggle('theme-paper', mode === 'paper');
-          root.setAttribute('data-theme', mode === 'dark' ? 'dark' : 'light');
+          const mode = savedMode === 'light' || savedMode === 'aura' || savedMode === 'dark' ? savedMode : 'dark';
+          root.classList.toggle('dark', mode === 'dark' || mode === 'aura');
+          root.setAttribute('data-theme', mode);
         } catch {
-          root.setAttribute('data-theme', root.classList.contains('dark') ? 'dark' : 'light');
+          const fallback = root.getAttribute('data-theme');
+          root.setAttribute('data-theme', fallback === 'aura' ? 'aura' : root.classList.contains('dark') ? 'dark' : 'light');
         }
         const syncStatusBarTheme = () => {
+          const theme = root.getAttribute('data-theme');
           const color = getComputedStyle(root).getPropertyValue('--apex-canvas').trim()
-            || (root.classList.contains('dark') ? '#0B0F17' : '#F8FAFC');
+            || (theme === 'aura' ? '#141517' : root.classList.contains('dark') ? '#060911' : '#F2F5FA');
           const meta = document.querySelector('meta[name="theme-color"]');
           if (meta && color && meta.content !== color) meta.content = color;
         };
