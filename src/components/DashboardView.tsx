@@ -40,6 +40,7 @@ import {
   BookOpen,
   Briefcase,
   Check,
+  ChevronLeft,
   Clock,
   Coins,
   Eye,
@@ -1484,14 +1485,14 @@ export const DashboardView: React.FC<{
               aria-expanded={showMobileDisplayTools}
               className={`md:hidden h-7 px-2 py-1 rounded-lg border inline-flex items-center gap-1 text-[11px] font-semibold transition-colors whitespace-nowrap cursor-pointer ${
                 showMobileDisplayTools || showPeriodComparison || isCustomizingLayout
-                  ? 'apex-chip-active apex-hover-accent'
+                  ? 'bg-cyan-500/15 border-cyan-400/45 text-cyan-700 dark:text-cyan-300'
                   : 'bg-white/70 dark:bg-white/[0.04] border-slate-900/[0.08] dark:border-white/[0.09] text-slate-700 dark:text-slate-200'
               }`}
             >
               <SlidersHorizontal className="w-3 h-3 shrink-0" />
               <span>نما</span>
               {(showPeriodComparison || isCustomizingLayout) && (
-                <span className="apex-nav-dot w-1.5 h-1.5 rounded-full bg-cyan-400 shrink-0" />
+                <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 shrink-0" />
               )}
             </button>
           )}
@@ -1499,9 +1500,9 @@ export const DashboardView: React.FC<{
           <button
             type="button"
             onClick={() => setQuickEntrySheetOpen(true)}
-            className="hidden md:inline-flex h-8 px-3 rounded-xl border apex-chip-active apex-hover-accent items-center gap-1.5 text-[11.5px] font-bold transition-colors cursor-pointer whitespace-nowrap"
+            className="hidden md:inline-flex h-8 px-3 rounded-xl border border-cyan-500/30 dark:border-cyan-400/35 bg-cyan-500/10 dark:bg-cyan-400/12 hover:bg-cyan-500/18 text-cyan-800 dark:text-cyan-200 items-center gap-1.5 text-[11.5px] font-bold transition-colors cursor-pointer whitespace-nowrap"
           >
-            <Zap className="apex-icon-accent w-3.5 h-3.5 shrink-0" />
+            <Zap className="w-3.5 h-3.5 text-cyan-600 dark:text-cyan-300 shrink-0" />
             <span>ثبت سریع ۱۵ ثانیه‌ای</span>
           </button>
 
@@ -1510,9 +1511,9 @@ export const DashboardView: React.FC<{
               type="button"
               onClick={onOpenCopilot}
               title="دستیار هوشمند مالی (Ctrl+J)"
-              className="hidden md:inline-flex h-8 px-3 rounded-xl border border-slate-900/[0.08] dark:border-white/[0.09] bg-white/70 dark:bg-white/[0.04] apex-hover-accent text-slate-700 dark:text-slate-200 items-center gap-1.5 text-[11.5px] font-semibold transition-colors cursor-pointer whitespace-nowrap"
+              className="hidden md:inline-flex h-8 px-3 rounded-xl border border-slate-900/[0.08] dark:border-white/[0.09] bg-white/70 dark:bg-white/[0.04] hover:border-violet-400/45 text-slate-700 dark:text-slate-200 items-center gap-1.5 text-[11.5px] font-semibold transition-colors cursor-pointer whitespace-nowrap"
             >
-              <Sparkles className="apex-cal-accent-text w-3.5 h-3.5 shrink-0" />
+              <Sparkles className="w-3.5 h-3.5 text-violet-500 dark:text-violet-300 shrink-0" />
               <span>دستیار هوشمند</span>
             </button>
           )}
@@ -1585,8 +1586,8 @@ export const DashboardView: React.FC<{
                   showMobileDisplayTools ? 'inline-flex' : 'hidden md:inline-flex'
                 } h-8 px-2.5 rounded-xl border items-center gap-1.5 text-[11.5px] font-semibold transition-colors whitespace-nowrap cursor-pointer ${
                   showPeriodComparison
-                    ? 'apex-chip-active shadow-sm'
-                    : 'bg-white/70 dark:bg-white/[0.04] border-slate-900/[0.08] dark:border-white/[0.09] text-slate-700 dark:text-slate-200 apex-hover-accent'
+                    ? 'bg-cyan-500/18 border-cyan-400/50 text-cyan-800 dark:text-cyan-200 shadow-[0_0_16px_rgba(34,211,238,0.18)]'
+                    : 'bg-white/70 dark:bg-white/[0.04] border-slate-900/[0.08] dark:border-white/[0.09] text-slate-700 dark:text-slate-200 hover:border-cyan-400/40'
                 }`}
               >
                 <ArrowLeftRight className="w-3.5 h-3.5 shrink-0" />
@@ -1598,7 +1599,7 @@ export const DashboardView: React.FC<{
                 onClick={openSuggestedGallery}
                 className={`${
                   showMobileDisplayTools ? 'inline-flex' : 'hidden md:inline-flex'
-                } h-8 px-2.5 rounded-xl border border-slate-900/[0.08] dark:border-white/[0.09] bg-white/70 dark:bg-white/[0.04] text-slate-700 dark:text-slate-200 apex-hover-accent items-center gap-1.5 text-[11.5px] font-semibold transition-colors whitespace-nowrap cursor-pointer`}
+                } h-8 px-2.5 rounded-xl border border-slate-900/[0.08] dark:border-white/[0.09] bg-white/70 dark:bg-white/[0.04] text-slate-700 dark:text-slate-200 hover:border-cyan-400/45 items-center gap-1.5 text-[11.5px] font-semibold transition-colors whitespace-nowrap cursor-pointer`}
               >
                 <LayoutGrid className="w-3.5 h-3.5 shrink-0" />
                 <span>کارت‌ها</span>
@@ -1613,8 +1614,8 @@ export const DashboardView: React.FC<{
                   showMobileDisplayTools ? 'inline-flex' : 'hidden md:inline-flex'
                 } h-8 px-2.5 rounded-xl border items-center gap-1.5 text-[11.5px] font-semibold transition-colors whitespace-nowrap cursor-pointer ${
                   showDesignLawsHub
-                    ? 'apex-chip-active shadow-sm'
-                    : 'bg-white/70 dark:bg-white/[0.04] border-slate-900/[0.08] dark:border-white/[0.09] text-slate-700 dark:text-slate-200 apex-hover-accent'
+                    ? 'bg-violet-500/15 border-violet-400/45 text-violet-700 dark:text-violet-300'
+                    : 'bg-white/70 dark:bg-white/[0.04] border-slate-900/[0.08] dark:border-white/[0.09] text-slate-700 dark:text-slate-200 hover:border-violet-400/40'
                 }`}
               >
                 <Sparkles className="w-3.5 h-3.5 shrink-0" />
@@ -1630,7 +1631,7 @@ export const DashboardView: React.FC<{
                 } h-8 px-2.5 rounded-xl border items-center gap-1.5 text-[11.5px] font-semibold transition-colors whitespace-nowrap cursor-pointer ${
                   isCustomizingLayout
                     ? 'spatial-cta-gradient border-transparent text-white'
-                    : 'bg-white/70 dark:bg-white/[0.04] border-slate-900/[0.08] dark:border-white/[0.09] text-slate-700 dark:text-slate-200 apex-hover-accent'
+                    : 'bg-white/70 dark:bg-white/[0.04] border-slate-900/[0.08] dark:border-white/[0.09] text-slate-700 dark:text-slate-200 hover:border-cyan-400/45'
                 }`}
               >
                 {isCustomizingLayout ? (
@@ -1780,10 +1781,10 @@ export const DashboardView: React.FC<{
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 exit={{ opacity: 0, y: -6, scale: 0.99 }}
                 transition={snappySpring}
-                className="spatial-card apex-bento-glass rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-3"
+                className="spatial-card apex-bento-glass rounded-2xl border-cyan-400/35 px-4 py-3 flex flex-wrap items-center justify-between gap-3"
               >
                 <div className="flex items-center gap-2.5 text-xs text-slate-800 dark:text-slate-100 min-w-0">
-                  <GripVertical className="apex-icon-accent w-4 h-4 shrink-0" />
+                  <GripVertical className="w-4 h-4 text-cyan-600 dark:text-cyan-400 shrink-0" />
                   <span className="font-medium leading-relaxed">
                     همه کارت‌ها و بخش‌های داشبورد را می‌توانید با کشیدن یا دکمه‌های ↑↓ جابه‌جا، تغییر رنگ، تغییر نام، مخفی یا بازیابی کنید.
                   </span>
@@ -1808,7 +1809,7 @@ export const DashboardView: React.FC<{
                         key={hiddenCoreId}
                         type="button"
                         onClick={() => handleUpdateCoreSection(hiddenCoreId, { hidden: false })}
-                        className="apex-chip-active inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl border text-[11px] font-semibold cursor-pointer"
+                        className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-white/80 dark:bg-white/[0.05] border border-cyan-400/35 text-[11px] font-semibold text-cyan-700 dark:text-cyan-300 cursor-pointer"
                       >
                         <Eye className="w-3.5 h-3.5 shrink-0" />
                         <span>نمایش {CORE_SECTION_DEFAULT_TITLES[hiddenCoreId]}</span>
@@ -1821,7 +1822,7 @@ export const DashboardView: React.FC<{
                     transition={snappySpring}
                     disabled={layoutIsDefault}
                     onClick={handleResetDashboardLayout}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/80 dark:bg-white/[0.05] border border-slate-200/80 dark:border-white/[0.1] text-xs font-semibold text-slate-700 dark:text-slate-200 apex-hover-accent disabled:opacity-45 disabled:cursor-not-allowed transition-colors whitespace-nowrap cursor-pointer"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/80 dark:bg-white/[0.05] border border-slate-200/80 dark:border-white/[0.1] text-xs font-semibold text-slate-700 dark:text-slate-200 hover:border-cyan-400/45 disabled:opacity-45 disabled:cursor-not-allowed transition-colors whitespace-nowrap cursor-pointer"
                   >
                     <RotateCcw className="w-3.5 h-3.5 shrink-0" />
                     <span>بازنشانی پیش‌فرض</span>
@@ -1863,7 +1864,7 @@ export const DashboardView: React.FC<{
                     onClick={() => handleMoveSectionStep(sectionId, 'up')}
                     title={`انتقال «${TOP_SECTION_LABELS[sectionId]}» به بالا`}
                     aria-label={`انتقال بخش ${TOP_SECTION_LABELS[sectionId]} به بالا`}
-                    className="h-7 w-7 rounded-lg border border-slate-200 dark:border-white/[0.11] bg-white/80 dark:bg-white/[0.04] text-slate-600 dark:text-slate-300 disabled:opacity-35 inline-flex items-center justify-center cursor-pointer"
+                    className="h-7 w-7 rounded-lg border border-slate-200 dark:border-white/[0.11] bg-white dark:bg-[#0F1626]/80 text-slate-600 dark:text-slate-300 disabled:opacity-35 inline-flex items-center justify-center cursor-pointer"
                   >
                     <ArrowUp className="w-3.5 h-3.5" />
                   </button>
@@ -1873,7 +1874,7 @@ export const DashboardView: React.FC<{
                     onClick={() => handleMoveSectionStep(sectionId, 'down')}
                     title={`انتقال «${TOP_SECTION_LABELS[sectionId]}» به پایین`}
                     aria-label={`انتقال بخش ${TOP_SECTION_LABELS[sectionId]} به پایین`}
-                    className="h-7 w-7 rounded-lg border border-slate-200 dark:border-white/[0.11] bg-white/80 dark:bg-white/[0.04] text-slate-600 dark:text-slate-300 disabled:opacity-35 inline-flex items-center justify-center cursor-pointer"
+                    className="h-7 w-7 rounded-lg border border-slate-200 dark:border-white/[0.11] bg-white dark:bg-[#0F1626]/80 text-slate-600 dark:text-slate-300 disabled:opacity-35 inline-flex items-center justify-center cursor-pointer"
                   >
                     <ArrowDown className="w-3.5 h-3.5" />
                   </button>
@@ -1899,21 +1900,21 @@ export const DashboardView: React.FC<{
                       onNavigate('reports', 'pnl', 'rep-pnl');
                     }
                   }}
-                  className={`spatial-card apex-bento-glass group relative h-full min-h-[104px] rounded-2xl p-3 sm:p-3.5 flex flex-col justify-between gap-1.5 overflow-hidden text-right cursor-pointer transition-all apex-hover-accent ${balanceGlowClass}`}
+                  className={`spatial-card apex-bento-glass group relative h-full min-h-[104px] rounded-2xl p-3 sm:p-3.5 flex flex-col justify-between gap-1.5 overflow-hidden text-right cursor-pointer transition-all hover:border-violet-400/45 ${balanceGlowClass}`}
                 >
                   <span
                     aria-hidden="true"
-                    className="apex-kpi-specular-secondary pointer-events-none absolute inset-x-5 top-0 h-[1.5px] bg-gradient-to-r from-transparent via-violet-400/75 to-transparent opacity-95"
+                    className="pointer-events-none absolute inset-x-5 top-0 h-[1.5px] bg-gradient-to-r from-transparent via-violet-400/75 to-transparent opacity-95"
                   />
                   <span
                     aria-hidden="true"
-                    className="apex-kpi-specular-secondary pointer-events-none absolute inset-x-10 -top-2 h-4 bg-gradient-to-r from-transparent via-violet-400/70 to-transparent blur-md opacity-35 dark:opacity-55"
+                    className="pointer-events-none absolute inset-x-10 -top-2 h-4 bg-gradient-to-r from-transparent via-violet-400/70 to-transparent blur-md opacity-35 dark:opacity-55"
                   />
                   <div className="flex items-center justify-between gap-2.5 w-full">
                     <span className="block text-xs font-medium text-slate-700 dark:text-slate-300 leading-snug flex-1 min-w-0">
                       سود خالص ماه جاری
                     </span>
-                    <span className="apex-kpi-icon-secondary w-7 h-7 rounded-xl bg-slate-100/80 dark:bg-white/[0.06] border border-slate-200/80 dark:border-white/[0.09] text-violet-700 dark:text-violet-300 inline-flex items-center justify-center shrink-0 transition-transform group-hover:scale-105">
+                    <span className="w-7 h-7 rounded-xl bg-slate-100/80 dark:bg-white/[0.06] border border-slate-200/80 dark:border-white/[0.09] text-violet-700 dark:text-violet-300 inline-flex items-center justify-center shrink-0 transition-transform group-hover:scale-105">
                       <TrendingUp className="w-3.5 h-3.5" />
                     </span>
                   </div>
@@ -1979,6 +1980,7 @@ export const DashboardView: React.FC<{
                     isCustomizing={isCustomizingLayout}
                     balanceGlowClass={balanceGlowClass}
                     showPeriodComparison={showPeriodComparison}
+                    itemVariants={bentoMotionVariants.item}
                     onReorder={handleReorderKpiCards}
                     onMoveStep={handleMoveKpiCardStep}
                     onCustomize={openInspectKpiCard}
@@ -2013,7 +2015,7 @@ export const DashboardView: React.FC<{
                         />
                       ) : (
                         <div
-                          className={`bg-[#0B121E]/60 backdrop-blur-xl border border-white/10 rounded-xl p-3 relative h-full flex flex-col justify-between overflow-hidden ${getCardToneSurfaceClass(
+                          className={`spatial-card apex-bento-glass relative h-full rounded-2xl p-4 sm:p-5 flex flex-col justify-between overflow-hidden ${getCardToneSurfaceClass(
                             heroCfg.tone
                           )}`}
                         >
@@ -2050,28 +2052,76 @@ export const DashboardView: React.FC<{
                               </div>
                             </div>
 
-                            <div className="flex items-center gap-1.5 shrink-0 flex-wrap">
-                              <button
-                                type="button"
-                                onClick={() => {
-                                  const nextIdx = (metricOptions.findIndex((m) => m.id === liquidityMetric) + 1) % metricOptions.length;
-                                  setLiquidityMetric(metricOptions[nextIdx].id);
-                                }}
-                                title="تغییر وضعیت سری نمودار (مانده نقد / ورودی / خروجی)"
-                                className="px-2.5 py-1 text-[11px] rounded-lg bg-white/5 hover:bg-white/10 dark:bg-white/[0.04] dark:hover:bg-white/[0.08] border border-slate-200/80 dark:border-white/10 text-slate-700 dark:text-slate-200 flex items-center gap-1 transition-colors cursor-pointer"
+                            <div className="flex items-center gap-2 shrink-0 flex-wrap">
+                              <div
+                                role="tablist"
+                                aria-label="فیلتر سری نمودار اصلی نقدینگی"
+                                className="inline-flex items-center p-0.5 rounded-xl bg-slate-100/90 dark:bg-white/[0.04] border border-slate-200/80 dark:border-white/[0.09]"
                               >
-                                <span>{metricOptions.find((m) => m.id === liquidityMetric)?.label || 'وضعیت'}</span>
-                                <span className="text-[9px] opacity-70">⌵</span>
-                              </button>
+                                {metricOptions.map((opt) => {
+                                  const active = liquidityMetric === opt.id;
+                                  return (
+                                    <button
+                                      key={opt.id}
+                                      type="button"
+                                      role="tab"
+                                      aria-selected={active}
+                                      onClick={() => setLiquidityMetric(opt.id)}
+                                      className={`relative px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap ${
+                                        active
+                                          ? 'apex-nav-active-text text-cyan-800 dark:text-cyan-100'
+                                          : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                                      }`}
+                                    >
+                                      {active && (
+                                        <motion.span
+                                          layoutId="heroLiquidityMetricTab"
+                                          transition={
+                                            chartAnimEnabled
+                                              ? { type: 'spring', stiffness: 460, damping: 34 }
+                                              : { duration: 0 }
+                                          }
+                                          className="apex-nav-active-pill absolute inset-0 rounded-lg bg-white dark:bg-cyan-400/20 border border-cyan-500/35 shadow-xs"
+                                        />
+                                      )}
+                                      <span className="relative z-10">{opt.label}</span>
+                                    </button>
+                                  );
+                                })}
+                              </div>
+
                               <button
                                 type="button"
                                 onClick={() => setActiveWorkspaceTab('analytics')}
-                                title="فیلتر بر اساس تاریخ شمسی"
-                                className="px-2.5 py-1 text-[11px] rounded-lg bg-white/5 hover:bg-white/10 dark:bg-white/[0.04] dark:hover:bg-white/[0.08] border border-slate-200/80 dark:border-white/10 text-slate-700 dark:text-slate-200 flex items-center gap-1 transition-colors cursor-pointer"
+                                className="apex-cal-accent-text hidden sm:inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl border border-slate-200/80 dark:border-white/[0.1] bg-white/70 dark:bg-white/[0.04] text-xs font-semibold text-cyan-700 dark:text-cyan-300 hover:border-cyan-400/50 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
                               >
-                                <span>تاریخ شمسی</span>
-                                <span className="text-[9px] opacity-70">⌵</span>
+                                <span>رادار ۳۰ روزه</span>
+                                <ChevronLeft className="w-3.5 h-3.5" />
                               </button>
+
+                              <button
+                                type="button"
+                                onClick={() => openInspectCoreSection('hero_liquidity')}
+                                title="تنظیمات کارت نبض نقدینگی"
+                                aria-label="تنظیمات کارت نبض نقدینگی"
+                                className="h-8 w-8 rounded-xl border border-slate-200/80 dark:border-white/[0.1] bg-white/70 dark:bg-white/[0.04] text-slate-500 dark:text-slate-300 hover:text-cyan-600 dark:hover:text-cyan-300 inline-flex items-center justify-center cursor-pointer"
+                              >
+                                <SlidersHorizontal className="w-3.5 h-3.5" />
+                              </button>
+
+                              {isCustomizingLayout && (
+                                <button
+                                  type="button"
+                                  onClick={() =>
+                                    handleUpdateCoreSection('hero_liquidity', { hidden: true })
+                                  }
+                                  title="مخفی کردن نمودار نبض نقدینگی"
+                                  aria-label="مخفی کردن نمودار نبض نقدینگی"
+                                  className="h-8 w-8 rounded-xl border border-slate-200/80 dark:border-white/[0.1] bg-white/70 dark:bg-white/[0.04] text-slate-500 hover:text-rose-500 inline-flex items-center justify-center cursor-pointer"
+                                >
+                                  <Trash2 className="w-3.5 h-3.5" />
+                                </button>
+                              )}
                             </div>
                           </div>
 
@@ -2162,17 +2212,18 @@ export const DashboardView: React.FC<{
                                   }}
                                   contentStyle={{
                                     borderRadius: '14px',
-                                    border: '1px solid var(--spatial-popover-border, rgba(148, 163, 184, 0.25))',
-                                    backgroundColor: 'var(--spatial-popover-bg, rgba(14, 16, 22, 0.92))',
+                                    border: '1px solid var(--accent-primary-glow, rgba(56, 189, 248, 0.30))',
+                                    backgroundColor: 'rgba(14, 16, 22, 0.92)',
                                     backdropFilter: 'blur(20px)',
-                                    color: 'var(--apex-ink, #f8fafc)',
+                                    color: '#f8fafc',
                                     fontSize: '12px',
                                     direction: 'rtl',
                                     textAlign: 'right',
-                                    boxShadow: 'var(--spatial-popover-shadow)',
+                                    boxShadow:
+                                      'inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 20px 44px -12px rgba(0, 0, 0, 0.68)',
                                   }}
-                                  itemStyle={{ color: 'var(--apex-ink, #f8fafc)' }}
-                                  labelStyle={{ color: 'var(--apex-ink-muted, #94a3b8)', marginBottom: 4 }}
+                                  itemStyle={{ color: '#f8fafc' }}
+                                  labelStyle={{ color: '#94a3b8', marginBottom: 4 }}
                                   formatter={(value: unknown, name: unknown) => [
                                     `${toPersianDigits(Number(value).toLocaleString('en-US'))} ${unitLabel}`,
                                     String(name),
@@ -2231,7 +2282,7 @@ export const DashboardView: React.FC<{
                             )}
                           </div>
 
-                          <div className="relative z-10 mt-3 pt-3 border-t border-slate-200/70 dark:border-white/[0.08] flex flex-wrap items-center justify-between gap-3 text-[10px]">
+                          <div className="relative z-10 mt-3 pt-3 border-t border-slate-200/70 dark:border-white/[0.08] flex flex-wrap items-center justify-between gap-3 text-xs">
                             <div
                               data-sensitive-money="true"
                               className="flex flex-wrap items-center gap-x-5 gap-y-1.5 tabular-nums"
@@ -2335,7 +2386,7 @@ export const DashboardView: React.FC<{
                       onClick={() => openInspectCoreSection('morning_briefing')}
                       title="تنظیمات کارت خلاصه وضعیت مالی"
                       aria-label="تنظیمات کارت خلاصه وضعیت مالی"
-                      className="h-7 w-7 rounded-lg border border-slate-200 dark:border-white/[0.11] bg-white/80 dark:bg-white/[0.04] text-slate-500 hover:text-indigo-600 inline-flex items-center justify-center cursor-pointer"
+                      className="h-7 w-7 rounded-lg border border-slate-200 dark:border-white/[0.11] bg-white dark:bg-[#0F1626]/80 text-slate-500 hover:text-indigo-600 inline-flex items-center justify-center cursor-pointer"
                     >
                       <SlidersHorizontal className="w-3.5 h-3.5" />
                     </button>
@@ -2347,7 +2398,7 @@ export const DashboardView: React.FC<{
                         }
                         title="مخفی کردن بخش خلاصه وضعیت مالی"
                         aria-label="مخفی کردن بخش خلاصه وضعیت مالی"
-                        className="h-7 w-7 rounded-lg border border-slate-200 dark:border-white/[0.11] bg-white/80 dark:bg-white/[0.04] text-slate-500 hover:text-rose-600 inline-flex items-center justify-center cursor-pointer"
+                        className="h-7 w-7 rounded-lg border border-slate-200 dark:border-white/[0.11] bg-white dark:bg-[#0F1626]/80 text-slate-500 hover:text-rose-600 inline-flex items-center justify-center cursor-pointer"
                       >
                         <Trash2 className="w-3.5 h-3.5" />
                       </button>
@@ -2402,7 +2453,7 @@ export const DashboardView: React.FC<{
                       onClick={() => openInspectCoreSection('pending_approvals')}
                       title="تنظیمات کارت کارتابل و عملیات روزانه"
                       aria-label="تنظیمات کارت کارتابل و عملیات روزانه"
-                      className="h-7 w-7 rounded-lg border border-slate-200 dark:border-white/[0.11] bg-white/80 dark:bg-white/[0.04] text-slate-500 hover:text-indigo-600 inline-flex items-center justify-center cursor-pointer"
+                      className="h-7 w-7 rounded-lg border border-slate-200 dark:border-white/[0.11] bg-white dark:bg-[#0F1626]/80 text-slate-500 hover:text-indigo-600 inline-flex items-center justify-center cursor-pointer"
                     >
                       <SlidersHorizontal className="w-3.5 h-3.5" />
                     </button>
@@ -2414,7 +2465,7 @@ export const DashboardView: React.FC<{
                         }
                         title="مخفی کردن بخش کارتابل و عملیات روزانه"
                         aria-label="مخفی کردن بخش کارتابل و عملیات روزانه"
-                        className="h-7 w-7 rounded-lg border border-slate-200 dark:border-white/[0.11] bg-white/80 dark:bg-white/[0.04] text-slate-500 hover:text-rose-600 inline-flex items-center justify-center cursor-pointer"
+                        className="h-7 w-7 rounded-lg border border-slate-200 dark:border-white/[0.11] bg-white dark:bg-[#0F1626]/80 text-slate-500 hover:text-rose-600 inline-flex items-center justify-center cursor-pointer"
                       >
                         <Trash2 className="w-3.5 h-3.5" />
                       </button>
@@ -2476,7 +2527,7 @@ export const DashboardView: React.FC<{
                       <button
                         type="button"
                         onClick={openSuggestedGallery}
-                        className="apex-cal-accent-text apex-hover-accent inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl border border-slate-200/80 dark:border-white/[0.1] bg-white/75 dark:bg-white/[0.04] text-[11px] font-semibold cursor-pointer"
+                        className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl border border-slate-200/80 dark:border-white/[0.1] bg-white/75 dark:bg-white/[0.04] text-[11px] font-semibold text-cyan-700 dark:text-cyan-300 hover:border-cyan-400/50 cursor-pointer"
                       >
                         <LayoutGrid className="w-3.5 h-3.5 shrink-0" />
                         <span>افزودن / مدیریت کارت‌ها</span>
@@ -2621,7 +2672,7 @@ export const DashboardView: React.FC<{
                                           <button
                                             type="button"
                                             onClick={() => onNavigate('treasury', 'cheques', 'tr-cheques')}
-                                            className="apex-cal-accent-text text-xs font-semibold hover:underline whitespace-nowrap shrink-0 cursor-pointer"
+                                            className="text-xs font-semibold text-cyan-700 dark:text-cyan-300 hover:underline whitespace-nowrap shrink-0 cursor-pointer"
                                           >
                                             مدیریت چک‌ها
                                           </button>
@@ -2742,17 +2793,17 @@ export const DashboardView: React.FC<{
                                         <button
                                           type="button"
                                           onClick={() => setActiveWorkspaceTab('operations')}
-                                          className="text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white font-medium inline-flex items-center gap-1 cursor-pointer"
+                                          className="text-slate-600 dark:text-slate-300 hover:text-cyan-600 dark:hover:text-cyan-300 font-medium inline-flex items-center gap-1 cursor-pointer"
                                         >
-                                          <Zap className="apex-icon-accent w-3.5 h-3.5" />
+                                          <Zap className="w-3.5 h-3.5" />
                                           <span>میز کار سریع</span>
                                         </button>
                                         <button
                                           type="button"
                                           onClick={() => setActiveWorkspaceTab('sync_health')}
-                                          className="text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white font-medium inline-flex items-center gap-1 cursor-pointer"
+                                          className="text-slate-600 dark:text-slate-300 hover:text-cyan-600 dark:hover:text-cyan-300 font-medium inline-flex items-center gap-1 cursor-pointer"
                                         >
-                                          <Activity className="apex-icon-accent w-3.5 h-3.5" />
+                                          <Activity className="w-3.5 h-3.5" />
                                           <span>سلامت آفلاین و سینک</span>
                                         </button>
                                       </div>
@@ -2791,18 +2842,6 @@ export const DashboardView: React.FC<{
                           );
                         })}
                       </section>
-
-                      {/* Desktop Signature Luminous CTA Anchor (+ ثبت سریع فاکتور (F2)) */}
-                      <div className="hidden md:flex items-center justify-end pt-2 no-print">
-                        <button
-                          type="button"
-                          onClick={() => onNavigate('invoices', 'new-sale', 'inv-sale')}
-                          className="spatial-cta-gradient px-4 py-2 rounded-xl text-xs font-bold text-white inline-flex items-center gap-2 shadow-[0_4px_20px_rgba(6,182,212,0.28)] hover:scale-[1.02] active:scale-95 transition-all cursor-pointer"
-                        >
-                          <Plus className="w-4 h-4 shrink-0" />
-                          <span>ثبت سریع فاکتور (F2)</span>
-                        </button>
-                      </div>
                     </SortableContext>
 
                     {typeof document !== 'undefined' &&
@@ -2811,10 +2850,10 @@ export const DashboardView: React.FC<{
                           {activeDragWidgetId ? (
                             <div
                               dir="rtl"
-                              className="apex-glass-popover w-[300px] sm:w-[360px] rounded-2xl border-2 border-[var(--apex-primary)]/60 shadow-2xl p-5 flex items-center justify-between gap-3 cursor-grabbing"
+                              className="apex-glass-popover w-[300px] sm:w-[360px] rounded-2xl border-2 border-cyan-400/70 shadow-2xl p-5 flex items-center justify-between gap-3 cursor-grabbing"
                             >
                               <div className="flex items-center gap-2.5 min-w-0">
-                                <span className="apex-chip-active h-8 w-8 rounded-xl border inline-flex items-center justify-center shrink-0">
+                                <span className="h-8 w-8 rounded-xl bg-cyan-500/20 border border-cyan-400/40 text-cyan-600 dark:text-cyan-300 inline-flex items-center justify-center shrink-0">
                                   <GripVertical className="w-4 h-4" />
                                 </span>
                                 <div className="min-w-0">
@@ -2897,7 +2936,7 @@ export const DashboardView: React.FC<{
                       setActiveWorkspaceTab('sync_health');
                     }
                   }}
-                  className="inline-flex items-center gap-1.5 text-slate-700 dark:text-slate-200 hover:text-slate-900 dark:hover:text-white font-medium whitespace-nowrap cursor-pointer"
+                  className="inline-flex items-center gap-1.5 text-slate-700 dark:text-slate-200 hover:text-cyan-600 dark:hover:text-cyan-300 font-medium whitespace-nowrap cursor-pointer"
                 >
                   <span>
                     همگام‌سازی سه‌دستگاهه:{' '}
@@ -2931,7 +2970,7 @@ export const DashboardView: React.FC<{
                   onClick={() => openInspectCoreSection('sync_health_bar')}
                   title={`تنظیمات کارت ${CORE_SECTION_DEFAULT_TITLES.sync_health_bar}`}
                   aria-label={`تنظیمات کارت ${CORE_SECTION_DEFAULT_TITLES.sync_health_bar}`}
-                  className="h-7 w-7 rounded-lg border border-slate-200/80 dark:border-white/[0.1] bg-white/70 dark:bg-white/[0.04] text-slate-500 hover:text-slate-900 dark:hover:text-white inline-flex items-center justify-center cursor-pointer"
+                  className="h-7 w-7 rounded-lg border border-slate-200/80 dark:border-white/[0.1] bg-white/70 dark:bg-white/[0.04] text-slate-500 hover:text-cyan-600 dark:hover:text-cyan-300 inline-flex items-center justify-center cursor-pointer"
                 >
                   <SlidersHorizontal className="w-3.5 h-3.5" />
                 </button>

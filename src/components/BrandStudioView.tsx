@@ -533,7 +533,7 @@ export const BrandStudioView: React.FC = () => {
                   onChange={(e) =>
                     updatePrintSettings({ unitDisplayMode: e.target.value as InvoiceUnitMode })
                   }
-                  className="w-full px-2.5 py-1.5 text-xs rounded-lg border border-slate-200 dark:border-white/[0.11] bg-slate-50 dark:bg-white/[0.04] text-slate-800 dark:text-slate-100"
+                  className="w-full px-2.5 py-1.5 text-xs rounded-lg border border-slate-200 dark:border-white/[0.11] bg-slate-50 dark:bg-[#0D1526] text-slate-800 dark:text-slate-100"
                 >
                   {(Object.keys(UNIT_MODE_LABELS) as InvoiceUnitMode[]).map((um) => (
                     <option key={um} value={um}>
@@ -583,7 +583,7 @@ export const BrandStudioView: React.FC = () => {
                   onChange={(e) =>
                     updatePrintSettings({ fontFamily: e.target.value as InvoicePersianFont })
                   }
-                  className="w-full px-2.5 py-1.5 text-xs rounded-lg border border-slate-200 dark:border-white/[0.11] bg-slate-50 dark:bg-white/[0.04] text-slate-800 dark:text-slate-100 mb-2"
+                  className="w-full px-2.5 py-1.5 text-xs rounded-lg border border-slate-200 dark:border-white/[0.11] bg-slate-50 dark:bg-[#0D1526] text-slate-800 dark:text-slate-100 mb-2"
                 >
                   {(Object.keys(PERSIAN_FONT_OPTIONS) as InvoicePersianFont[]).map((fk) => (
                     <option key={fk} value={fk}>
@@ -618,7 +618,7 @@ export const BrandStudioView: React.FC = () => {
                     key={col.key}
                     className={`inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] border ${
                       col.visible
-                        ? 'bg-white dark:bg-white/[0.05] border-teal-300 dark:border-teal-800 text-slate-800 dark:text-slate-100 font-medium'
+                        ? 'bg-white dark:bg-[#0F1626]/80 border-teal-300 dark:border-teal-800 text-slate-800 dark:text-slate-100 font-medium'
                         : 'bg-slate-100/70 dark:bg-white/[0.03] border-slate-200 dark:border-white/[0.08] text-slate-500 dark:text-slate-400 line-through'
                     }`}
                   >

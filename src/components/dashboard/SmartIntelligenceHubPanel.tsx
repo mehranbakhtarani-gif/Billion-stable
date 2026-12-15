@@ -593,13 +593,13 @@ export const SmartIntelligenceHubPanel: React.FC<SmartIntelligenceHubPanelProps>
                 value={newRuleName}
                 onChange={(e) => setNewRuleName(e.target.value)}
                 placeholder="عنوان قانون (مثلاً کنترل اسناد خرد روزانه)"
-                className="w-full h-9 px-3 rounded-lg bg-white/80 dark:bg-white/[0.05] border border-slate-200/80 dark:border-white/[0.1] text-xs text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-cyan-400/40"
+                className="w-full h-9 px-3 rounded-lg bg-white/80 dark:bg-[#0B1222]/80 border border-slate-200/80 dark:border-white/[0.1] text-xs text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-cyan-400/40"
               />
               <div className="grid grid-cols-2 gap-2">
                 <select
                   value={newRuleKind}
                   onChange={(e) => setNewRuleKind(e.target.value as SmartRuleKind)}
-                  className="h-9 px-2 rounded-lg bg-white/80 dark:bg-white/[0.05] border border-slate-200/80 dark:border-white/[0.1] text-xs text-slate-900 dark:text-white"
+                  className="h-9 px-2 rounded-lg bg-white/80 dark:bg-[#0B1222]/80 border border-slate-200/80 dark:border-white/[0.1] text-xs text-slate-900 dark:text-white"
                 >
                   <option value="safe_draft_batch_approve">تأیید گروهی اسناد سالم</option>
                   <option value="cheque_bank_shortfall">انتقال بین‌بانکی چک</option>
@@ -612,7 +612,7 @@ export const SmartIntelligenceHubPanel: React.FC<SmartIntelligenceHubPanelProps>
                   value={newRuleThreshold}
                   onChange={(e) => setNewRuleThreshold(Number(e.target.value) || 0)}
                   placeholder="مقدار آستانه"
-                  className="h-9 px-2.5 rounded-lg bg-white/80 dark:bg-white/[0.05] border border-slate-200/80 dark:border-white/[0.1] text-xs font-code tabular-nums text-slate-900 dark:text-white"
+                  className="h-9 px-2.5 rounded-lg bg-white/80 dark:bg-[#0B1222]/80 border border-slate-200/80 dark:border-white/[0.1] text-xs font-code tabular-nums text-slate-900 dark:text-white"
                 />
               </div>
               <div className="flex items-center justify-end gap-2">
@@ -691,7 +691,7 @@ export const SmartIntelligenceHubPanel: React.FC<SmartIntelligenceHubPanelProps>
                     onChange={(e) =>
                       onUpdateRuleThreshold(rule.id, Math.max(1, Number(e.target.value) || 1))
                     }
-                    className="w-36 h-8 px-2.5 rounded-lg bg-white/80 dark:bg-white/[0.05] border border-slate-200/80 dark:border-white/[0.1] text-xs font-code tabular-nums text-left text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-cyan-400/40"
+                    className="w-36 h-8 px-2.5 rounded-lg bg-white/80 dark:bg-[#0B1222]/80 border border-slate-200/80 dark:border-white/[0.1] text-xs font-code tabular-nums text-left text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-cyan-400/40"
                   />
                 </div>
               </div>

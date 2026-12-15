@@ -444,9 +444,9 @@ export const SmartVisionScannerModal: React.FC<SmartVisionScannerModalProps> = (
             className="apex-glass-popover w-full max-w-3xl max-h-[90dvh] overflow-y-auto rounded-2xl"
           >
         {/* Modal Header */}
-        <div className="px-5 py-4 border-b border-slate-200/75 dark:border-white/[0.08] flex items-center justify-between gap-3 sticky top-0 bg-white/90 dark:bg-black/35 backdrop-blur-md z-10">
+        <div className="px-5 py-4 border-b border-slate-200/75 dark:border-white/[0.08] flex items-center justify-between gap-3 sticky top-0 bg-white/90 dark:bg-[#0B1222]/90 backdrop-blur-md z-10">
           <div className="flex items-center gap-2.5 min-w-0">
-            <div className="w-9 h-9 rounded-xl apex-icon-accent flex items-center justify-center shrink-0">
+            <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-cyan-500/20 to-violet-500/25 border border-cyan-400/35 text-cyan-600 dark:text-cyan-300 flex items-center justify-center shrink-0">
               <ScanLine className="w-4.5 h-4.5" />
             </div>
             <div className="min-w-0">
@@ -488,7 +488,7 @@ export const SmartVisionScannerModal: React.FC<SmartVisionScannerModalProps> = (
                     onClick={() => setDocumentHint(opt.id)}
                     className={`min-h-8 py-1 px-3 rounded-lg text-xs whitespace-nowrap transition-colors cursor-pointer ${
                       active
-                        ? 'apex-chip-active border font-semibold'
+                        ? 'bg-cyan-500/18 text-cyan-700 dark:text-cyan-200 border border-cyan-400/35 font-semibold'
                         : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 font-medium'
                     }`}
                   >
@@ -508,16 +508,16 @@ export const SmartVisionScannerModal: React.FC<SmartVisionScannerModalProps> = (
 
           {/* Upload / Camera Capture Drop Zone */}
           <div className="grid grid-cols-1 md:grid-cols-12 gap-4 items-stretch">
-            <div className="md:col-span-5 rounded-xl border border-dashed border-slate-300 dark:border-white/[0.16] bg-slate-50/70 dark:bg-white/[0.03] p-4 flex flex-col items-center justify-center text-center gap-3 min-h-[210px]">
+            <div className="md:col-span-5 rounded-xl border border-dashed border-cyan-400/40 bg-slate-50/70 dark:bg-white/[0.03] p-4 flex flex-col items-center justify-center text-center gap-3 min-h-[210px]">
               {previewUrl ? (
                 <img
                   src={previewUrl}
                   alt="پیش‌نمایش سند اسکن‌شده"
-                  className="max-h-44 w-full object-contain rounded-lg border border-slate-200/80 dark:border-white/[0.1] bg-white dark:bg-black/25"
+                  className="max-h-44 w-full object-contain rounded-lg border border-slate-200/80 dark:border-white/[0.1] bg-white dark:bg-[#0B1222]"
                 />
               ) : (
                 <div className="space-y-1.5">
-                  <Sparkles className="w-7 h-7 apex-cal-accent-text mx-auto" />
+                  <Sparkles className="w-7 h-7 text-cyan-500 dark:text-cyan-400 mx-auto" />
                   <div className="text-xs font-bold text-slate-800 dark:text-slate-100">
                     تصویر فاکتور، فیش یا چک صیادی را انتخاب کنید
                   </div>
@@ -580,7 +580,7 @@ export const SmartVisionScannerModal: React.FC<SmartVisionScannerModalProps> = (
                   <select
                     value={docType}
                     onChange={(e) => setDocType(e.target.value as typeof docType)}
-                    className="w-full h-9 px-2.5 rounded-xl bg-slate-50 dark:bg-white/[0.04] border border-slate-200 dark:border-white/[0.11] text-xs text-slate-900 dark:text-white"
+                    className="w-full h-9 px-2.5 rounded-xl bg-slate-50 dark:bg-[#0D1526] border border-slate-200 dark:border-white/[0.11] text-xs text-slate-900 dark:text-white"
                   >
                     <option value="receipt">فیش بانکی / هزینه</option>
                     <option value="invoice">فاکتور خرید / فروش</option>
@@ -599,7 +599,7 @@ export const SmartVisionScannerModal: React.FC<SmartVisionScannerModalProps> = (
                     value={amountIrr || ''}
                     onChange={(e) => setAmountIrr(Math.max(0, Math.round(Number(e.target.value) || 0)))}
                     placeholder="مثلاً 450000000"
-                    className="w-full h-9 px-3 rounded-xl bg-slate-50 dark:bg-white/[0.04] border border-slate-200 dark:border-white/[0.11] text-xs font-code tabular-nums text-slate-900 dark:text-white"
+                    className="w-full h-9 px-3 rounded-xl bg-slate-50 dark:bg-[#0F1626]/80 border border-slate-200 dark:border-white/[0.11] text-xs font-code tabular-nums text-slate-900 dark:text-white"
                   />
                   {amountIrr > 0 && (
                     <div className="text-[10.5px] text-slate-500 dark:text-slate-400 mt-0.5 font-code tabular-nums">
@@ -617,7 +617,7 @@ export const SmartVisionScannerModal: React.FC<SmartVisionScannerModalProps> = (
                     value={dateShamsi}
                     onChange={(e) => setDateShamsi(e.target.value)}
                     placeholder="1405/01/15"
-                    className="w-full h-9 px-3 rounded-xl bg-slate-50 dark:bg-white/[0.04] border border-slate-200 dark:border-white/[0.11] text-xs font-code tabular-nums text-slate-900 dark:text-white"
+                    className="w-full h-9 px-3 rounded-xl bg-slate-50 dark:bg-[#0F1626]/80 border border-slate-200 dark:border-white/[0.11] text-xs font-code tabular-nums text-slate-900 dark:text-white"
                   />
                 </div>
 
@@ -630,7 +630,7 @@ export const SmartVisionScannerModal: React.FC<SmartVisionScannerModalProps> = (
                     value={partyName}
                     onChange={(e) => setPartyName(e.target.value)}
                     placeholder="نام شخص یا شرکت"
-                    className="w-full h-9 px-3 rounded-xl bg-slate-50 dark:bg-white/[0.04] border border-slate-200 dark:border-white/[0.11] text-xs text-slate-900 dark:text-white"
+                    className="w-full h-9 px-3 rounded-xl bg-slate-50 dark:bg-[#0F1626]/80 border border-slate-200 dark:border-white/[0.11] text-xs text-slate-900 dark:text-white"
                   />
                 </div>
 
@@ -645,7 +645,7 @@ export const SmartVisionScannerModal: React.FC<SmartVisionScannerModalProps> = (
                         value={sayadiId}
                         onChange={(e) => setSayadiId(e.target.value.replace(/\D/g, '').slice(0, 16))}
                         placeholder="16 رقم شناسه صیادی"
-                        className="w-full h-9 px-3 rounded-xl bg-slate-50 dark:bg-white/[0.04] border border-slate-200 dark:border-white/[0.11] text-xs font-code tabular-nums text-slate-900 dark:text-white"
+                        className="w-full h-9 px-3 rounded-xl bg-slate-50 dark:bg-[#0F1626]/80 border border-slate-200 dark:border-white/[0.11] text-xs font-code tabular-nums text-slate-900 dark:text-white"
                       />
                     </div>
                     <div>
@@ -658,14 +658,14 @@ export const SmartVisionScannerModal: React.FC<SmartVisionScannerModalProps> = (
                           value={dueDateShamsi}
                           onChange={(e) => setDueDateShamsi(e.target.value)}
                           placeholder="سررسید"
-                          className="h-9 px-2.5 rounded-xl bg-slate-50 dark:bg-white/[0.04] border border-slate-200 dark:border-white/[0.11] text-xs font-code tabular-nums text-slate-900 dark:text-white"
+                          className="h-9 px-2.5 rounded-xl bg-slate-50 dark:bg-[#0F1626]/80 border border-slate-200 dark:border-white/[0.11] text-xs font-code tabular-nums text-slate-900 dark:text-white"
                         />
                         <input
                           type="text"
                           value={bankName}
                           onChange={(e) => setBankName(e.target.value)}
                           placeholder="نام بانک"
-                          className="h-9 px-2.5 rounded-xl bg-slate-50 dark:bg-white/[0.04] border border-slate-200 dark:border-white/[0.11] text-xs text-slate-900 dark:text-white"
+                          className="h-9 px-2.5 rounded-xl bg-slate-50 dark:bg-[#0F1626]/80 border border-slate-200 dark:border-white/[0.11] text-xs text-slate-900 dark:text-white"
                         />
                       </div>
                     </div>
@@ -679,7 +679,7 @@ export const SmartVisionScannerModal: React.FC<SmartVisionScannerModalProps> = (
                   <select
                     value={debitCode}
                     onChange={(e) => setDebitCode(e.target.value)}
-                    className="w-full h-9 px-2.5 rounded-xl bg-slate-50 dark:bg-white/[0.04] border border-slate-200 dark:border-white/[0.11] text-xs text-slate-900 dark:text-white"
+                    className="w-full h-9 px-2.5 rounded-xl bg-slate-50 dark:bg-[#0D1526] border border-slate-200 dark:border-white/[0.11] text-xs text-slate-900 dark:text-white"
                   >
                     {leafAccounts.map((a) => (
                       <option key={a.id} value={a.code}>
@@ -696,7 +696,7 @@ export const SmartVisionScannerModal: React.FC<SmartVisionScannerModalProps> = (
                   <select
                     value={creditCode}
                     onChange={(e) => setCreditCode(e.target.value)}
-                    className="w-full h-9 px-2.5 rounded-xl bg-slate-50 dark:bg-white/[0.04] border border-slate-200 dark:border-white/[0.11] text-xs text-slate-900 dark:text-white"
+                    className="w-full h-9 px-2.5 rounded-xl bg-slate-50 dark:bg-[#0D1526] border border-slate-200 dark:border-white/[0.11] text-xs text-slate-900 dark:text-white"
                   >
                     {leafAccounts.map((a) => (
                       <option key={a.id} value={a.code}>
@@ -716,7 +716,7 @@ export const SmartVisionScannerModal: React.FC<SmartVisionScannerModalProps> = (
                   value={description}
                   onChange={(e) => setDescription(e.target.value)}
                   placeholder="توضیحات استخراج‌شده از تصویر..."
-                  className="w-full h-9 px-3 rounded-xl bg-slate-50 dark:bg-white/[0.04] border border-slate-200 dark:border-white/[0.11] text-xs text-slate-900 dark:text-white"
+                  className="w-full h-9 px-3 rounded-xl bg-slate-50 dark:bg-[#0F1626]/80 border border-slate-200 dark:border-white/[0.11] text-xs text-slate-900 dark:text-white"
                 />
               </div>
             </div>

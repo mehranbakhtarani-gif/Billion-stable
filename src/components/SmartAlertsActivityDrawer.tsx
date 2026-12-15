@@ -365,7 +365,7 @@ export const SmartAlertsActivityDrawer: React.FC<SmartAlertsActivityDrawerProps>
                         <button
                           type="button"
                           onClick={() => jumpTo(item.target)}
-                          className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white dark:bg-white/[0.05] border border-slate-200 dark:border-white/[0.11] text-[11px] font-semibold text-indigo-700 dark:text-indigo-300 hover:border-indigo-400 cursor-pointer whitespace-nowrap"
+                          className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white dark:bg-[#0F1626]/80 border border-slate-200 dark:border-white/[0.11] text-[11px] font-semibold text-indigo-700 dark:text-indigo-300 hover:border-indigo-400 cursor-pointer whitespace-nowrap"
                         >
                           <span>{item.actionLabel}</span>
                           <ArrowUpLeft className="w-3 h-3" />

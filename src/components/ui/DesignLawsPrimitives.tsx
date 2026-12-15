@@ -817,7 +817,7 @@ export const PeakEndCompletionCard: React.FC<{
           <button
             type="button"
             onClick={onCreateAnother}
-            className="flex-1 min-h-[44px] rounded-xl border border-slate-200 dark:border-white/[0.11] bg-white dark:bg-white/[0.05] text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-white/[0.09] text-xs font-bold transition-colors cursor-pointer inline-flex items-center justify-center gap-1"
+            className="flex-1 min-h-[44px] rounded-xl border border-slate-200 dark:border-white/[0.11] bg-white dark:bg-[#0F1626]/80 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-white/[0.07] text-xs font-bold transition-colors cursor-pointer inline-flex items-center justify-center gap-1"
           >
             <Sparkles className="w-3.5 h-3.5" />
             <span>ثبت مورد بعدی</span>

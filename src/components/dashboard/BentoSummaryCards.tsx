@@ -1,6 +1,6 @@
 import React, { useId, useMemo, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { motion } from 'framer-motion';
+import { motion, type Variants } from 'framer-motion';
 import {
   closestCenter,
   defaultDropAnimationSideEffects,
@@ -125,7 +125,7 @@ const TONE_CONFIG: Record<
     stroke: 'var(--accent-secondary, #A855F7)',
     glow: 'var(--accent-secondary-glow, rgba(168, 85, 247, 0.46))',
     trendText: 'text-rose-600 dark:text-rose-400',
-    iconTone: 'apex-kpi-icon-secondary text-violet-700 dark:text-violet-300 bg-slate-100/80 dark:bg-white/[0.06] border-slate-200/80 dark:border-white/[0.09]',
+    iconTone: 'text-violet-700 dark:text-violet-300 bg-slate-100/80 dark:bg-white/[0.06] border-slate-200/80 dark:border-white/[0.09]',
     topSpecular: 'apex-kpi-specular-secondary from-transparent via-violet-400/75 to-transparent',
   },
 };
@@ -301,6 +301,14 @@ const KpiCardSurface: React.FC<KpiCardContentProps> = ({
 }) => {
   const cfg = TONE_CONFIG[card.tone];
   const KpiIcon = KPI_ICON_MAP[card.id] || TrendingUp;
+  const amountColor =
+    card.amountAccent === 'indigo'
+      ? 'text-cyan-700 dark:text-cyan-300'
+      : card.amountAccent === 'emerald'
+        ? 'text-emerald-700 dark:text-emerald-300'
+        : card.amountAccent === 'coral'
+          ? 'text-rose-600 dark:text-rose-300'
+          : 'text-slate-900 dark:text-white';
 
   const stopPointer = (e: React.PointerEvent) => {
     e.stopPropagation();
@@ -322,14 +330,16 @@ const KpiCardSurface: React.FC<KpiCardContentProps> = ({
         }
       }}
       data-hover-elevate={isDragging || isOverlay || isCustomizing ? 'off' : 'on'}
-      className={`bg-[#0B121E]/65 backdrop-blur-xl border border-white/10 border-t-white/20 rounded-xl p-3 shadow-lg group relative h-full ${card.surfaceToneClass || ''} flex flex-col justify-between text-right overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--apex-primary)]/50 transition-all ${
+      className={`spatial-card apex-bento-glass group relative h-full rounded-2xl ${card.surfaceToneClass || ''} ${
+        compact ? 'min-h-[104px] p-3 sm:p-3.5' : 'p-4 pb-3 sm:p-5 sm:pb-3.5'
+      } flex flex-col justify-between text-right overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/50 transition-all ${
         isOverlay
-          ? 'spatial-glow-border apex-glass-popover ring-2 ring-[var(--apex-primary)]/55 shadow-2xl cursor-grabbing'
+          ? 'spatial-glow-border ring-2 ring-cyan-400/60 shadow-2xl cursor-grabbing bg-white/95 dark:bg-[#161922]/95 backdrop-blur-xl'
           : isDragging
-            ? 'border-dashed border-[var(--apex-primary)] shadow-none'
+            ? 'border-dashed border-cyan-400 shadow-none'
             : isCustomizing
-              ? 'ring-1 ring-dashed ring-[var(--apex-primary)]/60 select-none'
-              : 'cursor-pointer apex-hover-accent'
+              ? 'ring-1 ring-dashed ring-cyan-400/65 select-none'
+              : 'cursor-pointer hover:border-cyan-400/40'
       }`}
     >
       {/* Delicate top-edge cyan/violet specular light reflection */}
@@ -343,24 +353,30 @@ const KpiCardSurface: React.FC<KpiCardContentProps> = ({
       />
 
       {/* Header Row with Full Non-Truncated Persian Title, Muted Icon Badge & Controls */}
-      <div className="flex items-center justify-between gap-2 w-full">
-        <div className="flex-1 min-w-0">
-          <div className="text-[11px] font-medium text-slate-700 dark:text-slate-300 leading-snug">
+      <div className="flex items-center justify-between gap-2.5 w-full">
+        {compact ? (
+          <div className="text-xs font-medium text-slate-700 dark:text-slate-300 leading-snug flex-1 min-w-0">
             {card.title}
           </div>
-          {card.kicker && !compact && (
-            <div className="text-[10px] font-medium text-slate-500 dark:text-slate-400 leading-snug mt-0.5">
-              {card.kicker}
+        ) : (
+          <div className="flex-1 min-w-0">
+            <div className="text-xs font-medium text-slate-700 dark:text-slate-300 leading-snug">
+              {card.title}
             </div>
-          )}
-        </div>
+            {card.kicker && (
+              <div className="text-[10.5px] font-medium text-slate-500 dark:text-slate-400 leading-snug mt-0.5">
+                {card.kicker}
+              </div>
+            )}
+          </div>
+        )}
 
         {!isCustomizing && !isOverlay && (
           <span
-            className="w-5 h-5 inline-flex items-center justify-center shrink-0 text-cyan-600 dark:text-cyan-400 transition-all sm:group-hover:opacity-0 sm:group-focus-within:opacity-0"
+            className={`w-7 h-7 rounded-xl border inline-flex items-center justify-center shrink-0 transition-all sm:group-hover:opacity-0 sm:group-focus-within:opacity-0 ${cfg.iconTone}`}
             aria-hidden="true"
           >
-            <KpiIcon className="w-4 h-4" />
+            <KpiIcon className="w-3.5 h-3.5" />
           </span>
         )}
 
@@ -378,7 +394,7 @@ const KpiCardSurface: React.FC<KpiCardContentProps> = ({
                   }}
                   title={`انتقال «${card.title}» به بالا`}
                   aria-label={`انتقال کارت ${card.title} به بالا`}
-                  className="h-7 w-7 rounded-lg border border-slate-200/80 dark:border-white/[0.10] bg-white/80 dark:bg-white/[0.05] text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white disabled:opacity-35 disabled:cursor-not-allowed inline-flex items-center justify-center cursor-pointer"
+                  className="h-7 w-7 rounded-lg border border-slate-200/80 dark:border-white/[0.10] bg-white/80 dark:bg-white/[0.05] text-slate-600 dark:text-slate-300 hover:text-cyan-600 dark:hover:text-cyan-300 disabled:opacity-35 disabled:cursor-not-allowed inline-flex items-center justify-center cursor-pointer"
                 >
                   <ArrowUp className="w-3.5 h-3.5 shrink-0" />
                 </button>
@@ -392,7 +408,7 @@ const KpiCardSurface: React.FC<KpiCardContentProps> = ({
                   }}
                   title={`انتقال «${card.title}» به پایین`}
                   aria-label={`انتقال کارت ${card.title} به پایین`}
-                  className="h-7 w-7 rounded-lg border border-slate-200/80 dark:border-white/[0.10] bg-white/80 dark:bg-white/[0.05] text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white disabled:opacity-35 disabled:cursor-not-allowed inline-flex items-center justify-center cursor-pointer"
+                  className="h-7 w-7 rounded-lg border border-slate-200/80 dark:border-white/[0.10] bg-white/80 dark:bg-white/[0.05] text-slate-600 dark:text-slate-300 hover:text-cyan-600 dark:hover:text-cyan-300 disabled:opacity-35 disabled:cursor-not-allowed inline-flex items-center justify-center cursor-pointer"
                 >
                   <ArrowDown className="w-3.5 h-3.5 shrink-0" />
                 </button>
@@ -408,7 +424,7 @@ const KpiCardSurface: React.FC<KpiCardContentProps> = ({
                 }}
                 title={`تنظیمات کارت «${card.title}»`}
                 aria-label={`تنظیمات کارت ${card.title}`}
-                className="apex-chip-active h-7 w-7 rounded-lg border inline-flex items-center justify-center transition-all cursor-pointer"
+                className="h-7 w-7 rounded-lg border border-cyan-400/45 bg-white/85 dark:bg-white/[0.08] text-cyan-700 dark:text-cyan-300 inline-flex items-center justify-center transition-all cursor-pointer"
               >
                 <SlidersHorizontal className="w-3.5 h-3.5 shrink-0" />
               </button>
@@ -436,10 +452,10 @@ const KpiCardSurface: React.FC<KpiCardContentProps> = ({
               title={`کشیدن برای جابه‌جایی کارت «${card.title}»`}
               aria-label={`جابه‌جایی کارت ${card.title}`}
               {...dragHandleProps}
-              className={`h-7 w-7 rounded-lg border inline-flex items-center justify-center touch-none select-none shrink-0 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--apex-primary)]/45 ${
+              className={`h-7 w-7 rounded-lg border inline-flex items-center justify-center touch-none select-none shrink-0 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/45 ${
                 isOverlay
-                  ? 'cursor-grabbing spatial-cta-gradient'
-                  : 'cursor-grab apex-chip-active apex-hover-accent'
+                  ? 'cursor-grabbing bg-cyan-500 border-cyan-400 text-slate-950'
+                  : 'cursor-grab bg-cyan-500/15 border-cyan-400/45 text-cyan-700 dark:text-cyan-300 hover:bg-cyan-500/20'
               }`}
             >
               <GripVertical className="w-3.5 h-3.5" />
@@ -461,7 +477,7 @@ const KpiCardSurface: React.FC<KpiCardContentProps> = ({
               }}
               title={`تنظیمات کارت «${card.title}»`}
               aria-label={`تنظیمات کارت ${card.title}`}
-              className="h-6 w-6 rounded-md text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100/80 dark:hover:bg-white/[0.08] inline-flex items-center justify-center transition-colors cursor-pointer"
+              className="h-6 w-6 rounded-md text-slate-500 dark:text-slate-400 hover:text-cyan-700 dark:hover:text-cyan-300 hover:bg-slate-100/80 dark:hover:bg-white/[0.08] inline-flex items-center justify-center transition-colors cursor-pointer"
             >
               <SlidersHorizontal className="w-3.5 h-3.5 shrink-0" />
             </button>
@@ -476,7 +492,7 @@ const KpiCardSurface: React.FC<KpiCardContentProps> = ({
               }}
               title={`نمایش «${card.title}» در ابعاد کامل`}
               aria-label={`نمایش در ابعاد کامل ${card.title}`}
-              className="h-6 w-6 rounded-md text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100/80 dark:hover:bg-white/[0.08] inline-flex items-center justify-center transition-colors cursor-pointer"
+              className="h-6 w-6 rounded-md text-slate-500 dark:text-slate-400 hover:text-cyan-700 dark:hover:text-cyan-300 hover:bg-slate-100/80 dark:hover:bg-white/[0.08] inline-flex items-center justify-center transition-colors cursor-pointer"
             >
               <Maximize2 className="w-3.5 h-3.5 shrink-0" />
             </button>
@@ -489,7 +505,7 @@ const KpiCardSurface: React.FC<KpiCardContentProps> = ({
             title={`کشیدن برای جابه‌جایی کارت «${card.title}»`}
             aria-label={`جابه‌جایی کارت ${card.title}`}
             {...dragHandleProps}
-            className="h-6 w-6 rounded-md cursor-grab text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100/80 dark:hover:bg-white/[0.08] inline-flex items-center justify-center touch-none select-none transition-colors"
+            className="h-6 w-6 rounded-md cursor-grab text-slate-500 dark:text-slate-400 hover:text-cyan-700 dark:hover:text-cyan-300 hover:bg-slate-100/80 dark:hover:bg-white/[0.08] inline-flex items-center justify-center touch-none select-none transition-colors"
           >
             <GripVertical className="w-3.5 h-3.5" />
           </button>
@@ -499,13 +515,15 @@ const KpiCardSurface: React.FC<KpiCardContentProps> = ({
       {/* Primary Bold Tabular-Nums Figure */}
       <div
         data-sensitive-money="true"
-        className="mt-1.5 flex items-baseline gap-1.5 flex-wrap min-w-0"
+        className={`${compact ? 'mt-2' : 'mt-2.5'} flex items-baseline gap-1.5 flex-wrap min-w-0`}
       >
         <AnimatedMetricValue
           value={card.amount}
-          className="text-sm font-bold tracking-tight tabular-nums font-code whitespace-nowrap leading-tight text-slate-900 dark:text-white"
+          className={`${
+            compact ? 'text-[15px] sm:text-[18px] xl:text-[20px]' : 'text-lg sm:text-[22px] xl:text-[24px]'
+          } font-extrabold tracking-tight tabular-nums font-code break-words leading-tight ${amountColor}`}
         />
-        <span className="text-[10.5px] font-semibold text-slate-500 dark:text-slate-400 shrink-0">
+        <span className="text-[11px] font-semibold text-slate-500 dark:text-slate-400 shrink-0">
           {card.unitText}
         </span>
       </div>
@@ -647,6 +665,7 @@ export const BentoSummaryCards: React.FC<{
   showPeriodComparison?: boolean;
   layout?: 'grid' | 'stacked' | 'row4';
   extraSlot?: React.ReactNode;
+  itemVariants?: Variants;
   onReorder?: (activeId: DashboardKpiCardId, overId: DashboardKpiCardId) => void;
   onMoveStep?: (id: DashboardKpiCardId, direction: 'up' | 'down') => void;
   onExpand?: (id: DashboardKpiCardId) => void;
@@ -700,10 +719,10 @@ export const BentoSummaryCards: React.FC<{
 
   const containerLayoutClass =
     layout === 'row4'
-      ? 'grid grid-cols-2 md:grid-cols-4 gap-2.5 sm:gap-3 items-stretch'
+      ? 'grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 items-stretch'
       : layout === 'stacked'
         ? 'grid grid-cols-1 min-[520px]:grid-cols-2 md:grid-cols-3 xl:grid-cols-1 gap-2.5 sm:gap-3 h-full'
-        : 'grid grid-cols-2 md:grid-cols-4 gap-2.5 sm:gap-3';
+        : 'grid grid-cols-2 md:grid-cols-3 gap-3 sm:gap-4';
 
   if (isLoading) {
     const skeletonCount = layout === 'row4' ? 4 : Math.max(3, cards.length);

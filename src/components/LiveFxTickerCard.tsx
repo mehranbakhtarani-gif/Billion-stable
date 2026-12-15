@@ -2,6 +2,10 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import {
   ArrowDownRight,
   ArrowUpRight,
+  CheckCircle2,
+  Coins,
+  ExternalLink,
+  Globe,
   Plus,
   RefreshCw,
   RotateCcw,
@@ -19,6 +23,7 @@ import {
 } from '../lib/staticRuntimeGuard';
 import { ActiveModule } from '../types/accounting';
 import { InlineSparkline } from './InlineSparkline';
+import { SearchableSelect } from './ui/SearchableSelect';
 
 export interface LiveFxItem {
   code: string;
@@ -278,11 +283,11 @@ const ENGINE_LABELS: Record<FxSourceEngine, string> = {
 };
 
 export const LiveFxTickerCard: React.FC<LiveFxTickerCardProps> = ({
-  onNavigate: _onNavigate,
+  onNavigate,
   dragControls,
   customTitle,
   toneClassName = '',
-  onCustomizeCard: _onCustomizeCard,
+  onCustomizeCard,
 }) => {
   const {
     profile,
@@ -336,9 +341,9 @@ export const LiveFxTickerCard: React.FC<LiveFxTickerCardProps> = ({
 
   const [loading, setLoading] = useState(false);
   const [refreshing, setRefreshing] = useState(false);
-  const [_syncingToErp, setSyncingToErp] = useState(false);
+  const [syncingToErp, setSyncingToErp] = useState(false);
   const [isOfflineFallback, setIsOfflineFallback] = useState(true);
-  const [_error, setError] = useState<string | null>(null);
+  const [error, setError] = useState<string | null>(null);
   const [isPulsing, setIsPulsing] = useState(false);
   const prevFetchedAtRef = useRef<number | undefined>(data?.fetchedAt);
 
@@ -699,7 +704,7 @@ export const LiveFxTickerCard: React.FC<LiveFxTickerCardProps> = ({
     [displayedItems]
   );
 
-  const _handleApplyToSystem = async () => {
+  const handleApplyToSystem = async () => {
     if (pricedItems.length === 0) return;
     setSyncingToErp(true);
     try {
@@ -741,17 +746,14 @@ export const LiveFxTickerCard: React.FC<LiveFxTickerCardProps> = ({
   }, [currencies]);
 
   const unit = profile.currencyUnit;
-  const _canApplyToSystem = pricedItems.length > 0 && !isOfflineFallback && !data?.stale;
-  const _fetchedTimeLabel = data?.fetchedAt
+  const canApplyToSystem = pricedItems.length > 0 && !isOfflineFallback && !data?.stale;
+  const fetchedTimeLabel = data?.fetchedAt
     ? new Date(data.fetchedAt).toLocaleTimeString('fa-IR', {
         hour: '2-digit',
         minute: '2-digit',
         second: '2-digit',
       })
     : '';
-  void _handleApplyToSystem;
-  void _canApplyToSystem;
-  void _fetchedTimeLabel;
 
   const gridColsClass =
     displayedItems.length <= 1
@@ -765,54 +767,160 @@ export const LiveFxTickerCard: React.FC<LiveFxTickerCardProps> = ({
   return (
     <section
       aria-label="تابلوی زنده قیمت روز ارز"
-      className={`bg-[#0B121E]/60 backdrop-blur-xl border border-white/10 rounded-xl p-3 relative h-full flex flex-col justify-between gap-3 overflow-hidden ${toneClassName}`}
+      className={`spatial-card apex-bento-glass relative h-full rounded-2xl p-4 sm:p-4 flex flex-col justify-between gap-3 overflow-hidden ${toneClassName}`}
     >
       <div
         aria-hidden="true"
-        className="apex-kpi-specular-accent pointer-events-none absolute inset-x-10 top-0 h-[1.5px] bg-gradient-to-r from-transparent via-cyan-400/75 to-transparent"
+        className="pointer-events-none absolute inset-x-10 top-0 h-[1.5px] bg-gradient-to-r from-transparent via-cyan-400/75 to-transparent"
       />
       <div
         aria-hidden="true"
-        className="apex-kpi-specular-accent pointer-events-none absolute inset-x-16 -top-2 h-4 bg-gradient-to-r from-transparent via-cyan-400/50 to-transparent blur-md opacity-40 dark:opacity-55"
+        className="pointer-events-none absolute inset-x-16 -top-2 h-4 bg-gradient-to-r from-transparent via-cyan-400/50 to-transparent blur-md opacity-40 dark:opacity-55"
       />
-      {/* Compact Clean Header matching Reference Mockup */}
-      <div className="flex items-center justify-between gap-2 pb-2 border-b border-slate-200/70 dark:border-white/[0.07]">
-        <div className="flex items-center gap-2 min-w-0">
-          {dragControls}
-          <h2 className="text-sm font-extrabold text-slate-900 dark:text-white leading-snug truncate">
-            {customTitle || 'نرخ‌های زنده ارز و تتر (Live FX)'}
-          </h2>
+      {/* Compact Header & Controls */}
+      <div className="flex flex-col gap-2 pb-2.5 border-b border-slate-200/70 dark:border-white/[0.07]">
+        <div className="flex items-center justify-between gap-2 min-w-0">
+          <div className="flex items-center gap-2 min-w-0">
+            {dragControls}
+            <div className="min-w-0">
+              <h2 className="text-sm font-extrabold text-slate-900 dark:text-white leading-snug truncate">
+                {customTitle || 'نرخ‌های زنده ارز و تتر (Live FX)'}
+              </h2>
+              <div className="text-[10.5px] text-slate-500 dark:text-slate-400 mt-0.5 flex items-center gap-1.5 tabular-nums truncate">
+                {activeSourceDef && (
+                  activeSourceDef.url || data?.sourceUrl ? (
+                    <a
+                      href={activeSourceDef.url || data?.sourceUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 font-medium text-cyan-700 dark:text-cyan-300 hover:underline truncate"
+                    >
+                      <span className="truncate">{activeSourceDef.label}</span>
+                      <ExternalLink className="w-2.5 h-2.5 shrink-0" />
+                    </a>
+                  ) : (
+                    <span className="font-medium text-cyan-700 dark:text-cyan-300 truncate">
+                      {activeSourceDef.label}
+                    </span>
+                  )
+                )}
+                {fetchedTimeLabel && (
+                  <>
+                    <span aria-hidden="true">·</span>
+                    <span className="font-code shrink-0">{fetchedTimeLabel}</span>
+                  </>
+                )}
+              </div>
+            </div>
+          </div>
+
+          <div className="inline-flex items-center gap-1 shrink-0">
+            <button
+              type="button"
+              onClick={() => fetchRates(true, activeSourceDef, unitCodes)}
+              disabled={refreshing || !activeSourceDef}
+              title="بروزرسانی نرخ‌ها"
+              aria-label="بروزرسانی نرخ‌ها"
+              className="h-7 w-7 rounded-lg text-slate-600 dark:text-slate-300 bg-white/70 dark:bg-white/[0.04] border border-slate-200/80 dark:border-white/[0.09] hover:border-cyan-400/45 hover:text-cyan-600 dark:hover:text-cyan-300 disabled:opacity-45 inline-flex items-center justify-center transition-colors cursor-pointer"
+            >
+              <RefreshCw className={`w-3.5 h-3.5 ${refreshing ? 'animate-spin' : ''}`} />
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setShowUnitsManager((p) => !p);
+                setShowSourcesManager(false);
+              }}
+              aria-expanded={showUnitsManager}
+              title={`واحدهای ارز (${toPersianDigits(currencyUnits.length)})`}
+              aria-label="مدیریت واحدهای ارز"
+              className={`h-7 w-7 rounded-lg border inline-flex items-center justify-center transition-colors cursor-pointer ${
+                showUnitsManager
+                  ? 'bg-cyan-500/20 border-cyan-400/50 text-cyan-700 dark:text-cyan-200'
+                  : 'bg-white/70 dark:bg-white/[0.04] border-slate-200/80 dark:border-white/[0.09] text-slate-600 dark:text-slate-300 hover:border-cyan-400/45'
+              }`}
+            >
+              <Coins className="w-3.5 h-3.5" />
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setShowSourcesManager((p) => !p);
+                setShowUnitsManager(false);
+              }}
+              aria-expanded={showSourcesManager}
+              title={`منابع نرخ (${toPersianDigits(sources.length)})`}
+              aria-label="مدیریت منابع نرخ ارز"
+              className={`h-7 w-7 rounded-lg border inline-flex items-center justify-center transition-colors cursor-pointer ${
+                showSourcesManager
+                  ? 'bg-cyan-500/20 border-cyan-400/50 text-cyan-700 dark:text-cyan-200'
+                  : 'bg-white/70 dark:bg-white/[0.04] border-slate-200/80 dark:border-white/[0.09] text-slate-600 dark:text-slate-300 hover:border-cyan-400/45'
+              }`}
+            >
+              <Globe className="w-3.5 h-3.5" />
+            </button>
+            {onCustomizeCard && (
+              <button
+                type="button"
+                onClick={onCustomizeCard}
+                title="تنظیمات نمایش کارت نرخ ارز"
+                aria-label="تنظیمات نمایش کارت نرخ ارز"
+                className="hidden sm:inline-flex h-7 w-7 rounded-lg text-slate-500 dark:text-slate-300 bg-white/70 dark:bg-white/[0.04] border border-slate-200/80 dark:border-white/[0.09] hover:border-cyan-400/45 items-center justify-center transition-colors cursor-pointer"
+              >
+                <SlidersHorizontal className="w-3.5 h-3.5" />
+              </button>
+            )}
+          </div>
         </div>
 
-        <div className="inline-flex items-center gap-1.5 shrink-0">
-          <span className="text-[10px] text-slate-500 dark:text-slate-400 font-medium">
-            الصبير فصاو
-          </span>
-          <button
-            type="button"
-            onClick={() => fetchRates(true, activeSourceDef, unitCodes)}
-            disabled={refreshing || !activeSourceDef}
-            title="بروزرسانی نرخ‌ها"
-            aria-label="بروزرسانی نرخ‌ها"
-            className="h-6 w-6 rounded-lg text-slate-600 dark:text-slate-300 bg-white/70 dark:bg-white/[0.04] border border-slate-200/80 dark:border-white/[0.09] apex-hover-accent hover:text-slate-900 dark:hover:text-white disabled:opacity-45 inline-flex items-center justify-center transition-colors cursor-pointer"
-          >
-            <RefreshCw className={`w-3 h-3 ${refreshing ? 'animate-spin' : ''}`} />
-          </button>
-          <button
-            type="button"
-            onClick={() => setShowUnitsManager((p) => !p)}
-            title="مدیریت ارزها و منابع"
-            aria-label="مدیریت ارزها و منابع"
-            className="h-6 w-6 rounded-lg text-slate-600 dark:text-slate-300 bg-white/70 dark:bg-white/[0.04] border border-slate-200/80 dark:border-white/[0.09] apex-hover-accent inline-flex items-center justify-center transition-colors cursor-pointer"
-          >
-            <SlidersHorizontal className="w-3 h-3" />
-          </button>
+        {/* Compact Source Selector & Sync Row */}
+        <div className="flex flex-wrap items-center justify-between gap-1.5">
+          <div className="flex-1 min-w-[140px] max-w-[200px]" aria-label="انتخاب منبع نرخ ارز">
+            <SearchableSelect
+              value={sourceId}
+              onChange={handleSourceChange}
+              title="انتخاب منبع نرخ ارز"
+              searchPlaceholder="جستجوی منبع نرخ..."
+              options={sources.map((s) => ({
+                value: s.id,
+                label: s.label,
+                subtitle: s.subtitle || ENGINE_LABELS[s.engine],
+              }))}
+            />
+          </div>
+
+          <div className="flex items-center gap-1.5 shrink-0">
+            <button
+              type="button"
+              onClick={handleApplyToSystem}
+              disabled={syncingToErp || !canApplyToSystem}
+              className="apex-obsidian-cta inline-flex items-center gap-1 px-2.5 py-1 text-[11px] font-bold disabled:opacity-45 disabled:cursor-not-allowed rounded-lg whitespace-nowrap cursor-pointer"
+            >
+              <CheckCircle2 className="w-3 h-3 shrink-0" />
+              <span>{syncingToErp ? 'ثبت...' : 'اعمال'}</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => onNavigate('currencies', 'rates', 'tr-fx-reval')}
+              className="text-[11px] font-semibold text-cyan-700 dark:text-cyan-300 hover:underline px-1 whitespace-nowrap cursor-pointer"
+            >
+              مدیریت ارزها
+            </button>
+          </div>
         </div>
+
+        {(error || isOfflineFallback) && (
+          <div className="text-[10.5px] text-amber-700 dark:text-amber-300/90 tabular-nums truncate">
+            {error
+              ? error
+              : `نرخ دفتر محلی / آخرین نرخ ذخیره${data?.savedShamsiDate ? ` (${toPersianDigits(data.savedShamsiDate)})` : ''}`}
+          </div>
+        )}
       </div>
 
       {/* Inline Currency Units Editor (Add / Remove / Reorder / Custom Currency) */}
       {showUnitsManager && (
-        <div className="rounded-2xl border border-slate-200/85 dark:border-white/[0.1] bg-slate-50/75 dark:bg-white/[0.03] p-3.5 space-y-3">
+        <div className="rounded-2xl border border-cyan-400/35 bg-slate-50/75 dark:bg-white/[0.03] p-3.5 space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
               <div className="text-xs font-bold text-slate-900 dark:text-white">
@@ -826,7 +934,7 @@ export const LiveFxTickerCard: React.FC<LiveFxTickerCardProps> = ({
               <button
                 type="button"
                 onClick={handleResetDefaultUnits}
-                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-slate-200 dark:border-white/[0.11] bg-white dark:bg-white/[0.05] text-[11px] font-semibold text-slate-700 dark:text-slate-200 apex-hover-accent cursor-pointer"
+                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-slate-200 dark:border-white/[0.11] bg-white dark:bg-[#0F1626]/80 text-[11px] font-semibold text-slate-700 dark:text-slate-200 hover:border-cyan-400 cursor-pointer"
               >
                 <RotateCcw className="w-3 h-3" />
                 <span>بازگردانی ۴ ارز پیش‌فرض</span>
@@ -835,7 +943,7 @@ export const LiveFxTickerCard: React.FC<LiveFxTickerCardProps> = ({
                 type="button"
                 onClick={() => setShowUnitsManager(false)}
                 aria-label="بستن مدیریت واحدهای ارز"
-                className="h-7 w-7 rounded-lg border border-slate-200 dark:border-white/[0.11] bg-white dark:bg-white/[0.05] text-slate-500 hover:text-slate-900 dark:hover:text-white inline-flex items-center justify-center cursor-pointer"
+                className="h-7 w-7 rounded-lg border border-slate-200 dark:border-white/[0.11] bg-white dark:bg-[#0F1626]/80 text-slate-500 hover:text-slate-900 dark:hover:text-white inline-flex items-center justify-center cursor-pointer"
               >
                 <X className="w-3.5 h-3.5" />
               </button>
@@ -851,12 +959,12 @@ export const LiveFxTickerCard: React.FC<LiveFxTickerCardProps> = ({
                 {currencyUnits.map((u, idx) => (
                   <div
                     key={u.code}
-                    className="apex-chip-active inline-flex items-center gap-1 px-2 py-1 rounded-lg border text-xs"
+                    className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-cyan-500/12 border border-cyan-400/30 text-xs"
                   >
-                    <span className="font-bold text-slate-900 dark:text-white">
+                    <span className="font-bold text-slate-900 dark:text-cyan-100">
                       {u.name}
                     </span>
-                    <span className="apex-cal-accent-text font-code text-[10px]">
+                    <span className="font-code text-[10px] text-cyan-700 dark:text-cyan-300">
                       {u.code}
                     </span>
                     <button
@@ -864,7 +972,7 @@ export const LiveFxTickerCard: React.FC<LiveFxTickerCardProps> = ({
                       disabled={idx === 0}
                       onClick={() => handleMoveUnitStep(u.code, 'prev')}
                       title="انتقال به راست"
-                      className="px-1 text-[10px] text-slate-500 hover:text-slate-900 dark:hover:text-white disabled:opacity-30 cursor-pointer"
+                      className="px-1 text-[10px] text-slate-500 hover:text-cyan-500 disabled:opacity-30 cursor-pointer"
                     >
                       →
                     </button>
@@ -873,7 +981,7 @@ export const LiveFxTickerCard: React.FC<LiveFxTickerCardProps> = ({
                       disabled={idx === currencyUnits.length - 1}
                       onClick={() => handleMoveUnitStep(u.code, 'next')}
                       title="انتقال به چپ"
-                      className="px-1 text-[10px] text-slate-500 hover:text-slate-900 dark:hover:text-white disabled:opacity-30 cursor-pointer"
+                      className="px-1 text-[10px] text-slate-500 hover:text-cyan-500 disabled:opacity-30 cursor-pointer"
                     >
                       ←
                     </button>
@@ -906,7 +1014,7 @@ export const LiveFxTickerCard: React.FC<LiveFxTickerCardProps> = ({
                     className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border text-[11px] font-semibold transition-colors cursor-pointer ${
                       active
                         ? 'apex-obsidian-cta border-transparent text-white'
-                        : 'bg-white dark:bg-white/[0.05] border-slate-200 dark:border-white/[0.11] text-slate-700 dark:text-slate-200 apex-hover-accent'
+                        : 'bg-white dark:bg-[#0F1626]/80 border-slate-200 dark:border-white/[0.11] text-slate-700 dark:text-slate-200 hover:border-cyan-400'
                     }`}
                   >
                     <span>{item.name}</span>
@@ -932,7 +1040,7 @@ export const LiveFxTickerCard: React.FC<LiveFxTickerCardProps> = ({
                 placeholder="مثلاً BHD"
                 maxLength={10}
                 dir="ltr"
-                className="w-full h-8 px-2.5 rounded-lg border border-slate-200 dark:border-white/[0.11] bg-white dark:bg-white/[0.04] text-xs font-code text-slate-900 dark:text-white focus:outline-none"
+                className="w-full h-8 px-2.5 rounded-lg border border-slate-200 dark:border-white/[0.11] bg-white dark:bg-[#0F1626]/80 text-xs font-code text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-cyan-400/35"
               />
             </div>
             <div>
@@ -945,7 +1053,7 @@ export const LiveFxTickerCard: React.FC<LiveFxTickerCardProps> = ({
                 onChange={(e) => setNewUnitName(e.target.value)}
                 placeholder="مثلاً دینار بحرین"
                 maxLength={60}
-                className="w-full h-8 px-2.5 rounded-lg border border-slate-200 dark:border-white/[0.11] bg-white dark:bg-white/[0.04] text-xs text-slate-900 dark:text-white focus:outline-none"
+                className="w-full h-8 px-2.5 rounded-lg border border-slate-200 dark:border-white/[0.11] bg-white dark:bg-[#0F1626]/80 text-xs text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-cyan-400/35"
               />
             </div>
             <div>
@@ -959,7 +1067,7 @@ export const LiveFxTickerCard: React.FC<LiveFxTickerCardProps> = ({
                 placeholder="BD"
                 maxLength={12}
                 dir="ltr"
-                className="w-full h-8 px-2.5 rounded-lg border border-slate-200 dark:border-white/[0.11] bg-white dark:bg-white/[0.04] text-xs font-code text-slate-900 dark:text-white focus:outline-none"
+                className="w-full h-8 px-2.5 rounded-lg border border-slate-200 dark:border-white/[0.11] bg-white dark:bg-[#0F1626]/80 text-xs font-code text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-cyan-400/35"
               />
             </div>
             <div>
@@ -973,7 +1081,7 @@ export const LiveFxTickerCard: React.FC<LiveFxTickerCardProps> = ({
                 onChange={(e) => setNewUnitInitialRate(e.target.value)}
                 placeholder="مثلاً 2350000"
                 dir="ltr"
-                className="w-full h-8 px-2.5 rounded-lg border border-slate-200 dark:border-white/[0.11] bg-white dark:bg-white/[0.04] text-xs font-code text-slate-900 dark:text-white focus:outline-none"
+                className="w-full h-8 px-2.5 rounded-lg border border-slate-200 dark:border-white/[0.11] bg-white dark:bg-[#0F1626]/80 text-xs font-code text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-cyan-400/35"
               />
             </div>
             <button
@@ -989,7 +1097,7 @@ export const LiveFxTickerCard: React.FC<LiveFxTickerCardProps> = ({
 
       {/* Inline FX Sources Editor (Add / Delete Sources) */}
       {showSourcesManager && (
-        <div className="rounded-2xl border border-slate-200/85 dark:border-white/[0.1] bg-slate-50/75 dark:bg-white/[0.03] p-3.5 space-y-3">
+        <div className="rounded-2xl border border-cyan-400/35 bg-slate-50/75 dark:bg-white/[0.03] p-3.5 space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
               <div className="text-xs font-bold text-slate-900 dark:text-white">
@@ -1003,7 +1111,7 @@ export const LiveFxTickerCard: React.FC<LiveFxTickerCardProps> = ({
               <button
                 type="button"
                 onClick={handleResetDefaultSources}
-                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-slate-200 dark:border-white/[0.11] bg-white dark:bg-white/[0.05] text-[11px] font-semibold text-slate-700 dark:text-slate-200 apex-hover-accent cursor-pointer"
+                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-slate-200 dark:border-white/[0.11] bg-white dark:bg-[#0F1626]/80 text-[11px] font-semibold text-slate-700 dark:text-slate-200 hover:border-cyan-400 cursor-pointer"
               >
                 <RotateCcw className="w-3 h-3" />
                 <span>بازگردانی منابع پیش‌فرض</span>
@@ -1012,7 +1120,7 @@ export const LiveFxTickerCard: React.FC<LiveFxTickerCardProps> = ({
                 type="button"
                 onClick={() => setShowSourcesManager(false)}
                 aria-label="بستن مدیریت منابع نرخ"
-                className="h-7 w-7 rounded-lg border border-slate-200 dark:border-white/[0.11] bg-white dark:bg-white/[0.05] text-slate-500 hover:text-slate-900 dark:hover:text-white inline-flex items-center justify-center cursor-pointer"
+                className="h-7 w-7 rounded-lg border border-slate-200 dark:border-white/[0.11] bg-white dark:bg-[#0F1626]/80 text-slate-500 hover:text-slate-900 dark:hover:text-white inline-flex items-center justify-center cursor-pointer"
               >
                 <X className="w-3.5 h-3.5" />
               </button>
@@ -1032,8 +1140,8 @@ export const LiveFxTickerCard: React.FC<LiveFxTickerCardProps> = ({
                     key={src.id}
                     className={`p-2 rounded-xl border flex items-center justify-between gap-2 ${
                       isActive
-                        ? 'apex-chip-active'
-                        : 'bg-white dark:bg-white/[0.04] border-slate-200 dark:border-white/[0.08]'
+                        ? 'bg-cyan-500/12 border-cyan-400/40'
+                        : 'bg-white dark:bg-[#0F1626]/80 border-slate-200 dark:border-white/[0.08]'
                     }`}
                   >
                     <button
@@ -1078,7 +1186,7 @@ export const LiveFxTickerCard: React.FC<LiveFxTickerCardProps> = ({
                 onChange={(e) => setNewSourceLabel(e.target.value)}
                 placeholder="مثلاً نرخ صرافی اختصاصی"
                 maxLength={80}
-                className="w-full h-8 px-2.5 rounded-lg border border-slate-200 dark:border-white/[0.11] bg-white dark:bg-white/[0.04] text-xs text-slate-900 dark:text-white focus:outline-none"
+                className="w-full h-8 px-2.5 rounded-lg border border-slate-200 dark:border-white/[0.11] bg-white dark:bg-[#0F1626]/80 text-xs text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-cyan-400/35"
               />
             </div>
             <div>
@@ -1089,7 +1197,7 @@ export const LiveFxTickerCard: React.FC<LiveFxTickerCardProps> = ({
                 value={newSourceEngine}
                 onChange={(e) => setNewSourceEngine(e.target.value as FxSourceEngine)}
                 aria-label="موتور دریافت نرخ"
-                className="w-full h-8 px-2 rounded-lg border border-slate-200 dark:border-white/[0.11] bg-white dark:bg-white/[0.04] text-xs text-slate-900 dark:text-white focus:outline-none"
+                className="w-full h-8 px-2 rounded-lg border border-slate-200 dark:border-white/[0.11] bg-white dark:bg-[#0D1526] text-xs text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-cyan-400/35"
               >
                 <option value="tgju">TGJU (شبکه طلا و ارز)</option>
                 <option value="alanchand">AlanChand (الان چند)</option>
@@ -1109,7 +1217,7 @@ export const LiveFxTickerCard: React.FC<LiveFxTickerCardProps> = ({
                 onChange={(e) => setNewSourceUrl(e.target.value)}
                 placeholder="https://..."
                 dir="ltr"
-                className="w-full h-8 px-2.5 rounded-lg border border-slate-200 dark:border-white/[0.11] bg-white dark:bg-white/[0.04] text-xs font-code text-slate-900 dark:text-white focus:outline-none"
+                className="w-full h-8 px-2.5 rounded-lg border border-slate-200 dark:border-white/[0.11] bg-white dark:bg-[#0F1626]/80 text-xs font-code text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-cyan-400/35"
               />
             </div>
             <div>
@@ -1122,7 +1230,7 @@ export const LiveFxTickerCard: React.FC<LiveFxTickerCardProps> = ({
                 onChange={(e) => setNewSourceSubtitle(e.target.value)}
                 placeholder="نرخ توافقی / بازار آزاد"
                 maxLength={100}
-                className="w-full h-8 px-2.5 rounded-lg border border-slate-200 dark:border-white/[0.11] bg-white dark:bg-white/[0.04] text-xs text-slate-900 dark:text-white focus:outline-none"
+                className="w-full h-8 px-2.5 rounded-lg border border-slate-200 dark:border-white/[0.11] bg-white dark:bg-[#0F1626]/80 text-xs text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-cyan-400/35"
               />
             </div>
             <button
@@ -1157,21 +1265,21 @@ export const LiveFxTickerCard: React.FC<LiveFxTickerCardProps> = ({
             <button
               type="button"
               onClick={handleResetDefaultUnits}
-              className="px-3 py-1.5 rounded-lg border border-slate-200 dark:border-white/[0.11] bg-white dark:bg-white/[0.05] text-slate-700 dark:text-slate-200 font-semibold cursor-pointer"
+              className="px-3 py-1.5 rounded-lg border border-slate-200 dark:border-white/[0.11] bg-white dark:bg-[#0F1626]/80 text-slate-700 dark:text-slate-200 font-semibold cursor-pointer"
             >
               بازگردانی پیش‌فرض
             </button>
           </div>
         </div>
       ) : (() => {
-        const badgeMeta: Record<string, { label: string; flag: string; cls: string }> = {
-          USD: { label: '$', flag: '🇺🇸', cls: 'apex-chip-active' },
-          EUR: { label: '€', flag: '🇪🇺', cls: 'apex-kpi-icon-secondary bg-violet-500/18 text-violet-700 dark:text-violet-300 border-violet-400/40' },
-          AED: { label: 'د.إ', flag: '🇦🇪', cls: 'bg-emerald-500/18 text-emerald-700 dark:text-emerald-300 border-emerald-400/40' },
-          USDT: { label: '₮', flag: '₮', cls: 'bg-teal-500/18 text-teal-700 dark:text-teal-300 border-teal-400/40' },
-          CNY: { label: '¥', flag: '🇨🇳', cls: 'bg-amber-500/18 text-amber-700 dark:text-amber-300 border-amber-400/40' },
-          GBP: { label: '£', flag: '🇬🇧', cls: 'apex-kpi-icon-secondary bg-indigo-500/18 text-indigo-700 dark:text-indigo-300 border-indigo-400/40' },
-          TRY: { label: '₺', flag: '🇹🇷', cls: 'bg-rose-500/18 text-rose-700 dark:text-rose-300 border-rose-400/40' },
+        const badgeMeta: Record<string, { label: string; cls: string }> = {
+          USD: { label: '$', cls: 'bg-cyan-500/18 text-cyan-700 dark:text-cyan-300 border-cyan-400/40' },
+          EUR: { label: '€', cls: 'bg-violet-500/18 text-violet-700 dark:text-violet-300 border-violet-400/40' },
+          AED: { label: 'د.إ', cls: 'bg-emerald-500/18 text-emerald-700 dark:text-emerald-300 border-emerald-400/40' },
+          USDT: { label: '₮', cls: 'bg-teal-500/18 text-teal-700 dark:text-teal-300 border-teal-400/40' },
+          CNY: { label: '¥', cls: 'bg-amber-500/18 text-amber-700 dark:text-amber-300 border-amber-400/40' },
+          GBP: { label: '£', cls: 'bg-indigo-500/18 text-indigo-700 dark:text-indigo-300 border-indigo-400/40' },
+          TRY: { label: '₺', cls: 'bg-rose-500/18 text-rose-700 dark:text-rose-300 border-rose-400/40' },
         };
 
         const primaryTrend = displayedItems[0];
@@ -1219,7 +1327,7 @@ export const LiveFxTickerCard: React.FC<LiveFxTickerCardProps> = ({
         return (
           <div
             className={`flex-1 flex flex-col justify-between gap-3 transition-all duration-700 ${
-              isPulsing ? 'ring-2 ring-[var(--apex-primary)]/45 rounded-xl bg-white/10 dark:bg-white/[0.04] p-1.5' : ''
+              isPulsing ? 'ring-2 ring-cyan-400/40 rounded-xl bg-cyan-500/[0.06] p-1.5' : ''
             }`}
           >
             {/* Mobile Compact 4-Column Ticker Strip (matches Mobile Reference) */}
@@ -1229,7 +1337,7 @@ export const LiveFxTickerCard: React.FC<LiveFxTickerCardProps> = ({
                 const isDown = item.direction === 'down';
                 const badge = badgeMeta[item.code.toUpperCase()] ?? {
                   label: item.symbol || item.code.slice(0, 2),
-                  cls: 'apex-chip-active',
+                  cls: 'bg-cyan-500/15 text-cyan-600 dark:text-cyan-300 border-cyan-400/30',
                 };
                 const rowSpark = buildRowSparkValues(idx, item.changePercent, item.priceIrr);
                 return (
@@ -1237,12 +1345,14 @@ export const LiveFxTickerCard: React.FC<LiveFxTickerCardProps> = ({
                     key={`mob-fx-${item.code}`}
                     className="rounded-xl border border-slate-200/75 dark:border-white/[0.07] bg-slate-50/70 dark:bg-white/[0.03] px-2 py-2 flex flex-col items-center text-center gap-1"
                   >
-                    <div className="inline-flex items-center gap-1.5">
-                      <span className="text-xs select-none" aria-hidden="true">
-                        {badge.flag || badge.label}
-                      </span>
-                      <span className="font-code text-[10px] font-bold text-slate-700 dark:text-slate-200">
+                    <div className="inline-flex items-center gap-1">
+                      <span className="font-code text-[10px] font-bold text-slate-600 dark:text-slate-300">
                         {item.code}
+                      </span>
+                      <span
+                        className={`w-4.5 h-4.5 rounded-full border text-[9px] font-extrabold font-code inline-flex items-center justify-center shrink-0 ${badge.cls}`}
+                      >
+                        {badge.label}
                       </span>
                     </div>
                     <span
@@ -1262,7 +1372,7 @@ export const LiveFxTickerCard: React.FC<LiveFxTickerCardProps> = ({
                           ? 'text-emerald-600 dark:text-emerald-400'
                           : isDown
                             ? 'text-rose-600 dark:text-rose-400'
-                            : 'apex-cal-accent-text'
+                            : 'text-cyan-600 dark:text-cyan-300'
                       }`}
                     >
                       {item.changePercent > 0 ? '+' : ''}
@@ -1282,18 +1392,19 @@ export const LiveFxTickerCard: React.FC<LiveFxTickerCardProps> = ({
                   const isDown = item.direction === 'down';
                   const badge = badgeMeta[item.code.toUpperCase()] ?? {
                     label: item.symbol || item.code.slice(0, 2),
-                    flag: item.symbol || item.code.slice(0, 2),
-                    cls: 'apex-chip-active',
+                    cls: 'bg-cyan-500/15 text-cyan-600 dark:text-cyan-300 border-cyan-400/30',
                   };
                   const rowSpark = buildRowSparkValues(idx, item.changePercent, item.priceIrr);
                   return (
                     <div
                       key={item.code}
-                      className="rounded-xl border border-slate-200/70 dark:border-white/[0.06] bg-slate-50/60 dark:bg-white/[0.03] apex-hover-accent transition-colors px-2.5 py-2 flex items-center justify-between gap-2"
+                      className="rounded-xl border border-slate-200/70 dark:border-white/[0.06] bg-slate-50/60 dark:bg-white/[0.03] hover:border-cyan-400/45 transition-colors px-2.5 py-2 flex items-center justify-between gap-2"
                     >
                       <div className="flex items-center gap-2 min-w-0">
-                        <span className="text-base select-none shrink-0" aria-hidden="true">
-                          {badge.flag || badge.label}
+                        <span
+                          className={`w-6 h-6 rounded-full border text-[10px] font-extrabold font-code inline-flex items-center justify-center shrink-0 ${badge.cls}`}
+                        >
+                          {badge.label}
                         </span>
                         <div className="min-w-0">
                           <span className="block font-code text-[11px] font-extrabold text-slate-900 dark:text-white leading-none">

@@ -1173,7 +1173,7 @@ export const InventoryView: React.FC<{ initialIntent?: string; clearIntent?: () 
           className="apex-bento-glass border-cyan-500/30 dark:border-cyan-400/30 rounded-2xl overflow-hidden shadow-lg"
         >
           {/* Holoo 9.6 Form Title Bar */}
-          <div className="px-5 py-3.5 bg-slate-900/95 dark:bg-black/40 border-b border-slate-800 dark:border-white/[0.08] text-white flex flex-wrap items-center justify-between gap-3">
+          <div className="px-5 py-3.5 bg-slate-900/95 dark:bg-[#0B1325]/95 border-b border-slate-800 dark:border-white/[0.08] text-white flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-2 text-xs">
               <Layers className="w-4 h-4 text-cyan-400" />
               <span className="font-bold text-sm">
@@ -1369,7 +1369,7 @@ export const InventoryView: React.FC<{ initialIntent?: string; clearIntent?: () 
                     <select
                       value={secondaryUnit}
                       onChange={(e) => setSecondaryUnit(e.target.value)}
-                      className="w-full px-3 py-2 rounded-xl border border-slate-200/90 dark:border-white/[0.09] bg-white/80 dark:bg-white/[0.04] text-slate-900 dark:text-white focus:outline-none focus:border-cyan-400/60 focus:ring-2 focus:ring-cyan-400/20"
+                      className="w-full px-3 py-2 rounded-xl border border-slate-200/90 dark:border-white/[0.09] bg-white/80 dark:bg-[#0D1526] text-slate-900 dark:text-white focus:outline-none focus:border-cyan-400/60 focus:ring-2 focus:ring-cyan-400/20"
                     >
                       <option value="کارتن">کارتن</option>
                       <option value="عدل">عدل (کیسه)</option>
@@ -1393,7 +1393,7 @@ export const InventoryView: React.FC<{ initialIntent?: string; clearIntent?: () 
                     <select
                       value={bobbinUnit}
                       onChange={(e) => setBobbinUnit(e.target.value)}
-                      className="w-full px-3 py-2 rounded-xl border border-slate-200/90 dark:border-white/[0.09] bg-white/80 dark:bg-white/[0.04] text-slate-900 dark:text-white focus:outline-none focus:border-cyan-400/60 focus:ring-2 focus:ring-cyan-400/20"
+                      className="w-full px-3 py-2 rounded-xl border border-slate-200/90 dark:border-white/[0.09] bg-white/80 dark:bg-[#0D1526] text-slate-900 dark:text-white focus:outline-none focus:border-cyan-400/60 focus:ring-2 focus:ring-cyan-400/20"
                     >
                       <option value="بوبین">بوبین</option>
                       <option value="دوک">دوک</option>
@@ -1817,7 +1817,7 @@ export const InventoryView: React.FC<{ initialIntent?: string; clearIntent?: () 
             className="overflow-auto max-h-[600px]"
           >
             <table className="w-full text-right text-xs border-collapse">
-              <thead className="sticky top-0 z-10 bg-slate-50/95 dark:bg-white/[0.06] backdrop-blur-md">
+              <thead className="sticky top-0 z-10 bg-slate-50/95 dark:bg-[#0D1526]/95 backdrop-blur-md">
                 <tr className="border-b border-slate-200/90 dark:border-white/[0.08] text-slate-500 dark:text-slate-400">
                   <th className={`py-3 px-4 ${invCols.stickyPrimary ? 'apex-sticky-col' : ''}`}>کد / لات</th>
                   <th className="py-3 px-4">مشخصات نخ و انبار</th>
@@ -1850,7 +1850,7 @@ export const InventoryView: React.FC<{ initialIntent?: string; clearIntent?: () 
                         key={p.id}
                         aria-hidden="true"
                         style={{ height: productVirtualList.rowHeight }}
-                        className="bg-slate-50/35 dark:bg-white/[0.03]"
+                        className="bg-slate-50/35 dark:bg-[#0F1626]/80/35"
                       >
                         <td colSpan={invCols.visibleCount} className="px-4 py-2">
                           <div className="flex items-center justify-between gap-4">
@@ -2514,7 +2514,7 @@ export const InventoryView: React.FC<{ initialIntent?: string; clearIntent?: () 
                 <select
                   value={priceTarget}
                   onChange={(e) => setPriceTarget(e.target.value as 'sellPrice' | 'buyPrice')}
-                  className="w-full px-3 py-2 rounded-xl border border-slate-200/90 dark:border-white/[0.09] bg-white/80 dark:bg-white/[0.04] text-slate-900 dark:text-white focus:outline-none focus:border-cyan-400/60 focus:ring-2 focus:ring-cyan-400/20"
+                  className="w-full px-3 py-2 rounded-xl border border-slate-200/90 dark:border-white/[0.09] bg-white/80 dark:bg-[#0D1526] text-slate-900 dark:text-white focus:outline-none focus:border-cyan-400/60 focus:ring-2 focus:ring-cyan-400/20"
                 >
                   <option value="sellPrice">قیمت فروش هر کیلوگرم</option>
                   <option value="buyPrice">بهای خرید هر کیلوگرم</option>
@@ -2651,7 +2651,7 @@ export const InventoryView: React.FC<{ initialIntent?: string; clearIntent?: () 
 
             <div className="overflow-x-auto max-h-[70dvh]">
               <table className="w-full text-right border-collapse">
-                <thead className="sticky top-0 z-10 bg-slate-50/95 dark:bg-white/[0.06] backdrop-blur-md">
+                <thead className="sticky top-0 z-10 bg-slate-50/95 dark:bg-[#0D1526]/95 backdrop-blur-md">
                   <tr className="border-b border-slate-200/90 dark:border-white/[0.08] text-[11px] font-bold text-slate-600 dark:text-slate-300">
                     <th colSpan={3} className="py-2 px-3 border-l border-slate-200/80 dark:border-white/[0.08] text-center">
                       مشخصات سند / فاکتور
@@ -2666,7 +2666,7 @@ export const InventoryView: React.FC<{ initialIntent?: string; clearIntent?: () 
                       مانده (میانگین موزون)
                     </th>
                   </tr>
-                  <tr className="border-b border-slate-200 dark:border-white/[0.08] bg-slate-50 dark:bg-white/[0.05] text-[10.5px] text-slate-500 dark:text-slate-400">
+                  <tr className="border-b border-slate-200 dark:border-white/[0.08] bg-slate-50 dark:bg-[#0D1526]/95 text-[10.5px] text-slate-500">
                     <th className="py-2 px-2.5">تاریخ</th>
                     <th className="py-2 px-2.5">شماره</th>
                     <th className="py-2 px-2.5 border-l border-slate-200 dark:border-white/[0.08]">شرح و طرف‌حساب</th>
@@ -2831,7 +2831,7 @@ export const InventoryView: React.FC<{ initialIntent?: string; clearIntent?: () 
             {parsedImportRows.length > 0 && (
               <div className="max-h-48 overflow-auto border border-slate-200/80 dark:border-white/[0.08] rounded-xl">
                 <table className="w-full text-right text-[11px] border-collapse">
-                  <thead className="sticky top-0 bg-slate-50/95 dark:bg-white/[0.06] text-slate-500 dark:text-slate-400 border-b border-slate-200/80 dark:border-white/[0.08]">
+                  <thead className="sticky top-0 bg-slate-50/95 dark:bg-[#0D1526]/95 text-slate-500 dark:text-slate-400 border-b border-slate-200/80 dark:border-white/[0.08]">
                     <tr>
                       <th className="py-1.5 px-2.5">کد کالا</th>
                       <th className="py-1.5 px-2.5">نام کالا</th>

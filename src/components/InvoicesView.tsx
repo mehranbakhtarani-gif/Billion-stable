@@ -4334,7 +4334,7 @@ export const InvoicesView: React.FC<{ initialIntent?: string; clearIntent?: () =
                               variants={SKELETON_ROW_VARIANTS}
                               style={shimmerStyle}
                               aria-hidden="true"
-                              className="bg-white/35 dark:bg-white/[0.025] transform-gpu will-change-transform"
+                              className="bg-white/35 dark:bg-[#0F1626]/80/25 transform-gpu will-change-transform"
                             >
                               <td className={`${checkCellPad} text-center border-r-[3px] border-r-slate-200 dark:border-r-slate-700`}>
                                 <div className="w-3.5 h-3.5 mx-auto rounded apex-shimmer" />
@@ -4448,7 +4448,7 @@ export const InvoicesView: React.FC<{ initialIntent?: string; clearIntent?: () =
                                 key={inv.id}
                                 aria-hidden="true"
                                 style={deferredStyle}
-                                className="bg-slate-50/35 dark:bg-white/[0.03]"
+                                className="bg-slate-50/35 dark:bg-[#0F1626]/80/35"
                               >
                                 <td colSpan={invCols.visibleCount + 1} className="px-4 py-2">
                                   <div className="flex items-center justify-between gap-4">

@@ -330,7 +330,7 @@ export const DashboardCardManagerModal: React.FC<DashboardCardManagerModalProps>
                   onChange={(e) => handleTitleChange(e.target.value)}
                   placeholder={inspectedDefaultTitle}
                   maxLength={80}
-                  className="w-full h-10 px-3 rounded-xl border border-slate-200/80 dark:border-white/[0.1] bg-white/80 dark:bg-white/[0.05] text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-cyan-400/40"
+                  className="w-full h-10 px-3 rounded-xl border border-slate-200/80 dark:border-white/[0.1] bg-white/80 dark:bg-[#0B1222]/80 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-cyan-400/40"
                 />
               </div>
 

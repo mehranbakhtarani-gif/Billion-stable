@@ -251,7 +251,7 @@ export const SessionLockModal: React.FC<SessionLockModalProps> = ({
                       dir="ltr"
                       autoComplete="current-password"
                       placeholder="••••"
-                      className="w-full pr-9 pl-3 py-2.5 rounded-xl border border-slate-300 dark:border-white/[0.11] bg-white/85 dark:bg-white/[0.05] text-slate-900 dark:text-white font-code text-sm tracking-widest focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                      className="w-full pr-9 pl-3 py-2.5 rounded-xl border border-slate-300 dark:border-white/[0.11] bg-white/85 dark:bg-[#0F1626]/90 text-slate-900 dark:text-white font-code text-sm tracking-widest focus:outline-none focus:ring-2 focus:ring-indigo-500"
                     />
                   </div>
                 </div>
@@ -312,7 +312,7 @@ export const SessionLockModal: React.FC<SessionLockModalProps> = ({
                       }}
                       dir="ltr"
                       placeholder="پین جدید (۴ تا ۲۴)"
-                      className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-white/[0.11] bg-white dark:bg-white/[0.05] font-code text-xs"
+                      className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-white/[0.11] bg-white dark:bg-[#0F1626]/80 font-code text-xs"
                     />
                     {setupError && (
                       <div className="text-[11px] font-semibold text-rose-600 dark:text-rose-400">
@@ -411,7 +411,7 @@ export const SessionLockModal: React.FC<SessionLockModalProps> = ({
                     dir="ltr"
                     autoFocus
                     placeholder="پین RBAC"
-                    className="flex-1 px-3 py-1.5 rounded-xl border border-amber-300 dark:border-amber-700 bg-white dark:bg-white/[0.05] font-code text-xs"
+                    className="flex-1 px-3 py-1.5 rounded-xl border border-amber-300 dark:border-amber-700 bg-white dark:bg-[#0F1626]/80 font-code text-xs"
                   />
                   <GlisseButton type="submit" size="sm" variant="filled" tint="#d97706">
                     تأیید

@@ -615,13 +615,13 @@ export default function App() {
   const [activeModule, setActiveModule] = useState<ActiveModule>('dashboard');
   const [moduleIntent, setModuleIntent] = useState<string | undefined>(undefined);
   const [activeSubKey, setActiveSubKey] = useState<string | null>(null);
-  const [themeMode, setThemeMode] = useState<'aura' | 'light' | 'dark'>(() => {
-    if (typeof window === 'undefined') return 'aura';
+  const [themeMode, setThemeMode] = useState<'dark' | 'light' | 'aura'>(() => {
+    if (typeof window === 'undefined') return 'dark';
     const saved = window.localStorage.getItem('holoo_theme_mode');
-    if (saved === 'light' || saved === 'dark' || saved === 'aura') return saved;
-    return 'aura'; // Aura Dark Default
+    if (saved === 'light' || saved === 'aura' || saved === 'dark') return saved;
+    return 'dark'; // Dark Mode Default matching Zenith reference
   });
-  const darkMode = themeMode === 'dark' || themeMode === 'aura';
+  const darkMode = themeMode === 'dark';
   const [appearancePrefs, updateAppearancePrefs] = useAppearancePreferences();
   const { privacyBlur, togglePrivacyBlur } = usePrivacyBlurMode();
   const [topBarPrefs, updateTopBarPrefs, applyTopBarPreset, resetTopBarPrefs] =
@@ -1854,7 +1854,7 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion={appearancePrefs.reducedMotion ? 'always' : 'user'}>
-    <div className="apex-obsidian-workspace-frame min-h-screen w-full overflow-x-hidden flex flex-row bg-transparent text-[#0F172A] dark:text-[#F1F5F9] transition-colors">
+    <div className="apex-obsidian-workspace-frame h-dvh min-h-0 overflow-hidden flex bg-transparent text-[#0F172A] dark:text-[#F1F5F9] transition-colors">
       <a
         href="#main-accounting-viewport"
         className={`sr-only focus:not-sr-only focus:fixed focus:top-2 focus:right-2 ${Z_LAYER.skipLink} focus:px-4 focus:py-2 focus:rounded-lg focus:bg-[#22D3EE] focus:text-[#060911] focus:text-xs focus:font-bold`}
@@ -1921,7 +1921,7 @@ export default function App() {
       />
 
       {/* Main Content Shell */}
-      <div className="flex-1 min-w-0 overflow-y-auto relative flex flex-col">
+      <div className="flex-1 flex flex-col min-w-0 min-h-0 h-full overflow-hidden relative">
         <SpatialTopCommandBar
           topBarPrefs={topBarPrefs}
           zenTableMode={zenTableMode}
@@ -2065,7 +2065,7 @@ export default function App() {
           onScroll={() => {
             if (hoveredSlimTip) setHoveredSlimTip(null);
           }}
-          className={`apex-autohide-scroll flex-1 min-w-0 min-h-screen overflow-y-visible overflow-x-clip px-3 sm:px-4 lg:px-5 pt-2 sm:pt-3 scroll-pt-4 pb-28 ${
+          className={`apex-autohide-scroll flex-1 min-w-0 min-h-0 overflow-y-auto overflow-x-clip overscroll-y-contain px-3 sm:px-4 lg:px-5 pt-2 sm:pt-3 scroll-pt-4 pb-44 md:pb-16 ${
             zenTableMode ? 'max-w-none' : 'max-w-[1440px]'
           } w-full mx-auto focus:outline-none`}
         >
@@ -2180,8 +2180,6 @@ export default function App() {
                     urgentChequeCount={chequeAlertSummary.urgentAlerts.length}
                     onNavigate={navigate}
                     onOpenQueueMonitor={() => setShowQueueMonitor(true)}
-                    themeMode={themeMode}
-                    onSelectThemeMode={applyThemeMode}
                   />
                 )}
             </Suspense>
@@ -2218,9 +2216,9 @@ export default function App() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 14, scale: 0.96 }}
             transition={{ type: 'spring', stiffness: 420, damping: 30, mass: 0.72 }}
-            className={`apex-toast-surface fixed bottom-[calc(env(safe-area-inset-bottom,0px)+142px)] md:bottom-5 left-1/2 -translate-x-1/2 ${Z_LAYER.toast} max-w-[92vw] inline-flex items-center gap-2.5 px-4 py-2.5 rounded-2xl text-xs font-medium no-print`}
+            className={`apex-toast-surface fixed bottom-[calc(env(safe-area-inset-bottom,0px)+142px)] md:bottom-5 left-1/2 -translate-x-1/2 ${Z_LAYER.toast} max-w-[92vw] inline-flex items-center gap-2.5 px-4 py-2.5 rounded-2xl bg-[#0D1426]/95 backdrop-blur-xl border border-cyan-400/25 text-white text-xs font-medium shadow-[0_18px_40px_-14px_rgba(0,0,0,0.8),0_0_0_1px_rgba(255,255,255,0.06)] no-print`}
           >
-            <CheckCircle2 className="apex-toast-icon w-4 h-4 shrink-0" />
+            <CheckCircle2 className="apex-toast-icon w-4 h-4 text-[#22D3EE] shrink-0" />
             <span className="leading-relaxed">{toast}</span>
           </motion.div>
         )}

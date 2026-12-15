@@ -369,9 +369,7 @@ export const AccountingActionPalette: React.FC<AccountingActionPaletteProps> = (
                           onClick={() => runCommand(cmd)}
                           className={`w-full px-3 py-2 rounded-xl flex items-center justify-between gap-3 text-right transition-all cursor-pointer border ${
                             isSelected
-                              ? themeMode === 'aura'
-                                ? 'bg-gradient-to-r from-orange-500/15 to-amber-500/15 border-orange-400/45 text-white'
-                                : 'bg-gradient-to-r from-cyan-500/12 to-violet-500/12 border-cyan-500/35 text-slate-900 dark:text-white'
+                              ? 'bg-gradient-to-r from-cyan-500/12 to-violet-500/12 border-cyan-500/35 text-slate-900 dark:text-white'
                               : 'border-transparent text-slate-700 dark:text-slate-200 hover:bg-slate-100/70 dark:hover:bg-white/[0.04]'
                           }`}
                         >
@@ -379,9 +377,7 @@ export const AccountingActionPalette: React.FC<AccountingActionPaletteProps> = (
                             <div
                               className={`w-7 h-7 rounded-lg flex items-center justify-center shrink-0 ${
                                 isSelected
-                                  ? themeMode === 'aura'
-                                    ? 'bg-gradient-to-br from-orange-500 to-amber-500 text-white shadow-[0_0_12px_rgba(249,115,22,0.35)]'
-                                    : 'bg-gradient-to-br from-cyan-500 to-violet-600 text-white shadow-[0_0_12px_rgba(34,211,238,0.3)]'
+                                  ? 'bg-gradient-to-br from-cyan-500 to-violet-600 text-white shadow-[0_0_12px_rgba(34,211,238,0.3)]'
                                   : 'bg-slate-100 dark:bg-white/[0.06] text-slate-500 dark:text-slate-400'
                               }`}
                             >

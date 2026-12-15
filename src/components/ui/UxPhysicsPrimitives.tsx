@@ -489,7 +489,7 @@ export const UxMotionPrinciplesLabModal: React.FC<{
                       فعال در کل داشبورد
                     </span>
                   </div>
-                  <div className="p-2.5 rounded-xl bg-white dark:bg-white/[0.04] border border-slate-200/70 dark:border-white/[0.08] flex items-center justify-between">
+                  <div className="p-2.5 rounded-xl bg-white dark:bg-[#0F1626]/80 border border-slate-200/70 dark:border-white/[0.08] flex items-center justify-between">
                     <span className="text-slate-500">تراز نقدینگی:</span>
                     <span className="text-base font-extrabold font-code text-indigo-600 dark:text-indigo-400">
                       <AnimatedMetricValue
@@ -585,7 +585,7 @@ export const UxMotionPrinciplesLabModal: React.FC<{
                               transition: { type: 'spring', stiffness: 420, damping: 26 },
                             },
                           }}
-                          className="px-2.5 py-1.5 rounded-lg bg-white dark:bg-white/[0.04] border border-slate-200/70 dark:border-white/[0.08] text-[11px] font-medium"
+                          className="px-2.5 py-1.5 rounded-lg bg-white dark:bg-[#0F1626]/80 border border-slate-200/70 dark:border-white/[0.08] text-[11px] font-medium"
                         >
                           {row}
                         </motion.div>
@@ -612,7 +612,7 @@ export const UxMotionPrinciplesLabModal: React.FC<{
                         ? 'bg-emerald-50 dark:bg-emerald-950/50 border-emerald-400 text-emerald-700 dark:text-emerald-300'
                         : exaggerationMode === 'shake'
                           ? 'bg-rose-50 dark:bg-rose-950/50 border-rose-400 text-rose-700 dark:text-rose-300'
-                          : 'bg-white dark:bg-white/[0.04] border-slate-200 dark:border-white/[0.08] text-slate-800 dark:text-slate-100'
+                          : 'bg-white dark:bg-[#0F1626]/80 border-slate-200 dark:border-white/[0.08] text-slate-800 dark:text-slate-100'
                     }`}
                   >
                     {exaggerationMode === 'celebrate'
@@ -650,7 +650,7 @@ export const UxMotionPrinciplesLabModal: React.FC<{
                     </span>
                   </div>
                   <LayoutGroup id="lab-shared-element-demo">
-                    <div className="grid grid-cols-3 gap-1 p-1 rounded-xl bg-slate-200/70 dark:bg-white/[0.05]">
+                    <div className="grid grid-cols-3 gap-1 p-1 rounded-xl bg-slate-200/70 dark:bg-[#0F1626]/80">
                       {[
                         { id: 'ledger' as const, label: 'دفتر کل', stat: '۱۲۸ سند' },
                         { id: 'treasury' as const, label: 'خزانه', stat: '۱۴ چک' },
@@ -685,7 +685,7 @@ export const UxMotionPrinciplesLabModal: React.FC<{
                       })}
                     </div>
                   </LayoutGroup>
-                  <div className="p-2 rounded-xl bg-white dark:bg-white/[0.04] border border-slate-200/70 dark:border-white/[0.08] text-[11px] text-slate-600 dark:text-slate-300">
+                  <div className="p-2 rounded-xl bg-white dark:bg-[#0F1626]/80 border border-slate-200/70 dark:border-white/[0.08] text-[11px] text-slate-600 dark:text-slate-300">
                     کپسول فعال با <code className="font-code">layoutId</code> مشترک بین تب‌ها حرکت پیوسته دارد و زمان پاسخ زیر ۱۶ میلی‌ثانیه (آستانه دوهرتی &lt; ۴۰۰ms) است.
                   </div>
                 </div>

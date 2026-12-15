@@ -78,7 +78,7 @@ export const RowHoverPreview: React.FC<RowHoverPreviewProps> = ({
             role="tooltip"
             dir="rtl"
             style={{ top: coords.top, left: coords.left, width: 320 }}
-            className="fixed z-[85] pointer-events-none rounded-xl apex-glass-popover shadow-xl p-3 text-right text-xs text-slate-800 dark:text-slate-100"
+            className="fixed z-[85] pointer-events-none rounded-xl border border-slate-200 dark:border-white/[0.11] bg-white/98 dark:bg-[#0F1626]/80/98 backdrop-blur-md shadow-xl p-3 text-right text-xs text-slate-800 dark:text-slate-100"
           >
             {content}
           </div>,

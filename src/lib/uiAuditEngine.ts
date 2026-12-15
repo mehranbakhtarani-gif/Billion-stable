@@ -238,14 +238,9 @@ function resolveEffectiveBackground(el: HTMLElement, isDark: boolean): RgbaColor
     }
     cur = cur.parentElement;
   }
-  const isAura =
-    typeof document !== 'undefined' &&
-    document.documentElement.getAttribute('data-theme') === 'aura';
-  let acc: RgbaColor = isAura
-    ? { r: 20, g: 21, b: 23, a: 1 }
-    : isDark
-      ? { r: 11, g: 15, b: 23, a: 1 }
-      : { r: 248, g: 250, b: 252, a: 1 };
+  let acc: RgbaColor = isDark
+    ? { r: 11, g: 15, b: 23, a: 1 }
+    : { r: 248, g: 250, b: 252, a: 1 };
   for (let i = layers.length - 1; i >= 0; i -= 1) {
     acc = blendOverBackground(layers[i], acc);
   }

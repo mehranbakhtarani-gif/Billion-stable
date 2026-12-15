@@ -94,7 +94,7 @@ const DailyTrendTooltip: React.FC<CustomTooltipProps> = ({
   return (
     <div
       dir="rtl"
-      className="apex-glass-popover rounded-lg shadow-lg p-3 min-w-[220px] text-right text-xs"
+      className="bg-white dark:bg-[#0F1626]/80 border border-slate-200 dark:border-white/[0.11] rounded-lg shadow-lg p-3 min-w-[220px] text-right text-xs"
     >
       <div className="flex items-center justify-between gap-4 pb-2 mb-2 border-b border-slate-100 dark:border-white/[0.08]">
         <span className="font-bold text-slate-900 dark:text-white font-code tabular-nums">
@@ -869,7 +869,7 @@ export const DashboardWidget: React.FC<DashboardWidgetProps> = ({ onNavigate }) 
     <>
       <section
         aria-label="گزارش روند درآمد روزانه و هزینه‌های اخیر"
-        className="apex-bento-glass rounded-3xl overflow-hidden"
+        className="bg-white/84 dark:bg-[#0F1626]/80/78 border border-white/75 dark:border-white/[0.11] shadow-[0_18px_42px_-20px_rgba(15,23,42,0.16)] dark:shadow-[0_24px_56px_-20px_rgba(0,0,0,0.68)] rounded-3xl overflow-hidden"
       >
         {widgetContent(false)}
       </section>

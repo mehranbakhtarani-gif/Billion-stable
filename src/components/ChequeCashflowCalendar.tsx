@@ -217,7 +217,7 @@ export const ChequeCashflowCalendar: React.FC<ChequeCashflowCalendarProps> = ({
     return (
       <section
         aria-label="تقویم سررسید چک‌های صیادی ۳۰ روزه"
-        className="bg-[#0B121E]/60 backdrop-blur-xl border border-white/10 rounded-xl p-3 relative h-full flex flex-col justify-between overflow-hidden"
+        className="spatial-card apex-bento-glass relative h-full rounded-2xl p-4 sm:p-5 flex flex-col justify-between overflow-hidden"
       >
         <span
           aria-hidden="true"
@@ -248,25 +248,23 @@ export const ChequeCashflowCalendar: React.FC<ChequeCashflowCalendarProps> = ({
               onClick={handlePrevMonth}
               aria-label="ماه قبل"
               title="ماه قبل"
-              className="h-7 w-7 rounded-lg border border-slate-200/80 dark:border-white/[0.1] bg-white/70 dark:bg-white/[0.04] text-slate-600 dark:text-slate-300 apex-hover-accent hover:text-slate-900 dark:hover:text-white inline-flex items-center justify-center transition-colors cursor-pointer"
+              className="h-7 w-7 rounded-lg border border-slate-200/80 dark:border-white/[0.1] bg-white/70 dark:bg-white/[0.04] text-slate-600 dark:text-slate-300 hover:border-cyan-400/50 hover:text-cyan-600 dark:hover:text-cyan-300 inline-flex items-center justify-center transition-colors cursor-pointer"
             >
               <ChevronRight className="w-3.5 h-3.5" />
             </button>
-            {!compact && (
-              <button
-                type="button"
-                onClick={handleJumpToday}
-                className="px-2 h-7 rounded-lg border border-slate-200/80 dark:border-white/[0.1] bg-white/70 dark:bg-white/[0.04] text-[10.5px] font-bold text-slate-700 dark:text-slate-200 apex-hover-accent hover:text-slate-900 dark:hover:text-white transition-colors whitespace-nowrap cursor-pointer"
-              >
-                امروز
-              </button>
-            )}
+            <button
+              type="button"
+              onClick={handleJumpToday}
+              className="px-2 h-7 rounded-lg border border-slate-200/80 dark:border-white/[0.1] bg-white/70 dark:bg-white/[0.04] text-[10.5px] font-bold text-slate-700 dark:text-slate-200 hover:border-cyan-400/50 hover:text-cyan-600 dark:hover:text-cyan-300 transition-colors whitespace-nowrap cursor-pointer"
+            >
+              امروز
+            </button>
             <button
               type="button"
               onClick={handleNextMonth}
               aria-label="ماه بعد"
               title="ماه بعد"
-              className="h-7 w-7 rounded-lg border border-slate-200/80 dark:border-white/[0.1] bg-white/70 dark:bg-white/[0.04] text-slate-600 dark:text-slate-300 apex-hover-accent hover:text-slate-900 dark:hover:text-white inline-flex items-center justify-center transition-colors cursor-pointer"
+              className="h-7 w-7 rounded-lg border border-slate-200/80 dark:border-white/[0.1] bg-white/70 dark:bg-white/[0.04] text-slate-600 dark:text-slate-300 hover:border-cyan-400/50 hover:text-cyan-600 dark:hover:text-cyan-300 inline-flex items-center justify-center transition-colors cursor-pointer"
             >
               <ChevronLeft className="w-3.5 h-3.5" />
             </button>
@@ -447,7 +445,7 @@ export const ChequeCashflowCalendar: React.FC<ChequeCashflowCalendarProps> = ({
         />
         <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-200/70 dark:border-white/[0.08]">
           <div className="flex items-center gap-2.5">
-            <div className="apex-chip-active w-9 h-9 rounded-xl border flex items-center justify-center shrink-0">
+            <div className="w-9 h-9 rounded-xl bg-cyan-500/10 dark:bg-cyan-400/12 border border-cyan-500/20 text-cyan-600 dark:text-cyan-300 flex items-center justify-center shrink-0">
               <Calendar className="w-4.5 h-4.5" />
             </div>
             <div>
@@ -467,7 +465,7 @@ export const ChequeCashflowCalendar: React.FC<ChequeCashflowCalendarProps> = ({
                 type="checkbox"
                 checked={onlyOpenCheques}
                 onChange={(e) => setOnlyOpenCheques(e.target.checked)}
-                className="rounded border-slate-300 dark:border-white/20 text-[var(--apex-primary)] focus:ring-[var(--apex-primary)]"
+                className="rounded border-slate-300 dark:border-white/20 text-cyan-600 focus:ring-cyan-500"
               />
               <span>فقط چک‌های باز</span>
             </label>
@@ -504,7 +502,7 @@ export const ChequeCashflowCalendar: React.FC<ChequeCashflowCalendarProps> = ({
         <div className="mt-3 grid grid-cols-2 lg:grid-cols-4 gap-3">
           <div className="p-3 rounded-xl bg-slate-50/80 dark:bg-white/[0.03] border border-slate-200/70 dark:border-white/[0.07]">
             <div className="text-[11px] font-medium text-slate-500 dark:text-slate-400 flex items-center gap-1">
-              <Wallet className="apex-icon-accent w-3.5 h-3.5" />
+              <Wallet className="w-3.5 h-3.5 text-cyan-500 dark:text-cyan-400" />
               <span>موجودی نقد و بانک فعلی</span>
             </div>
             <div
@@ -742,7 +740,7 @@ export const ChequeCashflowCalendar: React.FC<ChequeCashflowCalendarProps> = ({
                                 <button
                                   type="button"
                                   onClick={() => onOpenParty(ch.partyId)}
-                                  className="text-slate-900 dark:text-slate-100 hover:underline underline-offset-2 truncate cursor-pointer"
+                                  className="text-slate-900 dark:text-slate-100 hover:text-cyan-600 dark:hover:text-cyan-300 underline-offset-2 hover:underline truncate cursor-pointer"
                                 >
                                   {ch.partyName}
                                 </button>
@@ -782,7 +780,7 @@ export const ChequeCashflowCalendar: React.FC<ChequeCashflowCalendarProps> = ({
                                 <button
                                   type="button"
                                   onClick={() => onQuickStatusChange(ch, 'deposited')}
-                                  className="apex-chip-active apex-hover-accent px-2.5 py-1 rounded-lg border text-[11px] font-bold whitespace-nowrap cursor-pointer"
+                                  className="px-2.5 py-1 rounded-lg border border-cyan-500/30 bg-cyan-500/10 text-[11px] font-bold text-cyan-700 dark:text-cyan-300 hover:bg-cyan-500/20 whitespace-nowrap cursor-pointer"
                                 >
                                   واگذاری به بانک
                                 </button>

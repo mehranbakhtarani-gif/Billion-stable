@@ -535,7 +535,7 @@ export const OfflineSyncHealthDashboard: React.FC<OfflineSyncHealthDashboardProp
               whileTap={{ scale: 0.96 }}
               transition={snappySpring}
               onClick={onOpenQueueMonitor}
-              className="h-11 sm:h-10 px-3.5 rounded-xl bg-white dark:bg-white/[0.05] border border-slate-200 dark:border-white/[0.11] hover:bg-slate-50 dark:hover:bg-white/[0.09] text-slate-700 dark:text-slate-200 text-xs font-medium inline-flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer"
+              className="h-11 sm:h-10 px-3.5 rounded-xl bg-white dark:bg-[#0F1626]/80 border border-slate-200 dark:border-white/[0.11] hover:bg-slate-50 dark:hover:bg-white/[0.07] text-slate-700 dark:text-slate-200 text-xs font-medium inline-flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer"
             >
               <Activity className="w-3.5 h-3.5" />
               <span>
@@ -563,7 +563,7 @@ export const OfflineSyncHealthDashboard: React.FC<OfflineSyncHealthDashboardProp
               whileTap={{ scale: 0.96 }}
               transition={snappySpring}
               onClick={onOpenSystemHealth}
-              className="h-11 sm:h-10 px-3.5 rounded-xl bg-white dark:bg-white/[0.05] border border-slate-200 dark:border-white/[0.11] hover:bg-slate-50 dark:hover:bg-white/[0.09] text-slate-700 dark:text-slate-200 text-xs font-medium inline-flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer"
+              className="h-11 sm:h-10 px-3.5 rounded-xl bg-white dark:bg-[#0F1626]/80 border border-slate-200 dark:border-white/[0.11] hover:bg-slate-50 dark:hover:bg-white/[0.07] text-slate-700 dark:text-slate-200 text-xs font-medium inline-flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer"
             >
               <ShieldCheck className="w-3.5 h-3.5" />
               <span>اسکن کل سیستم</span>
@@ -780,7 +780,7 @@ export const OfflineSyncHealthDashboard: React.FC<OfflineSyncHealthDashboardProp
             <div className="hidden sm:block overflow-x-auto">
               <table className="w-full text-right border-collapse">
                 <thead>
-                  <tr className="bg-slate-50/70 dark:bg-white/[0.04] text-xs text-slate-500 dark:text-slate-400 border-b border-slate-100 dark:border-white/[0.08]">
+                  <tr className="bg-slate-50/70 dark:bg-[#0D1526]/95 text-xs text-slate-500 dark:text-slate-400 border-b border-slate-100 dark:border-white/[0.08]">
                     <th className="py-3 px-4 font-medium">لایه همگام‌سازی</th>
                     <th className="py-3 px-4 font-medium whitespace-nowrap">آخرین زمان سینک</th>
                     <th className="py-3 px-4 font-medium whitespace-nowrap">نسخه / جزئیات</th>

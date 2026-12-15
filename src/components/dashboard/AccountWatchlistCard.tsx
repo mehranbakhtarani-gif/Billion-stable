@@ -4,7 +4,6 @@ import { Bookmark, ExternalLink, Plus, Search, X } from 'lucide-react';
 import { useAccounting } from '../../context/AccountingContext';
 import { formatCompactMoney, toPersianDigits } from '../../shared/format';
 import { ActiveModule } from '../../types/accounting';
-import { Z_LAYER } from '../../lib/zIndex';
 
 const WATCHLIST_STORAGE_KEY = 'holoo_dashboard_account_watchlist_v1';
 const DEFAULT_WATCHLIST_CODES = ['10101', '10201', '10401', '30101'];
@@ -140,7 +139,7 @@ export const AccountWatchlistCard: React.FC<AccountWatchlistCardProps> = ({ onNa
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 exit={{ opacity: 0, y: 4, scale: 0.98 }}
                 transition={{ duration: 0.13 }}
-                className={`apex-glass-popover absolute left-0 top-full mt-1.5 ${Z_LAYER.popoverSurface} w-72 rounded-2xl shadow-2xl p-2.5 space-y-2`}
+                className="apex-glass-popover absolute left-0 top-full mt-1.5 z-40 w-72 rounded-2xl shadow-2xl p-2.5 space-y-2"
               >
                 <div className="relative">
                   <Search className="w-3.5 h-3.5 text-slate-400 absolute right-2.5 top-1/2 -translate-y-1/2" />

@@ -673,7 +673,7 @@ export const DashboardChequeAlerts: React.FC<DashboardChequeAlertsProps> = ({ on
                       <select
                         value={selectedBankCode}
                         onChange={(e) => setSelectedBankCode(e.target.value)}
-                        className="px-2.5 py-1.5 rounded-xl border border-slate-300/80 dark:border-white/[0.12] bg-white dark:bg-white/[0.05] text-slate-900 dark:text-slate-100 text-xs"
+                        className="px-2.5 py-1.5 rounded-xl border border-slate-300/80 dark:border-white/[0.12] bg-white dark:bg-[#0B1222] text-slate-900 dark:text-slate-100 text-xs"
                       >
                         {bankAccounts.map((b) => (
                           <option key={b.code} value={b.code}>

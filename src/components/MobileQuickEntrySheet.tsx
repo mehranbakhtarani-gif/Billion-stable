@@ -289,7 +289,7 @@ export const MobileQuickEntrySheet: React.FC<MobileQuickEntrySheetProps> = ({
             {/* Top bar */}
         <div className="px-4 py-3.5 border-b border-slate-200/75 dark:border-white/[0.08] flex items-center justify-between gap-2 bg-slate-50/60 dark:bg-white/[0.025]">
           <div className="flex items-center gap-2 min-w-0">
-            <span className="w-8 h-8 rounded-xl apex-icon-accent inline-flex items-center justify-center shrink-0">
+            <span className="w-8 h-8 rounded-xl bg-gradient-to-br from-cyan-500/20 to-violet-500/25 border border-cyan-400/35 text-cyan-600 dark:text-cyan-300 inline-flex items-center justify-center shrink-0">
               <Zap className="w-4 h-4" />
             </span>
             <div className="min-w-0">
@@ -427,7 +427,7 @@ export const MobileQuickEntrySheet: React.FC<MobileQuickEntrySheetProps> = ({
                       className={`px-2.5 py-1 rounded-lg text-[11px] font-semibold border transition-colors cursor-pointer ${
                         selected
                           ? 'bg-blue-50 dark:bg-blue-950/60 border-[#2563EB] text-[#1D4ED8] dark:text-blue-300'
-                          : 'bg-white dark:bg-white/[0.04] border-slate-200 dark:border-white/[0.11] text-slate-600 dark:text-slate-300 hover:border-blue-300'
+                          : 'bg-white dark:bg-[#0F1626]/80 border-slate-200 dark:border-white/[0.11] text-slate-600 dark:text-slate-300 hover:border-blue-300'
                       }`}
                     >
                       {p.name}
@@ -536,7 +536,7 @@ export const MobileQuickEntrySheet: React.FC<MobileQuickEntrySheetProps> = ({
                       className={`px-2.5 py-1 rounded-lg text-[11px] font-mono font-bold border transition-colors cursor-pointer ${
                         quantityKg === preset
                           ? 'bg-[#2563EB] border-[#2563EB] text-white'
-                          : 'bg-white dark:bg-white/[0.04] border-slate-200 dark:border-white/[0.11] text-slate-700 dark:text-slate-300 hover:border-blue-400'
+                          : 'bg-white dark:bg-[#0F1626]/80 border-slate-200 dark:border-white/[0.11] text-slate-700 dark:text-slate-300 hover:border-blue-400'
                       }`}
                     >
                       {toPersianDigits(preset)}
@@ -713,7 +713,7 @@ export const MobileQuickEntrySheet: React.FC<MobileQuickEntrySheetProps> = ({
                       className={`px-2.5 py-1 rounded-lg text-[11px] font-bold border transition-colors cursor-pointer ${
                         treasuryAmount === chip.irr
                           ? 'bg-[#2563EB] border-[#2563EB] text-white'
-                          : 'bg-white dark:bg-white/[0.04] border-slate-200 dark:border-white/[0.11] text-slate-700 dark:text-slate-300 hover:border-blue-400'
+                          : 'bg-white dark:bg-[#0F1626]/80 border-slate-200 dark:border-white/[0.11] text-slate-700 dark:text-slate-300 hover:border-blue-400'
                       }`}
                     >
                       {chip.label}

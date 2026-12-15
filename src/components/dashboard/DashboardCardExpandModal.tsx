@@ -356,13 +356,13 @@ export const DashboardCardExpandModal: React.FC<DashboardCardExpandModalProps> =
   const tooltipStyle = useMemo(
     () => ({
       borderRadius: '14px',
-      border: '1px solid var(--spatial-popover-border, rgba(255,255,255,0.16))',
-      backgroundColor: 'var(--spatial-popover-bg, rgba(14, 16, 22, 0.92))',
-      color: 'var(--apex-ink, #f8fafc)',
+      border: '1px solid rgba(255,255,255,0.16)',
+      backgroundColor: 'rgba(11,18,38,0.95)',
+      color: '#f8fafc',
       fontSize: '12px',
       direction: 'rtl' as const,
       textAlign: 'right' as const,
-      boxShadow: 'var(--spatial-popover-shadow, 0 20px 40px -12px rgba(0, 0, 0, 0.55))',
+      boxShadow: '0 20px 40px -12px rgba(0, 0, 0, 0.55)',
     }),
     []
   );
@@ -617,9 +617,9 @@ export const DashboardCardExpandModal: React.FC<DashboardCardExpandModalProps> =
             }`}
           >
             {/* Modal Header */}
-            <header className="px-5 py-4 border-b border-slate-200/75 dark:border-white/[0.08] flex flex-wrap items-center justify-between gap-3 bg-white/85 dark:bg-black/35 backdrop-blur-md shrink-0">
+            <header className="px-5 py-4 border-b border-slate-200/75 dark:border-white/[0.08] flex flex-wrap items-center justify-between gap-3 bg-white/85 dark:bg-[#0B1222]/85 backdrop-blur-md shrink-0">
               <div className="flex items-start gap-3 min-w-0">
-                <div className="w-10 h-10 rounded-xl apex-icon-accent flex items-center justify-center shrink-0">
+                <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-500/15 to-violet-500/20 text-cyan-600 dark:text-cyan-300 border border-cyan-400/30 flex items-center justify-center shrink-0">
                   <meta.icon className="w-5 h-5" />
                 </div>
                 <div className="min-w-0">
@@ -725,7 +725,7 @@ export const DashboardCardExpandModal: React.FC<DashboardCardExpandModalProps> =
                   </div>
 
                   <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-                    <div className="lg:col-span-6 rounded-xl border border-slate-200/80 dark:border-white/[0.08] p-4 bg-white dark:bg-white/[0.035]">
+                    <div className="lg:col-span-6 rounded-xl border border-slate-200/80 dark:border-white/[0.08] p-4 bg-white dark:bg-[#151A24]">
                       <div className="text-sm font-bold text-slate-900 dark:text-white mb-1">
                         مقایسه مانده صندوق‌ها و بانک‌ها
                       </div>
@@ -764,7 +764,7 @@ export const DashboardCardExpandModal: React.FC<DashboardCardExpandModalProps> =
                       </div>
                     </div>
 
-                    <div className="lg:col-span-6 rounded-xl border border-slate-200/80 dark:border-white/[0.08] p-4 bg-white dark:bg-white/[0.035]">
+                    <div className="lg:col-span-6 rounded-xl border border-slate-200/80 dark:border-white/[0.08] p-4 bg-white dark:bg-[#151A24]">
                       <div className="text-sm font-bold text-slate-900 dark:text-white mb-1">
                         روند تجمعی نقدینگی سال مالی {toPersianDigits(fiscalYear)}
                       </div>
@@ -806,11 +806,11 @@ export const DashboardCardExpandModal: React.FC<DashboardCardExpandModalProps> =
                     </div>
                   </div>
 
-                  <div className="rounded-xl border border-slate-200/80 dark:border-white/[0.08] overflow-hidden bg-white dark:bg-white/[0.035]">
+                  <div className="rounded-xl border border-slate-200/80 dark:border-white/[0.08] overflow-hidden bg-white dark:bg-[#151A24]">
                     <div className="overflow-x-auto">
                       <table className="w-full text-right border-collapse text-xs sm:text-sm">
                         <thead>
-                          <tr className="bg-slate-50 dark:bg-white/[0.05] text-slate-500 dark:text-slate-400 border-b border-slate-200/80 dark:border-white/[0.08]">
+                          <tr className="bg-slate-50 dark:bg-[#0D1526]/95 text-slate-500 dark:text-slate-400 border-b border-slate-200/80 dark:border-white/[0.08]">
                             <th className="py-3 px-4 font-medium whitespace-nowrap">کد حساب</th>
                             <th className="py-3 px-4 font-medium">عنوان کامل حساب</th>
                             <th className="py-3 px-4 font-medium whitespace-nowrap">گروه</th>
@@ -890,11 +890,11 @@ export const DashboardCardExpandModal: React.FC<DashboardCardExpandModalProps> =
                       value={searchQuery}
                       onChange={(e) => setSearchQuery(e.target.value)}
                       placeholder="جستجوی طرف‌حساب، کد یا شماره تماس..."
-                      className="w-full h-10 pr-10 pl-3 rounded-xl bg-white dark:bg-white/[0.05] border border-slate-200 dark:border-white/[0.11] text-xs sm:text-sm text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500"
+                      className="w-full h-10 pr-10 pl-3 rounded-xl bg-white dark:bg-[#0F1626]/80 border border-slate-200 dark:border-white/[0.11] text-xs sm:text-sm text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500"
                     />
                   </div>
 
-                  <div className="rounded-xl border border-slate-200/80 dark:border-white/[0.08] overflow-hidden bg-white dark:bg-white/[0.035]">
+                  <div className="rounded-xl border border-slate-200/80 dark:border-white/[0.08] overflow-hidden bg-white dark:bg-[#151A24]">
                     {debtorParties.length === 0 ? (
                       <div className="p-10 text-center text-sm text-slate-500 dark:text-slate-400">
                         هیچ طرف‌حساب بدهکاری با فیلتر فعلی یافت نشد.
@@ -903,7 +903,7 @@ export const DashboardCardExpandModal: React.FC<DashboardCardExpandModalProps> =
                       <div className="overflow-x-auto">
                         <table className="w-full text-right border-collapse text-xs sm:text-sm">
                           <thead>
-                            <tr className="bg-slate-50 dark:bg-white/[0.05] text-slate-500 dark:text-slate-400 border-b border-slate-200/80 dark:border-white/[0.08]">
+                            <tr className="bg-slate-50 dark:bg-[#0D1526]/95 text-slate-500 dark:text-slate-400 border-b border-slate-200/80 dark:border-white/[0.08]">
                               <th className="py-3 px-4 font-medium whitespace-nowrap">کد</th>
                               <th className="py-3 px-4 font-medium">نام طرف‌حساب</th>
                               <th className="py-3 px-4 font-medium whitespace-nowrap">تلفن</th>
@@ -1005,7 +1005,7 @@ export const DashboardCardExpandModal: React.FC<DashboardCardExpandModalProps> =
                         value={searchQuery}
                         onChange={(e) => setSearchQuery(e.target.value)}
                         placeholder="جستجوی نام کالا، کد SKU، انبار یا دسته‌بندی..."
-                        className="w-full h-10 pr-10 pl-3 rounded-xl bg-white dark:bg-white/[0.05] border border-slate-200 dark:border-white/[0.11] text-xs sm:text-sm text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500"
+                        className="w-full h-10 pr-10 pl-3 rounded-xl bg-white dark:bg-[#0F1626]/80 border border-slate-200 dark:border-white/[0.11] text-xs sm:text-sm text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500"
                       />
                     </div>
                     <div className="inline-flex items-center p-1 bg-slate-100/90 dark:bg-white/[0.05] border border-slate-200/70 dark:border-white/[0.08] rounded-xl">
@@ -1014,7 +1014,7 @@ export const DashboardCardExpandModal: React.FC<DashboardCardExpandModalProps> =
                         onClick={() => setInventoryFilter('all')}
                         className={`px-3 py-1.5 text-xs rounded-lg transition-colors whitespace-nowrap cursor-pointer ${
                           inventoryFilter === 'all'
-                            ? 'bg-white dark:bg-white/[0.05] text-slate-900 dark:text-white font-semibold shadow-xs'
+                            ? 'bg-white dark:bg-[#0F1626]/80 text-slate-900 dark:text-white font-semibold shadow-xs'
                             : 'text-slate-600 dark:text-slate-400 font-medium'
                         }`}
                       >
@@ -1034,11 +1034,11 @@ export const DashboardCardExpandModal: React.FC<DashboardCardExpandModalProps> =
                     </div>
                   </div>
 
-                  <div className="rounded-xl border border-slate-200/80 dark:border-white/[0.08] overflow-hidden bg-white dark:bg-white/[0.035]">
+                  <div className="rounded-xl border border-slate-200/80 dark:border-white/[0.08] overflow-hidden bg-white dark:bg-[#151A24]">
                     <div className="overflow-x-auto">
                       <table className="w-full text-right border-collapse text-xs sm:text-sm">
                         <thead>
-                          <tr className="bg-slate-50 dark:bg-white/[0.05] text-slate-500 dark:text-slate-400 border-b border-slate-200/80 dark:border-white/[0.08]">
+                          <tr className="bg-slate-50 dark:bg-[#0D1526]/95 text-slate-500 dark:text-slate-400 border-b border-slate-200/80 dark:border-white/[0.08]">
                             <th className="py-3 px-4 font-medium whitespace-nowrap">کد SKU</th>
                             <th className="py-3 px-4 font-medium">نام کالا</th>
                             <th className="py-3 px-4 font-medium whitespace-nowrap">انبار</th>
@@ -1106,7 +1106,7 @@ export const DashboardCardExpandModal: React.FC<DashboardCardExpandModalProps> =
                         value={searchQuery}
                         onChange={(e) => setSearchQuery(e.target.value)}
                         placeholder="جستجوی فازی شماره فاکتور، طرف‌حساب، تاریخ یا کالا..."
-                        className="w-full h-10 pr-10 pl-3 rounded-xl bg-white dark:bg-white/[0.05] border border-slate-200 dark:border-white/[0.11] text-xs sm:text-sm text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500"
+                        className="w-full h-10 pr-10 pl-3 rounded-xl bg-white dark:bg-[#0F1626]/80 border border-slate-200 dark:border-white/[0.11] text-xs sm:text-sm text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500"
                       />
                     </div>
                     <div className="flex flex-wrap items-center gap-1 p-1 bg-slate-100/90 dark:bg-white/[0.05] border border-slate-200/70 dark:border-white/[0.08] rounded-xl">
@@ -1122,7 +1122,7 @@ export const DashboardCardExpandModal: React.FC<DashboardCardExpandModalProps> =
                           onClick={() => setInvoiceTypeFilter(tab.id)}
                           className={`px-3 py-1.5 text-xs rounded-lg transition-colors whitespace-nowrap cursor-pointer ${
                             invoiceTypeFilter === tab.id
-                              ? 'bg-white dark:bg-white/[0.05] text-slate-900 dark:text-white font-semibold shadow-xs'
+                              ? 'bg-white dark:bg-[#0F1626]/80 text-slate-900 dark:text-white font-semibold shadow-xs'
                               : 'text-slate-600 dark:text-slate-400 font-medium'
                           }`}
                         >
@@ -1132,7 +1132,7 @@ export const DashboardCardExpandModal: React.FC<DashboardCardExpandModalProps> =
                     </div>
                   </div>
 
-                  <div className="rounded-xl border border-slate-200/80 dark:border-white/[0.08] overflow-hidden bg-white dark:bg-white/[0.035]">
+                  <div className="rounded-xl border border-slate-200/80 dark:border-white/[0.08] overflow-hidden bg-white dark:bg-[#151A24]">
                     {sortedInvoices.length === 0 ? (
                       <div className="p-10 text-center text-sm text-slate-500 dark:text-slate-400">
                         فاکتوری مطابق با جستجو یا فیلتر انتخابی یافت نشد.
@@ -1141,7 +1141,7 @@ export const DashboardCardExpandModal: React.FC<DashboardCardExpandModalProps> =
                       <div className="overflow-x-auto">
                         <table className="w-full text-right border-collapse text-xs sm:text-sm">
                           <thead>
-                            <tr className="bg-slate-50 dark:bg-white/[0.05] text-slate-500 dark:text-slate-400 border-b border-slate-200/80 dark:border-white/[0.08]">
+                            <tr className="bg-slate-50 dark:bg-[#0D1526]/95 text-slate-500 dark:text-slate-400 border-b border-slate-200/80 dark:border-white/[0.08]">
                               <th className="py-3 px-4 font-medium whitespace-nowrap">شماره فاکتور</th>
                               <th className="py-3 px-4 font-medium">طرف حساب</th>
                               <th className="py-3 px-4 font-medium whitespace-nowrap">تاریخ</th>
@@ -1268,7 +1268,7 @@ export const DashboardCardExpandModal: React.FC<DashboardCardExpandModalProps> =
                     ))}
                   </div>
 
-                  <div className="rounded-xl border border-slate-200/80 dark:border-white/[0.08] overflow-hidden bg-white dark:bg-white/[0.035]">
+                  <div className="rounded-xl border border-slate-200/80 dark:border-white/[0.08] overflow-hidden bg-white dark:bg-[#151A24]">
                     <div className="px-4 py-3.5 border-b border-slate-200/80 dark:border-white/[0.08] flex items-center justify-between gap-2">
                       <div>
                         <h3 className="text-sm font-bold text-slate-900 dark:text-white">
@@ -1299,7 +1299,7 @@ export const DashboardCardExpandModal: React.FC<DashboardCardExpandModalProps> =
                       <div className="overflow-x-auto">
                         <table className="w-full text-right border-collapse text-xs sm:text-sm">
                           <thead>
-                            <tr className="bg-slate-50 dark:bg-white/[0.05] text-slate-500 dark:text-slate-400 border-b border-slate-200/80 dark:border-white/[0.08]">
+                            <tr className="bg-slate-50 dark:bg-[#0D1526]/95 text-slate-500 dark:text-slate-400 border-b border-slate-200/80 dark:border-white/[0.08]">
                               <th className="py-3 px-4 font-medium">کالا</th>
                               <th className="py-3 px-4 font-medium">انبار</th>
                               <th className="py-3 px-4 font-medium text-left">موجودی فعلی</th>
@@ -1348,7 +1348,7 @@ export const DashboardCardExpandModal: React.FC<DashboardCardExpandModalProps> =
               {/* 6. WIDGET: LIQUIDITY PULSE OR ANALYTICS: MONTHLY CASHFLOW */}
               {(cardId === 'widget:liquidity_pulse' || cardId === 'analytics:cashflow') && (
                 <>
-                  <div className="rounded-xl border border-slate-200/80 dark:border-white/[0.08] p-5 bg-white dark:bg-white/[0.035]">
+                  <div className="rounded-xl border border-slate-200/80 dark:border-white/[0.08] p-5 bg-white dark:bg-[#151A24]">
                     <div className="h-80 sm:h-96 w-full min-w-0" dir="ltr">
                       <ResponsiveContainer width="100%" height="100%" minWidth={0}>
                         <ComposedChart
@@ -1387,11 +1387,11 @@ export const DashboardCardExpandModal: React.FC<DashboardCardExpandModalProps> =
                     </div>
                   </div>
 
-                  <div className="rounded-xl border border-slate-200/80 dark:border-white/[0.08] overflow-hidden bg-white dark:bg-white/[0.035]">
+                  <div className="rounded-xl border border-slate-200/80 dark:border-white/[0.08] overflow-hidden bg-white dark:bg-[#151A24]">
                     <div className="overflow-x-auto">
                       <table className="w-full text-right border-collapse text-xs sm:text-sm">
                         <thead>
-                          <tr className="bg-slate-50 dark:bg-white/[0.05] text-slate-500 dark:text-slate-400 border-b border-slate-200/80 dark:border-white/[0.08]">
+                          <tr className="bg-slate-50 dark:bg-[#0D1526]/95 text-slate-500 dark:text-slate-400 border-b border-slate-200/80 dark:border-white/[0.08]">
                             <th className="py-3 px-4 font-medium">ماه</th>
                             <th className="py-3 px-4 font-medium text-left">ورودی نقدی ({unitLabel})</th>
                             <th className="py-3 px-4 font-medium text-left">خروجی نقدی ({unitLabel})</th>
@@ -1482,7 +1482,7 @@ export const DashboardCardExpandModal: React.FC<DashboardCardExpandModalProps> =
                         value={searchQuery}
                         onChange={(e) => setSearchQuery(e.target.value)}
                         placeholder="جستجوی طرف‌حساب، بانک، شناسه صیادی یا تاریخ سررسید..."
-                        className="w-full h-10 pr-10 pl-3 rounded-xl bg-white dark:bg-white/[0.05] border border-slate-200 dark:border-white/[0.11] text-xs sm:text-sm text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500"
+                        className="w-full h-10 pr-10 pl-3 rounded-xl bg-white dark:bg-[#0F1626]/80 border border-slate-200 dark:border-white/[0.11] text-xs sm:text-sm text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500"
                       />
                     </div>
                     <div className="inline-flex items-center p-1 bg-slate-100/90 dark:bg-white/[0.05] border border-slate-200/70 dark:border-white/[0.08] rounded-xl">
@@ -1499,7 +1499,7 @@ export const DashboardCardExpandModal: React.FC<DashboardCardExpandModalProps> =
                           onClick={() => setChequeDirFilter(opt.id)}
                           className={`px-3 py-1.5 text-xs rounded-lg transition-colors whitespace-nowrap cursor-pointer ${
                             chequeDirFilter === opt.id
-                              ? 'bg-white dark:bg-white/[0.05] text-slate-900 dark:text-white font-semibold shadow-xs'
+                              ? 'bg-white dark:bg-[#0F1626]/80 text-slate-900 dark:text-white font-semibold shadow-xs'
                               : 'text-slate-600 dark:text-slate-400 font-medium'
                           }`}
                         >
@@ -1509,7 +1509,7 @@ export const DashboardCardExpandModal: React.FC<DashboardCardExpandModalProps> =
                     </div>
                   </div>
 
-                  <div className="rounded-xl border border-slate-200/80 dark:border-white/[0.08] overflow-hidden bg-white dark:bg-white/[0.035]">
+                  <div className="rounded-xl border border-slate-200/80 dark:border-white/[0.08] overflow-hidden bg-white dark:bg-[#151A24]">
                     {filteredChequeAlerts.length === 0 ? (
                       <div className="p-10 text-center text-sm text-slate-500 dark:text-slate-400">
                         چک فعالی با فیلتر انتخابی یافت نشد (تعداد کل چک‌های ثبت‌شده: {toPersianDigits(cheques.length)}).
@@ -1518,7 +1518,7 @@ export const DashboardCardExpandModal: React.FC<DashboardCardExpandModalProps> =
                       <div className="overflow-x-auto">
                         <table className="w-full text-right border-collapse text-xs sm:text-sm">
                           <thead>
-                            <tr className="bg-slate-50 dark:bg-white/[0.05] text-slate-500 dark:text-slate-400 border-b border-slate-200/80 dark:border-white/[0.08]">
+                            <tr className="bg-slate-50 dark:bg-[#0D1526]/95 text-slate-500 dark:text-slate-400 border-b border-slate-200/80 dark:border-white/[0.08]">
                               <th className="py-3 px-4 font-medium">طرف حساب</th>
                               <th className="py-3 px-4 font-medium whitespace-nowrap">بانک / صیادی</th>
                               <th className="py-3 px-4 font-medium whitespace-nowrap">نوع</th>
@@ -1591,7 +1591,7 @@ export const DashboardCardExpandModal: React.FC<DashboardCardExpandModalProps> =
               {/* 8. ANALYTICS: EXPENSE COMPOSITION */}
               {cardId === 'analytics:expenses' && (
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-                  <div className="lg:col-span-5 rounded-xl border border-slate-200/80 dark:border-white/[0.08] p-5 bg-white dark:bg-white/[0.035]">
+                  <div className="lg:col-span-5 rounded-xl border border-slate-200/80 dark:border-white/[0.08] p-5 bg-white dark:bg-[#151A24]">
                     <div className="h-80 w-full min-w-0" dir="ltr">
                       <ResponsiveContainer width="100%" height="100%" minWidth={0}>
                         <PieChart>
@@ -1620,10 +1620,10 @@ export const DashboardCardExpandModal: React.FC<DashboardCardExpandModalProps> =
                       </ResponsiveContainer>
                     </div>
                   </div>
-                  <div className="lg:col-span-7 rounded-xl border border-slate-200/80 dark:border-white/[0.08] overflow-x-auto bg-white dark:bg-white/[0.035]">
+                  <div className="lg:col-span-7 rounded-xl border border-slate-200/80 dark:border-white/[0.08] overflow-x-auto bg-white dark:bg-[#151A24]">
                     <table className="w-full text-right border-collapse text-xs sm:text-sm">
                       <thead>
-                        <tr className="bg-slate-50 dark:bg-white/[0.05] text-slate-500 dark:text-slate-400 border-b border-slate-200/80 dark:border-white/[0.08]">
+                        <tr className="bg-slate-50 dark:bg-[#0D1526]/95 text-slate-500 dark:text-slate-400 border-b border-slate-200/80 dark:border-white/[0.08]">
                           <th className="py-3 px-4 font-medium">کد</th>
                           <th className="py-3 px-4 font-medium">سرفصل هزینه / بهای تمام‌شده</th>
                           <th className="py-3 px-4 font-medium text-left">سهم</th>
@@ -1661,7 +1661,7 @@ export const DashboardCardExpandModal: React.FC<DashboardCardExpandModalProps> =
               {/* 9. ANALYTICS: MONTHLY P&L */}
               {cardId === 'analytics:pnl' && (
                 <>
-                  <div className="rounded-xl border border-slate-200/80 dark:border-white/[0.08] p-5 bg-white dark:bg-white/[0.035]">
+                  <div className="rounded-xl border border-slate-200/80 dark:border-white/[0.08] p-5 bg-white dark:bg-[#151A24]">
                     <div className="h-80 sm:h-96 w-full min-w-0" dir="ltr">
                       <ResponsiveContainer width="100%" height="100%" minWidth={0}>
                         <BarChart data={pnlBarData} margin={{ top: 12, right: 20, left: 4, bottom: 4 }}>
@@ -1684,11 +1684,11 @@ export const DashboardCardExpandModal: React.FC<DashboardCardExpandModalProps> =
                     </div>
                   </div>
 
-                  <div className="rounded-xl border border-slate-200/80 dark:border-white/[0.08] overflow-hidden bg-white dark:bg-white/[0.035]">
+                  <div className="rounded-xl border border-slate-200/80 dark:border-white/[0.08] overflow-hidden bg-white dark:bg-[#151A24]">
                     <div className="overflow-x-auto">
                       <table className="w-full text-right border-collapse text-xs sm:text-sm">
                         <thead>
-                          <tr className="bg-slate-50 dark:bg-white/[0.05] text-slate-500 dark:text-slate-400 border-b border-slate-200/80 dark:border-white/[0.08]">
+                          <tr className="bg-slate-50 dark:bg-[#0D1526]/95 text-slate-500 dark:text-slate-400 border-b border-slate-200/80 dark:border-white/[0.08]">
                             <th className="py-3 px-4 font-medium">ماه</th>
                             <th className="py-3 px-4 font-medium text-left">درآمد ({unitLabel})</th>
                             <th className="py-3 px-4 font-medium text-left">هزینه ({unitLabel})</th>
@@ -1744,7 +1744,7 @@ export const DashboardCardExpandModal: React.FC<DashboardCardExpandModalProps> =
                         value={searchQuery}
                         onChange={(e) => setSearchQuery(e.target.value)}
                         placeholder="جستجوی شماره سند، شرح یا نام حساب..."
-                        className="w-full h-10 pr-10 pl-3 rounded-xl bg-white dark:bg-white/[0.05] border border-slate-200 dark:border-white/[0.11] text-xs sm:text-sm text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500"
+                        className="w-full h-10 pr-10 pl-3 rounded-xl bg-white dark:bg-[#0F1626]/80 border border-slate-200 dark:border-white/[0.11] text-xs sm:text-sm text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500"
                       />
                     </div>
                     <div className="inline-flex items-center p-1 bg-slate-100/90 dark:bg-white/[0.05] border border-slate-200/70 dark:border-white/[0.08] rounded-xl">
@@ -1761,7 +1761,7 @@ export const DashboardCardExpandModal: React.FC<DashboardCardExpandModalProps> =
                           onClick={() => setVoucherStatusFilter(opt.id)}
                           className={`px-3 py-1.5 text-xs rounded-lg transition-colors whitespace-nowrap cursor-pointer ${
                             voucherStatusFilter === opt.id
-                              ? 'bg-white dark:bg-white/[0.05] text-slate-900 dark:text-white font-semibold shadow-xs'
+                              ? 'bg-white dark:bg-[#0F1626]/80 text-slate-900 dark:text-white font-semibold shadow-xs'
                               : 'text-slate-600 dark:text-slate-400 font-medium'
                           }`}
                         >
@@ -1771,11 +1771,11 @@ export const DashboardCardExpandModal: React.FC<DashboardCardExpandModalProps> =
                     </div>
                   </div>
 
-                  <div className="rounded-xl border border-slate-200/80 dark:border-white/[0.08] overflow-hidden bg-white dark:bg-white/[0.035]">
+                  <div className="rounded-xl border border-slate-200/80 dark:border-white/[0.08] overflow-hidden bg-white dark:bg-[#151A24]">
                     <div className="overflow-x-auto">
                       <table className="w-full text-right border-collapse text-xs sm:text-sm">
                         <thead>
-                          <tr className="bg-slate-50 dark:bg-white/[0.05] text-slate-500 dark:text-slate-400 border-b border-slate-200/80 dark:border-white/[0.08]">
+                          <tr className="bg-slate-50 dark:bg-[#0D1526]/95 text-slate-500 dark:text-slate-400 border-b border-slate-200/80 dark:border-white/[0.08]">
                             <th className="py-3 px-4 font-medium whitespace-nowrap">شماره سند</th>
                             <th className="py-3 px-4 font-medium whitespace-nowrap">تاریخ</th>
                             <th className="py-3 px-4 font-medium">شرح سند</th>
@@ -1868,7 +1868,7 @@ export const DashboardCardExpandModal: React.FC<DashboardCardExpandModalProps> =
                         value={searchQuery}
                         onChange={(e) => setSearchQuery(e.target.value)}
                         placeholder="جستجوی شماره سند، طرف حساب، پرونده یا شرح..."
-                        className="w-full h-10 pr-10 pl-3 rounded-xl bg-white dark:bg-white/[0.05] border border-slate-200 dark:border-white/[0.11] text-xs sm:text-sm text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500"
+                        className="w-full h-10 pr-10 pl-3 rounded-xl bg-white dark:bg-[#0F1626]/80 border border-slate-200 dark:border-white/[0.11] text-xs sm:text-sm text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500"
                       />
                     </div>
 
@@ -1889,7 +1889,7 @@ export const DashboardCardExpandModal: React.FC<DashboardCardExpandModalProps> =
                             onClick={() => setPendingDocTypeFilter(opt.id)}
                             className={`px-3 py-1.5 text-xs rounded-lg transition-colors whitespace-nowrap cursor-pointer ${
                               pendingDocTypeFilter === opt.id
-                                ? 'bg-white dark:bg-white/[0.05] text-slate-900 dark:text-white font-semibold shadow-xs'
+                                ? 'bg-white dark:bg-[#0F1626]/80 text-slate-900 dark:text-white font-semibold shadow-xs'
                                 : 'text-slate-600 dark:text-slate-400 font-medium'
                             }`}
                           >
@@ -1920,7 +1920,7 @@ export const DashboardCardExpandModal: React.FC<DashboardCardExpandModalProps> =
                     </div>
                   </div>
 
-                  <div className="rounded-xl border border-slate-200/80 dark:border-white/[0.08] overflow-hidden bg-white dark:bg-white/[0.035]">
+                  <div className="rounded-xl border border-slate-200/80 dark:border-white/[0.08] overflow-hidden bg-white dark:bg-[#151A24]">
                     {pendingApprovalRows.length === 0 ? (
                       <div className="p-10 text-center space-y-2">
                         <CheckCircle2 className="w-7 h-7 text-emerald-600 dark:text-emerald-400 mx-auto" />
@@ -1935,7 +1935,7 @@ export const DashboardCardExpandModal: React.FC<DashboardCardExpandModalProps> =
                       <div className="overflow-x-auto">
                         <table className="w-full text-right border-collapse text-xs sm:text-sm">
                           <thead>
-                            <tr className="bg-slate-50 dark:bg-white/[0.05] text-slate-500 dark:text-slate-400 border-b border-slate-200/80 dark:border-white/[0.08]">
+                            <tr className="bg-slate-50 dark:bg-[#0D1526]/95 text-slate-500 dark:text-slate-400 border-b border-slate-200/80 dark:border-white/[0.08]">
                               <th className="py-3 px-4 font-medium whitespace-nowrap">نوع سند</th>
                               <th className="py-3 px-4 font-medium whitespace-nowrap">شماره مرجع</th>
                               <th className="py-3 px-4 font-medium">شرح / طرف حساب</th>

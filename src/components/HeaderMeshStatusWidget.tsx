@@ -253,7 +253,7 @@ export const HeaderMeshStatusWidget: React.FC<HeaderMeshStatusWidgetProps> = Rea
 
     const buttonToneClass =
       syncState === 'syncing'
-        ? 'apex-chip-active shadow-sm'
+        ? 'text-cyan-700 dark:text-[#67E8F9] bg-cyan-500/12 border-cyan-400/40 hover:bg-cyan-500/18 shadow-[0_0_16px_-6px_rgba(34,211,238,0.55)]'
         : !isOnline
           ? 'text-amber-700 dark:text-amber-300 bg-amber-500/12 border-amber-400/35 hover:bg-amber-500/18'
           : 'text-emerald-700 dark:text-[#6EE7B7] bg-emerald-500/12 dark:bg-emerald-500/[0.14] border-emerald-500/30 dark:border-emerald-400/35 hover:bg-emerald-500/18 shadow-[0_0_18px_-6px_rgba(52,211,153,0.52)]';
@@ -309,7 +309,7 @@ export const HeaderMeshStatusWidget: React.FC<HeaderMeshStatusWidgetProps> = Rea
         >
           <span className="inline-flex items-center shrink-0" aria-hidden="true">
             {syncState === 'syncing' ? (
-              <RefreshCw className="apex-icon-accent w-3.5 h-3.5 animate-spin" />
+              <RefreshCw className="w-3.5 h-3.5 animate-spin text-cyan-600 dark:text-[#22D3EE]" />
             ) : !isOnline ? (
               <WifiOff className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400" />
             ) : (
@@ -472,7 +472,7 @@ export const HeaderMeshStatusWidget: React.FC<HeaderMeshStatusWidgetProps> = Rea
                         onClose();
                         onOpenP2PSettings();
                       }}
-                      className="px-2.5 py-2 rounded-lg border border-slate-200 dark:border-white/[0.11] bg-white dark:bg-white/[0.05] hover:bg-slate-100 dark:hover:bg-white/[0.09] text-[11px] font-semibold text-slate-700 dark:text-slate-200 transition-colors cursor-pointer"
+                      className="px-2.5 py-2 rounded-lg border border-slate-200 dark:border-white/[0.11] bg-white dark:bg-[#0F1626]/80 hover:bg-slate-100 dark:hover:bg-white/[0.07] text-[11px] font-semibold text-slate-700 dark:text-slate-200 transition-colors cursor-pointer"
                     >
                       تنظیمات P2P
                     </button>

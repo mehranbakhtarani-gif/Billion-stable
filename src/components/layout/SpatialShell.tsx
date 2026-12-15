@@ -88,7 +88,7 @@ const SpatialAvatarBadge: React.FC<{
         className="w-full h-full rounded-full object-cover"
       />
     ) : (
-      <span className="w-full h-full rounded-full spatial-cta-gradient text-white flex items-center justify-center text-[11px] font-bold">
+      <span className="w-full h-full rounded-full bg-gradient-to-br from-cyan-500 to-indigo-500 text-white flex items-center justify-center text-[11px] font-bold">
         {operator.fullName.slice(0, 1)}
       </span>
     )}
@@ -184,7 +184,7 @@ export const SpatialDesktopSidebar: React.FC<SpatialDesktopSidebarProps> = ({
           title="کشیدن برای تغییر عرض منوی کناری (دوبار کلیک برای بازنشانی)"
           onPointerDown={onResizeStart}
           onDoubleClick={onResetSidebarWidth}
-          className={`apex-pane-resizer absolute top-4 bottom-4 left-0 w-1.5 ${Z_LAYER.resizer} ${
+          className={`apex-pane-resizer absolute top-4 bottom-4 left-0 w-1.5 z-[30] ${
             isResizingSidebar ? 'is-resizing' : ''
           }`}
         />
@@ -228,7 +228,7 @@ export const SpatialDesktopSidebar: React.FC<SpatialDesktopSidebarProps> = ({
             onClick={onToggleSidebarMode}
             title="جمع‌کردن سایدبار به حالت فقط آیکون (Alt+B)"
             aria-label="تبدیل سایدبار به حالت فقط آیکون"
-            className="h-7 w-7 rounded-lg flex items-center justify-center text-slate-500 dark:text-[#94A3B8] hover:text-slate-900 dark:hover:text-white hover:bg-slate-900/[0.05] dark:hover:bg-white/[0.07] transition-colors cursor-pointer shrink-0"
+            className="h-7 w-7 rounded-lg flex items-center justify-center text-slate-500 dark:text-[#94A3B8] hover:text-cyan-700 dark:hover:text-[#67E8F9] hover:bg-slate-900/[0.05] dark:hover:bg-white/[0.07] transition-colors cursor-pointer shrink-0"
           >
             <PanelRightClose className="w-3.5 h-3.5" />
           </button>
@@ -258,8 +258,8 @@ export const SpatialDesktopSidebar: React.FC<SpatialDesktopSidebarProps> = ({
                 aria-pressed={isSidebarMenuExpanded}
                 className={`w-10 py-1 mb-0.5 rounded-xl border flex flex-col items-center justify-center gap-0.5 transition-colors cursor-pointer ${
                   isSidebarMenuExpanded
-                    ? 'spatial-cta-gradient text-white shadow-sm'
-                    : 'apex-chip-active apex-hover-accent'
+                    ? 'bg-gradient-to-r from-cyan-500 to-indigo-500 border-cyan-400/50 text-white shadow-sm'
+                    : 'bg-cyan-500/10 dark:bg-cyan-400/12 border-cyan-500/25 dark:border-cyan-400/30 text-cyan-700 dark:text-cyan-300 hover:border-cyan-400'
                 }`}
               >
                 <PanelRightOpen className="w-3.5 h-3.5 shrink-0" />
@@ -465,17 +465,17 @@ export const SpatialDesktopSidebar: React.FC<SpatialDesktopSidebarProps> = ({
             exit={{ opacity: 0, x: 6, scale: 0.94 }}
             transition={{ type: 'spring', stiffness: 480, damping: 32, mass: 0.65 }}
             style={{ top: hoveredSlimTip.top, right: hoveredSlimTip.right }}
-            className={`pointer-events-none fixed -translate-y-1/2 ${Z_LAYER.glisseMenu}`}
+            className="pointer-events-none fixed -translate-y-1/2 z-[65]"
           >
-            <div className="apex-glass-popover inline-flex items-center gap-2 px-3 py-1.5 rounded-xl text-slate-900 dark:text-white text-xs font-semibold whitespace-nowrap">
+            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#0D1426]/95 text-white border border-white/15 shadow-[0_12px_28px_-8px_rgba(0,0,0,0.75),0_0_0_1px_rgba(34,211,238,0.18)] backdrop-blur-xl text-xs font-semibold whitespace-nowrap">
               <span>{hoveredSlimTip.item.label}</span>
               {hoveredSlimTip.badge > 0 && (
-                <span className="apex-nav-active-badge font-code text-[10px] px-1.5 py-0.5 rounded-md bg-gradient-to-r from-cyan-500 to-indigo-500 text-white leading-none">
+                <span className="font-code text-[10px] px-1.5 py-0.5 rounded-md bg-gradient-to-r from-cyan-500 to-indigo-500 text-white leading-none">
                   {toPersianDigits(hoveredSlimTip.badge)}
                 </span>
               )}
               {hoveredSlimTip.item.shortcut && (
-                <span className="font-code text-[10px] text-slate-500 dark:text-slate-400">
+                <span className="font-code text-[10px] text-slate-400">
                   {hoveredSlimTip.item.shortcut}
                 </span>
               )}
@@ -485,7 +485,7 @@ export const SpatialDesktopSidebar: React.FC<SpatialDesktopSidebarProps> = ({
       </AnimatePresence>
 
       {/* Law 7 (Serial Position Effect): Pinned Bottom Primary CTA & Compact Operator Strip */}
-      <div className="apex-sidebar-footer relative z-10 border-t border-slate-900/[0.06] dark:border-white/[0.07] bg-white/30 dark:bg-black/25 backdrop-blur-md rounded-b-[20px] shrink-0 p-2.5 space-y-2">
+      <div className="apex-sidebar-footer relative z-10 border-t border-slate-900/[0.06] dark:border-white/[0.07] bg-white/30 dark:bg-[#080D1B]/45 backdrop-blur-md rounded-b-[20px] shrink-0 p-2.5 space-y-2">
         {isSideRailCollapsed ? (
           <div className="flex flex-col items-center gap-2 py-0.5">
             <button
@@ -507,7 +507,7 @@ export const SpatialDesktopSidebar: React.FC<SpatialDesktopSidebarProps> = ({
               <SpatialAvatarBadge
                 operator={operator}
                 sizeClass="w-8 h-8"
-                ringClass="apex-avatar-ring transition-all"
+                ringClass="ring-2 ring-cyan-400/45 dark:ring-[#22D3EE]/55 hover:ring-[#22D3EE] shadow-[0_0_14px_-4px_rgba(34,211,238,0.5)] transition-all"
               />
             </button>
           </div>
@@ -529,7 +529,7 @@ export const SpatialDesktopSidebar: React.FC<SpatialDesktopSidebarProps> = ({
               <SpatialAvatarBadge
                 operator={operator}
                 sizeClass="w-7 h-7"
-                ringClass="apex-avatar-ring"
+                ringClass="ring-1 ring-cyan-400/45 dark:ring-[#22D3EE]/50 shadow-[0_0_10px_-4px_rgba(34,211,238,0.5)]"
               />
               <div className="min-w-0 flex-1">
                 <div className="text-[11.5px] font-bold text-[#0F172A] dark:text-white truncate leading-tight">
@@ -596,24 +596,23 @@ export const SpatialMobileDrawer: React.FC<SpatialMobileDrawerProps> = ({
   onPrefetchModule,
   onClose,
   onNavigate,
-}) => {
-  if (!open) return null;
-
-  return (
+}) => (
+  <div
+    role="dialog"
+    aria-modal={open ? 'true' : undefined}
+    aria-hidden={!open}
+    aria-label="منوی ناوبری موبایل"
+    data-open={open ? 'true' : 'false'}
+    className={`apex-mobile-drawer-overlay fixed inset-0 ${Z_LAYER.modalOverlay} md:hidden flex no-print`}
+  >
     <div
-      role="dialog"
-      aria-modal="true"
-      aria-label="منوی ناوبری موبایل"
-      className={`apex-mobile-drawer-overlay fixed inset-0 z-50 md:hidden flex no-print pointer-events-auto`}
+      ref={drawerPanelRef}
+      onTouchStart={onTouchStart}
+      onTouchMove={onTouchMove}
+      onTouchEnd={onTouchEnd}
+      onTouchCancel={onTouchEnd}
+      className="apex-mobile-drawer-panel apex-obsidian-rail w-64 sm:w-72 max-w-[78vw] h-full flex flex-col shadow-2xl"
     >
-      <div
-        ref={drawerPanelRef}
-        onTouchStart={onTouchStart}
-        onTouchMove={onTouchMove}
-        onTouchEnd={onTouchEnd}
-        onTouchCancel={onTouchEnd}
-        className="apex-mobile-drawer-panel apex-obsidian-rail w-64 sm:w-72 max-w-[78vw] h-full flex flex-col shadow-2xl relative z-50 pointer-events-auto"
-      >
       <div className="h-14 px-3 flex items-center justify-between gap-2 border-b border-slate-200/80 dark:border-white/[0.08] shrink-0">
         <div className="flex items-center gap-2.5 min-w-0">
           <span aria-hidden="true" className="apex-obsidian-orb w-8 h-8 rounded-full shrink-0" />
@@ -630,7 +629,7 @@ export const SpatialMobileDrawer: React.FC<SpatialMobileDrawerProps> = ({
           type="button"
           tabIndex={open ? undefined : -1}
           onClick={onClose}
-          className="inline-flex items-center gap-1 px-2.5 min-h-[34px] py-1 rounded-xl border border-slate-200/85 dark:border-white/[0.12] bg-white/80 dark:bg-white/[0.06] text-[11px] font-semibold text-slate-600 dark:text-slate-200 hover:text-slate-900 dark:hover:text-white active:scale-95 transition-transform cursor-pointer shrink-0 touch-manipulation"
+          className="inline-flex items-center gap-1 px-2.5 min-h-[34px] py-1 rounded-xl border border-slate-200/85 dark:border-white/[0.12] bg-white/80 dark:bg-white/[0.06] text-[11px] font-semibold text-slate-600 dark:text-slate-200 hover:text-cyan-700 dark:hover:text-[#67E8F9] active:scale-95 transition-transform cursor-pointer shrink-0 touch-manipulation"
           aria-label="بستن منو"
         >
           <X className="w-3.5 h-3.5 shrink-0" />
@@ -725,7 +724,7 @@ export const SpatialMobileDrawer: React.FC<SpatialMobileDrawerProps> = ({
         </div>
       </nav>
 
-      <div className="apex-sidebar-footer p-2.5 pb-[calc(0.625rem+env(safe-area-inset-bottom,0px))] border-t border-slate-200/80 dark:border-white/[0.08] bg-white/50 dark:bg-black/35 backdrop-blur-md space-y-2 shrink-0">
+      <div className="p-2.5 pb-[calc(0.625rem+env(safe-area-inset-bottom,0px))] border-t border-slate-200/80 dark:border-white/[0.08] bg-white/50 dark:bg-[#070B16]/70 backdrop-blur-md space-y-2 shrink-0">
         <button
           type="button"
           tabIndex={open ? undefined : -1}
@@ -787,7 +786,7 @@ export const SpatialMobileDrawer: React.FC<SpatialMobileDrawerProps> = ({
           <SpatialAvatarBadge
             operator={operator}
             sizeClass="w-8 h-8"
-            ringClass="apex-avatar-ring"
+            ringClass="ring-2 ring-cyan-400/45 dark:ring-[#22D3EE]/55"
           />
           <div className="min-w-0 flex-1">
             <div className="text-xs font-bold text-[#0F172A] dark:text-white truncate leading-tight">
@@ -799,15 +798,14 @@ export const SpatialMobileDrawer: React.FC<SpatialMobileDrawerProps> = ({
           </div>
         </button>
       </div>
-      </div>
-      <div
-        aria-hidden="true"
-        className="apex-mobile-drawer-backdrop flex-1 bg-slate-950/65 backdrop-blur-xs"
-        onPointerDown={onClose}
-      />
     </div>
-  );
-};
+    <div
+      aria-hidden="true"
+      className="apex-mobile-drawer-backdrop flex-1 bg-slate-950/65 backdrop-blur-xs"
+      onPointerDown={onClose}
+    />
+  </div>
+);
 
 /* ============================================================================
    3. TOP COMMAND BAR — DESKTOP SINGLE-ROW + MOBILE COMPACT HEADER & PILL SEARCH
@@ -899,7 +897,7 @@ export const SpatialTopCommandBar: React.FC<SpatialTopCommandBarProps> = ({
     <header
       data-bar-glass={topBarPrefs.glassStyle}
       className={`relative ${Z_LAYER.headerBar} mt-0 min-w-0 ${
-        topBarPrefs.compactBar ? 'h-9 sm:h-10' : 'h-10 sm:h-11'
+        topBarPrefs.compactBar ? 'h-11 sm:h-12' : 'h-[52px]'
       } px-3 sm:px-4 ${
         topBarPrefs.showTabsBar || topBarPrefs.showBreadcrumbBar
           ? 'md:border-b md:border-slate-900/[0.06] md:dark:border-white/[0.07]'
@@ -915,7 +913,7 @@ export const SpatialTopCommandBar: React.FC<SpatialTopCommandBarProps> = ({
             onClick={onToggleZenTableMode}
             title="خروج از تمام‌عرض و نمایش سایدبار (Alt+F)"
             aria-label="نمایش سایدبار"
-            className="apex-chip-active apex-hover-accent inline-flex h-8 px-3 items-center justify-center gap-1 rounded-full border text-[11px] font-semibold cursor-pointer shrink-0 whitespace-nowrap"
+            className="inline-flex h-8 px-3 items-center justify-center gap-1 rounded-full border border-cyan-400/40 bg-cyan-500/12 dark:bg-cyan-400/15 text-cyan-700 dark:text-cyan-300 text-[11px] font-semibold cursor-pointer shrink-0 whitespace-nowrap"
           >
             <PanelRightOpen className="w-3.5 h-3.5 shrink-0" />
             <span>نمایش منو</span>
@@ -963,10 +961,10 @@ export const SpatialTopCommandBar: React.FC<SpatialTopCommandBarProps> = ({
           type="button"
           data-tour="global-search"
           onClick={onOpenCommandPalette}
-          className="apex-obsidian-search hidden lg:flex flex-1 max-w-[380px] min-w-0 h-7 items-center justify-between gap-3 px-3.5 text-xs text-slate-500 dark:text-[#94A3B8] hover:text-slate-800 dark:hover:text-white rounded-full cursor-pointer"
+          className="apex-obsidian-search hidden lg:flex flex-1 max-w-[380px] min-w-0 h-8 items-center justify-between gap-3 px-3.5 text-xs text-slate-500 dark:text-[#94A3B8] hover:text-slate-800 dark:hover:text-white rounded-full cursor-pointer"
         >
           <span className="flex items-center gap-2 min-w-0 truncate">
-            <Search className="apex-icon-accent w-3.5 h-3.5 shrink-0" />
+            <Search className="w-3.5 h-3.5 shrink-0 text-cyan-600 dark:text-[#22D3EE]" />
             <span className="truncate">جستجوی هوشمند (Ctrl+K)</span>
           </span>
           <kbd className="font-code text-[10px] px-2 py-0.5 rounded-full bg-white/75 dark:bg-white/[0.06] border border-slate-900/[0.08] dark:border-white/[0.10] text-slate-500 dark:text-slate-300 shrink-0">
@@ -995,7 +993,7 @@ export const SpatialTopCommandBar: React.FC<SpatialTopCommandBarProps> = ({
             aria-label="جستجوی هوشمند منوها، اسناد و حساب‌ها"
             className="hidden md:inline-flex lg:hidden h-9 w-9 items-center justify-center rounded-full text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/[0.08] transition-colors cursor-pointer shrink-0"
           >
-            <Search className="apex-icon-accent w-[18px] h-[18px]" />
+            <Search className="w-[18px] h-[18px] text-cyan-600 dark:text-[#22D3EE]" />
           </button>
         )}
 
@@ -1026,7 +1024,7 @@ export const SpatialTopCommandBar: React.FC<SpatialTopCommandBarProps> = ({
             aria-label="پالت دستورات فوری حسابداری"
             className="hidden md:inline-flex h-9 w-9 items-center justify-center rounded-full text-slate-600 dark:text-slate-300 hover:bg-white/55 dark:hover:bg-white/[0.08] transition-colors cursor-pointer shrink-0"
           >
-            <Command className="apex-cal-accent-text w-[17px] h-[17px]" />
+            <Command className="w-[17px] h-[17px] text-indigo-600 dark:text-indigo-400" />
           </button>
         )}
 
@@ -1155,7 +1153,7 @@ export const SpatialTopCommandBar: React.FC<SpatialTopCommandBarProps> = ({
             aria-expanded={showToolsMenu}
             className={`relative h-8 w-8 sm:h-9 sm:w-9 inline-flex items-center justify-center rounded-full transition-colors cursor-pointer shrink-0 ${
               showToolsMenu
-                ? 'apex-chip-active border'
+                ? 'bg-cyan-500/15 text-cyan-700 dark:text-[#67E8F9] border border-cyan-400/40'
                 : 'text-slate-600 dark:text-slate-300 hover:bg-white/55 dark:hover:bg-white/[0.08]'
             }`}
           >
@@ -1181,7 +1179,7 @@ export const SpatialTopCommandBar: React.FC<SpatialTopCommandBarProps> = ({
             <SpatialAvatarBadge
               operator={operator}
               sizeClass="w-7 h-7"
-              ringClass="apex-avatar-ring"
+              ringClass="p-[1.5px] bg-gradient-to-tr from-[#22D3EE] via-[#818CF8] to-[#22D3EE] shadow-[0_0_14px_-3px_rgba(34,211,238,0.65)]"
             />
             <span className="hidden 2xl:inline text-xs font-semibold text-[#0F172A] dark:text-white whitespace-nowrap max-w-[110px] truncate">
               {operator.fullName}
@@ -1202,7 +1200,7 @@ export const SpatialTopCommandBar: React.FC<SpatialTopCommandBarProps> = ({
           className="apex-obsidian-search w-full h-8 flex items-center justify-between gap-2 px-3.5 rounded-full text-xs text-slate-500 dark:text-[#94A3B8] cursor-pointer active:scale-[0.99] transition-transform touch-manipulation"
         >
           <span className="flex items-center gap-2 min-w-0 truncate">
-            <Search className="apex-icon-accent w-3.5 h-3.5 shrink-0" />
+            <Search className="w-3.5 h-3.5 shrink-0 text-cyan-600 dark:text-[#22D3EE]" />
             <span className="truncate">جستجوی هوشمند...</span>
           </span>
         </button>
@@ -1253,7 +1251,7 @@ export const SpatialDesktopFooterStrip: React.FC<SpatialDesktopFooterStripProps>
         onClick={onOpenReports}
         className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl hover:bg-slate-200/60 dark:hover:bg-white/[0.07] hover:text-slate-900 dark:hover:text-white transition-colors cursor-pointer whitespace-nowrap"
       >
-        <FileText className="apex-icon-accent w-3.5 h-3.5 shrink-0" />
+        <FileText className="w-3.5 h-3.5 text-cyan-600 dark:text-[#22D3EE] shrink-0" />
         <span>جستجوی گزارش</span>
       </button>
       <span className="w-px h-3.5 bg-slate-200 dark:bg-white/[0.12]" aria-hidden="true" />
@@ -1263,7 +1261,7 @@ export const SpatialDesktopFooterStrip: React.FC<SpatialDesktopFooterStripProps>
         title="پالت دستورات فوری (Alt+P)"
         className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl hover:bg-slate-200/60 dark:hover:bg-white/[0.07] hover:text-slate-900 dark:hover:text-white transition-colors cursor-pointer whitespace-nowrap"
       >
-        <Command className="apex-cal-accent-text w-3.5 h-3.5 shrink-0" />
+        <Command className="w-3.5 h-3.5 text-violet-600 dark:text-violet-400 shrink-0" />
         <span>دستورات سریع</span>
       </button>
       <span className="w-px h-3.5 bg-slate-200 dark:bg-white/[0.12]" aria-hidden="true" />
@@ -1273,7 +1271,7 @@ export const SpatialDesktopFooterStrip: React.FC<SpatialDesktopFooterStripProps>
         title="ماشین‌حساب شناور (Alt+C)"
         className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl hover:bg-slate-200/60 dark:hover:bg-white/[0.07] hover:text-slate-900 dark:hover:text-white transition-colors cursor-pointer whitespace-nowrap"
       >
-        <Calculator className="apex-icon-accent w-3.5 h-3.5 shrink-0" />
+        <Calculator className="w-3.5 h-3.5 text-sky-600 dark:text-sky-400 shrink-0" />
         <span>ماشین‌حساب</span>
       </button>
     </div>
@@ -1356,7 +1354,7 @@ export const SpatialMobileBottomDock: React.FC<SpatialMobileBottomDockProps> = (
       <button
         type="button"
         onClick={() => onNavigate('invoices', 'new-sale', 'inv-sale')}
-        className={`md:hidden fixed bottom-[74px] left-1/2 -translate-x-1/2 z-30 bg-gradient-to-l from-cyan-500/35 to-indigo-500/35 backdrop-blur-md border border-cyan-400/45 shadow-[0_0_20px_rgba(6,182,212,0.28)] rounded-full px-5 py-2 text-xs font-semibold text-white whitespace-nowrap flex items-center justify-center gap-2 cursor-pointer active:scale-[0.985] transition-transform touch-manipulation no-print`}
+        className="apex-mobile-fab-cta md:hidden fixed bottom-[76px] left-1/2 -translate-x-1/2 z-40 px-6 h-10 rounded-full bg-gradient-to-l from-cyan-500/85 to-indigo-600/85 backdrop-blur-md border border-white/25 text-white font-semibold text-xs whitespace-nowrap shadow-[0_0_24px_rgba(34,211,238,0.3)] flex items-center justify-center gap-2 cursor-pointer active:scale-[0.985] transition-transform touch-manipulation no-print"
       >
         <span>+ ثبت سریع فاکتور</span>
       </button>
@@ -1365,7 +1363,7 @@ export const SpatialMobileBottomDock: React.FC<SpatialMobileBottomDockProps> = (
       <nav
         aria-label="دسترسی سریع موبایل"
         data-bar-glass={glassStyle}
-        className={`md:hidden fixed bottom-0 inset-x-0 sm:bottom-3 sm:inset-x-3 ${Z_LAYER.mobileDock} h-[64px] rounded-t-2xl sm:rounded-2xl px-2 flex items-center justify-around apex-floating-mobile-dock no-print`}
+        className="md:hidden fixed bottom-3 inset-x-3 z-50 h-14 rounded-2xl bg-white/90 dark:bg-[#0b101d]/90 backdrop-blur-2xl border border-slate-200/80 dark:border-white/10 px-2 flex items-center justify-around shadow-2xl apex-floating-mobile-dock no-print"
       >
         <LayoutGroup id="mobile-bottom-dock">
           {dockItems.map((item) => {

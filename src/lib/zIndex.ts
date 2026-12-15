@@ -5,9 +5,8 @@
  * - Aurora backdrop canvas stays behind everything (z-0)
  * - Main scrolling viewport sits at z-10
  * - Floating desktop sidebar sits at z-20
- * - Mobile bottom navigation dock sits at z-30 and floating FAB CTA at z-[35] — ALWAYS BELOW
- *   status banners (z-[45]), sticky top chrome (z-[48]), and top-bar popovers (z-[70])
- *   so they never visually collide or overlap each other
+ * - Mobile bottom navigation dock sits at z-30 — ALWAYS BELOW the sticky top chrome (z-40)
+ *   and top-bar popovers (z-[70]) so they never visually collide or overlap each other
  * - Floating toolbars / non-modal calculators sit at z-[68]
  * - Primary modals & side drawers sit at z-[80]
  * - Onboarding spotlight & global feedback toasts sit above modals (z-[90]..z-[95])
@@ -18,7 +17,6 @@ export const Z_LAYER = {
   sidebar: 'z-20',
   workspaceTabs: 'z-20',
   mobileDock: 'z-30',
-  mobileFab: 'z-[35]',
   resizer: 'z-30',
   topChrome: 'z-[48]',
   statusBanner: 'z-[45]',
