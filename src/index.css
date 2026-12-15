@@ -116,3 +116,104 @@ table th {
 .apex-module-enter {
   animation: apexModuleEnter 150ms cubic-bezier(0.22, 1, 0.36, 1);
 }
+
+
+/* Invoice printing: keep the live preview on screen and isolate the sheet in print. */
+@page thermal80 {
+  size: 80mm auto;
+  margin: 3mm;
+}
+
+@page thermal58 {
+  size: 58mm auto;
+  margin: 2mm;
+}
+
+@media print {
+  html[data-print-paper='thermal-80mm'] {
+    page: thermal80;
+  }
+
+  html[data-print-paper='thermal-58mm'] {
+    page: thermal58;
+  }
+
+  html[data-invoice-print-active='true'],
+  html[data-invoice-print-active='true'] body {
+    width: auto !important;
+    min-width: 0 !important;
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+    background: #fff !important;
+    color: #000 !important;
+  }
+
+  html[data-invoice-print-active='true'] body * {
+    visibility: hidden !important;
+  }
+
+  html[data-invoice-print-active='true'] .apex-invoice-print-portal,
+  html[data-invoice-print-active='true'] .apex-invoice-print-portal .print-container,
+  html[data-invoice-print-active='true'] .apex-invoice-print-portal .print-container * {
+    visibility: visible !important;
+  }
+
+  html[data-invoice-print-active='true'] .apex-invoice-print-portal {
+    position: static !important;
+    display: block !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    background: #fff !important;
+  }
+
+  html[data-invoice-print-active='true'] .apex-invoice-print-portal > div {
+    display: block !important;
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+  }
+
+  html[data-invoice-print-active='true'] .apex-invoice-print-portal .print-container {
+    position: static !important;
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 auto !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    break-inside: auto;
+  }
+
+  html[data-invoice-print-active='true'] .apex-invoice-print-portal .no-print {
+    display: none !important;
+  }
+
+  html[data-print-paper='thermal-80mm'] .apex-invoice-print-portal .print-container {
+    width: 74mm !important;
+    max-width: 74mm !important;
+    padding: 1.5mm !important;
+    font-size: 9pt !important;
+  }
+
+  html[data-print-paper='thermal-58mm'] .apex-invoice-print-portal .print-container {
+    width: 54mm !important;
+    max-width: 54mm !important;
+    padding: 1mm !important;
+    font-size: 8pt !important;
+  }
+
+  html[data-invoice-print-active='true'] .apex-invoice-print-portal .print-container table {
+    width: 100% !important;
+    table-layout: fixed;
+    border-collapse: collapse;
+  }
+
+  html[data-invoice-print-active='true'] .apex-invoice-print-portal .print-container tr {
+    break-inside: avoid;
+  }
+}
